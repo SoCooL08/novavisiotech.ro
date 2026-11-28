@@ -1,0 +1,128 @@
+---
+import { getImage } from 'astro:assets';
+import { APPS } from '../../../data/aplicatii';
+import type { HomeContent } from '../../../i18n/home';
+
+interface Props {
+  t: HomeContent['services']['visuals'];
+}
+const { t } = Astro.props;
+/*
+ * Card „Aplicații”: cele două aplicații ale noastre, câte un ecran real (date demo) în două
+ * telefoane. Cardul e sub hero, deci imaginile se încarcă leneș; textul alternativ e gol pentru
+ * că tot vizualul e decorativ (aria-hidden), ca la celelalte carduri.
+ */
+const [maieloc, azipot] = APPS;
+const phones = await Promise.all(
+  [
+    { app: maieloc, screen: maieloc.screens[0] },
+    { app: azipot, screen: azipot.screens[0] },
+  ].map(async ({ app, screen }) => ({
+    name: app.name,
+    img: await getImage({ src: screen, width: 320, format: 'webp', quality: 70 }),
+  })),
+);
+---
+
+<div class="vis apps" aria-hidden="true">
+  {phones.map((p, i) => (
+    <figure class:list={['phone', `p${i}`]}>
+      <img src={p.img.src} alt="" width="160" height="346" loading="lazy" decoding="async" />
+      <figcaption>{p.name}</figcaption>
+    </figure>
+  ))}
+  <span class="chip c0">{t.platforms}</span>
+  <span class="chip c1">
+    <b>✓</b> {t.offline}
+  </span>
+</div>
+
+<style>
+  .vis {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    height: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+    padding: 1.4rem 1rem 2.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(60% 50% at 30% 30%, rgb(255 122 26 / 0.14), transparent),
+      radial-gradient(60% 50% at 75% 70%, rgb(46 230 198 / 0.12), transparent),
+      linear-gradient(160deg, #101827, #0a0f18);
+  }
+  .phone {
+    position: relative;
+    width: min(42%, 10rem);
+    padding: 0.35rem;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 1.4rem;
+    background: #05080d;
+    box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / 0.45);
+    animation: float 6s ease-in-out infinite;
+  }
+  .p0 {
+    transform: rotate(-5deg) translateY(0.4rem);
+  }
+  .p1 {
+    transform: rotate(4deg) translateY(-0.6rem);
+    animation-delay: -3s;
+  }
+  .phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1.1rem;
+  }
+  figcaption {
+    position: absolute;
+    bottom: -1.7rem;
+    left: 50%;
+    translate: -50% 0;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  /* culorile aplicațiilor din data/aplicatii.ts (accent); fără style="" din cauza CSP */
+  .p0 figcaption {
+    color: #ff7a1a;
+  }
+  .p1 figcaption {
+    color: #2ee6c6;
+  }
+  .chip {
+    position: absolute;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgb(10 15 24 / 0.85);
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .c0 {
+    top: 0.8rem;
+    left: 0.8rem;
+    font-family: var(--font-mono);
+    color: var(--color-text-2);
+  }
+  .c1 {
+    right: 0.8rem;
+    bottom: 0.8rem;
+    color: var(--color-mint);
+  }
+  @keyframes float {
+    50% {
+      translate: 0 -0.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .phone {
+      animation: none;
+    }
+  }
+</style>

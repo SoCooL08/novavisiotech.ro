@@ -12,7 +12,7 @@ const words = (s: string, mint: string[] = [], blue: string[] = []): Word[] =>
     tone: mint.includes(t) ? 'mint' : blue.includes(t) ? 'blue' : undefined,
   }));
 
-export type ServiceId = 'site' | 'ads' | 'social' | 'care';
+export type ServiceId = 'app' | 'site' | 'ads' | 'social';
 
 const FAQ_RO: { q: string; a: string }[] = [
   {
@@ -51,9 +51,10 @@ const FAQ_RO: { q: string; a: string }[] = [
 
 const RO = {
   meta: {
-    title: 'Web design Sibiu, site-uri și magazine | Nova Visio Tech',
+    // 28 nov (Serban: aplicațiile primele): „web design” și „Sibiu” rămân în titlu, pentru căutările din Google.
+    title: 'Aplicații mobile și web design în Sibiu | Nova Visio Tech',
     description:
-      'Agenție de web design și marketing din Sibiu: site-uri rapide, magazine online, reclame Google și Meta, conținut social media și mentenanță.',
+      'Construim aplicații pentru iOS, Android și web, site-uri rapide și magazine online, apoi reclamele Google și Meta și conținutul care le aduc clienți. Din Sibiu, pentru toată România.',
   },
   whatsapp: {
     general: 'Salut! Aș vrea o ofertă.',
@@ -119,10 +120,26 @@ const RO = {
   services: {
     eyebrow: '[02] · Ce facem',
     title: words('Patru servicii, un singur scop: clienți noi.', ['un', 'singur', 'scop:']),
-    text: 'Le iei separat sau împreună. Tu te ocupi de afacere, noi de tot ce ține de online: site, reclame, conținut și grija de după lansare.',
+    text: 'Le iei separat sau împreună. Tu te ocupi de afacere, noi de tot ce ține de online: aplicație, site, reclame și conținut.',
     cta: 'Vreau ofertă',
     railAria: 'Serviciile, pe rând',
     items: [
+      {
+        id: 'app',
+        tag: 'Produs',
+        short: 'Aplicații',
+        title: 'Aplicații pentru iOS, Android și web',
+        description:
+          'Aplicații construite de la zero, la fel ca ale noastre: Mai e loc? și Azi Pot. Pornim de la problema pe care o rezolvi și îți arătăm un prototip pe care îl poți apăsa înainte de prima linie de cod.',
+        points: [
+          'Prototip pe care îl apeși, înainte de cod',
+          'Un singur cod pentru iOS, Android și web',
+          'Merge și fără internet, se sincronizează după',
+          'Preț fix în scris, iar codul rămâne al tău',
+        ],
+        link: { label: 'Vezi cum lucrăm la aplicații', href: '/dezvoltare-aplicatii/' },
+        message: 'Salut! Am o idee de aplicație și vreau să discutăm.',
+      },
       {
         id: 'site',
         tag: 'Fundație',
@@ -134,7 +151,7 @@ const RO = {
           'Design făcut pentru afacerea ta, nu un șablon',
           'Se încarcă rapid pe telefon, gata pentru Google',
           'Domeniul și site-ul sunt pe numele tău',
-          'Plată în 3 tranșe, fără dobândă',
+          'Mentenanță după lansare, de la 49 €/lună',
         ],
         price: 'de la 260 € · magazin de la 790 €',
         link: { label: 'Vezi serviciile web', href: '/servicii-web-design/' },
@@ -171,23 +188,6 @@ const RO = {
         ],
         message: 'Salut! Mă interesează social media (reel-uri și postări).',
       },
-      {
-        id: 'care',
-        tag: 'Suport',
-        short: 'Mentenanță',
-        title: 'Mentenanță web',
-        description:
-          'Actualizări, securitate, backup zilnic și modificări, ca site-ul să meargă mereu. Tu dormi liniștit, noi veghem.',
-        points: [
-          'Backup zilnic, păstrat separat',
-          'Actualizări de securitate',
-          'Monitorizare non-stop și certificat SSL',
-          'Ore de modificări incluse la pachetele mari',
-        ],
-        price: 'de la 49 €/lună',
-        link: { label: 'Vezi mentenanța', href: '/mentenanta-site/' },
-        message: 'Salut! Vreau detalii despre mentenanța site-ului.',
-      },
     ] as {
       id: ServiceId;
       tag: string;
@@ -217,6 +217,8 @@ const RO = {
       online: 'Online',
       response: 'Timp de răspuns',
       checks: ['Backup zilnic · 03:00', 'Actualizări de securitate', 'Certificat SSL valid'],
+      platforms: 'iOS · Android · web',
+      offline: 'Merge și fără internet',
     },
   },
   portfolio: {
@@ -300,7 +302,10 @@ const RO = {
         title: 'Ofertă și plan',
         text: 'Primești preț clar, termen și ce conține exact proiectul.',
       },
-      { title: 'Construire', text: 'Construim site-ul și îți arătăm progresul pe parcurs.' },
+      {
+        title: 'Construire',
+        text: 'Construim aplicația sau site-ul și îți arătăm progresul pe parcurs.',
+      },
       {
         title: 'Lansare și suport',
         text: 'Punem site-ul online și rămânem alături pentru tot ce urmează.',
@@ -463,9 +468,9 @@ export type HomeContent = typeof RO;
 
 const EN: HomeContent = {
   meta: {
-    title: 'Web design agency in Sibiu, Romania | Nova Visio Tech',
+    title: 'App development & web design in Sibiu, Romania | Nova Visio Tech',
     description:
-      'Web design and marketing agency in Sibiu, Romania: fast hand-coded websites, online stores, Google & Meta ads, social media content and website care.',
+      'We build apps for iOS, Android and the web, fast hand-coded websites and online stores, then the Google & Meta ads and content that bring them customers. Based in Sibiu, Romania.',
   },
   whatsapp: {
     general: 'Hi! I’d like a quote.',
@@ -522,10 +527,26 @@ const EN: HomeContent = {
   services: {
     eyebrow: '[02] · What we do',
     title: words('Four services, one goal: new clients.', ['one', 'goal:']),
-    text: 'Pick one or combine them. You run your business, we take care of everything online: website, ads, content and the care after launch.',
+    text: 'Pick one or combine them. You run your business, we take care of everything online: app, website, ads and content.',
     cta: 'Get a quote',
     railAria: 'Our services, one by one',
     items: [
+      {
+        id: 'app',
+        tag: 'Product',
+        short: 'Apps',
+        title: 'Apps for iOS, Android and the web',
+        description:
+          'Apps built from scratch, the same way we build our own: Mai e loc? and Azi Pot. We start from the problem you solve and show you a prototype you can tap before the first line of code.',
+        points: [
+          'A prototype you can tap, before any code',
+          'One codebase for iOS, Android and the web',
+          'Works offline and syncs when it’s back online',
+          'A fixed price in writing, and the code is yours',
+        ],
+        link: { label: 'How we build apps', href: '/en/app-development/' },
+        message: 'Hi! I have an app idea and I’d like to talk.',
+      },
       {
         id: 'site',
         tag: 'Foundation',
@@ -537,7 +558,7 @@ const EN: HomeContent = {
           'Designed for your business, not a template',
           'Loads fast on mobile, ready for Google',
           'The domain and the website are in your name',
-          'Pay in 3 instalments, no interest',
+          'Website care after launch, from €49/month',
         ],
         price: 'from €260 · stores from €790',
         message: 'Hi! I’d like a quote for a website.',
@@ -572,22 +593,6 @@ const EN: HomeContent = {
         ],
         message: 'Hi! I’m interested in social media (reels and posts).',
       },
-      {
-        id: 'care',
-        tag: 'Support',
-        short: 'Website care',
-        title: 'Website care',
-        description:
-          'Updates, security, daily backups and changes, so your website always works. You sleep well, we keep watch.',
-        points: [
-          'Daily backups, stored separately',
-          'Security updates',
-          'Round-the-clock monitoring and SSL',
-          'Hours for changes included in larger plans',
-        ],
-        price: 'from €49/month',
-        message: 'Hi! I’d like details about website care.',
-      },
     ],
     visuals: {
       domain: 'your-business.com',
@@ -607,6 +612,8 @@ const EN: HomeContent = {
       online: 'Online',
       response: 'Response time',
       checks: ['Daily backup · 03:00', 'Security updates', 'Valid SSL certificate'],
+      platforms: 'iOS · Android · web',
+      offline: 'Works offline',
     },
   },
   portfolio: {
@@ -682,7 +689,10 @@ const EN: HomeContent = {
         title: 'Quote and plan',
         text: 'A clear price, a deadline and exactly what the project includes.',
       },
-      { title: 'Build', text: 'We build the website and show you the progress along the way.' },
+      {
+        title: 'Build',
+        text: 'We build the app or the website and show you the progress along the way.',
+      },
       {
         title: 'Launch and support',
         text: 'We put the website live and stay with you for everything that follows.',
@@ -867,9 +877,9 @@ const EN: HomeContent = {
 
 const DE: HomeContent = {
   meta: {
-    title: 'Webdesign-Agentur in Hermannstadt (Sibiu) | Nova Visio Tech',
+    title: 'App-Entwicklung & Webdesign in Hermannstadt (Sibiu) | Nova Visio Tech',
     description:
-      'Webdesign- und Marketingagentur in Hermannstadt (Sibiu), Rumänien: schnelle, handprogrammierte Websites, Onlineshops, Google- und Meta-Werbung, Social Media und Wartung.',
+      'Wir bauen Apps für iOS, Android und Web, schnelle, handprogrammierte Websites und Onlineshops – und dann die Google- und Meta-Werbung und die Inhalte, die ihnen Kunden bringen. Aus Hermannstadt (Sibiu), Rumänien.',
   },
   whatsapp: {
     general: 'Hallo! Ich hätte gern ein Angebot.',
@@ -926,10 +936,26 @@ const DE: HomeContent = {
   services: {
     eyebrow: '[02] · Leistungen',
     title: words('Vier Leistungen, ein Ziel: neue Kunden.', ['ein', 'Ziel:']),
-    text: 'Einzeln oder kombiniert. Sie kümmern sich um Ihr Geschäft, wir um alles Digitale: Website, Werbung, Inhalte und die Betreuung nach dem Start.',
+    text: 'Einzeln oder kombiniert. Sie kümmern sich um Ihr Geschäft, wir um alles Digitale: App, Website, Werbung und Inhalte.',
     cta: 'Angebot anfragen',
     railAria: 'Unsere Leistungen im Überblick',
     items: [
+      {
+        id: 'app',
+        tag: 'Produkt',
+        short: 'Apps',
+        title: 'Apps für iOS, Android und Web',
+        description:
+          'Apps von Grund auf gebaut, genauso wie unsere eigenen: Mai e loc? und Azi Pot. Wir starten bei dem Problem, das Sie lösen, und zeigen Ihnen einen klickbaren Prototyp, bevor die erste Zeile Code entsteht.',
+        points: [
+          'Ein klickbarer Prototyp, noch vor dem Code',
+          'Ein Code für iOS, Android und Web',
+          'Funktioniert offline und synchronisiert danach',
+          'Festpreis schriftlich, und der Code gehört Ihnen',
+        ],
+        link: { label: 'So bauen wir Apps', href: '/de/app-entwicklung/' },
+        message: 'Hallo! Ich habe eine App-Idee und möchte darüber sprechen.',
+      },
       {
         id: 'site',
         tag: 'Fundament',
@@ -941,7 +967,7 @@ const DE: HomeContent = {
           'Design für Ihr Unternehmen, keine Vorlage',
           'Lädt schnell auf dem Handy, bereit für Google',
           'Domain und Website laufen auf Ihren Namen',
-          'Zahlung in 3 Raten, ohne Zinsen',
+          'Wartung nach dem Start, ab 49 €/Monat',
         ],
         price: 'ab 260 € · Shops ab 790 €',
         message: 'Hallo! Ich hätte gern ein Angebot für eine Website.',
@@ -976,22 +1002,6 @@ const DE: HomeContent = {
         ],
         message: 'Hallo! Ich interessiere mich für Social Media (Reels und Beiträge).',
       },
-      {
-        id: 'care',
-        tag: 'Betreuung',
-        short: 'Wartung',
-        title: 'Website-Wartung',
-        description:
-          'Updates, Sicherheit, tägliche Backups und Änderungen, damit Ihre Website immer läuft. Sie können ruhig schlafen, wir passen auf.',
-        points: [
-          'Tägliches Backup, getrennt gespeichert',
-          'Sicherheitsupdates',
-          'Überwachung rund um die Uhr und SSL',
-          'Stunden für Änderungen in größeren Paketen',
-        ],
-        price: 'ab 49 €/Monat',
-        message: 'Hallo! Ich hätte gern Infos zur Website-Wartung.',
-      },
     ],
     visuals: {
       domain: 'ihr-unternehmen.de',
@@ -1011,6 +1021,8 @@ const DE: HomeContent = {
       online: 'Online',
       response: 'Antwortzeit',
       checks: ['Tägliches Backup · 03:00', 'Sicherheitsupdates', 'Gültiges SSL-Zertifikat'],
+      platforms: 'iOS · Android · Web',
+      offline: 'Funktioniert offline',
     },
   },
   portfolio: {
@@ -1092,7 +1104,7 @@ const DE: HomeContent = {
       },
       {
         title: 'Umsetzung',
-        text: 'Wir bauen die Website und zeigen Ihnen zwischendurch den Fortschritt.',
+        text: 'Wir bauen die App oder die Website und zeigen Ihnen zwischendurch den Fortschritt.',
       },
       {
         title: 'Start und Betreuung',

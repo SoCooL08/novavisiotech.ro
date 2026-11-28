@@ -4,12 +4,14 @@ import { waLink } from '../../config/site';
 import { asLocale } from '../../i18n/config';
 import { home } from '../../i18n/home';
 import Button from '../ui/Button.astro';
+import AppPhones from './visuals/AppPhones.astro';
 import BrowserBuild from './visuals/BrowserBuild.astro';
 import ReelFeed from './visuals/ReelFeed.astro';
 import SearchAd from './visuals/SearchAd.astro';
-import UptimeMonitor from './visuals/UptimeMonitor.astro';
 
-const VISUALS = { site: BrowserBuild, ads: SearchAd, social: ReelFeed, care: UptimeMonitor };
+// 28 nov (Serban: „aplicații primele”): aplicațiile sunt primul card; mentenanța a intrat în cardul
+// de site-uri (punct + link spre /mentenanta-site/), ca prima pagină să rămână în bugetul de 44 KB.
+const VISUALS = { app: AppPhones, site: BrowserBuild, ads: SearchAd, social: ReelFeed };
 const t = home(asLocale(Astro.currentLocale)).services;
 const SERVICES = t.items;
 ---
