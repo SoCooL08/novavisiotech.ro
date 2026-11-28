@@ -1,0 +1,42 @@
+<svg aria-label="Fig. 3 — what’s in the maintenance subscription and what’s quoted separately" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<text x="170" y="26" text-anchor="middle" class="nvg-rh">INCLUDED IN MAINTENANCE</text>
+<text x="510" y="26" text-anchor="middle" class="nvg-rh f-warn">QUOTED SEPARATELY</text>
+<line x1="20" y1="40" x2="660" y2="40" class="nvg-gl">
+</line>
+<line x1="340" y1="40" x2="340" y2="210" class="nvg-gl">
+</line>
+<g>
+<circle class="f-cyan" cx="35" cy="66" r="8">
+</circle>
+<text x="35" y="70" text-anchor="middle" font-size="10" fill="#04120E">✓</text>
+<text x="55" y="70" class="nvg-rl">Changes to existing content</text>
+<circle class="f-warn" cx="360" cy="66" r="8">
+</circle>
+<text x="360" y="70" text-anchor="middle" font-size="10" fill="#04120E">!</text>
+<text x="380" y="70" class="nvg-rl">New page or section</text>
+<circle class="f-cyan" cx="35" cy="106" r="8">
+</circle>
+<text x="35" y="110" text-anchor="middle" font-size="10" fill="#04120E">✓</text>
+<text x="55" y="110" class="nvg-rl">Backup and restore</text>
+<circle class="f-warn" cx="360" cy="106" r="8">
+</circle>
+<text x="360" y="110" text-anchor="middle" font-size="10" fill="#04120E">!</text>
+<text x="380" y="110" class="nvg-rl">New feature (bookings etc.)</text>
+<circle class="f-cyan" cx="35" cy="146" r="8">
+</circle>
+<text x="35" y="150" text-anchor="middle" font-size="10" fill="#04120E">✓</text>
+<text x="55" y="150" class="nvg-rl">WordPress and SSL updates</text>
+<circle class="f-warn" cx="360" cy="146" r="8">
+</circle>
+<text x="360" y="150" text-anchor="middle" font-size="10" fill="#04120E">!</text>
+<text x="380" y="150" class="nvg-rl">Integration with an external service</text>
+<circle class="f-cyan" cx="35" cy="186" r="8">
+</circle>
+<text x="35" y="190" text-anchor="middle" font-size="10" fill="#04120E">✓</text>
+<text x="55" y="190" class="nvg-rl">Monitoring and monthly report</text>
+<circle class="f-warn" cx="360" cy="186" r="8">
+</circle>
+<text x="360" y="190" text-anchor="middle" font-size="10" fill="#04120E">!</text>
+<text x="380" y="190" class="nvg-rl">Redesign or rebranding</text>
+</g>
+</svg>

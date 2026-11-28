@@ -1,0 +1,531 @@
+---
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
+import { waLink } from '../../config/site';
+import { asLocale } from '../../i18n/config';
+import type { ContactBlock } from '../../i18n/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  block: ContactBlock;
+  n: number;
+}
+const { block, n } = Astro.props;
+const id = block.id ?? `bloc-${n}`;
+const f = block.form;
+const req = (name: string) => `${name} *`;
+
+/* Canalele directe în stânga, formularul în dreapta. Formularul merge și fără JS (POST clasic spre
+   /api/contact, care trimite înapoi aici cu ?trimis / ?eroare); cu JS se trimite pe loc, fără reîncărcare. */
+---
+
+<section id={id} aria-labelledby={`${id}-titlu`} class="py-20 sm:py-28">
+  <div class="mx-auto grid max-w-[90rem] gap-12 px-4 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <SectionHead
+        n={n}
+        eyebrow={block.eyebrow}
+        title={block.title}
+        text={block.text}
+        headingId={`${id}-titlu`}
+      />
+      <ul class="mt-10 grid gap-3">
+        {block.channels.map((c) => (
+          <li>
+            <a href={c.href} data-spot class:list={['ch-card reveal', c.primary && 'is-primary']}>
+              <span class="ch-glow" aria-hidden="true"></span>
+              <span class="eyebrow text-text-2">{c.label}</span>
+              <span class="mt-2 block text-lg font-extrabold tracking-tight">{c.value}</span>
+              <span class="mt-1 block text-sm text-text-2">{c.note}</span>
+              <span class="ch-arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            href={block.address.href}
+            target="_blank"
+            rel="noopener"
+            data-spot
+            class="ch-card reveal"
+          >
+            <span class="ch-glow" aria-hidden="true"></span>
+            <span class="eyebrow text-text-2">{block.address.label}</span>
+            <span class="mt-2 block text-lg font-extrabold tracking-tight">
+              {block.address.value}
+            </span>
+            <span class="mt-1 block text-sm text-text-2">{block.address.hours}</span>
+            <span class="ch-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      <div class="form-card reveal">
+        <h3 class="text-2xl font-extrabold tracking-tight">{f.title}</h3>
+        <p class="mt-2 text-text-2">{f.text}</p>
+
+        <form
+          data-contact
+          action="/api/contact/"
+          method="post"
+          novalidate
+          class="mt-8 grid gap-5"
+          data-sitekey={PUBLIC_TURNSTILE_SITE_KEY ?? ''}
+          data-lang={asLocale(Astro.currentLocale)}
+        >
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+              <label for="c-name">{req(f.fields.name)}</label>
+              <input id="c-name" name="name" autocomplete="name" required maxlength="100" />
+              <p class="err" data-err="name" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="c-email">{req(f.fields.email)}</label>
+              <input
+                id="c-email"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                required
+                maxlength="160"
+              />
+              <p class="err" data-err="email" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+              <label for="c-phone">
+                {f.fields.phone} <span class="opt">({f.optional})</span>
+              </label>
+              <input
+                id="c-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                maxlength="40"
+              />
+              <p class="err" data-err="phone" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="c-service">
+                {f.fields.service} <span class="opt">({f.optional})</span>
+              </label>
+              <select id="c-service" name="service">
+                <option value="">{f.fields.servicePlaceholder}</option>
+                {f.services.map((s) => (
+                  <option value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-message">{req(f.fields.message)}</label>
+            <textarea
+              id="c-message"
+              name="message"
+              rows="5"
+              required
+              maxlength="3000"
+              placeholder={f.fields.messagePlaceholder}
+            ></textarea>
+            <p class="err" data-err="message" aria-live="polite"></p>
+          </div>
+
+          {/* capcană pentru roboți: oamenii nu văd câmpul, roboții îl completează */}
+          <div class="hp" aria-hidden="true">
+            <label for="c-website">Website</label>
+            <input id="c-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label class="consent">
+              <input type="checkbox" name="consent" value="da" required />
+              <span>
+                {f.consent.before} <a href={f.consent.link.href}>{f.consent.link.label}</a>
+                {f.consent.after}
+              </span>
+            </label>
+            <p class="err" data-err="consent" aria-live="polite"></p>
+          </div>
+
+          <div data-turnstile class="ts"></div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              class="submit"
+              data-submit
+              data-label={f.submit}
+              data-sending={f.sending}
+            >
+              {f.submit} <span aria-hidden="true">→</span>
+            </button>
+            <p class="text-sm text-text-2">
+              {f.fallback.text}{' '}
+              <a
+                href={waLink(f.fallback.message)}
+                class="font-semibold text-text underline decoration-mint underline-offset-4"
+              >
+                {f.fallback.label}
+              </a>
+            </p>
+          </div>
+          <p class="err form-err" data-err="form" role="alert"></p>
+        </form>
+
+        <div data-success class="success" hidden tabindex="-1">
+          <span class="tick" aria-hidden="true">
+            ✓
+          </span>
+          <p class="mt-5 text-2xl font-extrabold tracking-tight">{f.success.title}</p>
+          <p class="mt-2 text-text-2">{f.success.text}</p>
+        </div>
+
+        <template data-errors set:html={JSON.stringify(f.errors)} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /**
+   * Formularul de contact: validare în browser (aceleași reguli ca pe server), Turnstile încărcat abia
+   * când omul începe să completeze (nu încetinește pagina) și trimitere prin fetch, fără reîncărcare.
+   */
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  const success = document.querySelector<HTMLElement>('[data-success]');
+  const errorsTpl = document.querySelector<HTMLTemplateElement>('[data-errors]');
+
+  if (form && success && errorsTpl) {
+    const messages = JSON.parse(errorsTpl.innerHTML) as Record<string, string>;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const sitekey = form.dataset.sitekey;
+    let token = '';
+
+    const showError = (field: string, code: string | undefined) => {
+      const el = form.querySelector<HTMLElement>(`[data-err="${field}"]`);
+      if (el) el.textContent = code ? (messages[code] ?? messages.server) : '';
+      const input = form.querySelector<HTMLElement>(`[name="${field}"]`);
+      if (input) input.toggleAttribute('aria-invalid', !!code);
+    };
+    const clearErrors = () =>
+      form.querySelectorAll<HTMLElement>('[data-err]').forEach((el) => {
+        el.textContent = '';
+        form.querySelector(`[name="${el.dataset.err}"]`)?.removeAttribute('aria-invalid');
+      });
+
+    // Turnstile: scriptul Cloudflare se încarcă la primul contact cu formularul.
+    type Turnstile = { render: (el: HTMLElement, opts: Record<string, unknown>) => string };
+    let turnstileStarted = false;
+    const startTurnstile = () => {
+      if (turnstileStarted || !sitekey) return;
+      turnstileStarted = true;
+      const box = form.querySelector<HTMLElement>('[data-turnstile]');
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.onload = () => {
+        const ts = (window as unknown as { turnstile?: Turnstile }).turnstile;
+        if (!ts || !box) return;
+        ts.render(box, {
+          sitekey,
+          // serverul acceptă doar tokenuri din acțiunea asta (src/pages/api/contact.ts)
+          action: 'contact',
+          theme: 'dark',
+          language: form.dataset.lang ?? 'ro',
+          appearance: 'interaction-only',
+          callback: (t: string) => (token = t),
+          'expired-callback': () => (token = ''),
+        });
+      };
+      document.head.appendChild(s);
+    };
+    form.addEventListener('focusin', startTurnstile, { once: true });
+    form.addEventListener('pointerenter', startTurnstile, { once: true });
+
+    // Mesajele din URL, după trimiterea fără JS (/api/contact trimite înapoi aici).
+    const params = new URLSearchParams(location.search);
+    if (params.has('trimis')) {
+      form.hidden = true;
+      success.hidden = false;
+    } else if (params.get('eroare')) {
+      showError('form', params.get('eroare') ?? 'server');
+    } else if (params.get('din') === 'calculator') {
+      // venit din /calculator-pret-site/: serviciul și configurația sunt deja completate
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('nvt-calc') ?? 'null') as {
+          service?: string;
+          message?: string;
+        } | null;
+        // fără HTMLSelectElement: tipurile Worker se bat cu cele DOM (vezi AGENTS.md)
+        const service = form.querySelector<HTMLElement & { value: string }>('[name="service"]');
+        const message = form.querySelector<HTMLTextAreaElement>('[name="message"]');
+        if (
+          saved?.service &&
+          service?.querySelector(`option[value="${CSS.escape(saved.service)}"]`)
+        )
+          service.value = saved.service;
+        if (saved?.message && message && !message.value) message.value = saved.message;
+      } catch {
+        /* fără sessionStorage, formularul rămâne gol */
+      }
+    }
+
+    const validate = (data: FormData) => {
+      const errs: Record<string, string> = {};
+      const val = (k: string) => String(data.get(k) ?? '').trim();
+      if (val('name').length < 2) errs.name = 'required';
+      if (!val('email')) errs.email = 'required';
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))) errs.email = 'email';
+      if (val('message').length < 5) errs.message = 'required';
+      if (!data.get('consent')) errs.consent = 'consent';
+      return errs;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearErrors();
+      const data = new FormData(form);
+      const errs = validate(data);
+      if (Object.keys(errs).length) {
+        Object.entries(errs).forEach(([k, v]) => showError(k, v));
+        form.querySelector<HTMLElement>('[aria-invalid]')?.focus();
+        return;
+      }
+      if (token) data.set('cf-turnstile-response', token);
+      submit.disabled = true;
+      submit.textContent = submit.dataset.sending ?? '…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+        const body = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+          fields?: Record<string, string>;
+        };
+        if (res.ok && body.ok) {
+          form.hidden = true;
+          success.hidden = false;
+          success.focus();
+          return;
+        }
+        if (body.fields) {
+          Object.entries(body.fields).forEach(([k, v]) => showError(k, v));
+          return;
+        }
+        showError('form', body.error ?? 'server');
+      } catch {
+        showError('form', 'server');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = `${submit.dataset.label ?? ''} →`;
+      }
+    });
+  }
+</script>
+
+<style>
+  .ch-card {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    overflow: hidden;
+    padding: 1.25rem 3.5rem 1.25rem 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: var(--color-surface);
+    transition: border-color 0.3s ease;
+  }
+  .ch-card.is-primary {
+    border-color: rgb(46 230 198 / 0.45);
+    background:
+      radial-gradient(80% 120% at 0% 0%, rgb(46 230 198 / 0.12), transparent 60%),
+      var(--color-surface);
+  }
+  .ch-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      18rem circle at var(--mx, 50%) var(--my, 0%),
+      rgb(46 123 255 / 0.18),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .ch-arrow {
+    position: absolute;
+    top: 50%;
+    right: 1.4rem;
+    translate: 0 -50%;
+    color: var(--color-text-2);
+    font-size: 1.2rem;
+    transition:
+      translate 0.4s var(--ease-out-expo),
+      color 0.3s ease;
+  }
+  @media (hover: hover) {
+    .ch-card:hover {
+      border-color: rgb(46 123 255 / 0.5);
+    }
+    .ch-card:hover .ch-glow {
+      opacity: 1;
+    }
+    .ch-card:hover .ch-arrow {
+      translate: 0.3rem -50%;
+      color: var(--color-mint);
+    }
+  }
+
+  .form-card {
+    position: relative;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(90% 60% at 100% 0%, rgb(46 123 255 / 0.14), transparent 70%),
+      var(--color-surface);
+    box-shadow: 0 60px 120px -60px rgb(46 123 255 / 0.55);
+  }
+  .field {
+    display: grid;
+    gap: 0.45rem;
+  }
+  label {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .opt {
+    color: var(--color-text-2);
+    font-weight: 400;
+  }
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    background: rgb(5 9 16 / 0.7);
+    color: var(--color-text);
+    font: inherit;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::placeholder {
+    color: var(--color-muted);
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--color-mint);
+    box-shadow: 0 0 0 3px rgb(46 230 198 / 0.18);
+  }
+  [aria-invalid] {
+    border-color: rgb(151 164 182 / 0.9) !important;
+  }
+  .err {
+    min-height: 1.1rem;
+    color: var(--color-blue-soft);
+    font-size: 0.85rem;
+  }
+  .err:empty {
+    min-height: 0;
+  }
+  .form-err:not(:empty) {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    background: rgb(46 123 255 / 0.08);
+    color: var(--color-text);
+  }
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-weight: 400;
+    color: var(--color-text-2);
+    line-height: 1.5;
+  }
+  .consent input {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.15rem;
+    accent-color: var(--color-mint);
+  }
+  .consent a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-mint);
+    text-underline-offset: 0.2em;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ts:empty {
+    display: none;
+  }
+  .submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 800;
+    transition:
+      translate 0.3s var(--ease-out-expo),
+      box-shadow 0.3s ease;
+  }
+  .submit:hover {
+    box-shadow: 0 12px 40px -12px rgb(46 230 198 / 0.7);
+    translate: 0 -2px;
+  }
+  .submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .success {
+    padding: 2rem 0 1rem;
+    outline: none;
+  }
+  .success[hidden] {
+    display: none;
+  }
+  .tick {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: rgb(46 230 198 / 0.15);
+    color: var(--color-mint);
+    font-size: 1.4rem;
+    font-weight: 800;
+    box-shadow: 0 0 40px -8px rgb(46 230 198 / 0.6);
+  }
+</style>

@@ -1,0 +1,258 @@
+---
+// Scriptul componentei: src/scripts/home/process.ts (adus de HomePage.astro); un singur pachet = mai puține cereri.
+import { asLocale } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import mobileCss from './process-mobile.css?url';
+
+const t = home(asLocale(Astro.currentLocale)).process;
+const PROCESS = t.steps;
+---
+
+<section id="proces" data-rm aria-labelledby="proces-titlu" class="cv-mobile rm relative">
+  <div data-rm-pin class="rm-pin py-16 sm:py-32">
+    <div class="mx-auto grid max-w-[90rem] items-end gap-6 px-4 sm:px-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="eyebrow reveal text-text-2">{t.eyebrow}</p>
+        <h2 id="proces-titlu" class="display reveal mt-5 text-[clamp(2.1rem,4.6vw,4rem)]">
+          {t.title.main} <span class="text-mint">{t.title.accent}</span>
+        </h2>
+      </div>
+      <p class="reveal text-lg leading-relaxed text-text-2 lg:col-span-5">{t.text}</p>
+    </div>
+
+    <div data-rm-scroller class="rm-scroller mt-14 sm:mt-20">
+      <div data-rm-track class="rm-track mx-auto max-w-[90rem]">
+        <div data-rm-line class="rm-line" aria-hidden="true">
+          <span data-rm-fill class="rm-fill"></span>
+          <span data-rm-head class="rm-head"></span>
+        </div>
+        <ol class="rm-steps">
+          {PROCESS.map((step, i) => (
+            <li data-rm-step class="rm-step">
+              <span class="rm-dot" aria-hidden="true">
+                <i class="halo" />
+                <i class="halo r2" />
+                <i class="core" />
+              </span>
+              <div class="rm-card">
+                <span class="font-mono text-xs tracking-[0.2em] text-mint">
+                  {t.stage} {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 class="mt-3 text-2xl font-extrabold tracking-tight">{step.title}</h3>
+                <p class="mt-2 leading-relaxed text-text-2">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<noscript>
+  <link rel="stylesheet" href={mobileCss} />
+</noscript>
+
+<style>
+  .rm-pin {
+    position: relative;
+  }
+  .rm-pin::before {
+    content: '';
+    position: absolute;
+    inset: 30% 0 0;
+    background: radial-gradient(50% 50% at 50% 60%, rgb(46 123 255 / 0.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Telefon: rând orizontal de etape, cu swipe. */
+  .rm-scroller {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .rm-scroller::-webkit-scrollbar {
+    display: none;
+  }
+  .rm-track {
+    position: relative;
+    width: max-content;
+    padding: 0 1rem;
+  }
+  .rm-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 78vw);
+  }
+  .rm-step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding: 0 0.75rem;
+    scroll-snap-align: center;
+  }
+
+  /* linia: trece prin centrul punctelor */
+  .rm-line {
+    position: absolute;
+    top: 1.25rem;
+    left: 1rem;
+    right: 1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(126 156 200 / 0.18);
+  }
+  .rm-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-blue), var(--color-mint));
+    box-shadow: 0 0 14px rgb(46 230 198 / 0.5);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  .rm-head {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin: -0.45rem 0 0 -0.45rem;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 12px 4px rgb(46 230 198 / 0.8),
+      0 0 40px 12px rgb(46 123 255 / 0.45);
+  }
+
+  .rm-dot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .rm-dot i {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .core {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid rgb(126 156 200 / 0.55);
+    background: var(--color-ink);
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      box-shadow 0.4s ease,
+      scale 0.5s var(--ease-out-expo);
+  }
+  .halo {
+    inset: 0;
+    border: 1px solid rgb(46 123 255 / 0.6);
+    opacity: 0;
+  }
+  [data-on] .core {
+    scale: 1.2;
+    border-color: var(--color-mint);
+    background: var(--color-mint);
+    box-shadow:
+      0 0 14px rgb(46 230 198 / 0.9),
+      0 0 34px rgb(46 230 198 / 0.45);
+  }
+  [data-on] .halo {
+    border-color: rgb(46 230 198 / 0.75);
+  }
+
+  .rm-card {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: rgb(14 19 29 / 0.85);
+    transition:
+      border-color 0.5s ease,
+      box-shadow 0.5s ease,
+      opacity 0.5s ease,
+      translate 0.7s var(--ease-out-expo);
+  }
+  [data-on] .rm-card {
+    border-color: rgb(46 230 198 / 0.35);
+    box-shadow: 0 20px 50px -25px rgb(46 230 198 / 0.45);
+  }
+  /* cu animație: etapele neatinse stau estompate până ajunge linia la ele */
+  .rm.is-live .rm-step:not([data-on]) .rm-card {
+    opacity: 0.4;
+    translate: 0 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* fiecare punct pulsează continuu; cele atinse pulsează în mentă */
+    .halo {
+      animation: rm-pulse 2.4s ease-out infinite;
+    }
+    .r2 {
+      animation-delay: 1.2s;
+    }
+  }
+  @keyframes rm-pulse {
+    0% {
+      opacity: 0.9;
+      scale: 0.5;
+    }
+    100% {
+      opacity: 0;
+      scale: 2.2;
+    }
+  }
+
+  /* Desktop: 4 coloane pe toată lățimea; etapele alternează deasupra și dedesubtul liniei. */
+  @media (min-width: 1024px) {
+    .rm-scroller {
+      overflow: visible;
+    }
+    .rm-track {
+      width: auto;
+      padding: 0 2rem;
+    }
+    .rm-steps {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 1fr 2.5rem 1fr;
+      min-height: 28rem;
+    }
+    .rm-step {
+      grid-row: 1 / 4;
+      grid-template-rows: subgrid;
+      padding: 0 1rem;
+    }
+    .rm-dot {
+      grid-row: 2;
+    }
+    .rm-line {
+      top: calc(50% - 1px);
+      left: 2rem;
+      right: 2rem;
+    }
+    .rm-step:nth-child(odd) .rm-card {
+      grid-row: 1;
+      align-self: end;
+      margin: 0 0 1.5rem;
+    }
+    .rm-step:nth-child(even) .rm-card {
+      grid-row: 3;
+      align-self: start;
+      margin: 1.5rem 0 0;
+    }
+    .rm.is-live .rm-step:nth-child(odd):not([data-on]) .rm-card {
+      translate: 0 -0.75rem;
+    }
+  }
+  .rm.is-pinned .rm-pin {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    padding-block: 5rem;
+  }
+</style>

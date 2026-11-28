@@ -1,0 +1,514 @@
+---
+/**
+ * Graficul de activitate de pe /serban-hila/ (27 nov 2026, pentru recrutori: dovada ritmului, nu o
+ * frază). O bară pe zi, împărțită pe cele 3 repo-uri; datele vin din src/data/activitate.json
+ * (scripts/activitate.mjs, rulat local: repo-urile aplicațiilor sunt private, deci doar numere).
+ *
+ * Desenat la build ca SVG, fără bibliotecă. Fără JavaScript barele sunt pur și simplu acolo; cu el
+ * cresc la intrarea în ecran și apare o etichetă la trecerea cu mouse-ul sau la atingere. Datele
+ * complete stau și într-un tabel (în <details>), pentru cititoarele de ecran și pentru curioși.
+ */
+import { APPS } from '../../data/aplicatii';
+import data from '../../data/activitate.json';
+import { asLocale } from '../../i18n/config';
+import { founder } from '../../i18n/fondator';
+
+const locale = asLocale(Astro.currentLocale);
+const t = founder(locale).activity;
+const tag = { ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[locale];
+const short = new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const long = new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const at = (d: string) => new Date(`${d}T00:00:00Z`);
+const fmt = (d: string) => short.format(at(d));
+
+const repos = data.repos.map((id, r) => ({
+  id,
+  name: id === 'site' ? 'novavisiotech.ro' : (APPS.find((a) => a.id === id)?.name ?? id),
+  total: data.days.reduce((s, x) => s + x.c[r], 0),
+}));
+const days = data.days.map((x) => ({ ...x, sum: x.c.reduce((a, b) => a + b, 0) }));
+const total = days.reduce((s, x) => s + x.sum, 0);
+const active = days.filter((x) => x.sum > 0).length;
+const peak = days.reduce((a, b) => (b.sum > a.sum ? b : a));
+const avg = Math.round(total / active);
+const to = long.format(at(data.to));
+
+const stats = [
+  { value: total, label: t.stats.total },
+  { value: active, label: t.stats.active },
+  { value: peak.sum, label: `${t.stats.peak} (${fmt(peak.d)})` },
+  { value: avg, label: t.stats.avg },
+];
+
+// geometria: o coloană de 20 de unități pe zi, bara de 13; înălțimea se întinde din CSS
+const W = 20;
+const BAR = 13;
+const H = 200;
+const y = (n: number) => (n / peak.sum) * H;
+const bars = days.map((x, i) => {
+  let top = H;
+  const segs = x.c.map((n, r) => {
+    const h = y(n);
+    top -= h;
+    return { r, y: top, h };
+  });
+  return { ...x, i, label: fmt(x.d), segs: segs.filter((s) => s.h > 0) };
+});
+const marks = t.marks
+  .map((m) => ({ ...m, i: days.findIndex((x) => x.d === m.date) }))
+  .filter((m) => m.i >= 0);
+
+// tabelul: săptămâni de câte 7 zile, de la prima zi
+const weeks = [];
+for (let i = 0; i < days.length; i += 7) {
+  const chunk = days.slice(i, i + 7);
+  weeks.push({
+    from: fmt(chunk[0].d),
+    c: repos.map((_, r) => chunk.reduce((s, x) => s + x.c[r], 0)),
+    sum: chunk.reduce((s, x) => s + x.sum, 0),
+  });
+}
+---
+
+<section aria-labelledby="ac-titlu" class="py-14 sm:py-20">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <p class="eyebrow reveal text-mint">{t.eyebrow}</p>
+    <h2 id="ac-titlu" class="display reveal mt-4 text-[clamp(2rem,4.4vw,3.6rem)]">
+      {t.title} <span class="text-mint">{t.accent}</span>
+    </h2>
+    <p class="reveal mt-4 max-w-3xl text-lg leading-relaxed text-text-2">
+      {t.text.replace('{to}', to)}
+    </p>
+
+    <figure class="ac reveal mt-10" data-ac>
+      <dl class="ac-stats">
+        {stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd data-ac-count={s.value}>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="ac-plot">
+        <svg
+          class="ac-svg"
+          viewBox={`0 0 ${days.length * W} ${H}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {[0.25, 0.5, 0.75].map((f) => (
+            <line class="ac-grid" x1="0" x2={days.length * W} y1={H * f} y2={H * f} />
+          ))}
+          {marks.map((m) => (
+            <line class="ac-mark" x1={m.i * W + W / 2} x2={m.i * W + W / 2} y1="0" y2={H} />
+          ))}
+          {bars.map((b) => (
+            <g class="ac-day" data-ac-day={b.label} data-c={b.c.join(',')}>
+              <rect class="ac-hit" x={b.i * W} y="0" width={W} height={H} />
+              <g class="ac-bar">
+                {b.sum === 0 ? (
+                  <rect
+                    class="ac-zero"
+                    x={b.i * W + (W - BAR) / 2}
+                    y={H - 2}
+                    width={BAR}
+                    height="2"
+                  />
+                ) : (
+                  b.segs.map((s) => (
+                    <rect
+                      class={`ac-seg r${s.r}`}
+                      x={b.i * W + (W - BAR) / 2}
+                      y={s.y}
+                      width={BAR}
+                      height={s.h}
+                    />
+                  ))
+                )}
+              </g>
+            </g>
+          ))}
+        </svg>
+        <div class="ac-tip" data-ac-tip hidden></div>
+      </div>
+      <div class="ac-axis" aria-hidden="true">
+        <span>{fmt(data.from)}</span>
+        <span>{fmt(data.to)}</span>
+      </div>
+
+      <div class="ac-foot">
+        <ol class="ac-marks">
+          {marks.map((m) => (
+            <li>
+              <time datetime={m.date}>{fmt(m.date)}</time> {m.label}
+            </li>
+          ))}
+        </ol>
+        <ul class="ac-legend" aria-label={t.legend}>
+          {repos.map((r, i) => (
+            <li class={`r${i}`}>
+              <span class="ac-sw" aria-hidden="true" />
+              <span class="ac-name">{r.name}</span>
+              <strong>{r.total}</strong>
+              <svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true">
+                <rect width={(r.total / total) * 100} height="4" />
+              </svg>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <figcaption class="ac-source">
+        <details>
+          <summary>{t.table.caption}</summary>
+          <div class="ac-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{t.table.week}</th>
+                  {repos.map((r) => (
+                    <th scope="col">{r.name}</th>
+                  ))}
+                  <th scope="col">{t.table.total}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {weeks.map((w) => (
+                  <tr>
+                    <th scope="row">{w.from}</th>
+                    {w.c.map((n) => (
+                      <td>{n}</td>
+                    ))}
+                    <td>{w.sum}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <p>{t.source.replace('{to}', to)}</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('[data-ac]');
+  if (fig) {
+    const names = [...fig.querySelectorAll('.ac-legend .ac-name')].map((n) => n.textContent ?? '');
+    const tip = fig.querySelector<HTMLElement>('[data-ac-tip]')!;
+    const plot = fig.querySelector<HTMLElement>('.ac-plot')!;
+    const dayEls = [...fig.querySelectorAll<SVGGElement>('[data-ac-day]')];
+
+    // eticheta zilei: textContent, nu innerHTML (CSP cu Trusted Types)
+    const show = (g: SVGGElement) => {
+      const c = (g.dataset.c ?? '').split(',').map(Number);
+      const sum = c.reduce((a, b) => a + b, 0);
+      tip.replaceChildren();
+      const head = document.createElement('strong');
+      head.textContent = `${g.dataset.acDay} · ${sum}`;
+      tip.appendChild(head);
+      c.forEach((n, i) => {
+        if (!n) return;
+        const row = document.createElement('span');
+        row.className = `r${i}`;
+        row.textContent = `${names[i]} ${n}`;
+        tip.appendChild(row);
+      });
+      const p = plot.getBoundingClientRect();
+      const r = g.getBoundingClientRect();
+      const x = Math.min(Math.max(r.left + r.width / 2 - p.left, 70), p.width - 70);
+      tip.style.setProperty('--x', `${x}px`);
+      tip.hidden = false;
+      dayEls.forEach((d) => d.classList.toggle('on', d === g));
+    };
+    const hide = () => {
+      tip.hidden = true;
+      dayEls.forEach((d) => d.classList.remove('on'));
+    };
+    dayEls.forEach((g) => {
+      g.addEventListener('pointerenter', () => show(g));
+      g.addEventListener('click', () => show(g));
+    });
+    plot.addEventListener('pointerleave', hide);
+
+    // barele cresc pe rând și cifrele numără, o singură dată, când graficul intră în ecran
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      dayEls.forEach((g, i) => g.style.setProperty('--d', `${i * 22}ms`));
+      const counts = [...fig.querySelectorAll<HTMLElement>('[data-ac-count]')];
+      fig.setAttribute('data-armed', '');
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          fig.setAttribute('data-in', '');
+          const t0 = performance.now();
+          const tick = (now: number) => {
+            const k = Math.min((now - t0) / 1200, 1);
+            const ease = 1 - (1 - k) ** 3;
+            counts.forEach((el) => {
+              el.textContent = String(Math.round(Number(el.dataset.acCount) * ease));
+            });
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        },
+        { rootMargin: '0px 0px -15% 0px' },
+      );
+      io.observe(fig);
+    }
+  }
+</script>
+
+<style>
+  .ac {
+    position: relative;
+    padding: clamp(1.2rem, 3vw, 2.2rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgb(46 123 255 / 0.1), transparent 60%),
+      color-mix(in srgb, var(--color-surface) 70%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .ac :global(.r0) {
+    --c: var(--color-blue);
+  }
+  .ac :global(.r1) {
+    --c: #ff7a1a;
+  }
+  .ac :global(.r2) {
+    --c: var(--color-mint);
+  }
+
+  .ac-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .ac-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .ac-stats dd {
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .ac-stats div:first-child dd {
+    color: var(--color-mint);
+  }
+  .ac-stats dt {
+    margin-top: 0.5rem;
+    max-width: 14rem;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--color-text-2);
+  }
+
+  .ac-plot {
+    position: relative;
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .ac-svg {
+    display: block;
+    width: 100%;
+    height: clamp(11rem, 24vw, 17rem);
+    overflow: visible;
+  }
+  .ac-grid {
+    stroke: var(--color-line);
+    stroke-dasharray: 2 4;
+    vector-effect: non-scaling-stroke;
+  }
+  .ac-mark {
+    stroke: color-mix(in srgb, var(--color-text) 35%, transparent);
+    stroke-dasharray: 3 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .ac-hit {
+    fill: transparent;
+  }
+  .ac-seg {
+    fill: var(--c);
+  }
+  .ac-zero {
+    fill: var(--color-line);
+  }
+  .ac-bar {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .ac-day {
+    cursor: crosshair;
+    transition: opacity 0.2s;
+  }
+  .ac-svg:hover .ac-day:not(:hover),
+  .ac-svg:has(.on) .ac-day:not(.on, :hover) {
+    opacity: 0.4;
+  }
+  .ac-day.on .ac-hit,
+  .ac-day:hover .ac-hit {
+    fill: color-mix(in srgb, var(--color-text) 6%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-armed] .ac-bar {
+      transform: scaleY(0);
+    }
+    [data-armed][data-in] .ac-bar {
+      transform: none;
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
+    }
+  }
+
+  .ac-tip {
+    position: absolute;
+    top: 0;
+    left: var(--x, 50%);
+    translate: -50% calc(-100% - 0.5rem);
+    display: grid;
+    gap: 0.15rem;
+    min-width: 8.5rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.6);
+  }
+  .ac-tip[hidden] {
+    display: none;
+  }
+  .ac-tip :global(span) {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-text-2);
+  }
+  .ac-tip :global(span)::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background: var(--c);
+  }
+
+  .ac-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-2);
+  }
+
+  .ac-foot {
+    display: grid;
+    gap: 1.5rem 3rem;
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  @media (width >= 56rem) {
+    .ac-foot {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .ac-marks {
+    display: grid;
+    gap: 0.5rem;
+    color: var(--color-text-2);
+  }
+  .ac-marks li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .ac-marks time {
+    flex: none;
+    min-width: 4.5rem;
+    padding-left: 0.75rem;
+    border-left: 2px dashed color-mix(in srgb, var(--color-text) 35%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-text);
+  }
+  .ac-legend {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .ac-legend li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 0.6rem;
+  }
+  .ac-sw {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+    background: var(--c);
+    box-shadow: 0 0 12px var(--c);
+  }
+  .ac-legend strong {
+    font-variant-numeric: tabular-nums;
+  }
+  .ac-legend svg {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 4px;
+    margin-top: 0.35rem;
+    border-radius: 2px;
+    background: var(--color-line);
+  }
+  .ac-legend rect {
+    fill: var(--c);
+  }
+
+  .ac-source {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .ac-source summary {
+    cursor: pointer;
+    width: fit-content;
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  .ac-source p {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .ac-table {
+    overflow-x: auto;
+    margin-top: 0.75rem;
+  }
+  .ac-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .ac-table :is(th, td) {
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .ac-table th:first-child {
+    text-align: left;
+  }
+
+  @media (width < 40rem) {
+    .ac-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

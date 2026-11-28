@@ -1,0 +1,22 @@
+<svg aria-label="Fig. 3 — diferența dintre un profil lăsat baltă și unul întreținut" role="img" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect x="20" y="16" width="300" height="248" rx="14" class="nvg-line1" fill="rgba(138,151,168,.05)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-bad">PROFIL INACTIV</text>
+<text x="45" y="94" class="nvg-cardfeat">— ultima poză: acum 8 luni</text>
+<text x="45" y="118" class="nvg-cardfeat">— nicio postare vreodată</text>
+<text x="45" y="142" class="nvg-cardfeat">— recenzii fără răspuns</text>
+<text x="45" y="166" class="nvg-cardfeat">— categorie generică</text>
+<text x="170" y="220" text-anchor="middle" class="nvg-cardtitle f-bad">invizibil</text>
+<text x="170" y="238" text-anchor="middle" class="nvg-cardtitle f-bad">în hartă</text>
+<rect class="s-cyan" x="352" y="8" width="308" height="264" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.07)">
+</rect>
+<text x="506" y="44" text-anchor="middle" class="nvg-cardlbl f-cyan">PROFIL ACTIV</text>
+<text x="377" y="86" class="nvg-cardfeat">✓ poze noi în fiecare lună</text>
+<text x="377" y="110" class="nvg-cardfeat">✓ postare săptămânală</text>
+<text x="377" y="134" class="nvg-cardfeat">✓ răspuns la recenzii în 48h</text>
+<text x="377" y="158" class="nvg-cardfeat">✓ categoria potrivită exact</text>
+<text x="506" y="216" text-anchor="middle" class="nvg-cardtitle f-cyan">apare în</text>
+<text x="506" y="234" text-anchor="middle" class="nvg-cardtitle f-cyan">primele 3</text>
+</g>
+</svg>

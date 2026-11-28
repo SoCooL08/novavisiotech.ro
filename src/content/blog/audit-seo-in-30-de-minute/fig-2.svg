@@ -1,0 +1,35 @@
+<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Problemele găsite la audit, așezate după impact și efort; cele cu impact mare și efort mic se repară primele">
+<rect x="90" y="20" width="300" height="140" rx="14" fill="rgba(46,230,198,.08)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="108" y="44" class="nvg-t1">REPARĂ ACUM</text>
+<rect x="400" y="20" width="300" height="140" rx="14" fill="rgba(46,123,255,.07)" class="nvg-line1"></rect>
+<text x="418" y="44" class="nvg-cardlbl">PLANIFICĂ</text>
+<rect x="90" y="170" width="300" height="130" rx="14" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="108" y="194" class="nvg-cardlbl">CÂND AI TIMP</text>
+<rect x="400" y="170" width="300" height="130" rx="14" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="418" y="194" class="nvg-cardlbl">LA URMĂ</text>
+<circle cx="130" cy="82" r="13" class="f-cyan"></circle>
+<text x="130" y="87" text-anchor="middle" font-size="13" font-weight="800" fill="#04120E">1</text>
+<text x="152" y="87" class="nvg-wt">noindex, robots.txt</text>
+<circle cx="130" cy="124" r="13" class="f-cyan"></circle>
+<text x="130" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#04120E">2</text>
+<text x="152" y="129" class="nvg-wt">titluri și descrieri</text>
+<circle cx="440" cy="82" r="13" class="f-blue"></circle>
+<text x="440" y="87" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">3</text>
+<text x="462" y="87" class="nvg-wt">pagini lipsă pentru servicii</text>
+<circle cx="440" cy="124" r="13" class="f-blue"></circle>
+<text x="440" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">4</text>
+<text x="462" y="129" class="nvg-wt">viteza sub 50 pe telefon</text>
+<circle cx="130" cy="232" r="13" class="f-dim"></circle>
+<text x="130" y="237" text-anchor="middle" font-size="13" font-weight="800" fill="#0b111b">5</text>
+<text x="152" y="237" class="nvg-wt">profilul Google, recenzii</text>
+<circle cx="130" cy="272" r="13" class="f-dim"></circle>
+<text x="130" y="277" text-anchor="middle" font-size="13" font-weight="800" fill="#0b111b">6</text>
+<text x="152" y="277" class="nvg-wt">linkuri rupte, 404</text>
+<text x="440" y="237" class="nvg-cardfeat">viteza peste 90: las-o</text>
+<text x="440" y="257" class="nvg-cardfeat">detalii de design fără</text>
+<text x="440" y="277" class="nvg-cardfeat">legătură cu căutarea</text>
+<text x="40" y="92" class="nvg-rl" transform="rotate(-90 40 92)" text-anchor="middle">impact mare</text>
+<text x="40" y="236" class="nvg-rl" transform="rotate(-90 40 236)" text-anchor="middle">impact mic</text>
+<text x="240" y="326" text-anchor="middle" class="nvg-rl">efort mic</text>
+<text x="550" y="326" text-anchor="middle" class="nvg-rl">efort mare</text>
+</svg>

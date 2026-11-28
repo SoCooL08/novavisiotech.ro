@@ -1,0 +1,162 @@
+---
+title: 'Cum muți un site de pe WordPress fără să pierzi pozițiile din Google'
+highlight: 'fără să pierzi pozițiile'
+seoTitle: 'Mutarea site-ului de pe WordPress fără pierderi în Google'
+description: 'Cum am mutat novavisiotech.ro de pe WordPress pe un site codat: 37 de adrese păstrate, redirecturi 301, sitemap nou și planul de revenire, pas cu pas.'
+excerpt: 'Studiu real: mutarea novavisiotech.ro de pe WordPress, pe 19 octombrie 2026. Inventarul adreselor, redirecturile, testele de dinainte și ce urmărești după.'
+lede: 'Pe 19 octombrie 2026, la 21:30, am mutat site-ul nostru de pe WordPress pe un site scris în cod. Aceleași adrese, alt motor. Mai jos e exact ce am făcut, în ordine, plus lista pe care o poți folosi la mutarea site-ului tău.'
+kicker: 'Studiu de caz · migrare'
+category: seo
+publishedAt: 2026-10-20
+updatedAt: 2026-10-20
+cover: ./cover.jpg
+coverAlt: 'Două ecrane pe un birou, unul gri cu un site vechi și unul luminat cu site-ul nou, legate de o săgeată mentă'
+---
+
+import Fig1 from './fig-1.svg';
+import Fig2 from './fig-2.svg';
+import Fig3 from './fig-3.svg';
+
+## De ce se pierd pozițiile la o mutare
+
+Un site nou nu pierde pozițiile pentru că e nou. Le pierde pentru că, pe drum, se strică legătura dintre ce știa Google și ce găsește acum. Cauzele obișnuite:
+
+- **adrese schimbate fără redirect**: Google și oamenii ajung pe o pagină de eroare;
+- **totul redirecționat spre prima pagină**: Google vede că pagina veche a dispărut, nu că s-a mutat;
+- **`noindex` rămas** de pe versiunea de test;
+- **texte tăiate** sau înlocuite cu texte mai scurte, „mai curate”;
+- **linkuri interne rupte** în meniu, footer și articole.
+
+Câteva oscilații tot vor exista. Google spune deschis că [pozițiile pot fluctua temporar](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) în timpul mutării și că la un site mic sau mediu durează câteva săptămâni până se mută majoritatea paginilor. Ținta nu e zero oscilații, ci să nu pierzi nimic definitiv.
+
+<Pull>Ținta nu e zero oscilații în Google. Ținta e să nu pierzi nimic definitiv.</Pull>
+
+## Ce aveam și ce am vrut
+
+Site-ul vechi era pe WordPress, construit cu Elementor și Yoast. Funcționa, dar pe telefon Lighthouse îi dădea 83 la performanță, iar fiecare actualizare de plugin era un mic risc.
+
+Site-ul nou e scris în cod (Astro), găzduit pe Cloudflare, fără bază de date și fără pluginuri. Am vrut trei lucruri de la mutare:
+
+1. nicio adresă veche care să ajungă la o eroare;
+2. aceleași texte pe aceleași adrese, ca Google să recunoască paginile;
+3. o cale de întoarcere în două minute, dacă ceva nu merge.
+
+## Pasul 1: inventarul adreselor
+
+Google recomandă să [faci lista adreselor vechi](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) din sitemap-uri, din statistici, din jurnalele serverului și din CMS, inclusiv imaginile și fișierele.
+
+Lista noastră a pornit din sitemap-ul Yoast, pe 18 octombrie: **37 de adrese**, adică 17 pagini și 20 de articole. Am pus-o într-un fișier în proiect, iar regula de lucru a fost simplă: orice adresă din listă trebuie să existe identic pe site-ul nou sau să aibă redirect.
+
+## Pasul 2: decizia pentru fiecare adresă
+
+Pentru fiecare adresă veche ai trei variante:
+
+- **o păstrezi identic**, cea mai sigură;
+- **o redirecționezi permanent (301)** spre pagina nouă care spune același lucru;
+- **o lași să dispară**, dacă nu are echivalent și nu are trafic.
+
+Noi am păstrat **toate cele 37 identic**. Același text, aceeași adresă, titluri și descrieri preluate din Yoast și actualizate unde erau slabe. Pentru Google, pagina e aceeași, doar mai rapidă.
+
+Ce nu faci: nu redirecționezi zeci de adrese spre prima pagină. Google spune explicit să eviți [redirecturile spre pagini fără legătură](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes).
+
+## Pasul 3: redirecturi pentru ce dispare
+
+WordPress creează singur adrese pe care un site codat nu le are: fluxuri RSS, arhive pe categorii și pe autor, sitemap-uri Yoast. Le-am mutat pe fiecare spre echivalentul cel mai apropiat:
+
+<Figure caption="Fig. 1: ce s-a păstrat identic și unde duc adresele care nu mai există">
+  <Fig1 />
+</Figure>
+
+| Adresa veche (WordPress)                    | Unde duce acum       | Tip |
+| ------------------------------------------- | -------------------- | --- |
+| `/feed/`, `/comments/feed/`                 | `/rss.xml`           | 301 |
+| `/<articol>/feed/`                          | `/<articol>/`        | 301 |
+| `/category/…`                               | `/blog/`             | 301 |
+| `/author/…`                                 | pagina „Despre noi”  | 301 |
+| `/sitemap_index.xml` și sitemap-urile Yoast | `/sitemap-index.xml` | 301 |
+
+De ce 301: e redirectul permanent, iar Google confirmă că [redirecturile permanente nu pierd din valoarea linkurilor](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes). Sitemap-urile Yoast le-am redirecționat pentru că erau încă trimise în Search Console.
+
+Ce am lăsat intenționat fără redirect: adresele tehnice WordPress (`/wp-admin/`, `/wp-json/`, `/wp-login.php`) răspund acum 404. Nu sunt pagini pentru oameni. Imaginile vechi din `/wp-content/` nu le-am redirecționat. **Dacă site-ul tău primește vizite din Google Imagini**, include-le și pe ele în listă.
+
+## Pasul 4: testul înainte de lansare
+
+Înainte de mutare, site-ul nou a rulat pe o adresă de test, cu `noindex`, ca să nu apară în Google înaintea celui real. Acolo am verificat:
+
+- toate cele 37 de adrese răspund normal (cod 200);
+- fiecare redirect duce unde trebuie, dintr-un singur pas, fără lanțuri;
+- meniul, formularul și articolele, pe ecran de telefon și de calculator;
+- viteza pe telefon, cu aceleași teste pe care le folosește Google.
+
+## Pasul 5: ziua mutării
+
+<Figure caption="Fig. 2: mutarea pe etape, de la inventar la urmărirea din săptămânile de după">
+  <Fig2 />
+</Figure>
+
+Domeniul era deja pe Cloudflare, deci n-am mutat DNS-ul. Pașii, în ordine:
+
+1. **Am legat site-ul nou de domeniu printr-o rută**, cu varianta „fail open”: dacă site-ul nou nu răspunde, cererile ajung la WordPress. Serverul vechi a rămas pornit.
+2. **`www.novavisiotech.ro` duce cu 301** spre adresa fără `www`, păstrând restul adresei.
+3. **Am pornit indexarea**: `robots.txt` cu `Allow`, fără `noindex`, cu sitemap-ul nou în el.
+4. **Am trimis sitemap-ul nou** în Search Console.
+
+Calea de întoarcere: dacă ceva nu mergea, ștergeam ruta și în două minute răspundea din nou WordPress. Găzduirea veche rămâne plătită câteva săptămâni după mutare, exact pentru asta.
+
+## Pasul 6: verificarea pe site-ul live
+
+În aceeași seară, pe domeniul real:
+
+- toate cele **37 de adrese au răspuns 200**;
+- `/feed/` duce la `/rss.xml`, `/category/seo/` la blog, `/author/admin/` la „Despre noi”, sitemap-urile vechi la cel nou;
+- `www` duce cu 301 la adresa fără `www`.
+
+<Box>
+
+### Ce urmărim în săptămânile de după
+
+- **Raportul „Pagini” din Search Console**: adrese noi cu „Negăsită (404)” sau „Exclusă prin noindex”.
+- **Raportul „Performanță”**: afișările și pozițiile pe cele 20 de articole, comparate cu lunile dinainte.
+- **Redirecturile rămân**. Google recomandă să le ții [cel puțin un an](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes); noi le ținem pe termen nedefinit, pentru că nu costă nimic.
+
+</Box>
+
+## Ce s-a schimbat deja
+
+<Figure caption="Fig. 3: Lighthouse pe telefon, performanța înainte și după mutare">
+  <Fig3 />
+</Figure>
+
+Performanța pe telefon, măsurată cu Lighthouse: **83** pe WordPress, **99** pe site-ul nou, în testele automate care rulează la fiecare modificare. Am scris despre [ce înseamnă viteza pentru clienți](/de-ce-site-ul-tau-este-lent/) separat.
+
+Ce nu știm încă: efectul asupra pozițiilor. Articolul e scris a doua zi după mutare, iar Google are nevoie de câteva săptămâni. Revenim cu cifrele din Search Console după primele 8 săptămâni, în același articol.
+
+## Lista pentru mutarea site-ului tău
+
+1. Exportă toate adresele: sitemap, Search Console (paginile cu afișări), statistici.
+2. Pentru fiecare adresă: păstrezi, redirecționezi 301 spre echivalent sau o lași să dispară.
+3. Păstrează textele și titlurile paginilor care aduc trafic. Le îmbunătățești după, nu în ziua mutării.
+4. Pune site-ul nou pe o adresă de test, cu `noindex`, și verifică fiecare adresă din listă.
+5. Pregătește calea de întoarcere înainte de mutare, nu după.
+6. În ziua mutării: domeniul, redirectul `www`, `noindex` scos, sitemap nou trimis.
+7. Verifică pe domeniul real toate adresele din listă și câteva redirecturi.
+8. Urmărește Search Console săptămânal, cel puțin două luni.
+9. Ține redirecturile cel puțin un an, ideal pentru totdeauna.
+
+Dacă te întrebi dacă merită să pleci de pe WordPress, am scris o [comparație cinstită între WordPress și un site codat](/wordpress-sau-site-codat/), inclusiv cazurile în care WordPress e alegerea bună.
+
+<Next>
+
+**Mai departe:** Refacem site-uri vechi cu adresele păstrate și redirecturile puse corect, ca să nu pierzi ce ai construit în Google. Vezi cum lucrăm la [web design](/servicii-web-design/). Citește și: [Ghid SEO pentru startup-uri: primele 90 de zile](/ghid-seo-startup/).
+
+</Next>
+
+<Cta
+  title="Vrei să-ți muți site-ul fără să pierzi ce ai în Google?"
+  href="/contact-agentie-web-design/"
+  label="Cere o discuție de 20 de minute"
+>
+
+Facem întâi lista adreselor și îți spunem ce se păstrează, ce se redirecționează și cât durează.
+
+</Cta>

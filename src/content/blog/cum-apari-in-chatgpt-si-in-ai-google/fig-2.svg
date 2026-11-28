@@ -1,0 +1,18 @@
+<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Roboții OpenAI: OAI-SearchBot pentru căutarea din ChatGPT, trebuie lăsat să intre ca să apari în răspunsuri; GPTBot pentru antrenarea modelelor, îl poți bloca fără să ieși din căutare; ChatGPT-User vine când un om îi cere lui ChatGPT să deschidă pagina">
+<text x="20" y="26" class="nvg-cardlbl">ROBOȚII OPENAI ȘI CE ÎNSEAMNĂ PENTRU TINE</text>
+<rect x="20" y="42" width="680" height="62" rx="12" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="70" class="nvg-cardnum" font-size="18">OAI-SearchBot</text>
+<text x="40" y="90" class="nvg-cardfeat">căutarea din ChatGPT</text>
+<text x="300" y="70" class="nvg-wt">Lasă-l să intre.</text>
+<text x="300" y="90" class="nvg-cardfeat">Dacă îl blochezi, nu apari în răspunsurile cu căutare.</text>
+<rect x="20" y="116" width="680" height="62" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="144" class="nvg-wt">GPTBot</text>
+<text x="40" y="164" class="nvg-cardfeat">antrenarea modelelor</text>
+<text x="300" y="144" class="nvg-wt">Decizia ta.</text>
+<text x="300" y="164" class="nvg-cardfeat">Îl poți bloca separat de OAI-SearchBot.</text>
+<rect x="20" y="190" width="680" height="62" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="218" class="nvg-wt">ChatGPT-User</text>
+<text x="40" y="238" class="nvg-cardfeat">la cererea unui om</text>
+<text x="300" y="218" class="nvg-wt">Vine când cineva cere pagina ta.</text>
+<text x="300" y="238" class="nvg-cardfeat">Nu e un robot de căutare automată.</text>
+</svg>

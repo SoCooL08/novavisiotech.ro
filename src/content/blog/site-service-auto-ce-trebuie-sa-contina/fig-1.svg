@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Două tipuri de client">
+<text x="28" y="32" fill="#EAF1F8" font-size="16" font-weight="700">Două tipuri de client, două nevoi diferite</text>
+<rect x="28" y="54" width="322" height="190" rx="12" fill="rgba(138,151,168,.08)" stroke="rgba(138,151,168,.3)">
+</rect>
+<text class="m" x="50" y="84" fill="#8A97A8" font-size="10" letter-spacing="1.4">URGENT — A RĂMAS ÎN PANĂ</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="50" y="114">Caută de pe telefon, acum</text>
+<text x="50" y="140">Vrea: telefon, program, adresă</text>
+<text x="50" y="166">Decide în sub 30 de secunde</text>
+<text x="50" y="192">Nu citește nimic despre tine</text>
+</g>
+<text x="50" y="224" fill="#8A97A8" font-size="12.5" font-weight="700">Câștigi dacă sună ușor</text>
+<rect x="370" y="54" width="322" height="190" rx="12" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.3)">
+</rect>
+<text class="m" x="392" y="84" fill="#2EE6C6" font-size="10" letter-spacing="1.4">PLANIFICAT — COMPARĂ</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="392" y="114">Caută seara, de acasă</text>
+<text x="392" y="140">Vrea: preț, dotări, recenzii</text>
+<text x="392" y="166">Verifică 3–4 service-uri</text>
+<text x="392" y="192">Citește tot ce găsește</text>
+</g>
+<text x="392" y="224" fill="#2EE6C6" font-size="12.5" font-weight="700">Câștigi dacă explici bine</text>
+</svg>

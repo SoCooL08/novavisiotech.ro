@@ -1,0 +1,83 @@
+---
+import { waLink } from '../../config/site';
+import { calcHref } from '../../i18n/calculator';
+import { asLocale, pathIn } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import PayToggle from '../pricing/PayToggle.astro';
+import PlanCard from '../pricing/PlanCard.astro';
+
+const content = home(asLocale(Astro.currentLocale));
+const t = content.pricing;
+const PLANS = t.plans;
+const ask = (plan: string, price: string) => waLink(content.whatsapp.plan(plan, price));
+---
+
+<section
+  id="preturi"
+  data-pay-scope
+  aria-labelledby="preturi-titlu"
+  class="cv-auto relative py-16 sm:py-32"
+>
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <div class="grid items-end gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="eyebrow reveal text-text-2">{t.eyebrow}</p>
+        <h2 id="preturi-titlu" class="display reveal mt-5 text-[clamp(2.1rem,4.6vw,4rem)]">
+          {t.title.main} <span class="text-mint">{t.title.accent}</span>
+        </h2>
+        <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-text-2">
+          {t.coded.before} <span class="font-bold text-text">{t.coded.strong}</span>
+          {t.coded.after}
+        </p>
+      </div>
+      <div class="reveal lg:col-span-5 lg:justify-self-end">
+        <p class="mb-3 text-sm text-text-2">{t.payNote}</p>
+        <PayToggle t={t} />
+        {/* „Cât costă?”: dialogul îl aduce src/scripts/home/pricing.ts; fără JS, linkul duce în calculator */}
+        <a
+          href={pathIn('calculator', asLocale(Astro.currentLocale)) ?? t.all.href}
+          data-cat-costa
+          class="mt-4 inline-flex gap-2 rounded-full border border-line px-3 py-1.5 text-sm font-semibold text-text-2 hover:text-text"
+        >
+          {t.quick}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="plans mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      {PLANS.map((plan) => (
+        <PlanCard
+          plan={plan}
+          t={t}
+          href={ask(plan.name, plan.price)}
+          calc={calcHref(plan.name, asLocale(Astro.currentLocale))}
+        />
+      ))}
+    </div>
+
+    <div class="reveal mt-8 flex flex-col gap-4 rounded-2xl border border-line p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <p class="text-text-2">
+        {t.strip.map((item, i) => (
+          <>
+            {i > 0 && ' · '}
+            <span class="font-bold text-text">{item.strong}</span> {item.text}
+          </>
+        ))}
+      </p>
+      <a href={t.all.href} class="more shrink-0 text-sm font-semibold">
+        {t.all.label} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .more {
+    color: var(--color-text-2);
+    transition: color 0.3s ease;
+  }
+  .more:hover {
+    color: var(--color-text);
+  }
+</style>

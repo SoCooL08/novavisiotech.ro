@@ -1,0 +1,24 @@
+<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Der Fünf-Sekunden-Test">
+<text x="28" y="32" fill="#EAF1F8" font-size="16" font-weight="700">Der 5-Sekunden-Test</text>
+<text x="28" y="56" fill="#97A4B6" font-size="12.5">Öffnen Sie die Website auf dem Handy. In fünf Sekunden müssen vier Dinge klar sein:</text>
+<g>
+<rect x="28" y="76" width="156" height="60" rx="10" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.32)">
+</rect>
+<text x="106" y="102" fill="#2EE6C6" font-size="13" font-weight="700" text-anchor="middle">WAS DU MACHST</text>
+<text x="106" y="122" fill="#97A4B6" font-size="11" text-anchor="middle">Autowerkstatt, klar</text>
+<rect x="196" y="76" width="156" height="60" rx="10" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.32)">
+</rect>
+<text x="274" y="102" fill="#2EE6C6" font-size="13" font-weight="700" text-anchor="middle">WO DU BIST</text>
+<text x="274" y="122" fill="#97A4B6" font-size="11" text-anchor="middle">die Stadt, sichtbar</text>
+<rect x="364" y="76" width="156" height="60" rx="10" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.32)">
+</rect>
+<text x="442" y="102" fill="#2EE6C6" font-size="13" font-weight="700" text-anchor="middle">WIE MAN ANRUFT</text>
+<text x="442" y="122" fill="#97A4B6" font-size="11" text-anchor="middle">anklickbare Nummer</text>
+<rect x="532" y="76" width="156" height="60" rx="10" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.32)">
+</rect>
+<text x="610" y="102" fill="#2EE6C6" font-size="12" font-weight="700" text-anchor="middle">WANN GEÖFFNET IST</text>
+<text x="610" y="122" fill="#97A4B6" font-size="11" text-anchor="middle">die Zeiten von heute</text>
+</g>
+<text x="28" y="176" fill="#97A4B6" font-size="12.5">Fehlt eines davon oder verlangt es Scrollen, haben Sie ihn verloren.</text>
+<text x="28" y="206" fill="#8FC0FF" font-size="12.5">Testen Sie sie an jemandem, der nicht weiß, was Sie machen. Das ist der einzige ehrliche Test.</text>
+</svg>

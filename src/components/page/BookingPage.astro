@@ -1,0 +1,251 @@
+---
+/**
+ * /programare-apel/ (+ EN/DE): programarea unui apel de 20 de minute. Textele: i18n/programare.ts;
+ * scriptul: scripts/programare.ts; serverul: /api/programare/ (calendarul e un Durable Object).
+ * Turnstile e permis în CSP doar pe paginile care îl folosesc (pagina RO și [...slug] pentru EN/DE).
+ */
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
+import FinalCta from '../home/FinalCta.astro';
+import Faq from '../home/Faq.astro';
+import PageHero from './PageHero.astro';
+import { asLocale, pageHref } from '../../i18n/config';
+import { programare, type ProgramareClient } from '../../i18n/programare';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = programare(locale);
+const client: ProgramareClient = { ...t.client, locale };
+const privacy = pageHref('legal', locale, '#confidentialitate');
+---
+
+<Base title={t.meta.title} description={t.meta.description}>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[t.crumb]}
+  />
+
+  <section aria-label={t.crumb.label} class="pb-20 sm:pb-28">
+    <div class="pg mx-auto max-w-5xl px-4 sm:px-8" data-pg>
+      <h2 class="pg-step">
+        <span>1</span> {t.steps.day}
+      </h2>
+      <div class="pg-days" data-pg-days></div>
+      <h2 class="pg-step">
+        <span>2</span> {t.steps.time}
+      </h2>
+      <div class="pg-times" data-pg-times aria-live="polite"></div>
+      <p class="pg-chosen" data-pg-chosen aria-live="polite"></p>
+
+      <h2 class="pg-step">
+        <span>3</span> {t.steps.you}
+      </h2>
+      <form class="pg-form" data-pg-form data-sitekey={PUBLIC_TURNSTILE_SITE_KEY ?? ''} novalidate>
+        <label>
+          <span>{t.form.name}</span>
+          <input name="name" type="text" autocomplete="name" maxlength="100" required />
+        </label>
+        <label>
+          <span>{t.form.contact}</span>
+          <input name="contact" type="text" autocomplete="tel" maxlength="160" required />
+          <small>{t.form.contactHint}</small>
+        </label>
+        <label class="pg-wide">
+          <span>{t.form.note}</span>
+          <textarea name="note" rows="3" maxlength="600"></textarea>
+        </label>
+        <label class="pg-consent pg-wide">
+          <input name="consent" type="checkbox" required />
+          <span>
+            {t.form.consent} <a href={privacy}>{t.form.consentLink}</a>.
+          </span>
+        </label>
+        <div data-turnstile class="pg-wide"></div>
+        <div class="pg-wide">
+          <button type="submit" class="pg-go">
+            {t.form.submit} <span aria-hidden="true">→</span>
+          </button>
+          <p class="pg-msg" data-pg-msg aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="pg-done" data-pg-done hidden>
+        <p class="pg-done-title">{t.client.done.title}</p>
+        <p data-pg-done-text></p>
+        <button type="button" class="pg-ics" data-pg-ics>
+          {t.client.ics}
+        </button>
+      </div>
+      <template data-pg-t set:html={JSON.stringify(client)} />
+    </div>
+  </section>
+
+  <Faq items={t.faq.items} eyebrow={t.faq.eyebrow} title={t.faq.title} />
+  <FinalCta eyebrow={t.cta.eyebrow} title={t.cta.title} text={t.cta.text} message={t.cta.message} />
+</Base>
+
+<script>
+  import '../../scripts/programare';
+</script>
+
+<style>
+  .pg-step {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .pg-step:first-child {
+    margin-top: 0;
+  }
+  .pg-step span {
+    display: grid;
+    place-content: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-size: 0.95rem;
+  }
+  .pg-days,
+  .pg-times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    color: var(--color-text-2);
+  }
+  .pg-days :global(.pg-day),
+  .pg-times :global(.pg-time) {
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pg-days :global(.pg-day) {
+    display: grid;
+    min-width: 5.2rem;
+    padding: 0.6rem 0.9rem;
+    text-align: center;
+  }
+  .pg-days :global(.pg-wd) {
+    font-size: 0.8rem;
+    color: var(--color-text-2);
+    text-transform: capitalize;
+  }
+  .pg-times :global(.pg-time) {
+    min-width: 5.5rem;
+    padding: 0.7rem 1rem;
+  }
+  .pg-days :global([aria-pressed='true']),
+  .pg-times :global([aria-pressed='true']) {
+    border-color: var(--color-mint);
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  .pg-days :global([aria-pressed='true'] .pg-wd) {
+    color: var(--color-ink);
+  }
+  .pg-times :global(.pg-time:disabled) {
+    opacity: 0.35;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+  .pg-chosen:not(:empty) {
+    margin-top: 1rem;
+    font-weight: 800;
+    color: var(--color-mint);
+  }
+  .pg-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  @media (min-width: 640px) {
+    .pg-form {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pg-wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .pg-form label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+  }
+  .pg-form input[type='text'],
+  .pg-form textarea {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 500;
+  }
+  .pg-form small {
+    font-weight: 400;
+  }
+  .pg-consent {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-weight: 400 !important;
+  }
+  .pg-consent input {
+    margin-top: 0.2rem;
+    accent-color: var(--color-mint);
+  }
+  .pg-consent a {
+    color: var(--color-mint);
+    text-decoration: underline;
+  }
+  .pg-go {
+    min-height: 3.5rem;
+    padding-inline: 1.8rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pg-go:disabled {
+    opacity: 0.6;
+  }
+  .pg-msg {
+    min-height: 1.4rem;
+    margin-top: 0.8rem;
+    color: var(--color-blue-soft);
+  }
+  .pg-done {
+    margin-top: 1.5rem;
+    padding: 1.75rem;
+    border: 1px solid rgb(46 230 190 / 0.45);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    line-height: 1.6;
+  }
+  .pg-done-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-mint);
+  }
+  .pg-ics {
+    margin-top: 1rem;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>

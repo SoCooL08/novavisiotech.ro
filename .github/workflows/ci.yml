@@ -1,0 +1,70 @@
+name: CI
+
+# Doar pe PR-uri (24 oct: minutele gratuite GitHub Actions, 2.000 pe lună, s-au terminat în
+# octombrie). Fără rularea de pe main: branch-ul se aduce la zi cu main înainte de merge, deci PR-ul
+# a testat deja exact codul care intră. Fără rulare când se schimbă doar documentația. Pornire de
+# mână din tab-ul Actions (workflow_dispatch), dacă e nevoie.
+on:
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, verificări și Lighthouse
+    runs-on: ubuntu-latest
+    # build ~4 min la rece (~1–2 min cu cache-ul de imagini) + Lighthouse (6 pagini × 3 rulări) ~5 min
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Instalare dependențe
+        run: pnpm install --frozen-lockfile
+
+      # Imaginile OG (~1 s fiecare, desenate la build) și imaginile optimizate de Astro rămân între
+      # rulări: fără cache, build-ul le refăcea pe toate de fiecare dată (~4 min din cele 4,3).
+      - name: Cache imagini (OG + Astro)
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules/.cache/nvt-og
+            node_modules/.astro
+          key: imagini-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: imagini-${{ runner.os }}-
+
+      - name: Formatare (Prettier)
+        run: pnpm format:check
+
+      - name: Tipuri și erori (astro check)
+        run: pnpm check
+
+      - name: Build
+        run: pnpm build
+
+      - name: Lighthouse (mobil, mediana a 3 rulări)
+        run: pnpm lighthouse
+
+      - name: Raport Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: .lighthouseci/
+          if-no-files-found: ignore
+          retention-days: 14

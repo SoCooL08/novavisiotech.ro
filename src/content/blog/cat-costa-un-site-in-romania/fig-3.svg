@@ -1,0 +1,31 @@
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Costurile vizibile și cele ascunse ale unui site">
+<text x="28" y="32" fill="#EAF1F8" font-size="16" font-weight="700">Ce vezi în ofertă și ce vine după</text>
+<line x1="28" y1="118" x2="692" y2="118" stroke="rgba(126,156,200,.3)" stroke-dasharray="5 5">
+</line>
+<text class="m" x="28" y="110" fill="#5C6B7E" font-size="10">DEASUPRA — ÎN OFERTĂ</text>
+<rect x="240" y="52" width="240" height="52" rx="10" fill="rgba(46,230,198,.14)" stroke="rgba(46,230,198,.4)">
+</rect>
+<text x="360" y="83" fill="#EAF1F8" font-size="14" font-weight="700" text-anchor="middle">Prețul site-ului</text>
+<text class="m" x="28" y="140" fill="#5C6B7E" font-size="10">DEDESUBT — VIN ORICUM</text>
+<g font-size="12" fill="#97A4B6">
+<rect x="60" y="156" width="176" height="40" rx="9" fill="rgba(126,156,200,.07)" stroke="rgba(126,156,200,.2)">
+</rect>
+<text x="148" y="181" text-anchor="middle">Domeniu, anual</text>
+<rect x="252" y="156" width="176" height="40" rx="9" fill="rgba(126,156,200,.07)" stroke="rgba(126,156,200,.2)">
+</rect>
+<text x="340" y="181" text-anchor="middle">Găzduire, lunar</text>
+<rect x="444" y="156" width="176" height="40" rx="9" fill="rgba(126,156,200,.07)" stroke="rgba(126,156,200,.2)">
+</rect>
+<text x="532" y="181" text-anchor="middle">Mentenanță</text>
+<rect x="60" y="212" width="176" height="40" rx="9" fill="rgba(126,156,200,.07)" stroke="rgba(126,156,200,.2)">
+</rect>
+<text x="148" y="237" text-anchor="middle">Licențe plugin-uri</text>
+<rect x="252" y="212" width="176" height="40" rx="9" fill="rgba(126,156,200,.07)" stroke="rgba(126,156,200,.2)">
+</rect>
+<text x="340" y="237" text-anchor="middle">Modificări ulterioare</text>
+<rect x="444" y="212" width="176" height="40" rx="9" fill="rgba(126,156,200,.07)" stroke="rgba(126,156,200,.2)">
+</rect>
+<text x="532" y="237" text-anchor="middle">Certificat SSL</text>
+</g>
+<text x="360" y="296" fill="#8FC0FF" font-size="12.5" text-anchor="middle">Întreabă despre toate șase înainte de semnare, nu după.</text>
+</svg>

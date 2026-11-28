@@ -1,0 +1,27 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Übliche Ursachen: ein riesiges Hauptbild, ein langsamer Server und Slider verschlechtern LCP; viel JavaScript und externe Skripte verschlechtern INP; Bilder ohne Maße und auftauchende Banner verschlechtern CLS">
+<rect x="20" y="16" width="216" height="268" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="50" class="f-cyan" font-weight="800" font-size="26">LCP</text>
+<text x="40" y="74" class="nvg-cardlbl">SEITE ERSCHEINT LANGSAM</text>
+<text x="40" y="110" class="nvg-wt">riesiges Hauptbild</text>
+<text x="40" y="140" class="nvg-wt">langsamer Server</text>
+<text x="40" y="170" class="nvg-wt">Schriften und Skripte</text>
+<text x="40" y="188" class="nvg-wt">vor dem Text</text>
+<text x="40" y="218" class="nvg-wt">Slider mit 5 Bildern</text>
+<rect x="252" y="16" width="216" height="268" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="272" y="50" class="f-cyan" font-weight="800" font-size="26">INP</text>
+<text x="272" y="74" class="nvg-cardlbl">REAGIERT LANGSAM</text>
+<text x="272" y="110" class="nvg-wt">viel JavaScript</text>
+<text x="272" y="128" class="nvg-wt">(Themes, Page-Builder)</text>
+<text x="272" y="158" class="nvg-wt">Chat, Karten, Pixel,</text>
+<text x="272" y="176" class="nvg-wt">Widgets, alle auf einmal</text>
+<text x="272" y="206" class="nvg-wt">Filter, die die ganze</text>
+<text x="272" y="224" class="nvg-wt">Seite neu berechnen</text>
+<rect x="484" y="16" width="216" height="268" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="50" class="f-cyan" font-weight="800" font-size="26">CLS</text>
+<text x="504" y="74" class="nvg-cardlbl">SEITE SPRINGT</text>
+<text x="504" y="110" class="nvg-wt">Bilder ohne Maße</text>
+<text x="504" y="140" class="nvg-wt">Banner, die über</text>
+<text x="504" y="158" class="nvg-wt">dem Text auftauchen</text>
+<text x="504" y="188" class="nvg-wt">Schriften, die nach</text>
+<text x="504" y="206" class="nvg-wt">dem Laden wechseln</text>
+</svg>

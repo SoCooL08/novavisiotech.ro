@@ -1,0 +1,28 @@
+<svg aria-label="Fig. 2 — the checklist to tick off, in order, in the first month" role="img" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+<g>
+<circle class="f-cyan" cx="45" cy="34" r="12">
+</circle>
+<text x="45" y="39" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="40" class="nvg-t2">Submit the website for indexing in Search Console</text>
+<circle class="f-cyan" cx="45" cy="74" r="12">
+</circle>
+<text x="45" y="79" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="80" class="nvg-t2">Install analytics, so you can see who really visits</text>
+<circle class="f-cyan" cx="45" cy="114" r="12">
+</circle>
+<text x="45" y="119" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="120" class="nvg-t2">Claim or update the Google Business profile</text>
+<circle class="f-cyan" cx="45" cy="154" r="12">
+</circle>
+<text x="45" y="159" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="160" class="nvg-t2">Ask for the first reviews from happy clients</text>
+<circle class="f-cyan" cx="45" cy="194" r="12">
+</circle>
+<text x="45" y="199" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="200" class="nvg-t2">Test the contact form — does it really reach you?</text>
+<circle class="f-cyan" cx="45" cy="234" r="12">
+</circle>
+<text x="45" y="239" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="240" class="nvg-t2">Check the loading speed on a phone, not just a laptop</text>
+</g>
+</svg>

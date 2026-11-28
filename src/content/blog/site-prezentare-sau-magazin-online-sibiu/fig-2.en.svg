@@ -1,0 +1,20 @@
+<svg aria-label="Fig. 2 — which type of business suits each option" role="img" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-blue" x="20" y="16" width="300" height="228" rx="14" stroke-width="1.4" fill="rgba(46,123,255,.06)">
+</rect>
+<text x="170" y="48" text-anchor="middle" class="nvg-cardlbl f-blue">BUSINESS WEBSITE</text>
+<text x="170" y="76" text-anchor="middle" class="nvg-t1 f-blue">services, complex products</text>
+<text x="45" y="112" class="nvg-cardfeat">✓ sells through direct conversation</text>
+<text x="45" y="134" class="nvg-cardfeat">✓ simple, rare updates</text>
+<text x="45" y="156" class="nvg-cardfeat">✓ suited to B2B, auto,</text>
+<text x="45" y="176" class="nvg-cardfeat">manufacturing, services</text>
+<rect class="s-cyan" x="360" y="16" width="300" height="228" rx="14" stroke-width="1.4" fill="rgba(46,230,198,.06)">
+</rect>
+<text x="510" y="48" text-anchor="middle" class="nvg-cardlbl f-cyan">ONLINE STORE</text>
+<text x="510" y="76" text-anchor="middle" class="nvg-t1 f-cyan">standardized products</text>
+<text x="385" y="112" class="nvg-cardfeat">✓ purchase without conversation</text>
+<text x="385" y="134" class="nvg-cardfeat">✓ payments, couriers, returns</text>
+<text x="385" y="156" class="nvg-cardfeat">✓ stock constantly updated,</text>
+<text x="385" y="176" class="nvg-cardfeat">not once a year</text>
+</g>
+</svg>

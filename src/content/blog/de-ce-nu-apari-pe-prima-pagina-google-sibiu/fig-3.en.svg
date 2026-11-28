@@ -1,0 +1,17 @@
+<svg aria-label="Fig. 3 — the 3 pillars, ticked off in order, before you think about new content" role="img" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+<g>
+<circle cx="140" cy="80" r="46" class="nvg-line1" fill="rgba(46,123,255,.08)">
+</circle>
+<text x="140" y="86" text-anchor="middle" class="nvg-t1 f-blue">INDEXING</text>
+<text x="140" y="146" text-anchor="middle" class="nvg-t2">Did Google find you?</text>
+<circle cx="340" cy="80" r="46" class="nvg-line1" fill="rgba(46,230,198,.08)">
+</circle>
+<text x="340" y="86" text-anchor="middle" class="nvg-t1 f-cyan">LOCAL MAP</text>
+<text x="340" y="146" text-anchor="middle" class="nvg-t2">Are you in the top 3?</text>
+<circle class="s-cyan" cx="540" cy="80" r="46" stroke-width="1.6" fill="rgba(46,230,198,.14)">
+</circle>
+<text x="540" y="86" text-anchor="middle" class="nvg-t1 f-cyan">CONVERSION</text>
+<text x="540" y="146" text-anchor="middle" class="nvg-t2">Does the website convert?</text>
+<text class="m f-dim" x="340" y="188" text-anchor="middle" font-size="10px" letter-spacing="1px">ALL THREE MUST BE TICKED, IN THIS ORDER</text>
+</g>
+</svg>

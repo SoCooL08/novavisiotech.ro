@@ -1,0 +1,142 @@
+---
+/**
+ * Cuprinsul articolului, din titlurile H2. Pe desktop stă lipit în stânga și marchează secțiunea
+ * pe care o citești (scripts/article.ts); pe telefon e o listă care se deschide la atingere.
+ */
+import type { MarkdownHeading } from 'astro';
+import { blogIn } from '../../i18n/blog';
+import { asLocale } from '../../i18n/config';
+
+interface Props {
+  headings: MarkdownHeading[];
+  variant: 'desktop' | 'mobile';
+}
+const { headings, variant } = Astro.props;
+const items = headings.filter((h) => h.depth === 2);
+const t = blogIn(asLocale(Astro.currentLocale)).article;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+{variant === 'desktop' ? (
+  <nav aria-label={t.toc} class="toc">
+    <p class="eyebrow text-text-2">{t.toc}</p>
+    <ol class="toc-list mt-5" data-toc>
+      {items.map((h, i) => (
+        <li>
+          <a href={`#${h.slug}`} class="toc-link" data-toc-link={h.slug}>
+            <span class="toc-n" aria-hidden="true">
+              {num(i)}
+            </span>
+            <span>{h.text}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+) : (
+  <details class="toc-m">
+    <summary>
+      <span class="eyebrow">{t.toc}</span>
+      <span class="text-sm text-text-2">{items.length}</span>
+      <span class="toc-chev" aria-hidden="true">
+        ↓
+      </span>
+    </summary>
+    <nav aria-label={t.toc}>
+      <ol class="mt-4 grid gap-1">
+        {items.map((h, i) => (
+          <li>
+            <a href={`#${h.slug}`} class="toc-link">
+              <span class="toc-n" aria-hidden="true">
+                {num(i)}
+              </span>
+              <span>{h.text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </details>
+)}
+
+<style>
+  .toc-list {
+    position: relative;
+    display: grid;
+    gap: 0.15rem;
+    border-left: 1px solid var(--color-line);
+  }
+  .toc-link {
+    position: relative;
+    display: flex;
+    gap: 0.85rem;
+    padding: 0.5rem 0 0.5rem 1.1rem;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: var(--color-text-2);
+    transition: color 0.3s ease;
+  }
+  .toc-link:hover {
+    color: var(--color-text);
+  }
+  .toc-n {
+    flex: none;
+    padding-top: 0.15em;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-text-2);
+    transition: color 0.3s ease;
+  }
+  /* secțiunea curentă: bara mentă de pe margine + text alb */
+  .toc .toc-link::before {
+    content: '';
+    position: absolute;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    left: -1px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-mint);
+    box-shadow: 0 0 12px var(--color-mint);
+    scale: 1 0;
+    transition: scale 0.5s var(--ease-out-expo);
+  }
+  .toc .toc-link[aria-current='true'] {
+    color: var(--color-text);
+  }
+  .toc .toc-link[aria-current='true']::before {
+    scale: 1 1;
+  }
+  .toc .toc-link[aria-current='true'] .toc-n {
+    color: var(--color-mint);
+  }
+
+  .toc-m {
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: var(--color-surface);
+  }
+  .toc-m summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0 1.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .toc-m summary::-webkit-details-marker {
+    display: none;
+  }
+  .toc-chev {
+    margin-left: auto;
+    color: var(--color-mint);
+    transition: rotate 0.4s var(--ease-out-expo);
+  }
+  .toc-m[open] .toc-chev {
+    rotate: 180deg;
+  }
+  .toc-m nav {
+    padding: 0 0.5rem 1rem 0.25rem;
+  }
+</style>

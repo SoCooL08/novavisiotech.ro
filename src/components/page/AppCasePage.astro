@@ -1,0 +1,277 @@
+---
+import { Image } from 'astro:assets';
+import Blocks from '../blocks/Blocks.astro';
+import FinalCta from '../home/FinalCta.astro';
+import Button from '../ui/Button.astro';
+import AppEngineering from './AppEngineering.astro';
+import AppStage from './AppStage.astro';
+import MorphIn from './MorphIn.astro';
+import { MORPH_IN_HASH } from './morph';
+import PageHero from './PageHero.astro';
+import Waitlist from './Waitlist.astro';
+import { ORG_ID } from '../../config/seo';
+import { APPS, appById } from '../../data/aplicatii';
+import { asLocale, casePaths, pageHref } from '../../i18n/config';
+import { appUi, appsIn } from '../../i18n/aplicatii.limbi';
+import type { Block } from '../../i18n/types';
+import Base from '../../layouts/Base.astro';
+
+/* Pagina unei aplicații proprii, în limba din adresă: /portofoliu/<id>/, /en/portfolio/<id>/,
+   /de/referenzen/<id>/. Aceleași adrese ca studiile de caz ale site-urilor (casePaths). */
+interface Props {
+  id: string;
+}
+const locale = asLocale(Astro.currentLocale);
+const app = appById(Astro.props.id)!;
+const t = appUi(locale);
+const a = appsIn(locale)[app.id];
+const other = APPS[(APPS.indexOf(app) + 1) % APPS.length];
+const otherText = appsIn(locale)[other.id];
+const href = casePaths(app.id)[locale] ?? '';
+const message = t.ideaMessage(app.name);
+
+const blocks: Block[] = [
+  {
+    type: 'bento',
+    id: 'ce-face',
+    eyebrow: t.features.eyebrow,
+    title: t.features.title,
+    items: a.features,
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: app.name,
+    description: a.summary,
+    url: app.url,
+    applicationCategory: app.category,
+    operatingSystem: 'iOS, Android',
+    inLanguage: locale,
+    creator: { '@id': ORG_ID },
+    image: app.screens.map((s) => new URL(s.src, Astro.site).href),
+    mainEntityOfPage: new URL(href, Astro.site).href,
+  },
+];
+// scriptul din <head> pentru morph-ul de la cardul aplicației la telefonul din hero (MorphIn.astro)
+Astro.csp?.insertScriptHash(MORPH_IN_HASH);
+---
+
+<Base title={a.meta.title} description={a.meta.description} schema={schema}>
+  <MorphIn slot="head" />
+  <PageHero
+    eyebrow={`${t.kicker} · ${a.tagline}`}
+    title={app.name}
+    lead={a.summary}
+    crumbs={[t.crumb, { label: app.name, href }]}
+  >
+    <p class="app-status mt-7">
+      <span class="app-dot" aria-hidden="true"></span>
+      {a.status}
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <Button href={app.url} size="lg" magnetic target="_blank" rel="noopener">
+        {t.visit} <span aria-hidden="true">↗</span>
+        <span class="sr-only">{t.newTab}</span>
+      </Button>
+      <Button href={pageHref('aplicatii', locale)} size="lg" variant="ghost">
+        {t.idea}
+      </Button>
+    </div>
+    <dl class="mt-10 grid max-w-2xl gap-x-8 gap-y-5 border-t border-line pt-6 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm text-text-2">{t.facts.audience}</dt>
+        <dd class="mt-1 font-bold">{a.audience}</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-text-2">{t.facts.where}</dt>
+        <dd class="mt-1 font-bold">{a.where}</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-text-2">{t.facts.platforms}</dt>
+        <dd class="mt-1 font-bold">{t.platforms}</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-text-2">{t.facts.stack}</dt>
+        <dd class="mt-1 font-bold">{app.stack.join(' · ')}</dd>
+      </div>
+    </dl>
+    <Fragment slot="aside">
+      <AppStage app={app} alts={a.screens} eager morph sizes="(min-width: 1024px) 15rem, 40vw" />
+    </Fragment>
+  </PageHero>
+
+  <Waitlist app={app.id} name={app.name} />
+
+  <Blocks blocks={blocks} />
+
+  <section aria-labelledby="ecrane-titlu" class="py-16 sm:py-24">
+    <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+      <p class="eyebrow reveal text-text-2">{t.screens.eyebrow}</p>
+      <h2 id="ecrane-titlu" class="display reveal mt-5 text-[clamp(2rem,4.4vw,3.8rem)]">
+        {t.screens.title.main} <span class="text-mint">{t.screens.title.accent}</span>
+      </h2>
+      <ul class="shots mt-12" data-mood={app.mood}>
+        {app.screens.map((src, i) => (
+          <li class="reveal">
+            <figure class="m-0">
+              <span class="shot-frame">
+                <Image
+                  src={src}
+                  alt={`${t.card.shotAlt(app.name)} (${i + 1}/${app.screens.length})`}
+                  widths={[280, 420]}
+                  sizes="(min-width: 1024px) 17rem, 70vw"
+                  loading="lazy"
+                  class="shot-img"
+                />
+              </span>
+              <figcaption class="mt-4 text-sm leading-relaxed text-text-2">
+                {a.screens[i]}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-sm text-text-2">{t.screens.note}</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="povestea-titlu" class="py-16 sm:py-24">
+    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 sm:px-8 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="eyebrow reveal text-text-2">{t.why.eyebrow}</p>
+        <h2 id="povestea-titlu" class="display reveal mt-5 text-[clamp(2rem,4.4vw,3.8rem)]">
+          {t.why.title.main} <span class="text-mint">{t.why.title.accent}</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <p class="why-quote reveal">{a.why.quote}</p>
+        {a.why.paragraphs.map((p) => (
+          <p class="reveal mt-6 text-lg leading-relaxed text-text-2">{p}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <AppEngineering app={app} />
+
+  <nav aria-label={t.nav.aria} class="pb-8">
+    <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+      <a href={casePaths(other.id)[locale]} data-spot class="nb">
+        <span class="nb-icon">
+          <Image src={other.icon} alt="" width={56} height={56} class="nb-ic" />
+        </span>
+        <span>
+          <span class="eyebrow text-text-2">{t.nav.next}</span>
+          <span class="mt-2 block text-2xl font-extrabold tracking-tight">{other.name}</span>
+          <span class="mt-1 block text-sm text-text-2">{otherText.tagline}</span>
+        </span>
+        <span class="nb-arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <FinalCta
+    eyebrow={t.cta.eyebrow}
+    title={t.cta.title}
+    text={t.cta.text}
+    label={t.cta.label}
+    message={message}
+    secondary={{ label: t.crumb.label, href: t.crumb.href }}
+  />
+</Base>
+
+<style>
+  .app-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .app-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+    box-shadow: 0 0 12px var(--color-mint);
+  }
+  .shots {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(70vw, 17rem);
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding: 0 0 1rem;
+    margin: 0;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .shots > li {
+    scroll-snap-align: start;
+  }
+  .shot-frame {
+    display: block;
+    padding: 0.35rem;
+    border-radius: 2.1rem;
+    background: linear-gradient(160deg, #2a3442, #0c1016 45%, #1d242e);
+    box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.7);
+  }
+  .shot-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1.8rem;
+  }
+  .why-quote {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+  .nb {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem 4rem 1.5rem 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    transition: border-color 0.3s ease;
+  }
+  .nb-icon {
+    flex: none;
+  }
+  .nb-ic {
+    border-radius: 1rem;
+  }
+  .nb-arrow {
+    position: absolute;
+    top: 50%;
+    right: 1.5rem;
+    translate: 0 -50%;
+    font-size: 1.4rem;
+    color: var(--color-text-2);
+    transition:
+      translate 0.4s var(--ease-out-expo),
+      color 0.3s ease;
+  }
+  @media (hover: hover) {
+    .nb:hover {
+      border-color: rgb(46 123 255 / 0.5);
+    }
+    .nb:hover .nb-arrow {
+      color: var(--color-mint);
+      translate: 0.35rem -50%;
+    }
+  }
+</style>

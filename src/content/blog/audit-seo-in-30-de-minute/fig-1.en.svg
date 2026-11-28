@@ -1,0 +1,41 @@
+<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The audit in six 5-minute chunks: indexing, titles, speed, pages, links, Google profile">
+<text x="20" y="30" class="nvg-t1">0 MIN</text>
+<text x="700" y="30" text-anchor="end" class="nvg-t1">30 MIN</text>
+<rect x="20" y="44" width="680" height="14" rx="7" fill="rgba(126,156,200,.12)"></rect>
+<rect x="20" y="44" width="680" height="14" rx="7" fill="rgba(46,230,198,.35)"></rect>
+<line x1="133" y1="40" x2="133" y2="62" stroke="#0b111b" stroke-width="3"></line>
+<line x1="247" y1="40" x2="247" y2="62" stroke="#0b111b" stroke-width="3"></line>
+<line x1="360" y1="40" x2="360" y2="62" stroke="#0b111b" stroke-width="3"></line>
+<line x1="473" y1="40" x2="473" y2="62" stroke="#0b111b" stroke-width="3"></line>
+<line x1="587" y1="40" x2="587" y2="62" stroke="#0b111b" stroke-width="3"></line>
+<rect x="22" y="84" width="107" height="120" rx="12" fill="rgba(46,230,198,.08)" class="s-cyan" stroke-width="1.2"></rect>
+<rect x="136" y="84" width="107" height="120" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<rect x="250" y="84" width="107" height="120" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<rect x="363" y="84" width="107" height="120" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<rect x="476" y="84" width="107" height="120" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<rect x="590" y="84" width="107" height="120" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="75" y="110" text-anchor="middle" class="nvg-cardlbl">0–5</text>
+<text x="189" y="110" text-anchor="middle" class="nvg-cardlbl">5–10</text>
+<text x="303" y="110" text-anchor="middle" class="nvg-cardlbl">10–15</text>
+<text x="416" y="110" text-anchor="middle" class="nvg-cardlbl">15–20</text>
+<text x="529" y="110" text-anchor="middle" class="nvg-cardlbl">20–25</text>
+<text x="643" y="110" text-anchor="middle" class="nvg-cardlbl">25–30</text>
+<text x="75" y="140" text-anchor="middle" class="nvg-wt">Indexing</text>
+<text x="189" y="140" text-anchor="middle" class="nvg-wt">Titles</text>
+<text x="303" y="140" text-anchor="middle" class="nvg-wt">Speed</text>
+<text x="416" y="140" text-anchor="middle" class="nvg-wt">Pages</text>
+<text x="529" y="140" text-anchor="middle" class="nvg-wt">Links</text>
+<text x="643" y="140" text-anchor="middle" class="nvg-wt">Google profile</text>
+<text x="75" y="166" text-anchor="middle" class="nvg-cardfeat">site: + the</text>
+<text x="75" y="184" text-anchor="middle" class="nvg-cardfeat">“Pages” report</text>
+<text x="189" y="166" text-anchor="middle" class="nvg-cardfeat">unique, clear,</text>
+<text x="189" y="184" text-anchor="middle" class="nvg-cardfeat">not cut off</text>
+<text x="303" y="166" text-anchor="middle" class="nvg-cardfeat">LCP, INP, CLS</text>
+<text x="303" y="184" text-anchor="middle" class="nvg-cardfeat">on mobile</text>
+<text x="416" y="166" text-anchor="middle" class="nvg-cardfeat">one service =</text>
+<text x="416" y="184" text-anchor="middle" class="nvg-cardfeat">one page</text>
+<text x="529" y="166" text-anchor="middle" class="nvg-cardfeat">404s, redirects,</text>
+<text x="529" y="184" text-anchor="middle" class="nvg-cardfeat">internal links</text>
+<text x="643" y="166" text-anchor="middle" class="nvg-cardfeat">website linked,</text>
+<text x="643" y="184" text-anchor="middle" class="nvg-cardfeat">reviews</text>
+</svg>

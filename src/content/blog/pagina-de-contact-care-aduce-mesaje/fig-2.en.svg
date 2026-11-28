@@ -1,0 +1,26 @@
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The form, following Nielsen Norman Group’s recommendations: few fields, a single column, the label above the field, optional fields marked, clear errors next to the field and a button with a verb">
+<rect x="20" y="16" width="330" height="298" rx="16" fill="rgba(46,123,255,.06)" class="nvg-line1"></rect>
+<text x="44" y="50" class="nvg-cardlbl">NAME</text>
+<rect x="44" y="60" width="282" height="30" rx="8" class="nvg-line1" fill="rgba(255,255,255,.04)"></rect>
+<text x="44" y="116" class="nvg-cardlbl">PHONE OR EMAIL</text>
+<rect x="44" y="126" width="282" height="30" rx="8" class="s-cyan" fill="rgba(46,230,198,.05)" stroke-width="1.2"></rect>
+<text x="44" y="174" class="nvg-cardfeat">The number looks incomplete: it has 9 digits.</text>
+<text x="44" y="204" class="nvg-cardlbl">MESSAGE (OPTIONAL)</text>
+<rect x="44" y="214" width="282" height="44" rx="8" class="nvg-line1" fill="rgba(255,255,255,.04)"></rect>
+<rect x="44" y="272" width="170" height="30" rx="15" class="f-cyan"></rect>
+<line x1="330" y1="52" x2="380" y2="52" class="s-line" stroke-width="1"></line>
+<text x="390" y="48" class="nvg-wt">The label above the field</text>
+<text x="390" y="68" class="nvg-cardfeat">not just grey text inside</text>
+<line x1="330" y1="140" x2="380" y2="118" class="s-line" stroke-width="1"></line>
+<text x="390" y="114" class="nvg-wt">Few fields, one column</text>
+<text x="390" y="134" class="nvg-cardfeat">what you don’t need today, don’t ask</text>
+<line x1="330" y1="172" x2="380" y2="180" class="s-line" stroke-width="1"></line>
+<text x="390" y="176" class="nvg-wt">The error next to the field</text>
+<text x="390" y="196" class="nvg-cardfeat">says what’s wrong, not just red</text>
+<line x1="330" y1="208" x2="380" y2="238" class="s-line" stroke-width="1"></line>
+<text x="390" y="234" class="nvg-wt">Optional, marked</text>
+<text x="390" y="254" class="nvg-cardfeat">one or two, no more</text>
+<line x1="218" y1="287" x2="380" y2="292" class="s-line" stroke-width="1"></line>
+<text x="390" y="290" class="nvg-wt">A button with a verb</text>
+<text x="390" y="310" class="nvg-cardfeat">“Send request”, no “Clear all”</text>
+</svg>

@@ -1,0 +1,58 @@
+---
+/*
+ * Fraza-cheie a unei secțiuni, scoasă în evidență: <Pull>…</Pull> în MDX. E un <div>, nu un <p>: textul
+ * scris pe rândul lui în MDX vine deja ca paragraf, iar un <p> în <p> e HTML invalid (browserul
+ * închidea citatul gol, iar fraza ieșea ca text obișnuit; 83 din 102 citate, până pe 23 oct).
+ */
+---
+
+<div class="pull reveal">
+  <slot />
+</div>
+
+<style>
+  /* div.pull: mai specific decât `.prose p` (marginea de jos a paragrafelor din articol) */
+  div.pull :global(p) {
+    margin: 0;
+  }
+  .pull {
+    position: relative;
+    margin-block: 3rem;
+    padding: 0.4rem 0 0.4rem 1.6rem;
+    border-left: 2px solid var(--color-mint);
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    text-wrap: pretty;
+  }
+  /* o lumină mentă care coboară pe bară */
+  .pull::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 2px;
+    height: 40%;
+    background: linear-gradient(transparent, #fff, transparent);
+    opacity: 0.8;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pull::before {
+        animation: pull-scan linear both;
+        animation-timeline: view();
+        animation-range: entry 20% exit 20%;
+      }
+    }
+  }
+  @keyframes pull-scan {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 150%;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cauze obișnuite: poză principală uriașă, server lent și slider strică LCP; JavaScript mult și scripturi externe strică INP; poze fără dimensiuni și bannere care apar strică CLS">
+<rect x="20" y="16" width="216" height="268" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="50" class="f-cyan" font-weight="800" font-size="26">LCP</text>
+<text x="40" y="74" class="nvg-cardlbl">PAGINA APARE GREU</text>
+<text x="40" y="110" class="nvg-wt">poza principală uriașă</text>
+<text x="40" y="140" class="nvg-wt">server lent</text>
+<text x="40" y="170" class="nvg-wt">fonturi și scripturi</text>
+<text x="40" y="188" class="nvg-wt">înainte de text</text>
+<text x="40" y="218" class="nvg-wt">slider cu 5 poze</text>
+<rect x="252" y="16" width="216" height="268" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="272" y="50" class="f-cyan" font-weight="800" font-size="26">INP</text>
+<text x="272" y="74" class="nvg-cardlbl">REACȚIONEAZĂ GREU</text>
+<text x="272" y="110" class="nvg-wt">JavaScript mult</text>
+<text x="272" y="128" class="nvg-wt">(teme, constructoare)</text>
+<text x="272" y="158" class="nvg-wt">chat, hărți, pixeli,</text>
+<text x="272" y="176" class="nvg-wt">widgeturi pornite deodată</text>
+<text x="272" y="206" class="nvg-wt">filtre care recalculează</text>
+<text x="272" y="224" class="nvg-wt">toată pagina</text>
+<rect x="484" y="16" width="216" height="268" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="50" class="f-cyan" font-weight="800" font-size="26">CLS</text>
+<text x="504" y="74" class="nvg-cardlbl">PAGINA SARE</text>
+<text x="504" y="110" class="nvg-wt">poze fără dimensiuni</text>
+<text x="504" y="140" class="nvg-wt">bannere care apar</text>
+<text x="504" y="158" class="nvg-wt">deasupra textului</text>
+<text x="504" y="188" class="nvg-wt">fonturi care se schimbă</text>
+<text x="504" y="206" class="nvg-wt">după încărcare</text>
+</svg>

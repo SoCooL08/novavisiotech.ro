@@ -1,0 +1,16 @@
+<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An audit of 2,241 US companies, published in Harvard Business Review in 2011: 37% replied within an hour, 16% between one and 24 hours, 24% after more than 24 hours, and 23% didn’t reply at all">
+<text x="20" y="26" class="nvg-cardlbl">HOW 2,241 COMPANIES REPLIED TO A WEBSITE INQUIRY</text>
+<rect x="20" y="52" width="252" height="44" rx="8" class="f-cyan"></rect>
+<rect x="272" y="52" width="109" height="44" class="f-blue"></rect>
+<rect x="381" y="52" width="163" height="44" fill="rgba(46,123,255,.45)"></rect>
+<rect x="544" y="52" width="156" height="44" rx="8" class="f-bad"></rect>
+<text x="20" y="130" class="nvg-cardnum" font-size="26">37%</text>
+<text x="20" y="152" class="nvg-cardfeat">within an hour</text>
+<text x="272" y="130" class="nvg-wt" font-weight="800" font-size="26">16%</text>
+<text x="272" y="152" class="nvg-cardfeat">1–24 hours</text>
+<text x="381" y="130" class="nvg-wt" font-weight="800" font-size="26">24%</text>
+<text x="381" y="152" class="nvg-cardfeat">over 24 hours</text>
+<text x="544" y="130" class="nvg-wt" font-weight="800" font-size="26">23%</text>
+<text x="544" y="152" class="nvg-cardfeat">never</text>
+<text x="20" y="188" class="nvg-cardfeat">Source: Oldroyd, McElheran, Elkington, Harvard Business Review, March 2011 (US)</text>
+</svg>

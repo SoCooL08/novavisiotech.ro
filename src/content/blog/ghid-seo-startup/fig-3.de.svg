@@ -1,0 +1,27 @@
+<svg viewBox="0 0 720 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Was Sie mit einer Seite tun, je nach Impressionen und Klickrate in der Search Console">
+<text x="34" y="164" class="nvg-cardlbl" transform="rotate(-90 34 164)" text-anchor="middle">IMPRESSIONEN</text>
+<text x="56" y="94" class="nvg-rl">viele</text>
+<text x="56" y="242" class="nvg-rl">wenige</text>
+<rect x="110" y="24" width="290" height="130" rx="14" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="130" y="52" class="nvg-cardlbl">VIELE IMPRESSIONEN · NIEDRIGE CTR</text>
+<text x="130" y="80" class="nvg-cardtitle">Titel und Beschreibung neu</text>
+<text x="130" y="106" class="nvg-cardfeat">Google zeigt Sie, aber man sieht im</text>
+<text x="130" y="126" class="nvg-cardfeat">Ergebnis nicht die gesuchte Antwort</text>
+<rect x="416" y="24" width="290" height="130" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="436" y="52" class="nvg-cardlbl">VIELE IMPRESSIONEN · HOHE CTR</text>
+<text x="436" y="80" class="nvg-cardtitle">Die Seite läuft: stärke sie</text>
+<text x="436" y="106" class="nvg-cardfeat">verlinke sie von anderen Seiten und</text>
+<text x="436" y="126" class="nvg-cardfeat">beantworte verwandte Fragen</text>
+<rect x="110" y="172" width="290" height="130" rx="14" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="130" y="200" class="nvg-cardlbl">WENIGE IMPRESSIONEN · NIEDRIGE CTR</text>
+<text x="130" y="228" class="nvg-cardtitle">Indexierung und Absicht prüfen</text>
+<text x="130" y="254" class="nvg-cardfeat">ist die Seite bei Google? beantwortet</text>
+<text x="130" y="274" class="nvg-cardfeat">sie wirklich, was man sucht?</text>
+<rect x="416" y="172" width="290" height="130" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="436" y="200" class="nvg-cardlbl">WENIGE IMPRESSIONEN · HOHE CTR</text>
+<text x="436" y="228" class="nvg-cardtitle">Das Thema ausbauen</text>
+<text x="436" y="254" class="nvg-cardfeat">wer sie findet, will sie; deck auch</text>
+<text x="436" y="274" class="nvg-cardfeat">die benachbarten Suchen ab</text>
+<text x="255" y="328" text-anchor="middle" class="nvg-rl">niedrige Klickrate</text>
+<text x="561" y="328" text-anchor="middle" class="nvg-rl">hohe Klickrate</text>
+</svg>

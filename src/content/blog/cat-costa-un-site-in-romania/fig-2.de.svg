@@ -1,0 +1,25 @@
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vergleich: Vorlage gegenüber von Grund auf gebaut">
+<text x="28" y="34" fill="#EAF1F8" font-size="16" font-weight="700">Was im ersten Jahr passiert</text>
+<rect x="28" y="56" width="316" height="240" rx="12" fill="rgba(138,151,168,.07)" stroke="rgba(138,151,168,.28)">
+</rect>
+<text class="m" x="50" y="86" fill="#8A97A8" font-size="10" letter-spacing="1.4">GEKAUFTE VORLAGE</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="50" y="120">Monat 1 — sieht makellos aus</text>
+<text x="50" y="150">Monat 3 — Plugins kommen hinzu</text>
+<text x="50" y="180">Monat 6 — lädt auf dem Handy langsam</text>
+<text x="50" y="210">Monat 9 — Fehler bei Updates</text>
+<text x="50" y="240">Monat 12 — „muss neu gebaut werden“</text>
+</g>
+<text x="50" y="274" fill="#8A97A8" font-size="13" font-weight="700">Sie zahlen ein zweites Mal</text>
+<rect x="376" y="56" width="316" height="240" rx="12" fill="rgba(46,230,198,.07)" stroke="rgba(46,230,198,.3)">
+</rect>
+<text class="m" x="398" y="86" fill="#2EE6C6" font-size="10" letter-spacing="1.4">VON GRUND AUF GEBAUT</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="398" y="120">Monat 1 — sieht makellos aus</text>
+<text x="398" y="150">Monat 3 — genauso</text>
+<text x="398" y="180">Monat 6 — genauso</text>
+<text x="398" y="210">Monat 9 — genauso</text>
+<text x="398" y="240">Monat 12 — genauso</text>
+</g>
+<text x="398" y="274" fill="#2EE6C6" font-size="13" font-weight="700">Sie zahlen einmal</text>
+</svg>

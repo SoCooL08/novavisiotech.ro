@@ -1,0 +1,26 @@
+<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Integrations: FAN Courier official on Shopify, third-party on WooCommerce; Sameday official on WooCommerce, third-party on Shopify; SmartBill official on WooCommerce, a paid third-party app on Shopify; cash on delivery on both">
+<text x="300" y="30" text-anchor="middle" class="nvg-cardtitle">Shopify</text>
+<text x="560" y="30" text-anchor="middle" class="nvg-cardtitle">WooCommerce</text>
+<line x1="20" y1="46" x2="700" y2="46" class="nvg-gl"></line>
+<text x="20" y="84" class="nvg-wt">FAN Courier</text>
+<rect x="200" y="64" width="200" height="32" rx="9" fill="rgba(46,230,198,.14)" class="s-cyan" stroke-width="1"></rect>
+<text x="300" y="85" text-anchor="middle" class="nvg-wt">official app</text>
+<rect x="460" y="64" width="200" height="32" rx="9" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="560" y="85" text-anchor="middle" class="nvg-cardfeat">third-party plugins</text>
+<text x="20" y="138" class="nvg-wt">Sameday</text>
+<rect x="200" y="118" width="200" height="32" rx="9" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="300" y="139" text-anchor="middle" class="nvg-cardfeat">third-party apps</text>
+<rect x="460" y="118" width="200" height="32" rx="9" fill="rgba(46,230,198,.14)" class="s-cyan" stroke-width="1"></rect>
+<text x="560" y="139" text-anchor="middle" class="nvg-wt">official plugin</text>
+<text x="20" y="192" class="nvg-wt">SmartBill</text>
+<rect x="200" y="172" width="200" height="32" rx="9" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="300" y="193" text-anchor="middle" class="nvg-cardfeat">third-party, from $17.99/mo</text>
+<rect x="460" y="172" width="200" height="32" rx="9" fill="rgba(46,230,198,.14)" class="s-cyan" stroke-width="1"></rect>
+<text x="560" y="193" text-anchor="middle" class="nvg-wt">official module</text>
+<text x="20" y="246" class="nvg-wt">Cash on delivery</text>
+<rect x="200" y="226" width="200" height="32" rx="9" fill="rgba(46,123,255,.12)" class="nvg-line1"></rect>
+<text x="300" y="247" text-anchor="middle" class="nvg-wt">yes, no Shopify fee</text>
+<rect x="460" y="226" width="200" height="32" rx="9" fill="rgba(46,123,255,.12)" class="nvg-line1"></rect>
+<text x="560" y="247" text-anchor="middle" class="nvg-wt">yes, a basic option</text>
+<text x="20" y="284" class="nvg-cardfeat">“official” = published by the courier / by SmartBill · checked on Oct 19, 2026</text>
+</svg>

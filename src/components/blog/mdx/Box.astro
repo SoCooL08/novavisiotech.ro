@@ -1,0 +1,46 @@
+---
+/* Caseta cu o listă de verificat sau un rezumat: <Box>…</Box> în MDX (conținutul e Markdown). */
+---
+
+<div class="box reveal" data-spot>
+  <span class="box-glow" aria-hidden="true"></span>
+  <slot />
+</div>
+
+<style>
+  .box {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-block: 2.5rem;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(28rem 14rem at 100% 0%, rgb(46 123 255 / 0.14), transparent 70%),
+      var(--color-surface);
+  }
+  .box-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      22rem circle at var(--mx, 50%) var(--my, 0%),
+      rgb(46 230 198 / 0.08),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  @media (hover: hover) {
+    .box:hover .box-glow {
+      opacity: 1;
+    }
+  }
+  .box > :global(:first-child:is(h3, h4)) {
+    margin-top: 0;
+  }
+  .box > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

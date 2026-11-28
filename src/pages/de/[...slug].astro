@@ -1,0 +1,22 @@
+---
+import BlockPage from '../../components/page/BlockPage.astro';
+import { asLocale } from '../../i18n/config';
+import { blockPage, localizedPathsIn, type LocalizedProps } from '../../i18n/pagini';
+
+// Paginile din blocuri (servicii, domenii, contact...): adresele din ROUTES (i18n/config.ts), textele
+// din registrul i18n/pagini.ts. Paginile cu componentă proprie au rutele lor ([...laborator].astro etc.).
+// O rută pe componentă, ca pagina să primească doar CSS-ul ei (localizedPathsIn, i18n/pagini.ts).
+export const getStaticPaths = () => localizedPathsIn('de', 'block', 'slug');
+
+type Props = LocalizedProps;
+const page = blockPage(Astro.props.key, asLocale(Astro.currentLocale));
+
+// Turnstile e permis doar pe paginile cu formular: contactul, programarea apelului și portalul.
+if (Astro.props.key === 'contact') {
+  Astro.csp?.insertScriptResource("'self'");
+  Astro.csp?.insertScriptResource('https://challenges.cloudflare.com');
+  Astro.csp?.insertDirective('frame-src https://challenges.cloudflare.com');
+}
+---
+
+{page && <BlockPage page={page} />}

@@ -1,0 +1,613 @@
+---
+// Scriptul componentei: src/scripts/home/portfolio.ts (adus de HomePage.astro); un singur pachet = mai puține cereri.
+import { Image } from 'astro:assets';
+import { waLink } from '../../config/site';
+import { CLIENTS } from '../../data/clients';
+import { asLocale, casePaths } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import Button from '../ui/Button.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const content = home(locale);
+const t = content.portfolio;
+const total = String(CLIENTS.length).padStart(2, '0');
+const whatsapp = waLink(content.whatsapp.portfolio);
+const typeOf = (id: string) => t.clients[id]?.type ?? '';
+const resultOf = (id: string) => t.clients[id]?.result ?? '';
+const tagOf = (tag: string) => t.tags[tag] ?? tag;
+---
+
+<section
+  id="portofoliu"
+  data-pf
+  aria-labelledby="pf-titlu"
+  class="cv-mobile pf relative py-16 sm:py-32"
+>
+  <div class="mx-auto grid max-w-[90rem] items-end gap-6 px-4 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <p class="eyebrow reveal text-text-2">{t.eyebrow}</p>
+      <h2 id="pf-titlu" class="display mt-5 text-[clamp(2.1rem,4.6vw,4rem)]">
+        {t.title.map(({ t: word, tone }) => (
+          <>
+            <span class:list={['sw', tone === 'mint' && 'text-mint']}>{word}</span>{' '}
+          </>
+        ))}
+      </h2>
+    </div>
+    <div class="reveal lg:col-span-5">
+      <p class="text-lg leading-relaxed text-text-2">{t.text}</p>
+      <a href={t.all.href} class="more mt-4 inline-block text-sm font-semibold">
+        {t.all.label} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div data-pf-pin class="pf-pin mt-12 sm:mt-16">
+    <div data-pf-glow class="pf-glow" aria-hidden="true"></div>
+
+    <div data-pf-track class="pf-track" tabindex="0" role="group" aria-label={t.trackAria}>
+      {CLIENTS.map((c, i) => (
+        <article data-pf-panel data-accent={c.accent} class="pf-panel" aria-labelledby={`pf-${i}`}>
+          <span class="beam" aria-hidden="true">
+            <i></i>
+          </span>
+          <span data-pf-bgname class="pf-bgname" data-name={c.name} aria-hidden="true">
+            <span class="fill">
+              <span class="fill-in">{c.name}</span>
+            </span>
+          </span>
+
+          {/* laptopul duce la studiul de caz și „zboară” în laptopul de acolo (data-morph, site.ts) */}
+          <a
+            href={casePaths(c.id)[locale]}
+            class="pf-devices"
+            tabindex="-1"
+            aria-hidden="true"
+            data-pf-hover
+          >
+            <div data-pf-stage class="stage">
+              <div class="laptop" data-morph="morph">
+                <div class="laptop-bar">
+                  <span class="dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span class="url">{c.domain}</span>
+                  <span class="live">
+                    <i />
+                    {t.live}
+                  </span>
+                </div>
+                <div class:list={['screen', c.full ? 'is-scroll' : 'is-still']}>
+                  <Image
+                    src={c.full ?? c.desktop}
+                    alt=""
+                    widths={c.full ? [640, 960] : [600, 900, 1200]}
+                    sizes="(min-width: 1024px) 44vw, 86vw"
+                    loading="lazy"
+                    data-pf-screen
+                    class="shot"
+                  />
+                </div>
+                <span class="glare" />
+                <span class="sweep" />
+              </div>
+              <div data-pf-phone class="phone">
+                <div class:list={['screen phone-screen', c.mfull ? 'is-scroll' : 'is-still']}>
+                  <Image
+                    src={c.mfull ?? c.mobile}
+                    alt=""
+                    widths={[200, 390]}
+                    sizes="(min-width: 1024px) 11vw, 28vw"
+                    loading="lazy"
+                    data-pf-screen
+                    class="shot"
+                  />
+                </div>
+                <span class="glare" />
+              </div>
+            </div>
+          </a>
+
+          <div class="pf-info">
+            <p data-rv="1" class="font-mono text-xs tracking-[0.2em] text-text-2">
+              {String(i + 1).padStart(2, '0')} / {total}
+            </p>
+            <h3 id={`pf-${i}`} class="pf-name display mt-3 text-[clamp(1.9rem,3.4vw,3.2rem)]">
+              <span class="sr-only">{c.name}</span>
+              <span aria-hidden="true">
+                {c.name.split(' ').map((word) => (
+                  <>
+                    <span class="word">
+                      {[...word].map((ch) => (
+                        <span class="ch">{ch}</span>
+                      ))}
+                    </span>{' '}
+                  </>
+                ))}
+              </span>
+            </h3>
+            <p data-rv="2" class="mt-2 text-text-2">
+              {typeOf(c.id)}
+            </p>
+            <div data-rv="3" class="result mt-8">
+              {c.metric && (
+                <p data-count={c.metric} class="metric">
+                  {c.metric}
+                </p>
+              )}
+              <p class:list={['result-label', !c.metric && 'result-solo']}>{resultOf(c.id)}</p>
+            </div>
+            <ul data-rv="4" class="mt-6 flex flex-wrap gap-2" aria-label={t.tagsAria}>
+              {c.tags.map((tag) => (
+                <li class="tag">{tagOf(tag)}</li>
+              ))}
+            </ul>
+            <div data-rv="5" class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={casePaths(c.id)[locale]} class="visit">
+                {t.project}{' '}
+                <span class="arr" aria-hidden="true">
+                  →
+                </span>
+                <span class="sr-only">{c.name}</span>
+              </a>
+              <a href={c.url} target="_blank" rel="noopener" class="visit-ext">
+                {t.visit} <span aria-hidden="true">↗</span>
+                <span class="sr-only">
+                  {c.name} {t.newTab}
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <article class="pf-panel pf-cta" aria-labelledby="pf-cta">
+        <p class="eyebrow text-mint">{t.ctaEyebrow}</p>
+        <h3 id="pf-cta" class="display mt-5 text-[clamp(2rem,4vw,3.6rem)]">
+          {t.ctaTitle}
+        </h3>
+        <p class="mt-5 max-w-md text-lg text-text-2">{t.ctaText}</p>
+        <div class="mt-9">
+          <Button href={whatsapp} size="lg" magnetic>
+            {t.ctaButton} <span aria-hidden="true">→</span>
+          </Button>
+        </div>
+      </article>
+    </div>
+
+    {/* săgețile și dock-ul cu miniaturi apar odată cu scena (portfolio-ui.css); dock-ul îl umple scriptul */}
+    <div class="pf-nav" hidden>
+      <button type="button" data-pf-prev class="pf-arrow" aria-label={t.prev}>
+        ←
+      </button>
+      <div data-pf-dock class="pf-dock"></div>
+      <button type="button" data-pf-next class="pf-arrow" aria-label={t.next}>
+        →
+      </button>
+    </div>
+  </div>
+
+  <div data-pf-cursor class="pf-cursor" aria-hidden="true" hidden>
+    {t.cursor}
+  </div>
+</section>
+
+<style>
+  .more {
+    color: var(--color-text-2);
+    transition: color 0.3s ease;
+  }
+  .more:hover {
+    color: var(--color-text);
+  }
+
+  .pf-pin {
+    position: relative;
+  }
+  /* glow în culoarea brandului proiectului activ */
+  .pf-glow {
+    --accent: #2e7bff;
+    position: absolute;
+    inset: 10% 0;
+    background:
+      radial-gradient(
+        40% 55% at 30% 50%,
+        color-mix(in srgb, var(--accent) 22%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(30% 45% at 75% 55%, rgb(46 123 255 / 0.14), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Fără JavaScript (sau până ajunge portfolio-ui.css): rând glisabil nativ, cu „snap”. Scena
+     cover-flow, dock-ul, textul în cascadă și ecranele „vii” sunt în portfolio-ui.css, cerut de
+     src/scripts/home/portfolio.ts înainte de secțiune (bugetul primei pagini, AGENTS.md). */
+  .pf-track {
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.5rem max(1rem, calc((100vw - 90rem) / 2 + 2rem)) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(1rem, calc((100vw - 90rem) / 2 + 2rem));
+    scrollbar-width: none;
+  }
+  .pf-track::-webkit-scrollbar {
+    display: none;
+  }
+  .pf-track:focus-visible {
+    outline-offset: -4px;
+  }
+  /* relative: textul .sr-only (absolut) trebuie să rămână în carusel, altfel lărgește pagina pe telefon */
+  .pf-panel {
+    --accent: #2e7bff;
+    position: relative;
+    display: grid;
+    flex: 0 0 min(86vw, 70rem);
+    gap: 1.75rem;
+    overflow: hidden;
+    padding: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(
+        70% 80% at 0% 0%,
+        color-mix(in srgb, var(--accent) 14%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(60% 70% at 100% 100%, rgb(46 123 255 / 0.08), transparent 65%),
+      rgb(14 19 29 / 0.92);
+    scroll-snap-align: start;
+    /* fără tranziție pe ramă: ar redesena tot cardul la fiecare cadru, chiar în timpul scroll-ului */
+  }
+  /* Lumina din card și rama care urmăresc mouse-ul, în culoarea clientului. */
+  .pf-panel::before,
+  .pf-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .pf-panel::before {
+    z-index: 0;
+    background: radial-gradient(
+      34rem circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 65%
+    );
+  }
+  .pf-panel::after {
+    z-index: 3;
+    padding: 1px;
+    background: radial-gradient(
+      22rem circle at var(--mx, 50%) var(--my, 50%),
+      var(--accent),
+      transparent 70%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  @media (hover: hover) {
+    .pf-panel:hover::before,
+    .pf-panel:hover::after {
+      opacity: 1;
+    }
+  }
+  .pf-bgname {
+    position: absolute;
+    right: -5%;
+    bottom: 4%;
+    z-index: 0;
+    font-size: clamp(5rem, 13vw, 12rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .pf-bgname::before {
+    content: attr(data-name);
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(126 156 200 / 0.14);
+  }
+  /* Numele din fundal se umple cu culoarea clientului când proiectul e activ (portfolio-ui.css):
+     „fereastra” alunecă spre dreapta, textul din ea în sens invers, deci doar transform. */
+  .pf-bgname .fill {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    translate: -101% 0;
+  }
+  .pf-bgname .fill-in {
+    display: block;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 34%, transparent),
+      color-mix(in srgb, var(--accent) 6%, transparent)
+    );
+    background-clip: text;
+    color: transparent;
+    translate: 101% 0;
+  }
+  .pf-devices,
+  .pf-info {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pf-devices {
+    display: block;
+  }
+  /* „podeaua” luminoasă de sub dispozitive, ca într-o fotografie de produs */
+  .pf-devices::before {
+    content: '';
+    position: absolute;
+    right: 12%;
+    bottom: -4%;
+    left: 4%;
+    height: 22%;
+    background: radial-gradient(
+      50% 50% at 50% 50%,
+      color-mix(in srgb, var(--accent) 40%, transparent),
+      transparent 72%
+    );
+    opacity: 0.35;
+    pointer-events: none;
+    transition: opacity 1s ease;
+  }
+  /* Scena 3D: laptopul în plan, telefonul mai în față; se înclină după mouse (variabile din JS). */
+  .stage {
+    position: relative;
+    padding: 0 8% 6% 0;
+    transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+  .laptop {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgb(234 241 248 / 0.12);
+    border-radius: 0.9rem;
+    background: #05080e;
+    box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .laptop-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 1.9rem;
+    padding: 0 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .dots {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .dots i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: rgb(151 164 182 / 0.35);
+  }
+  .url {
+    padding: 0.1rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.05);
+    color: var(--color-text-2);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    color: var(--color-mint);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .live i {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+    box-shadow: 0 0 8px var(--color-mint);
+  }
+  /* când proiectul ajunge în centru, peste ecran trece o dungă de lumină („pornește”) */
+  .sweep {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.14) 46%,
+      color-mix(in srgb, var(--accent) 24%, transparent) 52%,
+      transparent 68%
+    );
+    translate: -110% 0;
+    pointer-events: none;
+  }
+  /* fereastra ecranului: cât un ecran; imaginea înaltă (4 ecrane) se derulează în ea */
+  .screen {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1440 / 900;
+    background: #0a0f18;
+  }
+  .phone-screen {
+    aspect-ratio: 390 / 844;
+    border-radius: 1rem;
+  }
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .is-still .shot {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 26%;
+    padding: 0.3rem;
+    border: 1px solid rgb(234 241 248 / 0.18);
+    border-radius: 1.3rem;
+    background: #05080e;
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.8);
+    translate: 0 0 70px;
+  }
+
+  /* Numele: cuvintele țin literele ca o mască, literele urcă din ea. */
+  .pf-name .word {
+    display: inline-block;
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+    white-space: nowrap;
+  }
+  .pf-name .ch {
+    display: inline-block;
+  }
+
+  .metric {
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--color-mint);
+    font-variant-numeric: tabular-nums;
+  }
+  .result-label {
+    margin-top: 0.4rem;
+    color: var(--color-text);
+    font-size: 1.05rem;
+  }
+  .result-solo {
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--color-mint);
+  }
+  .tag {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-text-2);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+  .visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    align-self: start;
+    min-height: 2.9rem;
+    padding: 0 1.3rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--color-line));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    font-weight: 700;
+    color: var(--color-text);
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      color 0.35s ease;
+  }
+  .visit-ext {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-text-2);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 4px;
+  }
+  .visit-ext:hover {
+    color: var(--color-text);
+  }
+  .visit .arr {
+    display: inline-block;
+    transition: rotate 0.45s var(--ease-out-expo);
+  }
+  .visit:hover {
+    border-color: var(--color-mint);
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  .visit:hover .arr {
+    rotate: 45deg;
+  }
+  .pf-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .pf-cta {
+    align-content: center;
+    padding: 2.5rem;
+    background:
+      radial-gradient(80% 80% at 100% 100%, rgb(46 230 198 / 0.14), transparent 60%),
+      var(--color-surface);
+  }
+
+  /*
+   * Telefon / tabletă (20 oct, Serban: „mai vizibile”): fără hover, deci rama și lumina în culoarea
+   * clientului stau aprinse pe fiecare card, nu doar pe cel activ.
+   */
+  @media (max-width: 1023.98px) {
+    .pf-track {
+      gap: 0.9rem;
+    }
+    .pf-panel {
+      flex-basis: min(82vw, 40rem);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      background:
+        radial-gradient(
+          80% 70% at 0% 0%,
+          color-mix(in srgb, var(--accent) 24%, transparent),
+          transparent 65%
+        ),
+        radial-gradient(70% 60% at 100% 100%, rgb(46 123 255 / 0.14), transparent 65%),
+        var(--color-surface-2);
+      box-shadow: 0 24px 60px -32px color-mix(in srgb, var(--accent) 70%, transparent);
+    }
+    /*
+     * Scena plată: fără mouse nu se înclină nimic, iar `preserve-3d` + telefonul ridicat pe Z făceau
+     * din fiecare laptop, telefon și reflexie (×8 proiecte) un strat separat în memoria video.
+     */
+    .stage {
+      transform: none;
+      transform-style: flat;
+      transition: none;
+    }
+    .phone,
+    .pf-bgname {
+      translate: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pf-panel {
+      grid-template-columns: 1.35fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 2.5rem;
+    }
+    .pf-cta {
+      grid-template-columns: 1fr;
+      flex-basis: min(60vw, 46rem);
+    }
+  }
+</style>

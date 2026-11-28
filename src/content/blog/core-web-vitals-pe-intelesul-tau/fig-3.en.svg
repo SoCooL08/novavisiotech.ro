@@ -1,0 +1,27 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Usual causes: a huge main image, a slow server and sliders hurt LCP; lots of JavaScript and third-party scripts hurt INP; images without dimensions and banners that appear hurt CLS">
+<rect x="20" y="16" width="216" height="268" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="50" class="f-cyan" font-weight="800" font-size="26">LCP</text>
+<text x="40" y="74" class="nvg-cardlbl">PAGE SHOWS UP SLOWLY</text>
+<text x="40" y="110" class="nvg-wt">huge main image</text>
+<text x="40" y="140" class="nvg-wt">slow server</text>
+<text x="40" y="170" class="nvg-wt">fonts and scripts</text>
+<text x="40" y="188" class="nvg-wt">before the text</text>
+<text x="40" y="218" class="nvg-wt">slider with 5 images</text>
+<rect x="252" y="16" width="216" height="268" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="272" y="50" class="f-cyan" font-weight="800" font-size="26">INP</text>
+<text x="272" y="74" class="nvg-cardlbl">REACTS SLOWLY</text>
+<text x="272" y="110" class="nvg-wt">lots of JavaScript</text>
+<text x="272" y="128" class="nvg-wt">(themes, page builders)</text>
+<text x="272" y="158" class="nvg-wt">chat, maps, pixels,</text>
+<text x="272" y="176" class="nvg-wt">widgets all starting at once</text>
+<text x="272" y="206" class="nvg-wt">filters that recalculate</text>
+<text x="272" y="224" class="nvg-wt">the whole page</text>
+<rect x="484" y="16" width="216" height="268" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="50" class="f-cyan" font-weight="800" font-size="26">CLS</text>
+<text x="504" y="74" class="nvg-cardlbl">PAGE JUMPS</text>
+<text x="504" y="110" class="nvg-wt">images without dimensions</text>
+<text x="504" y="140" class="nvg-wt">banners that appear</text>
+<text x="504" y="158" class="nvg-wt">above the text</text>
+<text x="504" y="188" class="nvg-wt">fonts that swap</text>
+<text x="504" y="206" class="nvg-wt">after loading</text>
+</svg>

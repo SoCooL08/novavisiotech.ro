@@ -1,0 +1,44 @@
+---
+import FinalCta from '../home/FinalCta.astro';
+import Faq from '../home/Faq.astro';
+import PriceCalculator from '../tools/PriceCalculator.astro';
+import PageHero from './PageHero.astro';
+import { ORG_ID } from '../../config/seo';
+import { SITE } from '../../config/site';
+import { calcFaq, calculator } from '../../i18n/calculator';
+import { asLocale } from '../../i18n/config';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = calculator(locale);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: t.schema.name,
+    description: t.schema.description,
+    url: new URL(t.crumb.href, SITE.url).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    provider: { '@id': ORG_ID },
+  },
+];
+---
+
+<Base title={t.meta.title} description={t.meta.description} schema={schema}>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[t.crumb]}
+  />
+
+  <PriceCalculator />
+
+  <Faq items={calcFaq(locale)} eyebrow={t.faq.eyebrow} title={t.faq.title} />
+  <FinalCta eyebrow={t.cta.eyebrow} title={t.cta.title} text={t.cta.text} message={t.cta.message} />
+</Base>

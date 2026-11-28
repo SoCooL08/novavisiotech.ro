@@ -1,0 +1,36 @@
+---
+// Scriptul componentei: src/scripts/layout/lang-suggest.ts (adus de Base.astro); un singur pachet = mai puține cereri.
+// Stilurile: lang-suggest.css, cerut de script abia când bannerul chiar apare (bugetul primei pagini).
+import { asLocale, LOCALE_META, LOCALES, switchHref, type Paths } from '../../i18n/config';
+import { ui } from '../../i18n/ui';
+
+interface Props {
+  /** Adresele paginii curente în fiecare limbă: bannerul propune pagina pereche. */
+  paths?: Paths;
+}
+const { paths } = Astro.props;
+const locale = asLocale(Astro.currentLocale);
+// Câte un banner pentru fiecare altă limbă, scris în limba aceea (vizitatorul poate să n-o citească pe cea curentă).
+const options = LOCALES.filter((l) => l !== locale).map((l) => ({
+  code: l,
+  html: LOCALE_META[l].html,
+  href: switchHref(paths, l),
+  t: ui(l).suggest,
+}));
+---
+
+<div data-lang-suggest data-current={locale} aria-live="polite">
+  {options.map((o) => (
+    <aside class="suggest" data-for={o.code} lang={o.html} aria-label={o.t.aria} hidden>
+      <p class="text-sm leading-snug text-text">{o.t.text}</p>
+      <div class="flex items-center gap-2">
+        <a href={o.href} hreflang={o.html} class="go" data-locale={o.code}>
+          {o.t.cta} <span aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="close" data-dismiss aria-label={o.t.close}>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+    </aside>
+  ))}
+</div>

@@ -1,0 +1,20 @@
+<svg aria-label="Fig. 3 — munca din spate nu se termină la lansare, mai ales la magazinul online" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<text x="170" y="26" text-anchor="middle" class="nvg-rh">SITE DE PREZENTARE</text>
+<text x="510" y="26" text-anchor="middle" class="nvg-rh f-cyan">MAGAZIN ONLINE</text>
+<line x1="20" y1="40" x2="660" y2="40" class="nvg-gl">
+</line>
+<line x1="340" y1="40" x2="340" y2="210" class="nvg-gl">
+</line>
+<g>
+<text x="20" y="70" class="nvg-rl">Actualizezi conținutul</text>
+<text x="380" y="70" class="nvg-rl">Actualizezi stocul zilnic</text>
+<text x="20" y="110" class="nvg-rl">Nu gestionezi plăți online</text>
+<text x="380" y="110" class="nvg-rl">Gestionezi plăți și facturare</text>
+<text x="20" y="150" class="nvg-rl">Fără curieri sau retururi</text>
+<text x="380" y="150" class="nvg-rl">Curieri, retururi, TVA</text>
+<text x="20" y="190" class="nvg-rl">Efort operațional redus</text>
+<text x="380" y="190" class="nvg-rl">Efort operațional constant</text>
+</g>
+</g>
+</svg>

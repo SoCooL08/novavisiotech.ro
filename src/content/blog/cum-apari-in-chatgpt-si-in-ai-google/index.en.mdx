@@ -1,0 +1,168 @@
+---
+title: 'How to show up in ChatGPT and in Google’s AI answers'
+highlight: 'ChatGPT'
+seoTitle: 'How to show up in ChatGPT and in Google’s AI answers'
+description: 'What Google and OpenAI officially say about how a website gets into AI answers: indexing, robots.txt, OAI-SearchBot, no special files. Plus a test.'
+excerpt: 'The official rules, not rumors: what Google requires for AI Overviews and AI Mode, which bots ChatGPT uses, what to check in robots.txt and how to test yourself whether you show up.'
+lede: 'More and more people ask an AI assistant instead of searching on Google. “AI optimization” packages with big promises are already on sale. Before anything else, it’s worth reading what Google and OpenAI themselves say. The answer is simpler and cheaper than it looks.'
+kicker: 'AI and search'
+coverAlt: 'A phone with an AI conversation and a laptop with search results and a summary, with a wand with mint sparkles between them'
+---
+
+import Fig1 from './fig-1.en.svg';
+import Fig2 from './fig-2.en.svg';
+import Fig3 from './fig-3.en.svg';
+
+_The rules below are the ones published by Google and OpenAI, as read on October 19, 2026. The field changes quickly; the links go to the official sources, so you can reread them._
+
+## Why it’s worth caring about now
+
+Three public numbers show how fast things are moving:
+
+<Figure caption="Fig. 1: how fast AI search is growing (BrightLocal, OpenAI, Google)">
+  <Fig1 />
+</Figure>
+
+- BrightLocal’s 2026 survey found that the share of people who use an AI assistant to find a local business grew [from 6% to 45%](https://www.brightlocal.com/learn/local-consumer-review-survey/) compared with the previous edition. It’s a study of 1,002 adults in the US, so Romania is probably behind, but the direction is clear.
+- ChatGPT had [900 million weekly users](https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users) in February 2026, according to OpenAI’s figures.
+- AI Mode in Google Search has been [available in Romania and in Romanian](https://blog.google/intl/ro-ro/produse/cautarile-google-in-modul-ai-disponibile-in-romania/) since October 8, 2025.
+
+## Two systems, two sets of rules
+
+“AI” means two different things here:
+
+1. **Google’s AI answers**: the summaries at the top of the results (AI Overviews) and AI Mode. They rely on Google’s index.
+2. **ChatGPT with search**: when ChatGPT searches the web to answer, it uses OpenAI’s bots.
+
+Take them one at a time. The good news: if your website is already in good shape for regular search, you’ve done most of the work.
+
+<Figure caption="Fig. 3: what has to be in place for your page to be usable as a source">
+  <Fig3 />
+</Figure>
+
+## Google: the same rules as for SEO
+
+Google’s official page about AI features in Search is very direct. To show up as a link in an AI answer, a page has to [be indexed and eligible](https://developers.google.com/search/docs/appearance/ai-features) to appear in Google with a text snippet. That’s it.
+
+On the same page, Google says there are no additional requirements and no “special optimizations” for AI Overviews or AI Mode. And that **you don’t need new files, text files for AI or special markup** to show up.
+
+What Google does recommend are the basics:
+
+- important content written as **text**, not only in images or video;
+- pages that are easy to find through **internal links**;
+- a **good page experience** (speed, mobile, no windows covering everything); we explained the measurable part in [Core Web Vitals in plain English](/en/blog/core-web-vitals-explained/);
+- **structured data** that matches what is visibly written on the page.
+
+### How to check that you’re eligible
+
+1. In Search Console, the indexing report shows you which pages are indexed and why others aren’t. Not every page makes it into the index, and Google [explains the reasons](https://support.google.com/webmasters/answer/7440203) case by case.
+2. Make sure you don’t have `noindex` or `nosnippet` on your important pages. Those are exactly the controls you use to [tell Google not to use you](https://developers.google.com/search/docs/appearance/ai-features).
+3. Traffic from AI answers shows up in Search Console, in the performance report, under the “Web” search type, together with everything else. It isn’t a separate report.
+
+If you don’t know where to start, [the 30-minute SEO audit](/en/blog/seo-audit-in-30-minutes/) covers these steps.
+
+## ChatGPT: let the search bot in
+
+OpenAI publishes the list of its bots and what each one does. Three matter to you:
+
+<Figure caption="Fig. 2: OpenAI’s bots, according to the official documentation">
+  <Fig2 />
+</Figure>
+
+- **OAI-SearchBot** is the bot used for search in ChatGPT. OpenAI writes that websites that block it [won’t show up in ChatGPT’s search answers](https://developers.openai.com/api/docs/bots).
+- **GPTBot** collects data for training models. It’s a separate decision: you can block it and still show up in search, as long as OAI-SearchBot is allowed.
+- **ChatGPT-User** comes when a person asks ChatGPT to open a specific page. It isn’t an automatic search crawler.
+
+Also according to OpenAI, a change in `robots.txt` is taken into account within about 24 hours.
+
+### What to check in robots.txt
+
+Open `your-website.com/robots.txt`. If you see something like this, ChatGPT can’t read your website for search:
+
+```txt
+User-agent: OAI-SearchBot
+Disallow: /
+```
+
+Or, more often, a general rule that blocks everything:
+
+```txt
+User-agent: *
+Disallow: /
+```
+
+The second one is the typical rule for a website “under construction”. Our own website had it too, on purpose, until launch day; the problem starts when nobody removes it. The right version, if you want to show up in ChatGPT search but don’t want to be used for training:
+
+```txt
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Allow: /
+```
+
+One detail to check separately: some hosting and protection services (firewall, CDN) have their own settings that block AI bots, independently of `robots.txt`. If you’ve turned on something like that, look at which categories it blocks.
+
+## What they have in common: clear, public information that’s the same everywhere
+
+Neither Google nor OpenAI publishes the exact formula for how they pick the sources in an AI answer. What we know for sure is what they read: public, indexed pages with text. From there, three things you can do with no budget at all:
+
+- **Say clearly what you do, for whom and where**, in your clients’ words. An AI assistant won’t guess that “integrated solutions” means “plumbing in Sibiu”. We wrote about how in [website copy that brings inquiries](/en/blog/website-copy-that-brings-inquiries/).
+- **The same details everywhere**: name, address, phone number and opening hours identical on the website, on your Google profile and on Facebook.
+- **Reviews and a complete Google profile.** For local searches, Google says that prominence, including [reviews and links](https://support.google.com/business/answer/7091), matters for ranking. Concrete steps in [local SEO in Google Maps](/en/blog/local-seo-google-maps/).
+
+### Answers to questions, written on the website
+
+An AI assistant answers questions. If the answer to “how much does it cost”, “how long does it take” or “do you also work in Cisnădie?” isn’t written anywhere on your website, it has nowhere to get it from you. It gets it from someone else, or doesn’t give it at all.
+
+The simplest option is a frequently asked questions section on your service pages, with real, short answers and numbers. It isn’t a trick for AI: it’s the same information people look for too, and Google only asks that structured data, if you use it, says exactly what is visibly written on the page.
+
+<Pull>
+  There’s no shortcut for AI. There’s a website that people and bots can read just as easily.
+</Pull>
+
+## What not to buy
+
+- **“Guaranteed position 1 in ChatGPT.”** Google writes that [no one can guarantee the #1 spot](https://developers.google.com/search/docs/fundamentals/do-i-need-seo) in search; even less so in an answer generated differently for every question.
+- **“Magic” files for AI.** Google says explicitly that you don’t need them. We have an `llms.txt` on our website as a cheap, automatically generated experiment, but we don’t rely on it and we won’t sell it to you as a solution.
+- **Copy written only for bots**, stuffed with keywords. Google asks whether your page is written [primarily for people](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). AI answers are built from the same pages.
+
+## The 15-minute test
+
+You can find out for yourself where you stand, for free:
+
+1. Write down 5 questions a client would ask. For example: “Who does [your service] in [your city]?”, “How much does [the service] cost in [city]?”, “Which [industry] company in [city] has good reviews?”.
+2. Ask them in ChatGPT (with search turned on) and in Google, in AI Mode.
+3. Write down: do you show up? Does your website appear as a source, or only your Google profile? Which competitors show up, and where does the information come from?
+4. Repeat the test in a month, after you’ve made the changes above.
+
+The answers vary from one question to another and from one day to the next, so compare the trend, not a single answer.
+
+<Box>
+
+**The short list**
+
+- Are your important pages indexed in Google (Search Console → Indexing)?
+- No `noindex` or `nosnippet` where it doesn’t belong?
+- Does `robots.txt` let OAI-SearchBot in?
+- Is what you do, for whom and where written as text on the website?
+- Are your name, address, phone number and opening hours identical everywhere?
+- Is your Google profile complete, with reviews you reply to?
+
+</Box>
+
+<Next>
+
+**What’s next:** For local businesses, we set up the Google profile and the review replies, and run the ChatGPT test before and after, through our [Local Visibility](/en/local-visibility-google-chatgpt/) service. Also read: [Local SEO: how to show up in Google Maps](/en/blog/local-seo-google-maps/).
+
+</Next>
+
+<Cta
+  title="Want to know whether you show up when clients ask an AI?"
+  href="/en/local-visibility-google-chatgpt/"
+  label="See Local Visibility"
+>
+
+We run the ChatGPT test on your clients’ questions, set up your Google profile and show you the difference, before and after. Fixed price, no subscription.
+
+</Cta>

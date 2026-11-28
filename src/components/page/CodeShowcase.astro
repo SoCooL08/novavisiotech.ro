@@ -1,0 +1,496 @@
+---
+/**
+ * „Cod din producție” pe /serban-hila/ (27 nov 2026, pentru recrutori: repo-ul e privat, dar se văd
+ * bucăți reale). Fragmentele se taie la build din fișierele care rulează site-ul (`?raw`), între două
+ * repere de text; dacă un reper dispare, build-ul se oprește, deci nu pot rămâne în urmă.
+ *
+ * Culorile vin din Shiki prin <Code> cu tema `css-variables`. CSP-ul site-ului nu permite atribute
+ * `style=""`, așa că transformerul de mai jos (rulează după cel al lui Astro) mută culoarea fiecărui
+ * token într-o clasă și scoate stilul de pe <pre>. Numerele liniilor sunt cele din fișier (data-n).
+ */
+import { Code } from 'astro:components';
+import type { ComponentProps } from 'astro/types';
+import calendarSrc from '../../lib/calendar.ts?raw';
+import limiteSrc from '../../lib/limite.ts?raw';
+import monitorSrc from '../../lib/monitor.ts?raw';
+import paritySrc from '../../i18n/parity.ts?raw';
+import { asLocale } from '../../i18n/config';
+import { founder, type CodeSnippet } from '../../i18n/fondator';
+
+const locale = asLocale(Astro.currentLocale);
+const t = founder(locale).code;
+
+type Cut = { file: string; src: string; from: string; to: string; mark: string[] };
+const CUTS: Record<CodeSnippet, Cut> = {
+  book: {
+    file: 'src/lib/calendar.ts',
+    src: calendarSrc,
+    from: '  /** Programează ora, dacă e liberă. */',
+    to: "return res.rowsWritten ? { ok: true } : { ok: false, reason: 'taken' };\n  }",
+    mark: ['ON CONFLICT(slot) DO NOTHING', 'res.rowsWritten'],
+  },
+  limit: {
+    file: 'src/lib/limite.ts',
+    src: limiteSrc,
+    from: '/** Fereastra lungă din memorie',
+    to: '    return recent.length > max;\n  };\n}',
+    mark: ['hits.size > 2000', 'hits.delete(k)'],
+  },
+  monitor: {
+    file: 'src/lib/monitor.ts',
+    src: monitorSrc,
+    from: '    sql.exec(\n      `INSERT INTO days',
+    to: '    const since = prev && !!prev.ok === ok ? prev.since : at;',
+    mark: ['ON CONFLICT (site, day) DO UPDATE', 'const since ='],
+  },
+  parity: {
+    file: 'src/i18n/parity.ts',
+    src: paritySrc,
+    from: '/** Cifrele unui text, în ordine',
+    to: ".join(' ');",
+    mark: ['[.,]\\d{3}'],
+  },
+};
+const order = Object.keys(CUTS) as CodeSnippet[];
+
+/** Fragmentul dintre repere, cu liniile lui din fișier și fără indentarea comună. */
+function cut(id: CodeSnippet) {
+  const { file, src: raw, from, to } = CUTS[id];
+  const src = raw.replace(/\r\n/g, '\n');
+  const at = src.indexOf(from);
+  const endAt = at < 0 ? -1 : src.indexOf(to, at);
+  if (at < 0 || endAt < 0) throw new Error(`CodeShowcase ${id}: reperul nu mai e în ${file}`);
+  const start = src.lastIndexOf('\n', at) + 1;
+  const lines = src.slice(start, endAt + to.length).split('\n');
+  const indent = Math.min(
+    ...lines.filter((l) => l.trim()).map((l) => l.length - l.trimStart().length),
+  );
+  const first = src.slice(0, start).split('\n').length;
+  return {
+    code: lines.map((l) => l.slice(indent)).join('\n'),
+    a: first,
+    b: first + lines.length - 1,
+  };
+}
+
+type Transformer = NonNullable<ComponentProps<typeof Code>['transformers']>[number];
+const toClasses = (first: number, code: string, mark: string[]): Transformer => {
+  const source = code.split('\n');
+  return {
+    name: 'nvt-css-classes',
+    pre(node) {
+      delete node.properties.style;
+      node.properties.class = 'cs-pre';
+    },
+    line(node, n) {
+      node.properties['data-n'] = String(first + n - 1);
+      if (mark.some((m) => source[n - 1]?.includes(m))) {
+        node.properties.class = `${node.properties.class ?? 'line'} hl`;
+      }
+    },
+    span(node) {
+      const style = String(node.properties.style ?? '');
+      delete node.properties.style;
+      const v = style.match(/var\(--astro-code-([\w-]+)\)/)?.[1];
+      if (v) node.properties.class = `t-${v.replace(/^token-/, '')}`;
+    },
+  };
+};
+
+const items = order.map((id) => {
+  const c = cut(id);
+  return {
+    id,
+    ...c,
+    file: CUTS[id].file,
+    tr: toClasses(c.a, c.code, CUTS[id].mark),
+    lines: t.lines.replace('{a}', String(c.a)).replace('{b}', String(c.b)),
+  };
+});
+---
+
+<section aria-labelledby="cs-titlu" class="py-14 sm:py-20">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <p class="eyebrow reveal text-mint">{t.eyebrow}</p>
+    <h2 id="cs-titlu" class="display reveal mt-4 text-[clamp(2rem,4.4vw,3.6rem)]">
+      {t.title} <span class="text-mint">{t.accent}</span>
+    </h2>
+    <p class="reveal mt-4 max-w-3xl text-lg leading-relaxed text-text-2">{t.text}</p>
+
+    <div class="cs reveal mt-10" data-cs>
+      <div class="cs-tabs" role="tablist" aria-label={t.pick} data-cs-tabs hidden>
+        {items.map((it, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`cs-tab-${it.id}`}
+            aria-controls={`cs-panel-${it.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-cs-tab={it.id}
+          >
+            <strong>{t.items[it.id].title}</strong>
+            <span>{t.items[it.id].sub}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="cs-panels">
+        {items.map((it) => (
+          <div
+            class="cs-panel"
+            id={`cs-panel-${it.id}`}
+            role="tabpanel"
+            aria-labelledby={`cs-tab-${it.id}`}
+            data-cs-panel={it.id}
+          >
+            <h3 class="cs-nojs">{t.items[it.id].title}</h3>
+            <div class="cs-window">
+              <div class="cs-bar">
+                <span class="cs-dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span class="cs-file">{it.file}</span>
+                <span class="cs-lines">{it.lines}</span>
+              </div>
+              <div class="cs-code">
+                <Code code={it.code} lang="ts" theme="css-variables" transformers={[it.tr]} />
+              </div>
+            </div>
+            <div class="cs-why">
+              <p class="cs-whytitle">{t.why}</p>
+              <p>{t.items[it.id].why}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cs]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-cs-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-cs-panel]')];
+    const show = (id: string, focus = false) => {
+      for (const b of tabs) {
+        const on = b.dataset.csTab === id;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      }
+      for (const p of panels) {
+        const on = p.dataset.csPanel === id;
+        p.hidden = !on;
+        // animația de „scanare” pornește din nou la fiecare schimbare
+        p.classList.remove('run');
+        if (on) {
+          void p.offsetWidth;
+          p.classList.add('run');
+        }
+      }
+    };
+    root.querySelector<HTMLElement>('[data-cs-tabs]')!.hidden = false;
+    root.classList.add('js');
+    show(tabs[0].dataset.csTab!);
+
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-cs-tab]');
+      if (b) show(b.dataset.csTab!);
+    });
+    root.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (i < 0) return;
+      const next =
+        e.key === 'ArrowDown' || e.key === 'ArrowRight'
+          ? (i + 1) % tabs.length
+          : e.key === 'ArrowUp' || e.key === 'ArrowLeft'
+            ? (i - 1 + tabs.length) % tabs.length
+            : e.key === 'Home'
+              ? 0
+              : e.key === 'End'
+                ? tabs.length - 1
+                : -1;
+      if (next < 0) return;
+      e.preventDefault();
+      show(tabs[next].dataset.csTab!, true);
+    });
+  }
+</script>
+
+<style>
+  .cs {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (width >= 64rem) {
+    .cs.js {
+      grid-template-columns: 20rem minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .cs-tabs {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: thin;
+  }
+  .cs-tabs[hidden] {
+    display: none;
+  }
+  @media (width >= 64rem) {
+    .cs-tabs {
+      flex-direction: column;
+      overflow: visible;
+    }
+  }
+  .cs-tabs button {
+    display: grid;
+    gap: 0.2rem;
+    flex: 0 0 15rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+    color: var(--color-text);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+  @media (width >= 64rem) {
+    .cs-tabs button {
+      flex: none;
+    }
+  }
+  .cs-tabs button strong {
+    font-weight: 700;
+  }
+  .cs-tabs button span {
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .cs-tabs button:hover {
+    border-color: color-mix(in srgb, var(--color-mint) 45%, var(--color-line));
+  }
+  .cs-tabs button[aria-selected='true'] {
+    border-color: var(--color-mint);
+    background:
+      linear-gradient(90deg, rgb(46 230 198 / 0.14), transparent 80%),
+      color-mix(in srgb, var(--color-surface) 70%, transparent);
+    box-shadow: inset 3px 0 0 var(--color-mint);
+  }
+
+  .cs-panels {
+    display: grid;
+    gap: 2rem;
+    min-width: 0;
+  }
+  .cs-panel {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .cs-panel[hidden] {
+    display: none;
+  }
+  .cs-nojs {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .js .cs-nojs {
+    display: none;
+  }
+
+  .cs-window {
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1.1rem;
+    background: #070b12;
+    box-shadow: 0 30px 80px -40px rgb(46 123 255 / 0.45);
+  }
+  .cs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+  .cs-dots {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+  .cs-dots i {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .cs-dots i:nth-child(2) {
+    background: #febc2e;
+  }
+  .cs-dots i:nth-child(3) {
+    background: #28c840;
+  }
+  .cs-file {
+    color: var(--color-text);
+  }
+  .cs-lines {
+    margin-left: auto;
+    color: var(--color-text-2);
+  }
+
+  .cs-code {
+    position: relative;
+  }
+  .cs-code :global(.cs-pre) {
+    margin: 0;
+    padding: 1rem 0;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #dfe6f0;
+    tab-size: 2;
+  }
+  @media (width < 40rem) {
+    .cs-code :global(.cs-pre) {
+      font-size: 0.72rem;
+    }
+    .cs-code :global(.line) {
+      padding-left: 3.1rem;
+    }
+    .cs-code :global(.line::before) {
+      width: 2.3rem;
+    }
+  }
+  .cs-code :global(.cs-pre:focus-visible) {
+    outline: 2px solid var(--color-mint);
+    outline-offset: -2px;
+  }
+  .cs-code :global(code) {
+    display: grid;
+  }
+  /* liniile lungi trec pe rândul următor (fără scroll orizontal), sub cod, nu sub număr */
+  .cs-code :global(.line) {
+    position: relative;
+    display: block;
+    padding: 0 1.25rem 0 4.2rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .cs-code :global(.line::before) {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    width: 3.2rem;
+    text-align: right;
+    color: color-mix(in srgb, var(--color-text) 30%, transparent);
+    user-select: none;
+  }
+  .cs-code :global(.line.hl) {
+    background: linear-gradient(90deg, rgb(46 230 198 / 0.16), rgb(46 230 198 / 0.04));
+    box-shadow: inset 3px 0 0 var(--color-mint);
+  }
+  .cs-code :global(.line.hl::before) {
+    color: var(--color-mint);
+  }
+
+  /* culorile tokenilor (Shiki, tema css-variables → clase) */
+  .cs-code :global(.t-keyword) {
+    color: #8fb1ff;
+  }
+  .cs-code :global(.t-function) {
+    color: #2ee6c6;
+  }
+  .cs-code :global(.t-string),
+  .cs-code :global(.t-string-expression) {
+    color: #f5c26b;
+  }
+  .cs-code :global(.t-constant) {
+    color: #ff9d7a;
+  }
+  .cs-code :global(.t-comment) {
+    color: #7d8796;
+    font-style: italic;
+  }
+  .cs-code :global(.t-parameter) {
+    color: #e8d6ff;
+  }
+  .cs-code :global(.t-punctuation) {
+    color: #9aa6b6;
+  }
+  .cs-code :global(.t-link) {
+    color: #8fb1ff;
+  }
+
+  /* la schimbarea fragmentului: codul „se scanează” de sus în jos */
+  .cs-panel.run .cs-code :global(.cs-pre) {
+    animation: cs-scan 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .cs-panel.run .cs-code::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--color-mint);
+    box-shadow: 0 0 18px var(--color-mint);
+    animation: cs-line 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    pointer-events: none;
+  }
+  @keyframes cs-scan {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes cs-line {
+    from {
+      top: 0;
+      opacity: 1;
+    }
+    to {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-panel.run .cs-code :global(.cs-pre),
+    .cs-panel.run .cs-code::after {
+      animation: none;
+    }
+    .cs-panel.run .cs-code::after {
+      display: none;
+    }
+  }
+
+  .cs-why {
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--color-line);
+    border-left: 3px solid var(--color-mint);
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+    line-height: 1.65;
+    color: var(--color-text-2);
+  }
+  .cs-whytitle {
+    margin-bottom: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-mint);
+  }
+</style>

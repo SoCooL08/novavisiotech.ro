@@ -1,0 +1,287 @@
+---
+import type { HomeContent } from '../../../i18n/home';
+
+interface Props {
+  t: HomeContent['services']['visuals'];
+}
+const { t } = Astro.props;
+/* Card „Social media”: un telefon cu reel-uri care se derulează, inimi care urcă. */
+// ultimul e copia primului, ca bucla să se reia fără salt
+const reels = t.reels;
+---
+
+<div class="vis social" aria-hidden="true">
+  <div class="phone">
+    <div class="screen">
+      <div class="feed">
+        {reels.map((label, i) => (
+          <div class:list={['reel', `r${i}`]}>
+            <span class="play">▶</span>
+            <span class="cap">
+              <b data-f="h">{t.handle}</b>
+              Reel · {label}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div class="side">
+        <i class="heart">♥</i>
+        <i>●</i>
+        <i>➤</i>
+      </div>
+    </div>
+  </div>
+
+  <span class="float f1">♥</span>
+  <span class="float f2">♥</span>
+  <span class="float f3">♥</span>
+
+  <div class="note n1">
+    <span class="dot"></span>
+    {t.comment}
+  </div>
+  <div class="note n2">
+    <span class="dot"></span>
+    {t.message}
+  </div>
+</div>
+
+<style>
+  .vis {
+    --dur: 8s;
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(50% 60% at 50% 40%, rgb(46 123 255 / 0.18), transparent 70%),
+      linear-gradient(160deg, #101827, #0a0f18);
+  }
+  .phone {
+    width: 9.5rem;
+    height: 17rem;
+    padding: 0.35rem;
+    border: 1px solid rgb(234 241 248 / 0.2);
+    border-radius: 1.6rem;
+    background: #05080e;
+    box-shadow: 0 30px 60px -20px rgb(46 123 255 / 0.45);
+  }
+  .screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1.3rem;
+  }
+  .feed {
+    display: grid;
+    height: 400%;
+    grid-template-rows: repeat(4, 1fr);
+  }
+  .reel {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .r0,
+  .r3 {
+    background: radial-gradient(70% 60% at 40% 30%, #2e7bff, transparent 70%), #0d1b3a;
+  }
+  .r1 {
+    background: radial-gradient(70% 60% at 60% 40%, #2ee6c6, transparent 70%), #0b2622;
+  }
+  .r2 {
+    background: radial-gradient(70% 60% at 50% 60%, #8fc0ff, transparent 70%), #121a2c;
+  }
+  .play {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.35);
+    color: #fff;
+    font-size: 0.75rem;
+  }
+  .cap {
+    position: absolute;
+    left: 0.6rem;
+    right: 2rem;
+    bottom: 0.7rem;
+    color: rgb(255 255 255 / 0.85);
+    font-size: 0.55rem;
+    line-height: 1.4;
+  }
+  .cap b {
+    display: block;
+    color: #fff;
+  }
+  .side {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 1.4rem;
+    display: grid;
+    gap: 0.6rem;
+    color: #fff;
+    font-size: 0.7rem;
+    font-style: normal;
+    text-align: center;
+  }
+  .side i {
+    font-style: normal;
+  }
+  .side .heart {
+    color: #fff;
+  }
+  .float {
+    position: absolute;
+    left: calc(50% + 4.3rem);
+    bottom: 30%;
+    color: var(--color-mint);
+    font-size: 1rem;
+    opacity: 0;
+  }
+  .f2 {
+    left: calc(50% + 5.1rem);
+    color: var(--color-blue-soft);
+  }
+  .f3 {
+    left: calc(50% + 3.8rem);
+  }
+  .note {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgb(5 9 16 / 0.9);
+    color: var(--color-text-2);
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+  .note .dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+  }
+  .n1 {
+    top: 18%;
+    left: 6%;
+  }
+  .n2 {
+    bottom: 16%;
+    right: 6%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .feed {
+      animation: scroll-feed var(--dur) var(--ease-out-expo) infinite;
+    }
+    .side .heart {
+      animation: like var(--dur) ease infinite;
+    }
+    .float {
+      animation: float-up var(--dur) ease-out infinite;
+    }
+    .f2 {
+      animation-delay: 0.25s;
+    }
+    .f3 {
+      animation-delay: 0.5s;
+    }
+    .n1 {
+      animation: note var(--dur) var(--ease-out-expo) infinite;
+    }
+    .n2 {
+      animation: note-late var(--dur) var(--ease-out-expo) infinite;
+    }
+  }
+
+  /* 3 reel-uri pe tură, ultimul e copia primului, ca bucla să nu sară. */
+  @keyframes scroll-feed {
+    0%,
+    22% {
+      translate: 0 0;
+    }
+    30%,
+    52% {
+      translate: 0 -25%;
+    }
+    60%,
+    82% {
+      translate: 0 -50%;
+    }
+    90%,
+    100% {
+      translate: 0 -75%;
+    }
+  }
+  @keyframes like {
+    0%,
+    12% {
+      scale: 1;
+      color: #fff;
+    }
+    15% {
+      scale: 1.5;
+      color: var(--color-mint);
+    }
+    20%,
+    100% {
+      scale: 1;
+      color: var(--color-mint);
+    }
+  }
+  @keyframes float-up {
+    0%,
+    12% {
+      opacity: 0;
+      translate: 0 0;
+    }
+    16% {
+      opacity: 1;
+    }
+    40%,
+    100% {
+      opacity: 0;
+      translate: 0.6rem -7rem;
+    }
+  }
+  @keyframes note {
+    0%,
+    34% {
+      opacity: 0;
+      translate: -0.6rem 0;
+    }
+    40%,
+    70% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    76%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes note-late {
+    0%,
+    62% {
+      opacity: 0;
+      translate: 0.6rem 0;
+    }
+    68%,
+    94% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

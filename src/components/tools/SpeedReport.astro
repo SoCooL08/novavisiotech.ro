@@ -1,0 +1,1736 @@
+---
+/**
+ * Testul de viteză în desfășurare + rezultatul (sub hero-ul /test-viteza-site/). Structura e în
+ * HTML; scriptul doar completează valorile din /api/viteza/ (textContent, fără HTML din răspuns).
+ * Textele dinamice vin din `viteza().client`, ca JSON într-un <template>.
+ */
+import { SITE } from '../../config/site';
+import { asLocale, pathIn } from '../../i18n/config';
+import { viteza } from '../../i18n/viteza';
+
+const locale = asLocale(Astro.currentLocale);
+const t = viteza(locale);
+const r = t.result;
+const c = t.client;
+const METRICS = ['lcp', 'fcp', 'tbt', 'cls', 'si'] as const;
+const SMALL = ['accessibility', 'bestPractices', 'seo'] as const;
+const FIELD = ['lcp', 'inp', 'cls'] as const;
+---
+
+<section
+  id="rezultat"
+  data-st-report
+  data-lang={locale}
+  data-wa={SITE.whatsapp}
+  class="st-report"
+  aria-labelledby="st-title"
+  hidden
+>
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <!-- 1. Testul rulează -->
+    <div data-st-run class="st-run" hidden>
+      <div class="st-run-grid">
+        <div
+          class="st-frame st-frame-run"
+          data-st-run-frame
+          data-device="mobile"
+          aria-hidden="true"
+        >
+          <div class="st-screen">
+            <span class="sk sk-nav"></span>
+            <span class="sk sk-title"></span>
+            <span class="sk sk-line"></span>
+            <span class="sk sk-line short"></span>
+            <span class="sk sk-hero"></span>
+            <span class="sk sk-btn"></span>
+            <span class="st-scan"></span>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow st-live-label">
+            <span class="st-dot" aria-hidden="true"></span>
+            {t.run.eyebrow}
+          </p>
+          <h2 class="display st-run-title">{t.run.title}</h2>
+          <p class="st-host" data-st-host></p>
+          <ol class="st-stages" data-st-stages></ol>
+          <p class="sr-only" data-st-stage-live aria-live="polite"></p>
+          <div
+            class="st-progress"
+            role="progressbar"
+            aria-label={t.run.progress}
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            data-st-progress
+          >
+            <span data-st-bar></span>
+          </div>
+          <p class="st-elapsed">
+            <span data-st-elapsed>0</span> {t.run.elapsed}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Eroare -->
+    <div data-st-error class="st-error" hidden>
+      <p data-st-error-text role="alert"></p>
+      <div class="st-actions">
+        <button type="button" class="st-btn" data-st-retry>
+          {c.errors.retry}
+        </button>
+        <a class="st-btn" data-st-direct href="https://pagespeed.web.dev/" rel="noopener">
+          {c.errors.direct} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. Rezultatul -->
+    <div data-st-result class="st-result" hidden>
+      <header class="st-head">
+        <div>
+          <p class="eyebrow st-eyebrow">
+            [ {r.eyebrow} ] · <span data-st-meta></span>
+          </p>
+          <h2 id="st-title" class="display st-title" tabindex="-1">
+            {r.titlePrefix} <span data-st-domain></span>
+          </h2>
+        </div>
+        <div class="st-actions">
+          <button type="button" class="st-btn" data-st-copy data-copied={r.copied}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path>
+              <path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path>
+            </svg>
+            <span data-st-copy-label>{r.copy}</span>
+          </button>
+          <button type="button" class="st-btn" data-st-again>
+            {r.again}
+          </button>
+        </div>
+      </header>
+
+      <div class="st-top">
+        <figure class="st-frame st-frame-shot" data-st-shot-frame data-device="mobile">
+          <img data-st-shot alt="" decoding="async" />
+        </figure>
+
+        <div class="st-scores">
+          <div class="st-card st-perf">
+            <div class="gauge gauge-lg" data-gauge="performance" role="img">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="g-track" cx="60" cy="60" r="52"></circle>
+                <circle class="g-arc" cx="60" cy="60" r="52" pathLength="100"></circle>
+              </svg>
+              <span class="g-num" data-num aria-hidden="true">
+                0
+              </span>
+            </div>
+            <div class="st-perf-copy">
+              <p class="eyebrow st-muted">{c.scores.performance}</p>
+              <p class="st-verdict" data-st-verdict></p>
+              <div class="st-compare" data-st-compare>
+                <p class="st-compare-title">{r.compare.title}</p>
+                <div class="cmp-row">
+                  <span>{r.compare.yours}</span>
+                  <span class="cmp-track">
+                    <span class="cmp-fill" data-cmp="yours"></span>
+                  </span>
+                  <strong data-cmp-num="yours">0</strong>
+                </div>
+                <div class="cmp-row is-ours">
+                  <span>{r.compare.ours}</span>
+                  <span class="cmp-track">
+                    <span class="cmp-fill" data-cmp="ours" data-score={r.compare.oursScore}></span>
+                  </span>
+                  <strong>{r.compare.oursScore}</strong>
+                </div>
+                <p class="st-compare-note">{r.compare.note}</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="st-small" aria-label={r.scoresTitle}>
+            {SMALL.map((id) => (
+              <li class="st-card st-small-card">
+                <div class="gauge" data-gauge={id} role="img">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="g-track" cx="60" cy="60" r="52" />
+                    <circle class="g-arc" cx="60" cy="60" r="52" pathLength="100" />
+                  </svg>
+                  <span class="g-num" data-num aria-hidden="true">
+                    0
+                  </span>
+                </div>
+                <span class="st-small-name">{c.scores[id]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <section class="st-block" aria-labelledby="st-metrics-title">
+        <div class="st-block-head">
+          <h3 id="st-metrics-title" class="st-h3">
+            {r.metricsTitle}
+          </h3>
+          <p class="st-lead" data-st-metrics-lead data-desktop={r.metricsLeadDesktop}>
+            {r.metricsLead}
+          </p>
+        </div>
+        <ul class="st-metrics">
+          {METRICS.map((id) => (
+            <li class="st-card st-metric" data-metric={id}>
+              <p class="st-metric-name">
+                {c.metrics[id].name}{' '}
+                <span class="st-abbr">{id === 'si' ? 'SI' : id.toUpperCase()}</span>
+              </p>
+              <p class="st-metric-value" data-value>
+                –
+              </p>
+              <p class="st-chip" data-chip />
+              <p class="st-metric-hint">{c.metrics[id].hint}</p>
+              <p class="st-metric-target">{c.metrics[id].target}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="st-block" data-st-film-block aria-labelledby="st-film-title">
+        <h3 id="st-film-title" class="st-h3">
+          {r.filmTitle}
+        </h3>
+        <ol class="st-film" data-st-film data-lcp-label={r.filmLcp}></ol>
+        <template data-st-frame>
+          <li class="st-film-frame">
+            <img alt="" decoding="async" />
+            <span class="st-film-time"></span>
+            <span class="st-film-tag"></span>
+          </li>
+        </template>
+      </section>
+
+      <!-- cursa: cadrele lui lângă ale noastre (src/data/viteza-noi.ts), în timp real -->
+      <section class="st-block" data-st-race-block aria-labelledby="st-race-title">
+        <div class="st-block-head">
+          <h3 id="st-race-title" class="st-h3">
+            {r.race.title}
+          </h3>
+          <p class="st-lead">{r.race.lead}</p>
+        </div>
+        <div class="race" data-st-race>
+          {(['yours', 'ours'] as const).map((lane) => (
+            <figure class:list={['race-lane', lane === 'ours' && 'race-ours']} data-lane={lane}>
+              <div class="st-frame" data-race-frame>
+                <img alt="" decoding="async" />
+              </div>
+              <figcaption>
+                <span>{r.compare[lane]}</span>
+                <strong data-race-time>–</strong>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="race-foot">
+          <p class="race-verdict" data-race-verdict aria-live="polite"></p>
+          <button type="button" class="st-btn" data-race-go>
+            {r.race.again}
+          </button>
+        </div>
+        <p class="st-compare-note" data-race-note></p>
+      </section>
+
+      <div class="st-two">
+        <section class="st-block st-card st-pad" aria-labelledby="st-issues-title">
+          <h3 id="st-issues-title" class="st-h3">
+            {r.issuesTitle}
+          </h3>
+          <p class="st-lead">{r.issuesLead}</p>
+          <ol class="st-issues" data-st-issues></ol>
+          <p class="st-none" data-st-issues-none hidden>
+            {c.issues.none}
+          </p>
+          <template data-st-issue>
+            <li class="st-issue">
+              <span class="st-issue-n"></span>
+              <span class="st-issue-body">
+                <span class="st-issue-title"></span>
+                <span class="st-issue-detail"></span>
+              </span>
+              <span class="st-issue-save"></span>
+            </li>
+          </template>
+        </section>
+
+        <section class="st-block st-card st-pad" aria-labelledby="st-field-title">
+          <h3 id="st-field-title" class="st-h3">
+            {r.fieldTitle}
+          </h3>
+          <p class="st-lead">{r.fieldLead}</p>
+          <p class="st-pass" data-st-pass></p>
+          <ul class="st-field" data-st-field>
+            {FIELD.map((id) => (
+              <li data-field={id}>
+                <span class="st-field-name">{c.field[id]}</span>
+                <strong data-value>–</strong>
+                <span class="st-chip" data-chip />
+              </li>
+            ))}
+          </ul>
+          <p class="st-none" data-st-field-note></p>
+        </section>
+      </div>
+
+      <div class="st-cta">
+        <div class="st-cta-copy">
+          <h3 class="display st-cta-title">{r.cta.title}</h3>
+          <p class="st-cta-text" data-st-cta-text></p>
+          <p class="st-money">
+            {r.money.text}{' '}
+            <a href={r.money.href} rel="noopener">
+              {r.money.source}
+            </a>
+          </p>
+        </div>
+        <div class="st-cta-actions">
+          <a class="st-wa" data-st-wa href={SITE.whatsapp}>
+            {r.cta.whatsapp} <span aria-hidden="true">→</span>
+          </a>
+          <a class="st-btn" data-st-report-link href="https://pagespeed.web.dev/" rel="noopener">
+            {r.report} <span aria-hidden="true">↗</span>
+          </a>
+          <a class="st-btn" href={pathIn('pricing', locale)}>
+            {r.cta.prices}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <template data-st-t set:html={JSON.stringify(c)} />
+</section>
+
+<style>
+  .st-report {
+    position: relative;
+    scroll-margin-top: 5rem;
+    padding: 1rem 0 6rem;
+  }
+  .st-report[hidden],
+  .st-report [hidden] {
+    display: none;
+  }
+
+  /* ——— cardurile și butoanele comune ——— */
+  .st-card {
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  }
+  .st-pad {
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .st-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .st-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 1.15rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-text);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .st-btn:hover {
+    border-color: var(--color-blue);
+    background: var(--color-surface);
+  }
+  .st-btn svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .st-muted {
+    color: var(--color-text-2);
+  }
+  .st-h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .st-lead {
+    margin-top: 0.5rem;
+    max-width: 40rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .st-block {
+    margin-top: 1.25rem;
+  }
+  .st-block-head {
+    margin: 3.5rem 0 1.5rem;
+  }
+
+  /* culoarea verdictului: mentă = bun, albastru = mediu, gri mat = slab (fără roșu) */
+  [data-verdict='good'] {
+    --tone: var(--color-mint);
+  }
+  [data-verdict='average'] {
+    --tone: var(--color-blue);
+  }
+  [data-verdict='poor'] {
+    --tone: var(--color-muted);
+  }
+
+  /* ——— telefonul / laptopul ——— */
+  .st-frame {
+    position: relative;
+    width: min(100%, 17rem);
+    margin-inline: auto;
+    aspect-ratio: 412 / 823;
+    padding: 0.6rem;
+    border: 1px solid rgb(126 156 200 / 0.28);
+    border-radius: 2.4rem;
+    background: linear-gradient(160deg, #1a2333, #070a10 60%);
+    box-shadow:
+      0 40px 80px -40px rgb(46 123 255 / 0.6),
+      inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  }
+  .st-frame[data-device='desktop'] {
+    width: min(100%, 30rem);
+    aspect-ratio: 1350 / 940;
+    padding: 0.5rem;
+    border-radius: 1rem;
+  }
+  .st-frame img,
+  .st-screen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.9rem;
+    object-fit: cover;
+    object-position: top;
+    background: #0a0f18;
+  }
+  .st-frame[data-device='desktop'] img,
+  .st-frame[data-device='desktop'] .st-screen {
+    border-radius: 0.6rem;
+  }
+
+  /* ——— testul în desfășurare ——— */
+  .st-run-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .st-screen {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.1rem;
+  }
+  .sk {
+    display: block;
+    border-radius: 0.5rem;
+    background: rgb(126 156 200 / 0.12);
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.8s var(--ease-out-expo),
+      transform 0.8s var(--ease-out-expo);
+  }
+  .sk-nav {
+    height: 0.9rem;
+    width: 45%;
+  }
+  .sk-title {
+    height: 1.6rem;
+    width: 85%;
+    margin-top: 0.8rem;
+  }
+  .sk-line {
+    height: 0.6rem;
+    width: 95%;
+  }
+  .sk-line.short {
+    width: 60%;
+  }
+  .sk-hero {
+    flex: 1;
+    max-height: 45%;
+    background: linear-gradient(140deg, rgb(46 123 255 / 0.35), rgb(46 230 198 / 0.18));
+  }
+  .sk-btn {
+    height: 2.2rem;
+    width: 55%;
+    border-radius: 999px;
+    background: rgb(46 230 198 / 0.4);
+  }
+  /* pe măsură ce testul avansează, „pagina” din telefon apare bucată cu bucată */
+  [data-stage] .sk-nav,
+  [data-stage] .sk-title,
+  [data-stage] .sk-line {
+    opacity: 1;
+    transform: none;
+  }
+  [data-stage='0'] .sk-title,
+  [data-stage='0'] .sk-line {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  [data-stage]:not([data-stage='0'], [data-stage='1']) .sk-hero,
+  [data-stage]:not([data-stage='0'], [data-stage='1'], [data-stage='2']) .sk-btn {
+    opacity: 1;
+    transform: none;
+  }
+  .st-scan {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 30%;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgb(46 230 198 / 0.16) 85%,
+      rgb(46 230 198 / 0.7)
+    );
+    transform: translateY(-100%);
+  }
+
+  .st-live-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-mint);
+  }
+  .st-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+    box-shadow: 0 0 12px var(--color-mint);
+  }
+  .st-run-title {
+    margin-top: 1rem;
+    font-size: clamp(1.9rem, 4vw, 3.2rem);
+  }
+  .st-host {
+    margin-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--color-text-2);
+    overflow-wrap: anywhere;
+  }
+  .st-stages {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 1.75rem;
+  }
+  .st-stages :global(li) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--color-muted);
+    transition: color 0.4s ease;
+  }
+  .st-stages :global(li)::before {
+    content: '';
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+  .st-stages :global(li)[data-state='active'] {
+    color: var(--color-text);
+  }
+  .st-stages :global(li)[data-state='active']::before {
+    border-color: var(--color-mint) transparent var(--color-mint) var(--color-mint);
+  }
+  .st-stages :global(li)[data-state='done'] {
+    color: var(--color-text-2);
+  }
+  .st-stages :global(li)[data-state='done']::before {
+    border-color: var(--color-mint);
+    background: var(--color-mint)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E")
+      center / 70% no-repeat;
+  }
+  .st-progress {
+    position: relative;
+    overflow: hidden;
+    height: 0.35rem;
+    margin-top: 2rem;
+    max-width: 34rem;
+    border-radius: 999px;
+    background: rgb(126 156 200 / 0.14);
+  }
+  .st-progress span {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-blue), var(--color-mint));
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+    transition: transform 1s linear;
+  }
+  .st-elapsed {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text-2);
+  }
+
+  /* ——— eroare ——— */
+  .st-error {
+    max-width: 46rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-left: 3px solid var(--color-text-2);
+    border-radius: 1rem;
+    background: var(--color-surface);
+  }
+  .st-error p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  /* ——— rezultatul ——— */
+  .st-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .st-eyebrow {
+    color: var(--color-text-2);
+  }
+  .st-title {
+    margin-top: 0.75rem;
+    font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+    overflow-wrap: anywhere;
+  }
+  .st-title:focus {
+    outline: none;
+  }
+  .st-title span {
+    color: var(--color-mint);
+    text-transform: none;
+  }
+
+  .st-top {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    align-items: start;
+  }
+  .st-scores {
+    display: grid;
+    gap: 1rem;
+  }
+  .st-perf {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+  .st-verdict {
+    margin-top: 0.4rem;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--tone, var(--color-text));
+  }
+  [data-verdict='poor'] .st-verdict,
+  .st-verdict[data-verdict='poor'] {
+    color: var(--color-text-2);
+  }
+
+  /* inelele de scor */
+  .gauge {
+    --s: 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    aspect-ratio: 1;
+  }
+  .gauge-lg {
+    width: min(13rem, 60vw);
+  }
+  .gauge svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .gauge circle {
+    fill: none;
+    stroke-width: 8;
+  }
+  .g-track {
+    stroke: rgb(126 156 200 / 0.12);
+  }
+  .g-arc {
+    stroke: var(--tone, var(--color-muted));
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--s));
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tone, transparent) 60%, transparent));
+    transition: stroke-dashoffset 1.6s var(--ease-out-expo);
+  }
+  .g-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .gauge-lg .g-num {
+    font-size: clamp(3rem, 7vw, 4.4rem);
+  }
+  .gauge[data-verdict='good'] .g-num {
+    color: var(--color-mint);
+  }
+
+  /* comparația cu site-ul nostru */
+  .st-compare {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .st-compare-title {
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+  }
+  .cmp-row {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr 2.2rem;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .cmp-row strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .cmp-track {
+    position: relative;
+    overflow: hidden;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: rgb(126 156 200 / 0.12);
+  }
+  .cmp-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--tone, var(--color-muted));
+    transform: scaleX(calc(var(--s, 0) / 100));
+    transform-origin: left;
+    transition: transform 1.6s var(--ease-out-expo);
+  }
+  .is-ours .cmp-fill {
+    background: linear-gradient(90deg, var(--color-blue), var(--color-mint));
+  }
+  .is-ours strong {
+    color: var(--color-mint);
+  }
+  .st-compare-note {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+
+  .st-small {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .st-small-card {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 0.5rem;
+    text-align: center;
+  }
+  .st-small-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+  }
+
+  /* cifrele */
+  .st-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .st-metric:first-child {
+    grid-column: 1 / -1;
+  }
+  .st-metric {
+    position: relative;
+    overflow: hidden;
+    padding: 1.4rem;
+  }
+  .st-metric::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--tone, transparent);
+  }
+  .st-metric-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .st-abbr {
+    margin-left: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-text-2);
+  }
+  .st-metric-value {
+    margin-top: 0.75rem;
+    font-size: clamp(2rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-text-2);
+  }
+  .st-chip:not(:empty)::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--tone, var(--color-muted));
+  }
+  .st-metric-hint {
+    margin-top: 0.9rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+  .st-metric-target {
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-2);
+  }
+
+  /* filmul încărcării: se derulează lateral, cadrul cu LCP e marcat */
+  .st-film {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding-bottom: 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .st-film-frame {
+    position: relative;
+    flex: none;
+    width: 6.5rem;
+  }
+  [data-device='desktop'] .st-film-frame {
+    width: 11rem;
+  }
+  .st-film-frame img {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 0.6rem;
+    background: #0a0f18;
+  }
+  .st-film-time {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-2);
+  }
+  .st-film-frame.is-lcp img {
+    border-color: var(--color-mint);
+    box-shadow:
+      0 0 0 1px var(--color-mint),
+      0 10px 30px -10px rgb(46 230 198 / 0.6);
+  }
+  .st-film-frame.is-lcp .st-film-time {
+    color: var(--color-mint);
+  }
+  .st-film-tag {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--color-mint);
+  }
+
+  /* cursa: două ecrane, cadrele testului schimbate în timp real; primul gata se aprinde */
+  .race,
+  .race-foot {
+    max-width: 40rem;
+  }
+  .race {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .race[data-device='desktop'],
+  .race[data-device='desktop'] + .race-foot {
+    max-width: 64rem;
+  }
+  .race-lane {
+    margin: 0;
+  }
+  .race .st-frame {
+    transition:
+      border-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+  /* înainte de primul cadru: pagina albă, ca într-un browser adevărat */
+  .race .st-frame img {
+    background: #fff;
+  }
+  .race-lane figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-text-2);
+  }
+  .race-lane strong {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .race-lane.is-first .st-frame {
+    border-color: var(--color-mint);
+    box-shadow:
+      0 0 0 1px var(--color-mint),
+      0 30px 60px -30px rgb(46 230 198 / 0.6);
+  }
+  .race-lane.is-first strong {
+    color: var(--color-mint);
+  }
+  .race-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .race-verdict {
+    font-weight: 700;
+  }
+  @media (max-width: 639.98px) {
+    .race[data-device='desktop'] {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .st-two {
+    display: grid;
+    gap: 1rem;
+    margin-top: 3.5rem;
+  }
+
+  /* probleme */
+  .st-issues {
+    display: grid;
+    margin-top: 1.25rem;
+  }
+  .st-issue {
+    display: grid;
+    grid-template-columns: 2rem 1fr auto;
+    gap: 0.9rem;
+    align-items: baseline;
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .st-issue-n {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-2);
+  }
+  .st-issue-title {
+    display: block;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .st-issue-detail {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .st-issue-save {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-mint);
+    white-space: nowrap;
+  }
+  .st-none {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+
+  /* vizitatorii reali */
+  .st-pass {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--tone, var(--color-line));
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .st-pass:empty {
+    display: none;
+  }
+  .st-field li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .st-field li:first-child {
+    margin-top: 1rem;
+  }
+  .st-field strong {
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .st-field .st-chip {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .st-field-name {
+    font-size: 0.95rem;
+  }
+
+  /* îndemnul final */
+  .st-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    gap: 2rem;
+    margin-top: 3.5rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid rgb(46 230 198 / 0.35);
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(40rem 20rem at 100% 0%, rgb(46 123 255 / 0.25), transparent 70%),
+      radial-gradient(30rem 18rem at 0% 100%, rgb(46 230 198 / 0.12), transparent 70%),
+      var(--color-surface);
+  }
+  .st-cta-title {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+  }
+  .st-cta-text {
+    margin-top: 1rem;
+    max-width: 38rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .st-money {
+    margin-top: 1.25rem;
+    max-width: 38rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .st-money a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-blue);
+    text-underline-offset: 3px;
+  }
+  .st-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0.75rem;
+  }
+  .st-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 3.5rem;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 800;
+    box-shadow: 0 10px 30px -12px rgb(46 230 198 / 0.6);
+    transition: box-shadow 0.4s var(--ease-out-expo);
+  }
+  .st-wa:hover {
+    box-shadow:
+      0 0 0 4px rgb(46 230 198 / 0.18),
+      0 16px 40px -12px rgb(46 230 198 / 0.75);
+  }
+
+  @media (min-width: 640px) {
+    .st-perf {
+      grid-template-columns: auto 1fr;
+      gap: 2.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .st-run-grid {
+      grid-template-columns: 4fr 8fr;
+      gap: 4rem;
+    }
+    .st-top {
+      grid-template-columns: 4fr 8fr;
+      gap: 3rem;
+    }
+    .st-two {
+      grid-template-columns: 7fr 5fr;
+    }
+    .st-metrics {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .st-metric:first-child {
+      grid-column: auto;
+    }
+    .st-cta {
+      grid-template-columns: 7fr 5fr;
+    }
+    .st-cta-actions {
+      justify-content: flex-end;
+    }
+  }
+  @media (max-width: 1023px) {
+    /* pe ecrane mici scorul vine primul, captura după el */
+    .st-frame-shot {
+      order: 2;
+    }
+  }
+  @media (max-width: 639px) {
+    .st-frame {
+      width: min(100%, 13rem);
+    }
+    .st-issue {
+      grid-template-columns: 2rem 1fr;
+    }
+    .st-issue-save {
+      grid-column: 2;
+    }
+    .st-issue-save:empty {
+      display: none;
+    }
+    .st-frame-run {
+      display: none;
+    }
+    .cmp-row {
+      grid-template-columns: 6rem 1fr 2rem;
+    }
+  }
+
+  /* ——— intrări ——— */
+  @media (prefers-reduced-motion: no-preference) {
+    .st-run:not([hidden]),
+    .st-result:not([hidden]),
+    .st-error:not([hidden]) {
+      animation: st-enter 0.9s var(--ease-out-expo) backwards;
+    }
+    .st-result:not([hidden]) .st-frame-shot {
+      animation: st-device-in 1.2s var(--ease-out-expo) 0.1s backwards;
+    }
+    .st-result:not([hidden]) .st-card {
+      animation: st-enter 0.9s var(--ease-out-expo) backwards;
+    }
+    .st-result:not([hidden]) .st-small-card:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+    .st-result:not([hidden]) .st-small-card:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+    .st-scan {
+      animation: st-scan 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+    .st-stages :global(li)[data-state='active']::before {
+      animation: st-turn 0.9s linear infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .g-arc,
+    .cmp-fill,
+    .st-progress span,
+    .sk {
+      transition: none;
+    }
+  }
+  @keyframes st-enter {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes st-device-in {
+    from {
+      opacity: 0;
+      transform: perspective(1200px) rotateY(-18deg) translateY(30px) scale(0.94);
+    }
+  }
+  @keyframes st-scan {
+    to {
+      transform: translateY(340%);
+    }
+  }
+  @keyframes st-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>
+
+<script>
+  import type { VitezaClient } from '../../i18n/viteza';
+  import {
+    normalizeUrl,
+    type FieldId,
+    type MetricId,
+    type SpeedError,
+    type SpeedResult,
+    type Strategy,
+    type Verdict,
+  } from '../../lib/pagespeed';
+  import { VITEZA_NOI } from '../../data/viteza-noi';
+  import { glideTo, reducedMotion } from '../../scripts/motion';
+
+  const report = document.querySelector<HTMLElement>('[data-st-report]');
+  const form = document.querySelector<HTMLFormElement>('[data-st-form]');
+  const tpl = report?.querySelector<HTMLTemplateElement>('[data-st-t]');
+  if (report && form && tpl) setup(report, form, JSON.parse(tpl.content.textContent ?? '{}'));
+
+  function setup(report: HTMLElement, form: HTMLFormElement, t: VitezaClient) {
+    const $ = <T extends Element = HTMLElement>(sel: string, root: Element = report) =>
+      root.querySelector<T>(sel)!;
+    const lang = report.dataset.lang ?? 'ro';
+    const input = form.querySelector<HTMLInputElement>('input[name="url"]')!;
+    const go = form.querySelector<HTMLButtonElement>('[data-st-go]')!;
+    const formErr = form.querySelector<HTMLElement>('[data-st-err]')!;
+    const run = $('[data-st-run]');
+    const result = $('[data-st-result]');
+    const errorBox = $('[data-st-error]');
+
+    const num = (v: number, digits = 0) =>
+      v.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    const seconds = (ms: number) => `${num(ms / 1000, 1)} s`;
+    const metricText = (id: MetricId | FieldId, v: number) =>
+      id === 'cls'
+        ? v.toLocaleString(lang, { maximumFractionDigits: v && v < 0.01 ? 3 : 2 })
+        : id === 'tbt' || id === 'inp'
+          ? `${num(Math.round(v))} ms`
+          : seconds(v);
+    const fill = (s: string, vars: Record<string, string>) =>
+      s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? '');
+    const verdictOf = (score: number): Verdict =>
+      score >= 90 ? 'good' : score >= 50 ? 'average' : 'poor';
+    const device = (): Strategy =>
+      form.querySelector<HTMLInputElement>('input[name="d"]:checked')?.value === 'desktop'
+        ? 'desktop'
+        : 'mobile';
+    const pagespeed = (url: string, s: Strategy) =>
+      `https://pagespeed.web.dev/analysis?${new URLSearchParams({ url, form_factor: s })}`;
+
+    function scrollToReport() {
+      glideTo(report, -90);
+    }
+
+    /* ——— progresul: etapele urmează timpul tipic al unui test Google (~25 s pe telefon) ——— */
+    const STAGE_AT = [0, 3, 7, 12, 17, 23, 30];
+    let timer = 0;
+    let controller: AbortController | undefined;
+
+    function startProgress(target: string, s: Strategy) {
+      const frame = $('[data-st-run-frame]');
+      const list = $('[data-st-stages]');
+      const live = $('[data-st-stage-live]');
+      const bar = $('[data-st-bar]');
+      const progress = $('[data-st-progress]');
+      const elapsed = $('[data-st-elapsed]');
+      frame.dataset.device = s;
+      $('[data-st-host]').textContent = target.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      list.replaceChildren(
+        ...t.stages[s].map((text) => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          return li;
+        }),
+      );
+      const items = [...list.children] as HTMLElement[];
+      const tau = s === 'mobile' ? 14 : 9;
+      const started = performance.now();
+      let current = -1;
+      const tick = () => {
+        const sec = (performance.now() - started) / 1000;
+        const stage = Math.max(
+          0,
+          STAGE_AT.findLastIndex((at) => sec >= at),
+        );
+        if (stage !== current) {
+          current = stage;
+          items.forEach((li, i) => {
+            li.dataset.state = i < stage ? 'done' : i === stage ? 'active' : '';
+          });
+          frame.dataset.stage = String(stage);
+          live.textContent = t.stages[s][stage];
+        }
+        const p = 0.94 * (1 - Math.exp(-sec / tau));
+        bar.style.setProperty('--p', p.toFixed(3));
+        progress.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+        elapsed.textContent = String(Math.floor(sec));
+      };
+      tick();
+      clearInterval(timer);
+      timer = window.setInterval(tick, 1000);
+    }
+
+    function stopProgress(done: boolean) {
+      clearInterval(timer);
+      if (!done) return;
+      $('[data-st-bar]').style.setProperty('--p', '1');
+      $('[data-st-progress]').setAttribute('aria-valuenow', '100');
+      for (const li of $('[data-st-stages]').children) (li as HTMLElement).dataset.state = 'done';
+    }
+
+    /* ——— scoruri și cifre ——— */
+    function countUp(el: HTMLElement, to: number) {
+      if (reducedMotion()) {
+        el.textContent = String(to);
+        return;
+      }
+      const start = performance.now();
+      const step = (now: number) => {
+        const k = Math.min((now - start) / 1400, 1);
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 4))));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      // fără cadre (tab ascuns): valoarea finală oricum
+      setTimeout(() => (el.textContent = String(to)), 1600);
+    }
+
+    function setGauge(el: HTMLElement, label: string, score: number | null) {
+      const n = el.querySelector<HTMLElement>('[data-num]')!;
+      el.style.setProperty('--s', '0');
+      if (score === null) {
+        el.removeAttribute('data-verdict');
+        n.textContent = '–';
+        el.setAttribute('aria-label', `${label}: –`);
+        return;
+      }
+      el.dataset.verdict = verdictOf(score);
+      el.setAttribute('aria-label', `${label}: ${score} ${t.outOf}`);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => el.style.setProperty('--s', String(score))),
+      );
+      countUp(n, score);
+    }
+
+    // cursa: cadrele site-ului testat lângă ale noastre (src/data/viteza-noi.ts), în timp real.
+    // Pornește singură când ajunge în ecran (o dată pe rezultat); butonul o reia.
+    const raceBlock = $('[data-st-race-block]');
+    const raceBox = $('[data-st-race]');
+    const raceVerdict = $('[data-race-verdict]');
+    const lanes = (['yours', 'ours'] as const).map((id) => {
+      const lane = $(`[data-lane="${id}"]`);
+      return {
+        lane,
+        frame: $('[data-race-frame]', lane),
+        img: $<HTMLImageElement>('img', lane),
+        time: $('[data-race-time]', lane),
+      };
+    });
+    let raceId = 0;
+    let replay: (() => void) | undefined;
+    let raceSeen = false;
+    const raceIo = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || raceSeen || !replay) return;
+        raceSeen = true;
+        replay();
+      },
+      { threshold: 0.4 },
+    );
+    $('[data-race-go]').addEventListener('click', () => replay?.());
+
+    function race(data: SpeedResult, lcp: number) {
+      const runs = [{ lcp, frames: data.filmstrip }, VITEZA_NOI.runs[data.strategy]];
+      raceBlock.hidden = !data.filmstrip.length || !Number.isFinite(lcp);
+      raceBox.dataset.device = data.strategy;
+      lanes.forEach((l) => (l.frame.dataset.device = data.strategy));
+      const ratio = lcp / runs[1].lcp;
+      const verdict = ratio >= 1.2 ? fill(t.race.win, { x: num(ratio, 1) }) : t.race.close;
+      $('[data-race-note]').textContent = fill(t.race.note, {
+        date: new Date(VITEZA_NOI.testedAt).toLocaleDateString(lang, {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        }),
+      });
+      // cursa se termină la ultimul LCP sau ultimul cadru, cel mult după 20 s
+      const end = Math.min(
+        20_000,
+        Math.max(...runs.map((r) => Math.max(r.lcp, r.frames.at(-1)?.ms ?? 0))),
+      );
+      const first = runs[0].lcp <= runs[1].lcp ? 0 : 1;
+      const done = (i: number) => fill(t.race.done, { s: seconds(runs[i].lcp) });
+      const frame = (i: number, ms: number) => {
+        const f = runs[i].frames.filter((x) => x.ms <= ms).at(-1);
+        const img = lanes[i].img;
+        if (f && img.dataset.at !== String(f.ms)) {
+          img.src = f.src;
+          img.dataset.at = String(f.ms);
+        }
+      };
+      const finish = () => {
+        lanes.forEach((l, i) => {
+          frame(i, Infinity);
+          l.time.textContent = done(i);
+        });
+        lanes[first].lane.classList.add('is-first');
+        raceVerdict.textContent = verdict;
+      };
+
+      replay = async () => {
+        const id = ++raceId;
+        lanes.forEach((l) => {
+          l.lane.classList.remove('is-first');
+          l.img.removeAttribute('src');
+          delete l.img.dataset.at;
+          l.time.textContent = seconds(0);
+        });
+        raceVerdict.textContent = '';
+        if (reducedMotion()) return finish();
+        // toate cadrele gata decodate înainte de start, ca nicio bandă să nu aștepte rețeaua
+        await Promise.all(
+          runs
+            .flatMap((r) => r.frames)
+            .map((f) => {
+              const img = new Image();
+              img.src = f.src;
+              return img.decode().catch(() => undefined);
+            }),
+        );
+        if (id !== raceId) return;
+        const start = performance.now();
+        const step = (now: number) => {
+          if (id !== raceId) return;
+          const ms = Math.min(now - start, end);
+          lanes.forEach((l, i) => {
+            frame(i, ms);
+            l.time.textContent = ms >= runs[i].lcp ? done(i) : seconds(ms);
+          });
+          if (ms >= runs[first].lcp) lanes[first].lane.classList.add('is-first');
+          if (ms < end) requestAnimationFrame(step);
+          else raceVerdict.textContent = verdict;
+        };
+        requestAnimationFrame(step);
+      };
+      if (reducedMotion()) finish();
+      raceSeen = false;
+      raceIo.disconnect();
+      raceIo.observe(raceBox);
+    }
+
+    function render(data: SpeedResult) {
+      const s = data.strategy;
+      const host = new URL(data.url).hostname.replace(/^www\./, '');
+      $('[data-st-domain]').textContent = host;
+      const time = new Date(data.testedAt).toLocaleTimeString(lang, {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      $('[data-st-meta]').textContent = [t.device[s], `Lighthouse ${data.lighthouse}`, time]
+        .filter(Boolean)
+        .join(' · ');
+
+      // captura și filmul
+      const shotFrame = $('[data-st-shot-frame]');
+      const shot = $<HTMLImageElement>('[data-st-shot]');
+      shotFrame.dataset.device = s;
+      shotFrame.hidden = !data.screenshot;
+      if (data.screenshot) {
+        shot.src = data.screenshot;
+        shot.alt = `${host}, ${t.device[s]}`;
+      }
+
+      const perf = data.scores.performance;
+      setGauge($('[data-gauge="performance"]'), t.scores.performance, perf);
+      const verdict = perf === null ? undefined : verdictOf(perf);
+      const verdictEl = $('[data-st-verdict]');
+      verdictEl.textContent = verdict ? t.verdict[verdict] : '';
+      if (verdict) verdictEl.dataset.verdict = verdict;
+      for (const id of ['accessibility', 'bestPractices', 'seo'] as const)
+        setGauge($(`[data-gauge="${id}"]`), t.scores[id], data.scores[id]);
+
+      // comparația are sens doar pe telefon (scorul nostru e cel de pe telefon)
+      const compare = $('[data-st-compare]');
+      compare.hidden = s !== 'mobile' || perf === null;
+      if (!compare.hidden && perf !== null) {
+        const yours = $('[data-cmp="yours"]');
+        const ours = $('[data-cmp="ours"]');
+        yours.dataset.verdict = verdictOf(perf);
+        yours.style.setProperty('--s', '0');
+        ours.style.setProperty('--s', '0');
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            yours.style.setProperty('--s', String(perf));
+            ours.style.setProperty('--s', ours.dataset.score ?? '0');
+          }),
+        );
+        countUp($('[data-cmp-num="yours"]'), perf);
+      }
+
+      // cifrele de laborator
+      const lead = $('[data-st-metrics-lead]');
+      lead.dataset.mobile ??= lead.textContent ?? '';
+      lead.textContent = s === 'desktop' ? (lead.dataset.desktop ?? '') : lead.dataset.mobile;
+      for (const tile of report.querySelectorAll<HTMLElement>('[data-metric]')) {
+        const m = data.metrics.find((x) => x.id === tile.dataset.metric);
+        tile.querySelector('[data-value]')!.textContent = m ? metricText(m.id, m.value) : '–';
+        tile.querySelector('[data-chip]')!.textContent = m ? t.chip[m.verdict] : '';
+        if (m) tile.dataset.verdict = m.verdict;
+        else tile.removeAttribute('data-verdict');
+      }
+
+      // filmul încărcării, cu cadrul în care apare conținutul principal
+      const film = $('[data-st-film]');
+      const frameTpl = $<HTMLTemplateElement>('[data-st-frame]');
+      const lcp = data.metrics.find((m) => m.id === 'lcp')?.value ?? Infinity;
+      const lcpIndex = data.filmstrip.findIndex((f) => f.ms >= lcp);
+      $('[data-st-film-block]').hidden = !data.filmstrip.length;
+      film.dataset.device = s;
+      film.replaceChildren(
+        ...data.filmstrip.map((f, i) => {
+          const li = frameTpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+          const img = li.querySelector('img')!;
+          img.src = f.src;
+          li.querySelector('.st-film-time')!.textContent = seconds(f.ms);
+          if (i === lcpIndex) {
+            li.classList.add('is-lcp');
+            li.querySelector('.st-film-tag')!.textContent = film.dataset.lcpLabel ?? '';
+          }
+          return li;
+        }),
+      );
+
+      race(data, lcp);
+
+      // problemele
+      const issues = $('[data-st-issues]');
+      const issueTpl = $<HTMLTemplateElement>('[data-st-issue]');
+      issues.replaceChildren(
+        ...data.issues.map((x, i) => {
+          const li = issueTpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+          li.querySelector('.st-issue-n')!.textContent = String(i + 1).padStart(2, '0');
+          li.querySelector('.st-issue-title')!.textContent = x.title;
+          li.querySelector('.st-issue-detail')!.textContent = x.detail;
+          li.querySelector('.st-issue-save')!.textContent =
+            x.savingsMs >= 50 ? fill(t.issues.savings, { s: seconds(x.savingsMs) }) : '';
+          return li;
+        }),
+      );
+      $('[data-st-issues-none]').hidden = data.issues.length > 0;
+
+      // vizitatorii reali
+      const fieldList = $('[data-st-field]');
+      const pass = $('[data-st-pass]');
+      const note = $('[data-st-field-note]');
+      fieldList.hidden = !data.field;
+      pass.textContent = '';
+      note.textContent = data.field
+        ? data.field.scope === 'origin'
+          ? t.field.origin
+          : ''
+        : t.field.none;
+      if (data.field) {
+        for (const row of fieldList.querySelectorAll<HTMLElement>('[data-field]')) {
+          const m = data.field.metrics.find((x) => x.id === row.dataset.field);
+          row.hidden = !m;
+          if (!m) continue;
+          row.dataset.verdict = m.verdict;
+          row.querySelector('[data-value]')!.textContent = metricText(m.id, m.value);
+          row.querySelector('[data-chip]')!.textContent = t.chip[m.verdict];
+        }
+        const ok = data.field.metrics.every((m) => m.verdict === 'good');
+        pass.textContent = ok ? t.field.pass : t.field.fail;
+        pass.dataset.verdict = ok ? 'good' : 'poor';
+      }
+
+      // îndemnul: textul după verdict, WhatsApp cu rezultatul în mesaj
+      $('[data-st-cta-text]').textContent = t.cta[verdict ?? 'average'];
+      const lcpText = Number.isFinite(lcp) ? seconds(lcp) : '–';
+      const message = fill(t.cta.message, {
+        url: host,
+        score: perf === null ? '–' : String(perf),
+        device: t.device[s],
+        lcp: lcpText,
+      });
+      $<HTMLAnchorElement>('[data-st-wa]').href =
+        `${report.dataset.wa}?text=${encodeURIComponent(message)}`;
+      $<HTMLAnchorElement>('[data-st-report-link]').href = pagespeed(data.url, s);
+    }
+
+    /* ——— testul ——— */
+    let last: { target: string; strategy: Strategy } | undefined;
+
+    function show(which: 'run' | 'result' | 'error') {
+      report.hidden = false;
+      run.hidden = which !== 'run';
+      result.hidden = which !== 'result';
+      errorBox.hidden = which !== 'error';
+    }
+
+    function showError(code: SpeedError | 'network', target: string, s: Strategy) {
+      stopProgress(false);
+      $('[data-st-error-text]').textContent = t.errors[code];
+      $<HTMLAnchorElement>('[data-st-direct]').href = pagespeed(target, s);
+      show('error');
+    }
+
+    async function start(target: string, s: Strategy) {
+      controller?.abort();
+      controller = new AbortController();
+      last = { target, strategy: s };
+      go.setAttribute('aria-busy', 'true');
+      show('run');
+      startProgress(target, s);
+      scrollToReport();
+      const q = new URLSearchParams({ url: target, strategy: s, lang });
+      try {
+        const res = await fetch(`/api/viteza/?${q}`, {
+          headers: { Accept: 'application/json' },
+          signal: controller.signal,
+        });
+        const data = (await res.json()) as SpeedResult | { error: SpeedError };
+        if ('error' in data) return showError(data.error, target, s);
+        if (!res.ok) return showError('failed', target, s);
+        stopProgress(true);
+        await new Promise((r) => setTimeout(r, 450));
+        render(data);
+        show('result');
+        $('#st-title').focus({ preventScroll: true });
+        scrollToReport();
+        // linkul paginii devine linkul rezultatului (se poate trimite mai departe)
+        const share = new URLSearchParams({
+          url: target.replace(/^https:\/\//, '').replace(/\/$/, ''),
+        });
+        if (s === 'desktop') share.set('d', 'desktop');
+        history.replaceState(null, '', `?${share}#rezultat`);
+      } catch (e) {
+        if ((e as Error).name === 'AbortError') return;
+        showError('network', target, s);
+      } finally {
+        go.removeAttribute('aria-busy');
+      }
+    }
+
+    function submit() {
+      const target = normalizeUrl(input.value);
+      if (!target) {
+        formErr.textContent = t.errors.invalid;
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+        return;
+      }
+      formErr.textContent = '';
+      input.removeAttribute('aria-invalid');
+      start(target, device());
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submit();
+    });
+    input.addEventListener('input', () => {
+      if (input.hasAttribute('aria-invalid')) {
+        input.removeAttribute('aria-invalid');
+        formErr.textContent = '';
+      }
+    });
+    $('[data-st-retry]').addEventListener('click', () => last && start(last.target, last.strategy));
+    $('[data-st-again]').addEventListener('click', () => {
+      glideTo(0);
+      input.focus({ preventScroll: true });
+      input.select();
+    });
+    const copy = $<HTMLButtonElement>('[data-st-copy]');
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        const label = $('[data-st-copy-label]', copy);
+        const before = label.textContent;
+        label.textContent = copy.dataset.copied ?? '';
+        setTimeout(() => (label.textContent = before), 2000);
+      } catch {
+        /* fără acces la clipboard: linkul rămâne în bara de adrese */
+      }
+    });
+
+    // un link cu ?url= pornește testul direct (și după trimiterea formularului fără JavaScript)
+    const params = new URLSearchParams(location.search);
+    const fromLink = params.get('url');
+    if (fromLink) {
+      input.value = fromLink;
+      if (params.get('d') === 'desktop')
+        form.querySelector<HTMLInputElement>('input[value="desktop"]')!.checked = true;
+      submit();
+    }
+  }
+</script>

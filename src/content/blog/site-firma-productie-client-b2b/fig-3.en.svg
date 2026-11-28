@@ -1,0 +1,29 @@
+<svg aria-label="Fig. 3 — the structure of a page designed for a B2B client" role="img" viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="16" width="640" height="64" rx="10" fill="rgba(46,123,255,.1)" class="nvg-wl">
+</rect>
+<text x="40" y="42" class="nvg-wt">HERO — what you make, for whom, contact button</text>
+<text class="m f-dim" x="40" y="62" font-size="10">clear headline + phone visible from the first second</text>
+<rect x="20" y="92" width="310" height="64" rx="10" fill="rgba(46,230,198,.08)" class="nvg-wl">
+</rect>
+<text x="40" y="118" class="nvg-wt">PRODUCTION CAPACITY</text>
+<text class="m f-dim" x="40" y="138" font-size="10">machines, tolerances, materials, volume</text>
+<rect x="350" y="92" width="310" height="64" rx="10" fill="rgba(46,230,198,.08)" class="nvg-wl">
+</rect>
+<text x="370" y="118" class="nvg-wt">REAL PHOTO GALLERY</text>
+<text class="m f-dim" x="370" y="138" font-size="10">shop floor, machines, finished products</text>
+<rect x="20" y="168" width="310" height="64" rx="10" fill="rgba(46,123,255,.08)" class="nvg-wl">
+</rect>
+<text x="40" y="194" class="nvg-wt">TECHNICAL DATA SHEETS</text>
+<text class="m f-dim" x="40" y="214" font-size="10">drawings, specifications, downloadable</text>
+<rect x="350" y="168" width="310" height="64" rx="10" fill="rgba(46,123,255,.08)" class="nvg-wl">
+</rect>
+<text x="370" y="194" class="nvg-wt">CERTIFICATIONS</text>
+<text class="m f-dim" x="370" y="214" font-size="10">ISO and whatever else you have, clearly shown</text>
+<rect x="20" y="244" width="640" height="64" rx="10" fill="rgba(46,230,198,.1)" class="nvg-wl">
+</rect>
+<text x="40" y="270" class="nvg-wt">TECHNICAL FORM</text>
+<text class="m f-dim" x="40" y="290" font-size="10">specifications, quantity, deadline — not just “Name + Message”</text>
+<rect x="20" y="320" width="640" height="32" rx="8" fill="rgba(46,230,198,.18)" class="nvg-wl">
+</rect>
+<text x="340" y="341" text-anchor="middle" class="nvg-wt f-cyan">PHONE + RESPONSE TIME DISPLAYED, ON EVERY PAGE</text>
+</svg>

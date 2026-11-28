@@ -1,0 +1,329 @@
+---
+/**
+ * Formularul testului de viteză (în hero-ul /test-viteza-site/): adresa ca într-o bară de browser
+ * și alegerea dispozitivului. Fără JavaScript, formularul reîncarcă pagina cu ?url=…; scriptul din
+ * SpeedReport.astro pornește testul și din adresa paginii, deci un link cu ?url= e și link de rezultat.
+ */
+import { asLocale } from '../../i18n/config';
+import { viteza } from '../../i18n/viteza';
+
+const t = viteza(asLocale(Astro.currentLocale)).form;
+---
+
+<form data-st-form class="st-form" action="" method="get" novalidate>
+  <label for="st-url" class="st-label eyebrow">
+    {t.label}
+  </label>
+  <div class="st-bar">
+    <svg class="st-lock" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect>
+      <path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"></path>
+    </svg>
+    <span class="st-scheme" aria-hidden="true">
+      https://
+    </span>
+    <input
+      id="st-url"
+      name="url"
+      type="text"
+      inputmode="url"
+      autocomplete="url"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="go"
+      maxlength="300"
+      placeholder={t.placeholder}
+      aria-describedby="st-note st-err"
+      required
+    />
+    <button type="submit" class="st-go" data-st-go>
+      <span>{t.submit}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h13m-5-6 6 6-6 6"></path>
+      </svg>
+    </button>
+  </div>
+  <p id="st-err" class="st-err" data-st-err aria-live="polite"></p>
+
+  <fieldset class="st-device">
+    <legend class="sr-only">{t.device}</legend>
+    <span class="st-device-label" aria-hidden="true">
+      {t.device}
+    </span>
+    <label>
+      <input type="radio" name="d" value="mobile" checked />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect>
+        <path d="M11 18.5h2"></path>
+      </svg>
+      {t.mobile}
+    </label>
+    <label>
+      <input type="radio" name="d" value="desktop" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="4" y="5" width="16" height="11" rx="1.5"></rect>
+        <path d="M2 19h20"></path>
+      </svg>
+      {t.desktop}
+    </label>
+  </fieldset>
+
+  <p id="st-note" class="st-note">
+    {t.note}
+  </p>
+  <noscript>
+    <p class="st-note">
+      {t.noscript}{' '}
+      <a href="https://pagespeed.web.dev/" rel="noopener">
+        pagespeed.web.dev
+      </a>
+      .
+    </p>
+  </noscript>
+</form>
+
+<style>
+  .st-form {
+    margin-top: 2.5rem;
+    max-width: 46rem;
+  }
+  .st-label {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--color-text-2);
+  }
+
+  /* Bara de adresă: o ramă luminoasă se rotește în jurul ei cât timp e activă. */
+  .st-bar {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 4.25rem;
+    padding: 0.45rem 0.45rem 0.45rem 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    box-shadow: 0 24px 60px -30px rgb(46 123 255 / 0.55);
+    transition: border-color 0.4s var(--ease-out-expo);
+  }
+  .st-bar::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--st-angle),
+      transparent 0 55%,
+      var(--color-blue) 72%,
+      var(--color-mint) 86%,
+      transparent 100%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out-expo);
+  }
+  .st-bar:focus-within {
+    border-color: transparent;
+  }
+  .st-bar:focus-within::before {
+    opacity: 1;
+  }
+  .st-bar:has([aria-invalid='true']) {
+    border-color: var(--color-text-2);
+  }
+
+  .st-lock {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: var(--color-mint);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .st-scheme {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--color-muted);
+  }
+  .st-bar input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    color: var(--color-text);
+  }
+  .st-bar input::placeholder {
+    color: var(--color-muted);
+  }
+  /* rama de focus o face bara, nu câmpul */
+  .st-bar input:focus-visible {
+    outline: none;
+  }
+
+  .st-go {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 30px -12px rgb(46 230 198 / 0.6);
+    transition:
+      box-shadow 0.4s var(--ease-out-expo),
+      translate 0.4s var(--ease-out-expo);
+  }
+  .st-go:hover {
+    box-shadow:
+      0 0 0 4px rgb(46 230 198 / 0.18),
+      0 16px 40px -12px rgb(46 230 198 / 0.75);
+  }
+  .st-go svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: translate 0.4s var(--ease-out-expo);
+  }
+  .st-go:hover svg {
+    translate: 3px 0;
+  }
+  .st-go[aria-busy='true'] {
+    opacity: 0.65;
+    cursor: progress;
+  }
+
+  .st-err {
+    min-height: 1.5rem;
+    margin-top: 0.6rem;
+    padding-left: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+  .st-err:empty {
+    min-height: 0.75rem;
+  }
+
+  /* Telefon / Calculator: pastile, radio-urile rămân pentru tastatură și cititoare de ecran */
+  .st-device {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .st-device-label {
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-text-2);
+  }
+  .st-device label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+    cursor: pointer;
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .st-device label:hover {
+    color: var(--color-text);
+  }
+  .st-device input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .st-device label:has(:checked) {
+    border-color: var(--color-blue);
+    background: rgb(46 123 255 / 0.14);
+    color: var(--color-text);
+  }
+  .st-device label:has(:focus-visible) {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+  .st-device svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .st-note {
+    margin-top: 1rem;
+    max-width: 38rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .st-note a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-mint);
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 639px) {
+    .st-bar {
+      height: 3.75rem;
+      padding-left: 1rem;
+    }
+    .st-scheme {
+      display: none;
+    }
+    .st-bar input {
+      font-size: 1rem;
+    }
+    .st-go {
+      padding: 0 1.1rem;
+    }
+    /* „Testează pe” rămâne pentru cititoarele de ecran (legend), pastilele încap pe un rând */
+    .st-device-label {
+      display: none;
+    }
+  }
+
+  @property --st-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .st-bar:focus-within::before {
+      animation: st-spin 4.5s linear infinite;
+    }
+  }
+  @keyframes st-spin {
+    to {
+      --st-angle: 360deg;
+    }
+  }
+</style>

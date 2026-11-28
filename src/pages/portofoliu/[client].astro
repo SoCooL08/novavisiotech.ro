@@ -1,0 +1,15 @@
+---
+import AppCasePage from '../../components/page/AppCasePage.astro';
+import CaseStudyPage from '../../components/page/CaseStudyPage.astro';
+import { APP_IDS } from '../../data/aplicatii';
+import { CASE_IDS } from '../../i18n/portofoliu.limbi';
+
+/* Un studiu de caz pe fiecare proiect: /portofoliu/<id>/. Proiectul fără texte în CASES nu primește pagină.
+   Aplicațiile proprii (data/aplicatii.ts) stau la aceleași adrese, cu pagina lor (AppCasePage). */
+export const getStaticPaths = () => [
+  ...CASE_IDS.map((id) => ({ params: { client: id }, props: { id, app: false } })),
+  ...APP_IDS.map((id) => ({ params: { client: id }, props: { id, app: true } })),
+];
+---
+
+{Astro.props.app ? <AppCasePage id={Astro.props.id} /> : <CaseStudyPage id={Astro.props.id} />}

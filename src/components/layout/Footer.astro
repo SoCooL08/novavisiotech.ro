@@ -1,0 +1,164 @@
+---
+import NvtMark from '../../assets/brand/nvt-mark.svg';
+import { SITE } from '../../config/site';
+import { asLocale, pathIn, ROUTES } from '../../i18n/config';
+import { navLinks, ui } from '../../i18n/ui';
+
+const locale = asLocale(Astro.currentLocale);
+const t = ui(locale);
+// doar linkurile spre pagini care există în limba paginii (ROUTES)
+const COLUMNS = t.footer.columns
+  .map((col) => ({ title: col.title, links: navLinks(col.links, locale) }))
+  .filter((col) => col.links.length > 0);
+const legalHref = pathIn('legal', locale) ?? ROUTES.legal.ro;
+const year = new Date().getFullYear();
+---
+
+<footer class="cv-auto footer relative overflow-clip border-t border-line pt-20 pb-28 lg:pb-12">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <a href={ROUTES.home[locale]} class="flex items-center gap-3" aria-label={t.homeAria}>
+          <NvtMark class="h-10 w-auto" aria-hidden="true" />
+          <span class="text-sm font-extrabold tracking-[0.14em] uppercase">Nova Visio Tech</span>
+        </a>
+        <p class="mt-6 max-w-sm leading-relaxed text-text-2">{t.footer.about}</p>
+        <ul class="mt-6 grid gap-2 text-sm">
+          <li>
+            <a href={`tel:${SITE.phone}`} class="link">
+              {SITE.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.email}`} class="link">
+              {SITE.email}
+            </a>
+          </li>
+          <li>
+            <a href={SITE.whatsapp} class="link">
+              WhatsApp
+            </a>{' '}
+            ·
+            <a href={SITE.facebook} class="link" rel="noopener" target="_blank">
+              Facebook
+            </a>{' '}
+            ·
+            <a href={SITE.instagram} class="link" rel="noopener" target="_blank">
+              Instagram
+            </a>{' '}
+            ·
+            <a href={SITE.tiktok} class="link" rel="noopener" target="_blank">
+              TikTok
+            </a>{' '}
+            ·
+            <a href={SITE.linkedin} class="link" rel="noopener" target="_blank">
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {COLUMNS.map((col) => (
+        <nav aria-label={col.title} class="lg:col-span-2 lg:col-start-auto">
+          <p class="eyebrow text-text-2">{col.title}</p>
+          <ul class="mt-5 grid gap-2.5 text-sm">
+            {col.links.map((l) => (
+              <li>
+                <a href={l.href} class="link">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <p class="wordmark mt-20" aria-hidden="true">
+      {[...'Nova Visio Tech'].map((c) => (
+        <span>{c}</span>
+      ))}
+    </p>
+
+    <div class="mt-8 flex flex-col gap-3 border-t border-line pt-6 text-xs text-text-2 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {year}
+        {SITE.legal.company} · CUI {SITE.legal.cui} · {SITE.legal.regCom} · {SITE.legal.address}
+      </p>
+      <a href={legalHref} class="link">
+        {t.footer.legal}
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .link {
+    color: var(--color-text-2);
+    transition: color 0.3s ease;
+  }
+  .link:hover {
+    color: var(--color-text);
+  }
+  /*
+   * Numele mare, decorativ, ca semnătură la finalul paginii. La scroll, literele urcă și se aprind
+   * pe rând, ca un neon (o literă după alta unde există sibling-index(), altfel toate odată);
+   * starea de bază e cea aprinsă, deci fără animații legate de scroll (Firefox) arată la fel la final.
+   */
+  .wordmark {
+    font-size: clamp(2.6rem, 11.5vw, 11rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
+    view-timeline: --wm;
+  }
+  .wordmark span {
+    display: inline-block;
+    white-space: pre;
+    color: rgb(126 156 200 / 0.4);
+    text-shadow: 0 0 0.4em rgb(46 123 255 / 0.3);
+    transition:
+      color 0.4s ease,
+      translate 0.5s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .wordmark span:hover {
+      color: var(--color-mint);
+      translate: 0 -0.06em;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .wordmark span {
+        animation: wm-lit linear both;
+        animation-timeline: --wm;
+        animation-range: entry 10% entry 100%;
+      }
+      @supports (order: sibling-index()) {
+        .wordmark span {
+          animation-range: entry calc(7% + sibling-index() * 3.5%) entry
+            calc(42% + sibling-index() * 3.5%);
+        }
+      }
+    }
+  }
+  @keyframes wm-lit {
+    from {
+      opacity: 0.15;
+      translate: 0 0.4em;
+      filter: blur(6px);
+      color: rgb(126 156 200 / 0.14);
+      text-shadow: none;
+    }
+    55% {
+      color: #e9fffb;
+      text-shadow:
+        0 0 0.08em var(--color-mint),
+        0 0 0.4em rgb(46 230 198 / 0.6),
+        0 0 1em rgb(46 123 255 / 0.5);
+    }
+  }
+</style>

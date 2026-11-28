@@ -1,0 +1,237 @@
+@import 'tailwindcss';
+
+/*
+ * Paleta NVT, regula 60-30-10:
+ *   60% negru (fundal) · 30% albastru (obiecte, lumini, carduri) · 10% mentă (doar cifra-cheie, cuvântul evidențiat, CTA)
+ * Culorile implicite Tailwind sunt scoase, ca să nu apară nuanțe din afara brandului.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-ink: #000000;
+  --color-surface: #0e131d;
+  --color-surface-2: #131a27;
+  --color-blue: #2e7bff;
+  --color-blue-soft: #8fc0ff;
+  --color-mint: #2ee6c6;
+  --color-text: #eaf1f8;
+  --color-text-2: #97a4b6;
+  --color-muted: #5c6b7e;
+  --color-line: rgb(126 156 200 / 0.14);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sweep: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* Fonturile vin din <Font /> (astro.config.mjs → fonts), auto-găzduite, cu fallback metric ajustat. */
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jetbrains);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+    color: var(--color-text);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * Titluri mari, majuscule, în română: virgula de sub Ș/Ț coboară ~0.32em sub linia de bază.
+ * Sub line-height ~1.24 atinge rândul următor, de aceea 1.26 + padding-bottom .14em.
+ * Literele strânse (-0.042em) strâng și spațiul dintre cuvinte („CODUL ĂSTA” se citea „CODULĂSTA”),
+ * de aceea word-spacing îl aduce înapoi.
+ */
+@utility display {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.042em;
+  word-spacing: 0.1em;
+  line-height: 1.26;
+  padding-bottom: 0.14em;
+  text-wrap: balance;
+}
+
+/* Etichete mici, stil „[02] - ECOSISTEM” */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+@layer base {
+  html {
+    /* ancorele nu ajung sub header-ul fix */
+    scroll-padding-top: 5.5rem;
+    /* permite tranziții spre/de la height: auto (FAQ) */
+    interpolate-size: allow-keywords;
+  }
+
+  /* Cardurile care intră rotite pe telefon („ușile” din wow.css) ieșeau câțiva pixeli din ecran și
+     pagina se putea mișca stânga-dreapta (27 nov: 7 px pe /serban-hila/). `clip`, nu `hidden`: nu
+     face din <main> un container de scroll, deci elementele sticky și pin-urile merg ca înainte. */
+  main {
+    overflow-x: clip;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+    translate: 0 -200%;
+  }
+  .skip-link:focus-visible {
+    translate: 0 0;
+  }
+}
+
+/*
+ * Trecerile între pagini (Chrome, Edge, Safari). Firefox navighează normal. O linie neon cu
+ * logo-ul (.vt-sweep, din Base.astro, numită doar în timpul trecerii) urcă de jos și dezvăluie
+ * pagina nouă, iar cea veche se retrage în spate. Linia trece pe sub header (z-index 39 < 40).
+ */
+.vt-sweep {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: 0.75s var(--ease-sweep) both vt-back;
+  }
+  ::view-transition-new(root) {
+    animation: 0.75s var(--ease-sweep) both vt-wipe;
+  }
+  html:active-view-transition .vt-sweep {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    view-transition-name: vt-sweep;
+    border-top: 2px solid var(--color-mint);
+    background: linear-gradient(rgb(46 230 198 / 0.16), transparent 30%);
+    box-shadow:
+      0 -4px 18px rgb(46 230 198 / 0.6),
+      0 -8px 70px rgb(46 123 255 / 0.55);
+  }
+  .vt-sweep svg {
+    position: absolute;
+    left: 50%;
+    width: 3.5rem;
+    translate: -50% -50%;
+    filter: drop-shadow(0 0 10px rgb(46 230 198 / 0.8));
+  }
+  ::view-transition-new(vt-sweep) {
+    animation: 0.75s var(--ease-sweep) both vt-line;
+  }
+  ::view-transition-old(vt-sweep) {
+    display: none;
+  }
+}
+@keyframes vt-back {
+  to {
+    opacity: 0.3;
+    scale: 0.94;
+    translate: 0 -3%;
+  }
+}
+@keyframes vt-wipe {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+}
+@keyframes vt-line {
+  from {
+    translate: 0 100%;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    scale: 0.985;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+/*
+ * Apariție la scroll, fără JavaScript: adaugă clasa `reveal` pe orice element.
+ * Fără suport (Firefox) sau cu „reduce motion”, elementul e pur și simplu vizibil.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 28%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+  }
+}
+
+/* Cuvintele mentă din titluri au un glow discret, ca un neon. */
+:is(h1, h2) .text-mint {
+  text-shadow:
+    0 0 18px rgb(46 230 198 / 0.35),
+    0 0 42px rgb(46 230 198 / 0.15);
+}
+
+/* Secțiunile de jos se randează abia când se apropie de ecran (pagina pornește mai repede). */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+/* Pe telefon (fără secțiuni fixate la scroll) și secțiunile din mijloc se randează doar la nevoie. */
+@media (max-width: 1023px) {
+  .cv-mobile {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1400px;
+  }
+}

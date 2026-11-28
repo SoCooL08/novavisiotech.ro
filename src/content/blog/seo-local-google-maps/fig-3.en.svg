@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="60 businesses in Sibiu, 10 per industry. No website linked: car repair 8, salons 6, dentistry 6, furniture 3, construction 3, rehab 3. Median reviews: car repair 62, rehab 53, salons 26, construction 22, dentistry 11, furniture 10">
+<text x="20" y="26" class="nvg-cardlbl">BUSINESSES IN SIBIU · GOOGLE MAPS · OCT 9, 2026 · 10 PER INDUSTRY</text>
+<text x="230" y="56" class="nvg-cardlbl">NO WEBSITE LINKED (OF 10)</text>
+<text x="490" y="56" class="nvg-cardlbl">REVIEWS (MEDIAN)</text>
+<g class="nvg-wt">
+<text x="20" y="92">Car repair</text>
+<text x="20" y="132">Salons and barbers</text>
+<text x="20" y="172">Dentistry</text>
+<text x="20" y="212">Custom furniture</text>
+<text x="20" y="252">Construction</text>
+<text x="20" y="292">Rehab (physio)</text>
+</g>
+<g>
+<rect x="230" y="78" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="78" width="160" height="18" rx="6" class="f-cyan"></rect>
+<rect x="230" y="118" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="118" width="120" height="18" rx="6" class="f-cyan" opacity=".8"></rect>
+<rect x="230" y="158" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="158" width="120" height="18" rx="6" class="f-cyan" opacity=".8"></rect>
+<rect x="230" y="198" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="198" width="60" height="18" rx="6" class="f-cyan" opacity=".6"></rect>
+<rect x="230" y="238" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="238" width="60" height="18" rx="6" class="f-cyan" opacity=".6"></rect>
+<rect x="230" y="278" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="278" width="60" height="18" rx="6" class="f-cyan" opacity=".6"></rect>
+</g>
+<g class="nvg-wt">
+<text x="440" y="92">8</text><text x="440" y="132">6</text><text x="440" y="172">6</text><text x="440" y="212">3</text><text x="440" y="252">3</text><text x="440" y="292">3</text>
+</g>
+<g>
+<rect x="490" y="78" width="174" height="18" rx="6" class="f-blue"></rect>
+<rect x="490" y="118" width="73" height="18" rx="6" class="f-blue" opacity=".8"></rect>
+<rect x="490" y="158" width="31" height="18" rx="6" class="f-blue" opacity=".7"></rect>
+<rect x="490" y="198" width="28" height="18" rx="6" class="f-blue" opacity=".7"></rect>
+<rect x="490" y="238" width="62" height="18" rx="6" class="f-blue" opacity=".8"></rect>
+<rect x="490" y="278" width="149" height="18" rx="6" class="f-blue"></rect>
+</g>
+<g class="nvg-wt">
+<text x="672" y="92">62</text><text x="571" y="132">26</text><text x="529" y="172">11</text><text x="526" y="212">10</text><text x="560" y="252">22</text><text x="647" y="292">53</text>
+</g>
+<text x="20" y="322" class="nvg-cardfeat">Whole list: 29 of 60 with no website linked to the profile · median 23 reviews (0–266)</text>
+</svg>

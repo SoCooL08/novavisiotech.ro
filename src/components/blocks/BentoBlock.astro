@@ -1,0 +1,157 @@
+---
+import type { BentoBlock } from '../../i18n/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  block: BentoBlock;
+  n: number;
+}
+const { block, n } = Astro.props;
+const id = block.id ?? `bloc-${n}`;
+
+/* Grila are 4 coloane pe desktop. Modelul 2·1·1 / 1·1·2 umple rânduri întregi; dacă la final
+   rămâne loc, ultimul card se lățește cât să închidă rândul. Pe tabletă: 2 coloane. */
+const PATTERN = [2, 1, 1, 1, 1, 2];
+const spans = block.items.map((_, i) => PATTERN[i % PATTERN.length]);
+const used = spans.reduce((a, b) => a + b, 0) % 4;
+if (used) spans[spans.length - 1] += 4 - used;
+const LG: Record<number, string> = {
+  1: 'lg:col-span-1',
+  2: 'lg:col-span-2',
+  3: 'lg:col-span-3',
+  4: 'lg:col-span-4',
+};
+---
+
+<section id={id} aria-labelledby={`${id}-titlu`} class="py-20 sm:py-28">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <SectionHead
+      n={n}
+      eyebrow={block.eyebrow}
+      title={block.title}
+      text={block.text}
+      headingId={`${id}-titlu`}
+    />
+    <ul class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {block.items.map((item, i) => (
+        <li
+          data-spot
+          class:list={[
+            'b-card reveal wow-depth wow-scan wow-lift',
+            LG[spans[i]],
+            spans[i] >= 2 && 'md:col-span-2 is-wide',
+          ]}
+        >
+          <span class="beam" aria-hidden="true">
+            <i></i>
+          </span>
+          <span class="b-glow" aria-hidden="true"></span>
+          <div class="flex items-center justify-between gap-4">
+            <span class="b-num">{String(i + 1).padStart(2, '0')}</span>
+            {item.tag && <span class="b-tag">{item.tag}</span>}
+          </div>
+          <h3 class="mt-10 text-[clamp(1.3rem,2vw,1.6rem)] leading-snug font-extrabold tracking-tight">
+            {item.href ? (
+              <a href={item.href} class="b-link">
+                {item.title} <span aria-hidden="true">→</span>
+              </a>
+            ) : (
+              item.title
+            )}
+          </h3>
+          <p class="mt-3 max-w-xl leading-relaxed text-text-2">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .b-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+  }
+  .b-card.is-wide {
+    background:
+      radial-gradient(70% 120% at 0% 0%, rgb(46 123 255 / 0.12), transparent 60%),
+      var(--color-surface);
+  }
+  /* lumina care urmărește cursorul (variabilele --mx / --my vin din blocks.ts) */
+  .b-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      22rem circle at var(--mx, 50%) var(--my, 0%),
+      rgb(46 123 255 / 0.18),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .b-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      16rem circle at var(--mx, 50%) var(--my, 0%),
+      rgb(46 230 198 / 0.7),
+      transparent 70%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .b-card:hover .b-glow,
+    .b-card:hover::after {
+      opacity: 1;
+    }
+  }
+  /* cardurile-link (hub): tot cardul e zona de click, iar focusul de tastatură încadrează cardul */
+  .b-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .b-link:focus-visible {
+    outline: none;
+  }
+  .b-card:has(.b-link:focus-visible) {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .b-card:has(.b-link):hover {
+      border-color: rgb(46 230 198 / 0.45);
+    }
+  }
+  .b-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--color-text-2);
+  }
+  .b-tag {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid rgb(46 230 198 / 0.35);
+    border-radius: 999px;
+    color: var(--color-mint);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+</style>

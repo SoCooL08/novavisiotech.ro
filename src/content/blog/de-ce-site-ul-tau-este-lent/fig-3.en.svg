@@ -1,0 +1,21 @@
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How to read the PageSpeed score">
+<text x="28" y="32" fill="#EAF1F8" font-size="16" font-weight="700">What the score you see means</text>
+<rect x="40" y="70" width="200" height="46" rx="10" fill="rgba(138,151,168,.12)" stroke="rgba(138,151,168,.4)">
+</rect>
+<text x="140" y="92" fill="#8A97A8" font-size="19" font-weight="700" text-anchor="middle">0 – 49</text>
+<text x="140" y="108" fill="#97A4B6" font-size="11" text-anchor="middle">you lose clients daily</text>
+<rect x="260" y="70" width="200" height="46" rx="10" fill="rgba(143,192,255,.12)" stroke="rgba(143,192,255,.4)">
+</rect>
+<text x="360" y="92" fill="#8FC0FF" font-size="19" font-weight="700" text-anchor="middle">50 – 89</text>
+<text x="360" y="108" fill="#97A4B6" font-size="11" text-anchor="middle">acceptable, could improve</text>
+<rect x="480" y="70" width="200" height="46" rx="10" fill="rgba(46,230,198,.12)" stroke="rgba(46,230,198,.4)">
+</rect>
+<text x="580" y="92" fill="#2EE6C6" font-size="19" font-weight="700" text-anchor="middle">90 – 100</text>
+<text x="580" y="108" fill="#97A4B6" font-size="11" text-anchor="middle">you’re where you should be</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="40" y="160">Look at the MOBILE score, not desktop.</text>
+<text x="40" y="184">Desktop almost always looks better and doesn’t matter to your clients,</text>
+<text x="40" y="208">because they look for you on a phone, on mobile data.</text>
+</g>
+<text class="m" x="40" y="236" fill="#2EE6C6" font-size="11">pagespeed.web.dev — free, takes 2 minutes</text>
+</svg>

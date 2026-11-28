@@ -1,0 +1,274 @@
+---
+import { asLocale } from '../../../i18n/config';
+import { serviceVisuals } from '../../../i18n/servicii/visuals';
+
+/* Vizibil Local: profilul de Google complet pe hartă, apoi ChatGPT te recomandă când e întrebat. */
+const t = serviceVisuals(asLocale(Astro.currentLocale)).local;
+---
+
+<div class="vis local" aria-hidden="true">
+  <div class="search">
+    <span class="g">G</span>
+    <span class="query">{t.query}</span>
+  </div>
+
+  <div class="map">
+    <span class="road r1"></span>
+    <span class="road r2"></span>
+    <span class="pin p0"></span>
+    <span class="pin p1"></span>
+    <span class="pin you"></span>
+  </div>
+
+  <div class="card">
+    <b class="biz">{t.business}</b>
+    <span class="meta">
+      <span class="stars">★★★★★</span>
+      {t.category}
+    </span>
+    <span class="open">{t.open}</span>
+    <span class="actions">
+      {t.actions.map((a) => (
+        <span>{a}</span>
+      ))}
+    </span>
+  </div>
+
+  <div class="chat">
+    <p class="ask">{t.ask}</p>
+    <p class="answer">
+      <span class="ai">AI</span>
+      {t.answer}
+    </p>
+  </div>
+</div>
+
+<style>
+  .vis {
+    --dur: 10s;
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    height: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+    padding: 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, #101827, #0a0f18);
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 2.4rem;
+    padding: 0 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.04);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .g {
+    font-family: var(--font-sans, inherit);
+    font-weight: 800;
+    color: var(--color-blue-soft);
+  }
+  .map {
+    position: relative;
+    height: 5.2rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    background:
+      radial-gradient(circle at 70% 40%, rgb(46 123 255 / 0.12), transparent 60%),
+      repeating-linear-gradient(0deg, rgb(126 156 200 / 0.06) 0 1px, transparent 1px 18px),
+      repeating-linear-gradient(90deg, rgb(126 156 200 / 0.06) 0 1px, transparent 1px 18px), #0c1320;
+  }
+  .road {
+    position: absolute;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: rgb(151 164 182 / 0.18);
+  }
+  .r1 {
+    top: 45%;
+    left: -10%;
+    width: 120%;
+    rotate: -8deg;
+  }
+  .r2 {
+    top: 10%;
+    left: 40%;
+    width: 80%;
+    rotate: 62deg;
+  }
+  .pin {
+    position: absolute;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50% 50% 50% 0;
+    rotate: -45deg;
+    background: rgb(151 164 182 / 0.45);
+  }
+  .p0 {
+    top: 22%;
+    left: 22%;
+  }
+  .p1 {
+    top: 62%;
+    left: 80%;
+  }
+  .you {
+    top: 30%;
+    left: 56%;
+    width: 1rem;
+    height: 1rem;
+    background: var(--color-mint);
+    box-shadow: 0 0 14px rgb(46 230 198 / 0.7);
+  }
+  .card {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid rgb(46 123 255 / 0.45);
+    border-radius: 0.9rem;
+    background: rgb(46 123 255 / 0.08);
+    font-size: 0.72rem;
+  }
+  .biz {
+    font-size: 0.9rem;
+  }
+  .meta {
+    color: var(--color-text-2);
+  }
+  .stars {
+    margin-right: 0.4rem;
+    color: var(--color-mint);
+    letter-spacing: 0.05em;
+  }
+  .open {
+    color: var(--color-mint);
+    font-weight: 700;
+  }
+  .actions {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+  }
+  .actions span {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-blue-soft);
+  }
+  .chat {
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+  .ask {
+    justify-self: end;
+    max-width: 85%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.9rem 0.9rem 0.2rem;
+    background: rgb(255 255 255 / 0.07);
+  }
+  .answer {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 92%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid rgb(46 230 198 / 0.3);
+    border-radius: 0.9rem 0.9rem 0.9rem 0.2rem;
+    background: rgb(46 230 198 / 0.06);
+  }
+  .ai {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-size: 0.55rem;
+    font-weight: 800;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .you {
+      animation: loc-pin var(--dur) var(--ease-out-expo) infinite;
+    }
+    .card {
+      animation: loc-card var(--dur) var(--ease-out-expo) infinite;
+    }
+    .ask {
+      animation: loc-ask var(--dur) var(--ease-out-expo) infinite;
+    }
+    .answer {
+      animation: loc-answer var(--dur) var(--ease-out-expo) infinite;
+    }
+  }
+  @keyframes loc-pin {
+    0%,
+    6% {
+      translate: 0 -1.2rem;
+      opacity: 0;
+    }
+    14%,
+    94% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes loc-card {
+    0%,
+    14% {
+      opacity: 0;
+      translate: 0 0.6rem;
+    }
+    22%,
+    94% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes loc-ask {
+    0%,
+    36% {
+      opacity: 0;
+      translate: 0.6rem 0;
+    }
+    44%,
+    94% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes loc-answer {
+    0%,
+    54% {
+      opacity: 0;
+      translate: -0.6rem 0;
+    }
+    64%,
+    94% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

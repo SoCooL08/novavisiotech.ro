@@ -1,0 +1,20 @@
+<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Was bei Meta-Werbung für lokale Unternehmen nicht funktioniert und was funktioniert">
+<g>
+<rect class="s-bad" x="20" y="20" width="300" height="190" rx="14" stroke-width="1.4" fill="rgba(138,151,168,.06)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-bad">WAS NICHT FUNKTIONIERT</text>
+<text x="45" y="90" class="nvg-cardfeat">— der Button „Bewerben“</text>
+<text x="45" y="114" class="nvg-cardfeat">— das ganze Land, weite Interessen</text>
+<text x="45" y="138" class="nvg-cardfeat">— Stockfotos</text>
+<text x="45" y="162" class="nvg-cardfeat">— Ziel „Interaktion“</text>
+<text x="45" y="186" class="nvg-cardfeat">— monatelang dieselbe Anzeige</text>
+<rect class="s-cyan" x="360" y="20" width="300" height="190" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">WAS FUNKTIONIERT</text>
+<text x="385" y="90" class="nvg-cardfeat">✓ eine Kampagne im Ads Manager</text>
+<text x="385" y="114" class="nvg-cardfeat">✓ ein klarer Umkreis um Sie</text>
+<text x="385" y="138" class="nvg-cardfeat">✓ vertikales Video, echte Menschen</text>
+<text x="385" y="162" class="nvg-cardfeat">✓ Ziel Nachrichten oder Leads</text>
+<text x="385" y="186" class="nvg-cardfeat">✓ neue Anzeigen alle 2–4 Wochen</text>
+</g>
+</svg>

@@ -1,0 +1,753 @@
+---
+import { getImage } from 'astro:assets';
+import NvtMark from '../../assets/brand/nvt-mark.svg';
+import { SITE, waLink } from '../../config/site';
+import { APPS } from '../../data/aplicatii';
+import {
+  asLocale,
+  LOCALE_META,
+  LOCALES,
+  pathIn,
+  ROUTES,
+  switchHref,
+  type Paths,
+} from '../../i18n/config';
+import { home } from '../../i18n/home';
+import { searchUi } from '../../i18n/cautare';
+import { hubLinkIn, pagesIn } from '../../i18n/domenii/catalog-limbi';
+import { catalogUi, nichesIn, servicesIn, toolsIn } from '../../i18n/servicii/catalog-limbi';
+import { navLinks, ui } from '../../i18n/ui';
+import ServiceIcon from '../blocks/ServiceIcon.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  /** Adresele paginii curente în fiecare limbă (switch-ul de limbă duce la pagina pereche). */
+  paths?: Paths;
+}
+const { paths } = Astro.props;
+const locale = asLocale(Astro.currentLocale);
+const t = ui(locale);
+const path = Astro.url.pathname;
+const homeHref = ROUTES.home[locale];
+const quote = waLink(home(locale).whatsapp.general);
+const languages = LOCALES.map((l) => ({
+  code: l,
+  label: LOCALE_META[l].label,
+  name: LOCALE_META[l].name,
+  html: LOCALE_META[l].html,
+  href: switchHref(paths, l),
+  current: l === locale,
+}));
+const nav = navLinks(t.nav, locale);
+// Mega-meniul „Servicii”: în limbile în care există pagina de servicii (și restul catalogului tradus).
+const MEGA_HREF = pathIn('web-design', locale);
+const mega = MEGA_HREF !== undefined;
+const SERVICES = servicesIn(locale);
+const NICHES = nichesIn(locale);
+const TOOLS = toolsIn(locale);
+const SERVICES_UI = catalogUi(locale);
+// Hub-ul „Toate domeniile” apare în limbile în care e tradus (ROUTES.hub).
+const NICHES_UI = { title: SERVICES_UI.nichesTitle, all: hubLinkIn(locale) };
+const TOOLS_UI = { title: SERVICES_UI.toolsTitle };
+const pricingHref = pathIn('pricing', locale) ?? `${homeHref}#preturi`;
+// Căutarea (Ctrl+K): fiecare limbă are indexul ei (/cautare.json, /en/cautare.json, /de/cautare.json).
+const SEARCH = searchUi(locale);
+const inServices = [
+  ...SERVICES,
+  ...NICHES,
+  ...pagesIn(locale),
+  ...(NICHES_UI.all ? [NICHES_UI.all] : []),
+].some((s) => s.href === path);
+const featured = SERVICES_UI.featured;
+// ecranul „acasă” din Mai e loc?, în colțul casetei (lazy: se încarcă doar când se deschide meniul)
+const featuredShot = await getImage({ src: APPS[0].screens[1], width: 240, format: 'webp' });
+---
+
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header data-header class="site-header fixed inset-x-0 top-0 z-40 border-b border-transparent">
+  <div class="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-8 lg:h-20">
+    <a href={homeHref} class="flex items-center gap-3" aria-label={t.homeAria}>
+      <NvtMark class="h-8 w-auto lg:h-9" aria-hidden="true" />
+      <!-- între 1024 și 1279 px nu încape lângă meniu și lupă: acolo rămâne doar sigla -->
+      <span class="hidden text-sm font-extrabold tracking-[0.14em] whitespace-nowrap uppercase sm:inline lg:hidden xl:inline">
+        Nova Visio Tech
+      </span>
+    </a>
+
+    <nav aria-label={t.navAria} class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {nav.map((item) =>
+          mega && item.href === MEGA_HREF ? (
+            <li data-mega class="flex items-center">
+              <a
+                href={item.href}
+                class="nav-link relative rounded-full py-2 pr-1 pl-4 text-sm font-semibold text-text-2 transition-colors hover:text-text"
+                aria-current={path === item.href ? 'page' : inServices ? 'true' : undefined}
+              >
+                {item.label}
+              </a>
+              <button
+                type="button"
+                data-mega-toggle
+                class="mega-toggle grid size-8 place-items-center rounded-full text-text-2 hover:text-text"
+                aria-expanded="false"
+                aria-controls="mega-servicii"
+                aria-label={SERVICES_UI.menuToggle}
+              >
+                <svg viewBox="0 0 12 12" class="size-3" aria-hidden="true">
+                  <path
+                    d="M2.5 4.5 6 8l3.5-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <div id="mega-servicii" data-mega-panel class="mega">
+                <div class="mx-auto grid max-w-[90rem] gap-6 px-8 py-8 xl:grid-cols-12">
+                  <ul class="grid grid-cols-2 gap-2 xl:col-span-8">
+                    {SERVICES.map((s) => (
+                      <li>
+                        <a
+                          href={s.href}
+                          class="mega-item"
+                          aria-current={path === s.href ? 'page' : undefined}
+                        >
+                          <span class="mega-icon">
+                            <ServiceIcon name={s.icon} class="size-5" />
+                          </span>
+                          <span class="min-w-0">
+                            <span class="block font-bold text-text">{s.name}</span>
+                            <span class="mt-1 block text-sm leading-snug text-text-2">
+                              {s.short}
+                            </span>
+                            <span class="mt-2 block font-mono text-[0.65rem] tracking-[0.14em] text-mint uppercase">
+                              {s.from}
+                            </span>
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                    <li>
+                      <a href={MEGA_HREF} class="mega-item mega-all">
+                        <span class="font-bold text-text">{SERVICES_UI.menuAll}</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    </li>
+                  </ul>
+                  <div class="mega-featured xl:col-span-4">
+                    <img
+                      src={featuredShot.src}
+                      alt=""
+                      width="120"
+                      height="260"
+                      loading="lazy"
+                      decoding="async"
+                      class="mega-shot"
+                    />
+                    <p class="eyebrow text-mint">{featured.eyebrow}</p>
+                    <p class="mt-4 text-xl leading-snug font-extrabold tracking-tight text-text">
+                      {featured.title}
+                    </p>
+                    <p class="mt-3 text-sm leading-relaxed text-text-2">{featured.text}</p>
+                    <div class="mt-6 flex flex-wrap items-center gap-3">
+                      <Button href={waLink(featured.message)}>
+                        {featured.cta} <span aria-hidden="true">→</span>
+                      </Button>
+                      <a
+                        href={pricingHref}
+                        class="text-sm font-semibold text-text underline decoration-mint underline-offset-4"
+                      >
+                        {SERVICES_UI.menuPricing}
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mega-niches xl:col-span-12">
+                    <span class="eyebrow text-text-2">{NICHES_UI.title}</span>
+                    <ul class="flex flex-wrap gap-x-5 gap-y-2">
+                      {NICHES.map((x) => (
+                        <li>
+                          <a
+                            href={x.href}
+                            class="mega-niche"
+                            aria-current={path === x.href ? 'page' : undefined}
+                          >
+                            {x.name}
+                          </a>
+                        </li>
+                      ))}
+                      {NICHES_UI.all && (
+                        <li>
+                          <a
+                            href={NICHES_UI.all.href}
+                            class="mega-niche"
+                            aria-current={path === NICHES_UI.all.href ? 'page' : undefined}
+                          >
+                            {NICHES_UI.all.label} →
+                          </a>
+                        </li>
+                      )}
+                    </ul>
+                    <span class="mega-tools">
+                      <span class="eyebrow text-text-2">{TOOLS_UI.title}</span>
+                      {TOOLS.map((x) => (
+                        <a
+                          href={x.href}
+                          class="mega-tool"
+                          aria-current={path === x.href ? 'page' : undefined}
+                        >
+                          {x.name}
+                        </a>
+                      ))}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ) : (
+            <li>
+              <a
+                href={item.href}
+                class="nav-link relative rounded-full px-4 py-2 text-sm font-semibold text-text-2 transition-colors hover:text-text"
+                aria-current={path === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        class="search-btn"
+        data-search-open
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Control+K Meta+K"
+        aria-label={`${SEARCH.label} ${SEARCH.shortcut}`}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <span class="search-btn-label" aria-hidden="true">
+          {SEARCH.label}
+        </span>
+        <kbd class="search-kbd" data-search-kbd aria-hidden="true">
+          {SEARCH.shortcut}
+        </kbd>
+      </button>
+      <nav aria-label={t.language} class="lang">
+        {languages.map((l) => (
+          <a
+            href={l.href}
+            hreflang={l.html}
+            lang={l.html}
+            class="lang-link"
+            data-locale={l.code}
+            aria-current={l.current ? 'true' : undefined}
+            title={l.name}
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
+      <Button href={quote} magnetic class="max-sm:hidden">
+        {t.cta}
+        <span aria-hidden="true">→</span>
+      </Button>
+      <button
+        type="button"
+        class="grid size-11 place-items-center rounded-full border border-line lg:hidden"
+        commandfor="site-menu"
+        command="show-modal"
+        aria-label={t.menuOpen}
+      >
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="site-menu" data-menu class="menu" aria-label={t.menuTitle}>
+  <div class="mx-auto flex min-h-full max-w-[90rem] flex-col px-4 pt-4 pb-10 sm:px-8">
+    <div class="flex h-12 items-center justify-between">
+      <span class="eyebrow text-text-2">{t.menuTitle}</span>
+      <button
+        type="button"
+        data-menu-close
+        class="grid size-11 place-items-center rounded-full border border-line text-xl"
+        aria-label={t.menuClose}
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+
+    <nav aria-label={t.menuAria} class="mt-10 flex-1">
+      <ul class="space-y-2">
+        {nav.map((item, i) => (
+          <li class="menu-item">
+            <a href={item.href} class="flex items-baseline gap-4 py-2">
+              <span class="eyebrow text-mint">{String(i + 1).padStart(2, '0')}</span>
+              <span class="display text-[clamp(2.2rem,9vw,3.5rem)]">{item.label}</span>
+            </a>
+            {mega && item.href === MEGA_HREF && (
+              <ul class="menu-sub mt-1 mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-10">
+                {SERVICES.map((s) => (
+                  <li>
+                    <a href={s.href} class="block py-1.5 text-text-2">
+                      {s.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    {mega && (
+      <div class="menu-item mt-8">
+        <p class="eyebrow text-text-2">{TOOLS_UI.title}</p>
+        <ul class="mt-3 grid grid-cols-2 gap-2">
+          {TOOLS.map((x) => (
+            <li>
+              <a href={x.href} class="menu-tool">
+                <span class="font-bold text-text">{x.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="eyebrow mt-8 text-text-2">{NICHES_UI.title}</p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {NICHES.map((x) => (
+            <li>
+              <a href={x.href} class="menu-chip">
+                {x.name}
+              </a>
+            </li>
+          ))}
+          {NICHES_UI.all && (
+            <li>
+              <a href={NICHES_UI.all.href} class="menu-chip">
+                {NICHES_UI.all.label} →
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    )}
+
+    <div class="menu-item mt-10 grid gap-3">
+      <Button href={quote} size="lg">
+        {t.whatsapp}
+      </Button>
+      <Button href={`tel:${SITE.phone}`} size="lg" variant="ghost">
+        {SITE.phoneDisplay}
+      </Button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  /* La trecerea între pagini headerul rămâne pe loc; doar conținutul se schimbă. Numele se pune
+     doar cât durează trecerea: permanent, Chrome nu mai desenează fundalul mega-meniului. */
+  :global(html:active-view-transition) .site-header {
+    view-transition-name: site-header;
+  }
+  .site-header {
+    transition:
+      translate 0.45s var(--ease-out-expo),
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .site-header[data-scrolled] {
+    background: rgb(0 0 0 / 0.62);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom-color: var(--color-line);
+  }
+  .site-header[data-hidden] {
+    translate: 0 -100%;
+  }
+
+  /* switch de limbă: trei butoane mici, limba curentă în mentă */
+  .lang {
+    display: flex;
+    padding: 0.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgb(5 9 16 / 0.6);
+  }
+  .lang-link {
+    display: grid;
+    place-items: center;
+    min-width: 2.3rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-text-2);
+    transition:
+      color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .lang-link:hover {
+    color: var(--color-text);
+  }
+  .lang-link[aria-current] {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  .nav-link[aria-current] {
+    color: var(--color-text);
+  }
+  .nav-link[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto 1rem 0.3rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-mint);
+  }
+
+  /* Mega-meniul „Servicii”: panoul stă sub header, pe toată lățimea (headerul fix e părintele lui).
+     Se deschide la hover (cu o mică întârziere la ieșire) sau din butonul-săgeată; logica e în site.ts. */
+  .mega {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    border-block: 1px solid var(--color-line);
+    background: rgb(5 9 16 / 0.95);
+    backdrop-filter: blur(18px) saturate(140%);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -0.5rem;
+    transition:
+      opacity 0.3s ease,
+      translate 0.45s var(--ease-out-expo),
+      visibility 0s linear 0.3s;
+  }
+  [data-mega][data-open] .mega {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    transition:
+      opacity 0.3s ease,
+      translate 0.45s var(--ease-out-expo),
+      visibility 0s;
+  }
+  .mega-toggle svg {
+    transition: rotate 0.35s var(--ease-out-expo);
+  }
+  [data-mega][data-open] .mega-toggle svg {
+    rotate: 180deg;
+  }
+  .mega-item {
+    display: flex;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .mega-item:hover,
+  .mega-item[aria-current] {
+    border-color: var(--color-line);
+    background: rgb(255 255 255 / 0.03);
+  }
+  .mega-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgb(46 230 198 / 0.3);
+    border-radius: 0.8rem;
+    color: var(--color-mint);
+  }
+  .mega-all {
+    align-items: center;
+    justify-content: space-between;
+    border-color: var(--color-line);
+  }
+  .mega-niches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .mega-niche {
+    color: var(--color-text-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.25s ease;
+  }
+  .mega-niche:hover,
+  .mega-niche[aria-current] {
+    color: var(--color-mint);
+  }
+  .mega-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-left: auto;
+  }
+  .mega-tool {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-mint);
+    text-underline-offset: 4px;
+  }
+  .mega-tool:hover,
+  .mega-tool[aria-current] {
+    color: var(--color-mint);
+  }
+  .mega-featured {
+    position: relative;
+    overflow: hidden;
+    padding: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(90% 80% at 100% 0%, rgb(46 123 255 / 0.2), transparent 70%),
+      var(--color-surface);
+  }
+  .mega-featured > :not(.mega-shot) {
+    position: relative;
+  }
+  .mega-shot {
+    position: absolute;
+    right: 1.5rem;
+    bottom: -4.5rem;
+    width: 7.5rem;
+    border: 4px solid #161c27;
+    border-radius: 1.3rem;
+    box-shadow: 0 24px 50px -16px rgb(255 122 26 / 0.45);
+    rotate: -8deg;
+    transition:
+      rotate 0.5s var(--ease-out-expo),
+      translate 0.5s var(--ease-out-expo);
+  }
+  .mega-featured:hover .mega-shot {
+    rotate: -4deg;
+    translate: 0 -0.6rem;
+  }
+  @media (max-width: 1279px) {
+    .mega-featured {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mega,
+    [data-mega][data-open] .mega {
+      translate: none;
+    }
+  }
+
+  /* lupa din header: cerc pe telefon, pastilă cu „Caută” și Ctrl K de la 1280 px */
+  .search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-text-2);
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .search-btn:hover {
+    border-color: var(--color-blue);
+    color: var(--color-text);
+  }
+  .search-btn svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .search-btn-label,
+  .search-kbd {
+    display: none;
+  }
+  @media (min-width: 80rem) {
+    .search-btn {
+      padding: 0 0.6rem 0 0.9rem;
+    }
+    .search-btn-label {
+      display: inline;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .search-kbd {
+      display: inline;
+      padding: 0.1rem 0.4rem;
+      border: 1px solid var(--color-line);
+      border-radius: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+    }
+  }
+
+  .menu-tool {
+    display: block;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-surface);
+  }
+  .menu-chip {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--color-text-2);
+  }
+
+  .burger,
+  .burger::before {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .burger {
+    position: relative;
+    translate: 0 -3px;
+  }
+  .burger::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    width: 12px;
+  }
+
+  /* Bara de progres a paginii: decorativă, doar unde există scroll-driven animations. */
+  .scroll-progress {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .scroll-progress {
+        display: block;
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 50;
+        height: 2px;
+        background: linear-gradient(90deg, var(--color-blue), var(--color-mint));
+        transform-origin: 0 50%;
+        animation: grow-progress auto linear;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+  @keyframes grow-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Meniul de pe telefon: se deschide ca un cerc din colțul butonului. */
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--color-text);
+    background:
+      radial-gradient(70% 45% at 100% 0%, rgb(46 123 255 / 0.22), transparent 70%), var(--color-ink);
+    clip-path: circle(0% at calc(100% - 2.4rem) 2rem);
+    transition-property: clip-path, display, overlay;
+    transition-duration: 0.6s;
+    transition-timing-function: var(--ease-out-expo);
+    transition-behavior: allow-discrete;
+  }
+  .menu::backdrop {
+    background: transparent;
+  }
+  .menu:is([open]):where(:not([data-closing])) {
+    clip-path: circle(150% at calc(100% - 2.4rem) 2rem);
+
+    @starting-style {
+      clip-path: circle(0% at calc(100% - 2.4rem) 2rem);
+    }
+  }
+
+  .menu-item {
+    opacity: 0;
+    translate: 0 1.25rem;
+    transition:
+      opacity 0.5s ease,
+      translate 0.7s var(--ease-out-expo);
+  }
+  .menu:is([open]):where(:not([data-closing])) .menu-item {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+  .menu-item:nth-child(2) {
+    transition-delay: 0.04s;
+  }
+  .menu-item:nth-child(3) {
+    transition-delay: 0.08s;
+  }
+  .menu-item:nth-child(4) {
+    transition-delay: 0.12s;
+  }
+  .menu-item:nth-child(5) {
+    transition-delay: 0.16s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    .menu:is([open]) {
+      clip-path: none;
+      transition-property: opacity, display, overlay;
+      transition-duration: 0.15s;
+    }
+    .menu-item {
+      translate: none;
+    }
+  }
+
+  :global(html:has(.menu[open])) {
+    overflow: hidden;
+  }
+</style>

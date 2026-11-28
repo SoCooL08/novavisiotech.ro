@@ -1,0 +1,173 @@
+---
+title: 'Cum apari în ChatGPT și în răspunsurile AI de la Google'
+highlight: 'ChatGPT'
+seoTitle: 'Cum apari în ChatGPT și în răspunsurile AI Google'
+description: 'Ce spun oficial Google și OpenAI despre cum ajunge un site în răspunsurile AI: indexare, robots.txt, OAI-SearchBot, fără fișiere speciale. Plus un test.'
+excerpt: 'Regulile oficiale, nu zvonuri: ce cere Google pentru AI Overviews și modul AI, ce roboți folosește ChatGPT, ce verifici în robots.txt și cum testezi singur dacă apari.'
+lede: 'Tot mai mulți oameni întreabă un asistent AI în loc să caute pe Google. Se vând deja pachete de „optimizare pentru AI” cu promisiuni mari. Înainte de orice, merită citit ce spun chiar Google și OpenAI. Răspunsul e mai simplu și mai ieftin decât pare.'
+kicker: 'AI și căutare'
+category: vizibilitate
+publishedAt: 2026-10-20
+updatedAt: 2026-10-20
+cover: ./cover.jpg
+coverAlt: 'Telefon cu o conversație AI și laptop cu rezultate de căutare și un rezumat, între ele o baghetă cu steluțe mentă'
+---
+
+import Fig1 from './fig-1.svg';
+import Fig2 from './fig-2.svg';
+import Fig3 from './fig-3.svg';
+
+_Regulile de mai jos sunt cele publicate de Google și OpenAI, citite pe 19 octombrie 2026. Domeniul se schimbă repede; linkurile duc la sursele oficiale, ca să le poți reciti._
+
+## De ce merită să te intereseze acum
+
+Trei cifre publice spun cât de repede se mută lucrurile:
+
+<Figure caption="Fig. 1: cât de repede crește căutarea prin AI (BrightLocal, OpenAI, Google)">
+  <Fig1 />
+</Figure>
+
+- Sondajul BrightLocal din 2026 a găsit că oamenii care folosesc un asistent AI ca să găsească o firmă locală au crescut [de la 6% la 45%](https://www.brightlocal.com/learn/local-consumer-review-survey/) față de ediția anterioară. E un studiu pe 1.002 adulți din SUA, deci România e probabil în urmă, dar direcția e clară.
+- ChatGPT avea [900 de milioane de utilizatori pe săptămână](https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users) în februarie 2026, după cifrele OpenAI.
+- Modul AI din căutarea Google e [disponibil în România și în limba română](https://blog.google/intl/ro-ro/produse/cautarile-google-in-modul-ai-disponibile-in-romania/) din 8 octombrie 2025.
+
+## Două sisteme, două seturi de reguli
+
+„AI” înseamnă aici două lucruri diferite:
+
+1. **Răspunsurile AI din Google**: rezumatele din capul rezultatelor (AI Overviews) și modul AI. Ele se bazează pe indexul Google.
+2. **ChatGPT cu căutare**: când ChatGPT caută pe web ca să răspundă, folosește roboții OpenAI.
+
+Le iei pe rând. Vestea bună: dacă site-ul tău e deja în regulă pentru căutarea obișnuită, ai făcut cea mai mare parte.
+
+<Figure caption="Fig. 3: ce trebuie îndeplinit ca pagina ta să poată fi folosită ca sursă">
+  <Fig3 />
+</Figure>
+
+## Google: aceleași reguli ca la SEO
+
+Pagina oficială Google despre funcțiile AI din căutare e foarte directă. Ca să apară ca link într-un răspuns AI, o pagină trebuie [să fie indexată și eligibilă](https://developers.google.com/search/docs/appearance/ai-features) să apară în Google cu un fragment de text. Atât.
+
+Tot acolo, Google spune că nu există cerințe suplimentare și nici „optimizări speciale” pentru AI Overviews sau modul AI. Și că **nu ai nevoie de fișiere noi, fișiere text pentru AI sau marcaje speciale** ca să apari.
+
+Ce recomandă Google, în schimb, sunt lucrurile de bază:
+
+- conținutul important să fie scris ca **text**, nu doar în imagini sau video;
+- paginile să fie ușor de găsit prin **linkuri interne**;
+- o **experiență bună pe pagină** (viteză, mobil, fără ferestre care acoperă tot); am explicat partea măsurabilă în [Core Web Vitals pe înțelesul tău](/core-web-vitals-pe-intelesul-tau/);
+- **datele structurate** să corespundă cu ce scrie vizibil pe pagină.
+
+### Cum verifici că ești eligibil
+
+1. În Search Console, raportul de indexare îți arată ce pagini sunt indexate și de ce altele nu sunt. Nu toate paginile ajung în index, iar Google [explică motivele](https://support.google.com/webmasters/answer/7440203) pe fiecare caz.
+2. Verifică să nu ai `noindex` sau `nosnippet` pe paginile importante. Sunt exact controalele prin care [îi spui lui Google să nu te folosească](https://developers.google.com/search/docs/appearance/ai-features).
+3. Traficul venit din răspunsurile AI apare în Search Console, în raportul de performanță, la tipul de căutare „Web”, împreună cu restul. Nu e un raport separat.
+
+Dacă nu știi de unde să începi, [auditul SEO în 30 de minute](/audit-seo-in-30-de-minute/) acoperă pașii ăștia.
+
+## ChatGPT: lasă robotul de căutare să intre
+
+OpenAI publică lista roboților săi și ce face fiecare. Pentru tine contează trei:
+
+<Figure caption="Fig. 2: roboții OpenAI, după documentația oficială">
+  <Fig2 />
+</Figure>
+
+- **OAI-SearchBot** e robotul folosit pentru căutarea din ChatGPT. OpenAI scrie că site-urile care îl blochează [nu vor apărea în răspunsurile cu căutare](https://developers.openai.com/api/docs/bots) ale ChatGPT.
+- **GPTBot** strânge date pentru antrenarea modelelor. E o decizie separată: îl poți bloca și tot poți apărea în căutare, atâta timp cât OAI-SearchBot are voie.
+- **ChatGPT-User** vine când un om îi cere lui ChatGPT să deschidă o anumită pagină. Nu e un robot de căutare automată.
+
+Tot după OpenAI, o schimbare în `robots.txt` e luată în calcul în aproximativ 24 de ore.
+
+### Ce verifici în robots.txt
+
+Deschide `numele-site-ului.ro/robots.txt`. Dacă vezi ceva de felul ăsta, ChatGPT nu-ți poate citi site-ul pentru căutare:
+
+```txt
+User-agent: OAI-SearchBot
+Disallow: /
+```
+
+Sau, mai des, o regulă generală care blochează tot:
+
+```txt
+User-agent: *
+Disallow: /
+```
+
+A doua e regula tipică pentru un site „în lucru”. Și site-ul nostru a avut-o, intenționat, până în ziua lansării; problema apare când nimeni nu o mai scoate. Varianta corectă, dacă vrei să apari în căutarea ChatGPT dar nu vrei să fii folosit la antrenare:
+
+```txt
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Allow: /
+```
+
+Un detaliu de verificat separat: unele servicii de găzduire și de protecție (firewall, CDN) au setări proprii care blochează roboții AI, independent de `robots.txt`. Dacă ai activat ceva de genul ăsta, uită-te ce categorii blochează.
+
+## Ce au în comun: informații clare, publice și la fel peste tot
+
+Nici Google, nici OpenAI nu publică formula exactă după care aleg sursele dintr-un răspuns AI. Ce știm sigur e ce citesc: pagini publice, indexate, cu text. De aici, trei lucruri pe care le poți face fără niciun buget:
+
+- **Spune clar ce faci, pentru cine și unde**, cu cuvintele clienților. Un asistent AI nu ghicește că „soluții integrate” înseamnă „instalații sanitare în Sibiu”. Am scris cum în [texte pentru site care aduc cereri](/texte-pentru-site-care-aduc-cereri/).
+- **Aceleași date peste tot**: numele, adresa, telefonul și programul identice pe site, pe profilul Google și pe Facebook.
+- **Recenzii și profil Google complet.** Pentru căutările locale, Google spune că notorietatea, inclusiv [recenziile și linkurile](https://support.google.com/business/answer/7091), contează în clasament. Pași concreți în [SEO local în Google Maps](/seo-local-google-maps/).
+
+### Răspunsurile la întrebări, scrise pe site
+
+Un asistent AI răspunde la întrebări. Dacă răspunsul la „cât costă”, „cât durează” sau „lucrați și în Cisnădie?” nu e scris nicăieri pe site, nu are de unde să-l ia de la tine. Îl ia de la altcineva sau nu-l dă deloc.
+
+Cel mai simplu e o secțiune de întrebări frecvente pe paginile de servicii, cu răspunsuri reale, scurte, cu cifre. Nu e un truc pentru AI: e aceeași informație pe care o caută și omul, iar Google cere doar ca datele structurate, dacă le folosești, să spună exact ce scrie vizibil pe pagină.
+
+<Pull>
+  Nu există o scurtătură pentru AI. Există un site pe care oamenii și roboții îl pot citi la fel de
+  ușor.
+</Pull>
+
+## Ce nu cumpăra
+
+- **„Poziția 1 garantată în ChatGPT.”** Google scrie că [nimeni nu poate garanta locul 1](https://developers.google.com/search/docs/fundamentals/do-i-need-seo) în căutare; cu atât mai puțin într-un răspuns generat diferit la fiecare întrebare.
+- **Fișiere „magice” pentru AI.** Google spune explicit că nu ai nevoie de ele. Noi avem un `llms.txt` pe site, ca experiment ieftin, generat automat, dar nu ne bazăm pe el și nu ți-l vindem ca soluție.
+- **Texte scrise doar pentru roboți**, pline de cuvinte-cheie. Google întreabă dacă pagina ta e scrisă [în primul rând pentru oameni](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). Răspunsurile AI se construiesc din aceleași pagini.
+
+## Testul de 15 minute
+
+Poți afla singur unde ești, gratuit:
+
+1. Scrie 5 întrebări pe care le-ar pune un client. De exemplu: „Cine face [serviciul tău] în [orașul tău]?”, „Cât costă [serviciul] în [oraș]?”, „Ce firmă de [domeniu] din [oraș] are recenzii bune?”.
+2. Pune-le în ChatGPT (cu căutarea activă) și în Google, în modul AI.
+3. Notează: apari? Apare site-ul tău ca sursă sau doar profilul Google? Ce concurenți apar și de unde iau informația?
+4. Repetă testul peste o lună, după ce ai făcut modificările de mai sus.
+
+Răspunsurile diferă de la o întrebare la alta și de la o zi la alta, deci compară tendința, nu un singur răspuns.
+
+<Box>
+
+**Lista scurtă**
+
+- Paginile importante sunt indexate în Google (Search Console → Indexare)?
+- Nu ai `noindex` sau `nosnippet` acolo unde nu trebuie?
+- `robots.txt` lasă să intre OAI-SearchBot?
+- Ce faci, pentru cine și unde e scris ca text, pe site?
+- Numele, adresa, telefonul și programul sunt identice peste tot?
+- Profilul Google e complet, cu recenzii la care răspunzi?
+
+</Box>
+
+<Next>
+
+**Mai departe:** Pentru firmele locale, punem la punct profilul Google, răspunsurile la recenzii și facem testul ChatGPT înainte și după, prin serviciul [Vizibil Local](/vizibil-local-google-chatgpt/). Citește și: [SEO local, cum apari în Google Maps](/seo-local-google-maps/).
+
+</Next>
+
+<Cta
+  title="Vrei să știi dacă apari când clienții întreabă un AI?"
+  href="/vizibil-local-google-chatgpt/"
+  label="Vezi Vizibil Local"
+>
+
+Facem testul ChatGPT pe întrebările clienților tăi, punem la punct profilul Google și îți arătăm diferența, înainte și după. Preț fix, fără abonament.
+
+</Cta>

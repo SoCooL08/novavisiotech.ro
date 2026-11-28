@@ -1,0 +1,161 @@
+---
+title: 'Audit SEO în 30 de minute: ce verifici singur, pas cu pas'
+highlight: 'în 30 de minute'
+seoTitle: 'Audit SEO în 30 de minute: verifici singur site-ul'
+description: 'Un audit SEO pe care îl faci singur în 30 de minute, cu unelte gratuite: indexarea, titlurile, viteza, conținutul, linkurile și profilul de Google.'
+excerpt: 'Șase verificări de câte 5 minute, cu Search Console, PageSpeed și testul nostru de viteză. La final știi ce repari întâi și ce poate aștepta.'
+lede: 'Nu ai nevoie de o agenție ca să afli dacă site-ul tău are o problemă mare în Google. Ai nevoie de 30 de minute, de Search Console și de lista de mai jos. La final știi ce repari întâi și când merită un audit făcut de altcineva.'
+kicker: 'Audit SEO'
+category: seo
+publishedAt: 2026-10-20
+updatedAt: 2026-10-20
+cover: ./cover.jpg
+coverAlt: 'Cronometru 3D lângă un laptop cu o listă de verificare bifată și trei indicatori de scor'
+---
+
+import Fig1 from './fig-1.svg';
+import Fig2 from './fig-2.svg';
+import Fig3 from './fig-3.svg';
+
+## Ce îți trebuie înainte să începi
+
+- **Google Search Console** pentru site (gratuit). Dacă nu-l ai încă, fă-l acum: datele apar abia după câteva zile, deci auditul îl faci după.
+- **Un telefon**, pe date mobile.
+- **[Testul nostru de viteză](/test-viteza-site/)** sau [PageSpeed Insights](https://pagespeed.web.dev/). Ambele folosesc Lighthouse, unealta Google.
+- O foaie de hârtie cu două coloane: „Problemă” și „Cât de gravă”.
+
+Împarte cele 30 de minute în șase bucăți de câte 5. Nu repara nimic pe parcurs, doar notează. Reparatul vine după, în ordinea de la final.
+
+<Figure caption="Fig. 1: cele șase verificări, câte 5 minute fiecare">
+  <Fig1 />
+</Figure>
+
+## Minutele 0–5: e site-ul în Google?
+
+Totul pornește de aici. O pagină care nu e indexată nu apare, oricât de bună ar fi.
+
+1. Scrie în Google `site:domeniultau.ro`. Numără aproximativ rezultatele și uită-te dacă apar paginile importante: serviciile, prețurile, contactul.
+2. În Search Console, deschide raportul **Pagini** (indexarea). Te interesează lista „De ce nu sunt indexate paginile”.
+3. Ia cea mai importantă pagină de serviciu și pune adresa în bara de sus din Search Console (inspectarea adresei). Trebuie să scrie că adresa e în Google.
+
+Ce înseamnă motivele din raport, pe scurt, după [explicațiile Google](https://support.google.com/webmasters/answer/7440203):
+
+- **„Pagină cu redirecționare”** și **„Duplicat”**: de obicei sunt în regulă, dacă e vorba de variante ale aceleiași pagini.
+- **„Exclusă prin eticheta noindex”**: grav, dacă e o pagină pe care o vrei în Google.
+- **„Accesată, momentan neindexată”**: Google a văzut-o și a decis să n-o pună încă. Semn că pagina pare subțire sau prea asemănătoare cu altele.
+- **„Blocată de robots.txt”**: grav, dacă nu ai blocat-o intenționat.
+
+Google spune clar că nu toate paginile ajung în index. Nu te speria de un număr mare de pagini neindexate, cât timp cele importante sunt acolo.
+
+## Minutele 5–10: titlurile și descrierile
+
+Rezultatele din `site:` îți arată exact ce vede omul în Google. Uită-te la ele cu ochii unui client.
+
+- **Titluri identice** pe mai multe pagini („Acasă”, numele firmei peste tot).
+- **Titluri tăiate** cu „…” pentru că sunt prea lungi.
+- **Titluri care nu spun ce faci și unde**: „Servicii” nu spune nimic, „Instalații termice în Sibiu” spune tot.
+- **Descrieri lipsă**, din care Google ia o bucată la întâmplare din pagină.
+
+Google recomandă titluri [unice, clare și scurte](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), care descriu exact pagina. Pe pagină, verifică și că există un singur titlu mare (H1) și că spune același lucru.
+
+Apoi deschide în Search Console raportul **Performanță**, pe ultimele 3 luni, și uită-te la căutări. Apar căutările pe care le vrei? Sau doar numele firmei?
+
+## Minutele 10–15: viteza și telefonul
+
+Rulează [testul de viteză](/test-viteza-site/) pe prima pagină și pe o pagină de serviciu, pe telefon. Scorul de performanță are trei praguri: [de la 90 în sus e bine](https://developers.google.com/speed/docs/insights/v5/about), 50–89 cere îmbunătățiri, sub 50 e slab.
+
+Mai important decât scorul sunt trei cifre, numite Core Web Vitals:
+
+- **LCP**, cât durează până apare elementul principal. Bine: sub 2,5 secunde.
+- **INP**, cât de repede răspunde pagina la un clic. Bine: sub 200 ms.
+- **CLS**, cât se mișcă pagina în timp ce se încarcă. Bine: sub 0,1.
+
+Pragurile sunt cele de pe [web.dev](https://web.dev/articles/vitals). Testul îți dă două feluri de date: de laborator (o simulare) și de la vizitatori reali, din ultimele 28 de zile. Un site mic sau nou adesea nu are destui vizitatori pentru a doua categorie. E normal, nu e o eroare.
+
+Pe telefon, mai verifică de mână: se citește textul fără zoom? Se poate apăsa butonul de apel cu degetul mare? Apare vreun pop-up care acoperă tot ecranul? Google a retras în 2023 [testul separat de compatibilitate cu mobilul](https://searchengineland.com/google-officially-drops-mobile-usability-report-mobile-friendly-test-tool-and-mobile-friendly-test-api-435377), deci verificarea asta rămâne la tine.
+
+Dacă iese lent, cauzele obișnuite sunt în [articolul despre site-urile lente](/de-ce-site-ul-tau-este-lent/).
+
+## Minutele 15–20: există o pagină pentru fiecare lucru pe care îl vinzi?
+
+Aici se pierd cei mai mulți clienți fără ca proprietarul să afle vreodată.
+
+Scrie pe hârtie primele 3 servicii sau produse care îți aduc bani. Pentru fiecare, întreabă-te:
+
+- Are **pagina ei**, sau e doar un rând într-o listă de pe „Servicii”?
+- Spune **unde lucrezi** (orașul, zona)?
+- Spune **cât costă**, măcar „de la”?
+- Are **un buton de contact** vizibil fără să cauți?
+- Are cel puțin câteva paragrafe care răspund la întrebările pe care le auzi la telefon?
+
+Un serviciu fără pagina lui nu are cum să apară când cineva îl caută. Google arată pagini, nu site-uri.
+
+<Pull>
+  Google nu arată site-uri, arată pagini. Un serviciu fără pagina lui nu există pentru căutare.
+</Pull>
+
+## Minutele 20–25: linkurile, cele bune și cele rupte
+
+1. Dă clic prin meniu și prin footer, pe telefon. Duce fiecare link unde trebuie?
+2. În Search Console, la indexare, caută **„Negăsită (404)”**. Dacă apar pagini vechi importante, ele au nevoie de redirect spre pagina nouă.
+3. Uită-te dacă paginile de servicii se leagă între ele și din articole. O pagină la care nu duce niciun link din site e greu de găsit și pentru oameni, și pentru Google.
+
+Dacă ai mutat recent site-ul sau ai schimbat adresele, verifică redirecturile: Google recomandă redirect direct spre adresa finală și, dacă nu se poate, [lanțuri cât mai scurte](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes). Am scris un ghid separat despre [mutarea unui site fără să pierzi pozițiile](/cum-muti-un-site-fara-sa-pierzi-pozitiile/).
+
+## Minutele 25–30: profilul de Google și încrederea
+
+Pentru o firmă locală, ultimele 5 minute pot conta cât toate celelalte.
+
+- Caută-ți firma pe Google Maps. Are profilul **site-ul legat** și se deschide?
+- Sunt **numele, adresa și telefonul** la fel pe site și în profil?
+- Câte **recenzii** ai și ai răspuns la ele?
+- Pe site: are **HTTPS** (lacătul din bară)? Are datele firmei și paginile legale?
+
+Exemplu real: pe 9 octombrie 2026 am verificat 60 de firme din Sibiu, câte 10 din șase domenii. 29 nu aveau niciun site legat de profilul de Google, iar la 3 site-ul din profil nu se mai deschidea, pentru că domeniul expirase. Cât de des se întâmplă asta și ce faci în locul lor, în [ghidul despre SEO local](/seo-local-google-maps/).
+
+## Ce repari întâi
+
+La final ai o listă. Nu o lua de sus în jos, ia-o după cât de gravă e fiecare problemă și cât durează reparația.
+
+<Figure caption="Fig. 2: ordinea de reparat, după impact și efort">
+  <Fig2 />
+</Figure>
+
+1. **Orice blochează indexarea**: `noindex` uitat, `robots.txt`, pagini importante lipsă. Se repară în minute și fără asta nimic altceva nu contează.
+2. **Titlurile și descrierile** paginilor de servicii. O oră de lucru, efect în câteva săptămâni.
+3. **Paginile care lipsesc** pentru serviciile principale.
+4. **Viteza pe telefon**, dacă e sub 50. Peste 90, las-o deocamdată.
+5. **Profilul de Google**: site legat, date identice, răspunsuri la recenzii.
+6. **Linkurile rupte** și redirecturile vechi.
+
+## Ce nu acoperă auditul de 30 de minute
+
+Lista de mai sus prinde problemele mari. Un audit avansat merge mai departe și cere unelte și timp:
+
+<Figure caption="Fig. 3: auditul de 30 de minute și ce adaugă un audit avansat">
+  <Fig3 />
+</Figure>
+
+- **Parcurgerea automată a tuturor paginilor** cu un crawler. Screaming Frog, de exemplu, are o variantă gratuită pentru [până la 500 de adrese](https://www.screamingfrog.co.uk/seo-spider/).
+- **Datele structurate** (schema) și dacă se potrivesc cu textul vizibil.
+- **Versiunile în alte limbi** (`hreflang`), dacă site-ul are mai multe.
+- **Linkurile de pe alte site-uri** spre tine și dacă vreunul arată suspect.
+- **Comparația cu primii 3 concurenți** pe căutările care îți aduc bani.
+
+Dacă auditul de azi a ieșit curat, te poți ocupa de conținut, după [planul pe 90 de zile](/ghid-seo-startup/). Dacă a ieșit cu probleme la indexare sau la viteză, începe cu ele.
+
+<Next>
+
+**Mai departe:** Site-urile pe care le întreținem trec lunar prin verificările astea: actualizări, viteză, linkuri rupte. Vezi pachetele de [mentenanță site](/mentenanta-site/). Citește și: [De ce site-ul tău e lent și cât te costă](/de-ce-site-ul-tau-este-lent/).
+
+</Next>
+
+<Cta
+  title="Vrei să ne uităm noi pe lista ta?"
+  href="/contact-agentie-web-design/"
+  label="Trimite-ne adresa site-ului"
+>
+
+Trimite-ne adresa și ce ai notat. Îți spunem ce am repara întâi, într-o discuție de 20 de minute, fără obligații.
+
+</Cta>

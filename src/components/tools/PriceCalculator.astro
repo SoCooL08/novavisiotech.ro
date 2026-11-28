@@ -1,0 +1,1973 @@
+---
+/**
+ * Calculatorul de preț (/calculator-pret-site/). Alegerile sunt inputuri native (radio, checkbox),
+ * deci merg cu tastatura și cu cititoarele de ecran; ce se vede în funcție de tip (site, magazin,
+ * am deja site) decide CSS-ul, cu :has(). Scriptul calculează doar bonul din dreapta, din cifrele
+ * scoase la build din pricing.ts (`calcData()`), și ține configurația în URL, ca să poată fi trimisă.
+ * Bonul de pornire (site Start, plata integrală) e scris și în HTML, ca să nu sară pagina la încărcare.
+ */
+import { SITE } from '../../config/site';
+import { calcData, calculator } from '../../i18n/calculator';
+import { asLocale, pathIn } from '../../i18n/config';
+import { oferta } from '../../i18n/oferta';
+import Button from '../ui/Button.astro';
+
+const locale = asLocale(Astro.currentLocale);
+// oferta PDF (scripts/oferta-pdf.ts): textele și antetul firmei, din aceleași date ca footer-ul
+const offer = {
+  t: oferta(locale),
+  company: {
+    name: SITE.legal.company,
+    legal: `CUI ${SITE.legal.cui} · ${SITE.legal.regCom} · ${SITE.legal.address}`,
+    phone: SITE.phoneDisplay,
+    email: SITE.email,
+    web: SITE.url.replace(/^https:\/\//, ''),
+  },
+};
+const t = calculator(locale);
+const data = calcData(locale);
+const P = data.plans;
+const c = data.t;
+// „de la 260 €” / „from €260” / „ab 260 €” → „260 €”; cuvântul („de la”) singur
+const FROM_RE = /^(de la|from|ab) /;
+const fromText = (name: string) => c.from.replace('{x}', P[name].price.replace(FROM_RE, ''));
+const fromWord = c.from.replace('{x}', '').trim();
+const planName = (key: string) => P[key].name;
+const KINDS = ['site', 'shop'] as const;
+// pornirea: site de prezentare, al doilea pachet (Start), plata integrală
+const DEFAULT_SIZE = 1;
+const start = P[t.size.site.options[DEFAULT_SIZE].plan];
+const startLine = c.site.replace('{plan}', start.name);
+const contactHref = `${pathIn('contact', locale)}?din=calculator#formular`;
+---
+
+<section
+  id="calculator"
+  class="calc"
+  data-calc
+  data-wa={SITE.whatsapp}
+  aria-labelledby="calc-titlu"
+>
+  <h2 id="calc-titlu" class="sr-only">
+    {t.title}
+  </h2>
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <noscript>
+      <p class="calc-noscript">
+        {t.noscript} <a href={t.receipt.noteLink.href}>{t.receipt.noteLink.label}</a>.
+      </p>
+    </noscript>
+
+    <div class="calc-grid">
+      <form class="steps" data-calc-form autocomplete="off">
+        <!-- 1. Ce construim -->
+        <fieldset class="step">
+          <legend class="step-head">
+            <span class="eyebrow step-num">{t.kind.eyebrow}</span>
+            <span class="step-title">{t.kind.title}</span>
+          </legend>
+          <div class="kinds" data-spot>
+            {t.kind.options.map((o) => (
+              <label class="kind">
+                <input
+                  type="radio"
+                  name="kind"
+                  value={o.id}
+                  class="sr-only"
+                  checked={o.id === 'site'}
+                />
+                <span class="kind-ico" aria-hidden="true">
+                  {o.id === 'site' && (
+                    <svg viewBox="0 0 24 24">
+                      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                      <path d="M3 8.5h18M7 13h6M7 16h4" />
+                    </svg>
+                  )}
+                  {o.id === 'shop' && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" />
+                      <path d="M9 10V7a3 3 0 0 1 6 0v3" />
+                    </svg>
+                  )}
+                  {o.id === 'none' && (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+                      <circle cx="16" cy="7" r="2" />
+                      <circle cx="10" cy="17" r="2" />
+                    </svg>
+                  )}
+                </span>
+                <span class="kind-label">{o.label}</span>
+                <span class="kind-text">{o.text}</span>
+                {o.from && <span class="kind-from">{fromText(o.from)}</span>}
+                <span class="tick" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6 12.5l4 4L18 8" pathLength="1" />
+                  </svg>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- 2. Cât de mare (doar pentru site și magazin) -->
+        <fieldset class="step" data-step="size">
+          <legend class="step-head">
+            <span class="eyebrow step-num">{t.size.eyebrow}</span>
+            {KINDS.map((k) => (
+              <span class="step-title" data-for={k}>
+                {t.size[k].title}
+              </span>
+            ))}
+          </legend>
+          {KINDS.map((k) => (
+            <div data-for={k}>
+              <div
+                class="sizes"
+                data-n={t.size[k].options.length}
+                data-sizes={k}
+                aria-label={t.size.ladderAria}
+                role="radiogroup"
+              >
+                {t.size[k].options.map((o, i) => (
+                  <label
+                    class="size"
+                    data-plan={o.plan}
+                    data-result={k === 'site' && i === DEFAULT_SIZE ? '' : undefined}
+                  >
+                    <input
+                      type="radio"
+                      name={`size-${k}`}
+                      value={o.plan}
+                      class="sr-only"
+                      checked={i === DEFAULT_SIZE}
+                    />
+                    <span class="size-yours" aria-hidden="true">
+                      {t.size.yours}
+                    </span>
+                    <span class="size-label">{o.label}</span>
+                    <span class="size-plan">{planName(o.plan)}</span>
+                    <span class="size-price">{P[o.plan].price}</span>
+                  </label>
+                ))}
+              </div>
+              <div class="rail" data-rail={k} aria-hidden="true">
+                <span class="rail-fill"></span>
+                <span class="rail-run">
+                  <span class="rail-dot"></span>
+                </span>
+              </div>
+              <p class="feat-title">{t.size.featuresTitle}</p>
+              <div class="feats">
+                {t.size[k].features.map((f) => (
+                  <label class="feat">
+                    <input type="checkbox" name={`feat-${k}`} value={f.id} class="sr-only" />
+                    <span class="box" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M6 12.5l4 4L18 8" />
+                      </svg>
+                    </span>
+                    <span class="feat-label">{f.label}</span>
+                    <span class="feat-from">
+                      {t.size.featureFrom.replace('{plan}', planName(f.plan))}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+        </fieldset>
+
+        <!-- 3. Lunar + o singură dată -->
+        <fieldset class="step">
+          <legend class="step-head">
+            <span class="eyebrow step-num">{t.monthly.eyebrow}</span>
+            <span class="step-title">{t.monthly.title}</span>
+          </legend>
+          {t.monthly.rows.map((r) => (
+            <fieldset class="mrow">
+              <legend class="mrow-head">
+                <span class="mrow-label">{r.label}</span>
+                <span class="mrow-text">{r.text}</span>
+              </legend>
+              <div class="chips">
+                <label class="chip">
+                  <input type="radio" name={r.id} value="" class="sr-only" checked />
+                  <span>{t.monthly.none}</span>
+                </label>
+                {r.plans.map((name) => (
+                  <label class="chip">
+                    <input type="radio" name={r.id} value={name} class="sr-only" />
+                    <span>{planName(name)}</span>
+                    <span class="chip-price">{P[name].price}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <fieldset class="mrow">
+            <legend class="mrow-head">
+              <span class="mrow-label">{t.monthly.extrasTitle}</span>
+            </legend>
+            <div class="feats feats-one">
+              {t.monthly.extras.map((x) => (
+                <label class="feat">
+                  <input type="checkbox" name="extra" value={x.id} class="sr-only" />
+                  <span class="box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M6 12.5l4 4L18 8" />
+                    </svg>
+                  </span>
+                  <span class="feat-label">
+                    <strong>{x.label}</strong>
+                    <span class="feat-sub">{x.text}</span>
+                  </span>
+                  <span class="feat-price">{P[x.plan].price}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <!-- 4. Plata (doar pentru site și magazin) -->
+        <fieldset class="step" data-step="pay">
+          <legend class="step-head">
+            <span class="eyebrow step-num">{t.pay.eyebrow}</span>
+            <span class="step-title">{t.pay.title}</span>
+          </legend>
+          <div class="pays">
+            {(['full', 'split'] as const).map((id) => (
+              <label class="pay">
+                <input type="radio" name="pay" value={id} class="sr-only" checked={id === 'full'} />
+                <span class="radio" aria-hidden="true"></span>
+                <span class="pay-label">{t.pay[id].label}</span>
+                <span class="pay-text">{t.pay[id].text}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- Bonul -->
+      <aside id="oferta" class="rc-wrap" aria-labelledby="rc-titlu">
+        <div class="rc" data-rc>
+          <span class="rc-scan" data-rc-scan aria-hidden="true"></span>
+          <p id="rc-titlu" class="eyebrow rc-eyebrow">
+            [ {t.receipt.eyebrow} ]
+          </p>
+
+          <ul class="rc-lines" data-rc-lines>
+            <li class="rc-line" data-key="project">
+              <span class="rc-name">{startLine}</span>
+              <span class="rc-dots" aria-hidden="true"></span>
+              <span class="rc-price">{start.price}</span>
+              <span class="rc-sub" hidden></span>
+            </li>
+          </ul>
+          <p class="rc-empty" data-rc-empty hidden>
+            {t.receipt.empty}
+          </p>
+
+          <div class="rc-totals" data-rc-totals>
+            <div data-rc-now>
+              <p class="rc-label" data-rc-now-label>
+                {t.receipt.now}
+              </p>
+              <p class="rc-big">
+                <span class="rc-from" data-rc-from hidden>
+                  {fromWord}
+                </span>
+                <span class="odo" data-odo="now" aria-hidden="true">
+                  {start.price}
+                </span>
+                <span class="sr-only" data-odo-sr="now">
+                  {start.price}
+                </span>
+              </p>
+              <p class="rc-after" data-rc-after hidden></p>
+              <ol class="rc-tl" data-rc-tl hidden>
+                {c.splitSteps.map((s) => (
+                  <li>
+                    <span class="tl-dot" aria-hidden="true"></span>
+                    <span class="tl-label">{s}</span>
+                    <span class="tl-x" data-tl-x></span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div data-rc-month hidden>
+              <p class="rc-label">{t.receipt.monthly}</p>
+              <p class="rc-mid">
+                <span class="rc-from" data-rc-mfrom hidden>
+                  {fromWord}
+                </span>
+                <span class="odo" data-odo="month" aria-hidden="true"></span>
+                <span class="sr-only" data-odo-sr="month"></span>
+                <span class="rc-per">{t.receipt.perMonth}</span>
+              </p>
+            </div>
+          </div>
+          <p class="sr-only" aria-live="polite" data-rc-live></p>
+
+          <div class="rc-bundle" data-rc-bundle hidden>
+            <p class="eyebrow b-eyebrow">{c.bundle.eyebrow}</p>
+            <p class="b-title" data-b-title></p>
+            <p class="b-text" data-b-text></p>
+            <p class="b-text" data-b-year></p>
+            <button type="button" class="b-btn" data-b-toggle aria-pressed="false"></button>
+          </div>
+
+          <div class="rc-actions">
+            <Button size="lg" href={SITE.whatsapp} class="w-full" data-rc-wa>
+              <svg viewBox="0 0 24 24" class="wa-ico" aria-hidden="true">
+                <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Zm4.6 11.9c-.2.6-1.1 1.1-1.6 1.1-.4.1-.9.1-1.5-.1-.3-.1-.8-.3-1.3-.5-2.3-1-3.8-3.3-3.9-3.5-.1-.2-.9-1.2-.9-2.3s.6-1.6.8-1.9c.2-.2.4-.3.6-.3h.4c.1 0 .3 0 .5.4l.7 1.6c.1.1.1.3 0 .4l-.3.4-.3.4c-.1.1-.2.2-.1.5.1.2.6 1 1.3 1.6.9.8 1.6 1 1.8 1.1.2.1.4.1.5-.1l.7-.9c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"></path>
+              </svg>
+              {t.receipt.whatsapp}
+            </Button>
+            <div class="rc-sec">
+              <a href={contactHref} class="rc-link" data-rc-form>
+                {t.receipt.form} <span aria-hidden="true">→</span>
+              </a>
+              <button type="button" class="rc-link" data-rc-copy data-copied={t.receipt.copied}>
+                {t.receipt.copy}
+              </button>
+              <button type="button" class="rc-link" data-rc-pdf data-offer={JSON.stringify(offer)}>
+                {offer.t.button}
+              </button>
+            </div>
+          </div>
+
+          <p class="rc-note">
+            {t.receipt.note} <a href={t.receipt.noteLink.href}>{t.receipt.noteLink.label}</a>
+            {t.receipt.noteAfter}
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <a href="#oferta" class="calc-pill" data-calc-pill hidden>
+    <span data-pill-text></span>
+    <span class="pill-go">
+      {t.receipt.pill} <span aria-hidden="true">↓</span>
+    </span>
+  </a>
+
+  <template data-calc-line>
+    <li class="rc-line">
+      <span class="rc-name"></span>
+      <span class="rc-dots" aria-hidden="true"></span>
+      <span class="rc-price"></span>
+      <span class="rc-sub" hidden></span>
+    </li>
+  </template>
+  <template data-calc-t set:html={JSON.stringify(data)} />
+</section>
+
+<script>
+  import type { CalcData, CalcKind, CalcPlan } from '../../i18n/calculator';
+  import { CALC_PARAM } from '../../i18n/calc-param';
+
+  const root = document.querySelector<HTMLElement>('[data-calc]');
+  const tpl = root?.querySelector<HTMLTemplateElement>('[data-calc-t]');
+  if (root && tpl) setup(root, JSON.parse(tpl.content.textContent ?? '{}'));
+
+  type RowId = 'care' | 'ads' | 'social';
+  type Line = { key: string; name: string; price: string; sub?: string; included?: boolean };
+
+  function setup(root: HTMLElement, d: CalcData) {
+    const t = d.t;
+    const lang = document.documentElement.lang || 'ro';
+    const form = root.querySelector<HTMLFormElement>('[data-calc-form]')!;
+    const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const fill = (s: string, v: Record<string, string | number>) =>
+      s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+    const money = (n: number) =>
+      fill(t.money, { x: String(n).replace(/\B(?=(\d{3})+(?!\d))/g, t.thousands) });
+    const fromMoney = (n: number, from?: boolean) =>
+      from ? fill(t.from, { x: money(n) }) : money(n);
+    const perMonth = (p: CalcPlan) => fill(t.perMonth, { x: p.price });
+    const listOf = (items: string[]) =>
+      new Intl.ListFormat(lang, { type: 'conjunction' }).format(items);
+    const plan = (name: string) => (name ? d.plans[name] : undefined);
+    // în URL: tip, mărime și funcții, apoi rândurile lunare după numărul opțiunii (1, 2, 3)
+    const PARAM: Record<RowId, string> = CALC_PARAM;
+
+    let bundleOn = false;
+
+    /* ---------------------------------------------------------------- starea, din formular */
+    const read = () => {
+      const fd = new FormData(form);
+      const get = (k: string) => String(fd.get(k) ?? '');
+      const kind = (get('kind') || 'site') as CalcKind;
+      return {
+        kind,
+        size: kind === 'none' ? '' : get(`size-${kind}`),
+        feats: kind === 'none' ? [] : fd.getAll(`feat-${kind}`).map(String),
+        rows: { care: get('care'), ads: get('ads'), social: get('social') } as Record<
+          RowId,
+          string
+        >,
+        extras: fd.getAll('extra').map(String),
+        split: get('pay') === 'split',
+      };
+    };
+    type State = ReturnType<typeof read>;
+
+    const query = (s: State) => {
+      const q = new URLSearchParams({ tip: s.kind });
+      if (s.kind !== 'none') {
+        q.set('marime', String(d.ladders[s.kind].indexOf(s.size) + 1));
+        if (s.feats.length) q.set('functii', s.feats.join('.'));
+      }
+      for (const r of d.rows) {
+        const v = s.rows[r.id as RowId];
+        if (v) q.set(PARAM[r.id as RowId], String(r.plans.indexOf(v) + 1));
+      }
+      if (s.extras.length) q.set('extra', s.extras.join('.'));
+      if (s.split && s.kind !== 'none') q.set('plata', 'transe');
+      if (bundleOn) q.set('complet', '1');
+      return q;
+    };
+    const shareUrl = (s: State) => `${location.origin}${location.pathname}?${query(s)}`;
+
+    const check = (name: string, value: string) => {
+      const input = form.querySelector<HTMLInputElement>(
+        `input[name="${name}"][value="${CSS.escape(value)}"]`,
+      );
+      if (input) input.checked = true;
+    };
+    const restore = (q: URLSearchParams) => {
+      const kind = q.get('tip') as CalcKind | null;
+      if (!kind || !(kind in d.kinds)) return;
+      check('kind', kind);
+      if (kind !== 'none') {
+        const size = d.ladders[kind][Number(q.get('marime')) - 1];
+        if (size) check(`size-${kind}`, size);
+        (q.get('functii') ?? '').split('.').forEach((f) => f && check(`feat-${kind}`, f));
+      }
+      for (const r of d.rows) {
+        const v = r.plans[Number(q.get(PARAM[r.id as RowId])) - 1];
+        if (v) check(r.id, v);
+      }
+      (q.get('extra') ?? '').split('.').forEach((x) => x && check('extra', x));
+      if (q.get('plata') === 'transe') check('pay', 'split');
+      bundleOn = q.get('complet') === '1';
+    };
+
+    /* ---------------------------------------------------------------- calculul */
+    const compute = (s: State) => {
+      let project: { plan: CalcPlan; idx: number; why: string[] } | undefined;
+      if (s.kind !== 'none') {
+        const ladder = d.ladders[s.kind];
+        const feats = d.features[s.kind].filter((f) => s.feats.includes(f.id));
+        const base = Math.max(0, ladder.indexOf(s.size));
+        const idx = Math.max(base, ...feats.map((f) => ladder.indexOf(f.plan)));
+        const why =
+          idx > base ? feats.filter((f) => ladder.indexOf(f.plan) === idx).map((f) => f.label) : [];
+        project = { plan: d.plans[ladder[idx]], idx, why };
+      }
+      const care = plan(s.rows.care);
+      const ads = plan(s.rows.ads);
+      const social = plan(s.rows.social);
+      const extras = d.extras.filter((x) => s.extras.includes(x.id)).map((x) => d.plans[x.plan]);
+      const extrasSum = extras.reduce((a, p) => a + p.amount, 0);
+
+      // pachetul complet (site inclus, plată lunară), doar dacă iese mai ieftin în primul an
+      const bundle =
+        project && ads
+          ? d.bundles.find(
+              (b) =>
+                b.kinds.includes(s.kind) &&
+                (!b.upTo || d.ladders[s.kind as 'site' | 'shop'].indexOf(b.upTo) >= project.idx) &&
+                (!b.ads || b.ads.includes(ads.key)),
+            )
+          : undefined;
+      // Primul an, fără mentenanță (pachetul o include, dar nu la nivelul ales de om): comparația
+      // e în favoarea plății separate. Cu un site „de la”, suma separată e un minim.
+      let offer: { b: NonNullable<typeof bundle>; year: number; separate: number } | undefined;
+      if (bundle && project) {
+        const months = bundle.months;
+        const separate =
+          project.plan.amount + extrasSum + months * ((ads?.amount ?? 0) + (social?.amount ?? 0));
+        const year = bundle.setup + extrasSum + months * (bundle.monthly + (social?.amount ?? 0));
+        if (!bundle.from && year < separate) offer = { b: bundle, year, separate };
+      }
+      if (!offer) bundleOn = false;
+      const useBundle = Boolean(offer && bundleOn);
+
+      const lines: Line[] = [];
+      if (project) {
+        const name = fill(t[s.kind as 'site' | 'shop'], { plan: project.plan.name });
+        const why = project.why.length ? fill(t.why, { list: listOf(project.why) }) : undefined;
+        if (offer && useBundle)
+          lines.push({
+            key: 'bundle',
+            name: fill(t.bundle.line, { plan: offer.b.name }),
+            price: fill(t.bundle.setup, { x: money(offer.b.setup) }),
+            sub: fill(t.bundle.sub, { n: offer.b.months }),
+          });
+        lines.push({
+          key: 'project',
+          name,
+          price: useBundle ? t.bundle.included : project.plan.price,
+          sub: why,
+          included: useBundle,
+        });
+      }
+      const rowLabel = (id: RowId) => d.rowLabels[id];
+      if (useBundle)
+        lines.push({ key: 'care', name: t.bundle.care, price: t.bundle.included, included: true });
+      else if (care) {
+        const n = project?.plan.care;
+        lines.push({
+          key: 'care',
+          name: `${rowLabel('care')} · ${care.name}`,
+          price: perMonth(care),
+          sub:
+            n && project
+              ? fill(n === 1 ? t.included1 : t.includedN, { n, plan: project.plan.name })
+              : undefined,
+        });
+      }
+      if (ads)
+        lines.push({
+          key: 'ads',
+          name: `${rowLabel('ads')} · ${ads.name}`,
+          price: useBundle ? t.bundle.included : perMonth(ads),
+          sub: fill(t.adsBudget, { x: money(d.adsMin) }),
+          included: useBundle,
+        });
+      if (social)
+        lines.push({
+          key: 'social',
+          name: `${rowLabel('social')} · ${social.name}`,
+          price: perMonth(social),
+          sub: fill(t.socialMin, { n: d.socialMonths }),
+        });
+      for (const x of extras) lines.push({ key: `x-${x.name}`, name: x.name, price: x.price });
+
+      // totalurile
+      let now: number, nowFrom: boolean, month: number, monthFrom: boolean;
+      if (offer && useBundle) {
+        now = offer.b.setup + extrasSum;
+        nowFrom = false;
+        month = offer.b.monthly + (social?.amount ?? 0);
+        monthFrom = offer.b.from;
+      } else {
+        now = (project?.plan.amount ?? 0) + extrasSum;
+        nowFrom = Boolean(project?.plan.from);
+        month = [care, ads, social].reduce((a, p) => a + (p?.amount ?? 0), 0);
+        monthFrom = false;
+      }
+      let split: { deposit: number; n: number; x: number } | 'request' | undefined;
+      if (s.split && project && !useBundle)
+        split =
+          project.plan.deposit !== undefined && project.plan.rest
+            ? { deposit: project.plan.deposit + extrasSum, ...project.plan.rest }
+            : 'request';
+
+      return { project, lines, now, nowFrom, month, monthFrom, split, offer, useBundle };
+    };
+    type Result = ReturnType<typeof compute>;
+
+    /* ---------------------------------------------------------------- afișarea */
+    const linesEl = $('[data-rc-lines]');
+    const lineTpl = $<HTMLTemplateElement>('[data-calc-line]');
+    const restart = (el: Element, cls: string) => {
+      el.classList.remove(cls);
+      void (el as HTMLElement).offsetWidth;
+      el.classList.add(cls);
+    };
+
+    const renderLines = (lines: Line[], animate: boolean) => {
+      const old = new Map(
+        [...linesEl.children].map((li) => [
+          (li as HTMLElement).dataset.key ?? '',
+          li as HTMLElement,
+        ]),
+      );
+      let prev: Element | null = null;
+      for (const line of lines) {
+        let li = old.get(line.key);
+        old.delete(line.key);
+        if (!li) {
+          li = (lineTpl.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
+          li.dataset.key = line.key;
+        }
+        const name = li.querySelector<HTMLElement>('.rc-name')!;
+        const price = li.querySelector<HTMLElement>('.rc-price')!;
+        const sub = li.querySelector<HTMLElement>('.rc-sub')!;
+        const changed = price.textContent !== line.price && price.textContent !== '';
+        name.textContent = line.name;
+        price.textContent = line.price;
+        sub.textContent = line.sub ?? '';
+        sub.hidden = !line.sub;
+        li.toggleAttribute('data-included', Boolean(line.included));
+        if (changed && animate) restart(li, 'is-changed');
+        // ordinea din bon: inserează după linia anterioară, doar dacă nu e deja acolo
+        const want: Element | null = prev ? prev.nextElementSibling : linesEl.firstElementChild;
+        if (want !== li) linesEl.insertBefore(li, want);
+        prev = li;
+      }
+      old.forEach((li) => li.remove());
+    };
+
+    const odo = (name: 'now' | 'month', text: string, animate: boolean) => {
+      const el = $(`[data-odo="${name}"]`);
+      $(`[data-odo-sr="${name}"]`).textContent = text;
+      const chars = [...text];
+      const shape = chars.map((ch) => (/\d/.test(ch) ? '0' : ch)).join('');
+      if (el.dataset.shape !== shape) {
+        el.dataset.shape = shape;
+        el.textContent = '';
+        for (const ch of chars) {
+          const cell = document.createElement('span');
+          if (/\d/.test(ch)) {
+            cell.className = 'odo-d';
+            const strip = document.createElement('span');
+            strip.className = 'odo-s';
+            for (let i = 0; i <= 9; i++) {
+              const n = document.createElement('span');
+              n.textContent = String(i);
+              strip.appendChild(n);
+            }
+            cell.appendChild(strip);
+          } else {
+            cell.className = 'odo-c';
+            cell.textContent = ch;
+          }
+          el.appendChild(cell);
+        }
+        // cifrele noi pornesc de la 0 și se rotesc până la valoare
+        if (animate) void el.offsetWidth;
+      }
+      let i = 0;
+      const strips = el.querySelectorAll<HTMLElement>('.odo-s');
+      for (const ch of chars) {
+        if (!/\d/.test(ch)) continue;
+        const strip = strips[i];
+        strip.style.transitionDelay = `${i * 45}ms`;
+        strip.style.transform = `translateY(${-Number(ch) * 10}%)`;
+        i++;
+      }
+    };
+
+    const ladder = (s: State, r: Result) => {
+      for (const k of ['site', 'shop'] as const) {
+        const result = s.kind === k && r.project ? r.project.plan.key : '';
+        root.querySelectorAll<HTMLElement>(`[data-sizes="${k}"] .size`).forEach((el) => {
+          el.toggleAttribute('data-result', el.dataset.plan === result);
+        });
+        const rail = $(`[data-rail="${k}"]`);
+        const n = d.ladders[k].length;
+        const idx = Math.max(0, d.ladders[k].indexOf(result));
+        rail.style.setProperty('--p', String((idx + 0.5) / n));
+      }
+    };
+
+    const nowEl = $('[data-rc-now]');
+    const monthEl = $('[data-rc-month]');
+    const after = $('[data-rc-after]');
+    const tl = $('[data-rc-tl]');
+    const bundleEl = $('[data-rc-bundle]');
+    const toggle = $<HTMLButtonElement>('[data-b-toggle]');
+    const live = $('[data-rc-live]');
+    const pillText = $('[data-pill-text]');
+    const wa = $<HTMLAnchorElement>('[data-rc-wa]');
+    let liveTimer = 0;
+    let last: { s: State; r: Result; nowText: string; monthText: string } | undefined;
+
+    const message = (s: State, r: Result, nowText: string, monthText: string) => {
+      const rows = r.lines.map((l) => {
+        const notes =
+          l.key !== 'project'
+            ? []
+            : [
+                l.sub,
+                typeof r.split === 'object' &&
+                  fill(t.message.split, {
+                    deposit: money(r.split.deposit),
+                    rest: `${r.split.n} × ${money(r.split.x)}`,
+                  }),
+              ].filter(Boolean);
+        return `• ${l.name}: ${l.price}${notes.length ? ` (${notes.join('; ')})` : ''}`;
+      });
+      const total =
+        (r.now ? fill(t.message.total, { now: nowText }) : '') +
+        (r.month
+          ? r.now
+            ? fill(t.message.totalMonthly, { monthly: monthText })
+            : fill(t.perMonth, { x: monthText })
+          : '');
+      return [
+        t.message.intro,
+        ...rows,
+        total.trim(),
+        fill(t.message.link, { url: shareUrl(s) }),
+        t.message.outro,
+      ]
+        .filter(Boolean)
+        .join('\n');
+    };
+
+    const render = (animate: boolean) => {
+      const s = read();
+      const r = compute(s);
+
+      renderLines(r.lines, animate);
+      $('[data-rc-empty]').hidden = r.lines.length > 0;
+      ladder(s, r);
+
+      // „Acum”: integral, avansul sau setup-ul pachetului complet
+      const split = typeof r.split === 'object' ? r.split : undefined;
+      const nowValue = split ? split.deposit : r.now;
+      nowEl.hidden = !r.now;
+      $('[data-rc-now-label]').textContent = split ? t.deposit : t.now;
+      $('[data-rc-from]').hidden = !(r.nowFrom && !split);
+      const nowText = fromMoney(r.now, r.nowFrom);
+      if (r.now) odo('now', money(nowValue), animate);
+      after.textContent = split
+        ? fill(t.split, { n: split.n, x: money(split.x) })
+        : r.split === 'request' && r.project
+          ? fill(t.onRequest, { plan: r.project.plan.name })
+          : r.useBundle
+            ? t.bundle.pay
+            : '';
+      after.hidden = !after.textContent;
+      tl.hidden = !split || split.n !== 2;
+      if (split) {
+        const xs = [split.deposit, split.x, split.x];
+        tl.querySelectorAll<HTMLElement>('[data-tl-x]').forEach((el, i) => {
+          el.textContent = money(xs[i]);
+        });
+      }
+
+      monthEl.hidden = !r.month;
+      $('[data-rc-mfrom]').hidden = !r.monthFrom;
+      const monthText = fromMoney(r.month, r.monthFrom);
+      if (r.month) odo('month', money(r.month), animate);
+
+      // pachetul complet
+      bundleEl.hidden = !r.offer;
+      if (r.offer) {
+        const b = r.offer.b;
+        $('[data-b-title]').textContent = fill(t.bundle.title, { plan: b.name });
+        $('[data-b-text]').textContent = fill(t.bundle.text, {
+          setup: money(b.setup),
+          monthly: fromMoney(b.monthly, b.from),
+          n: b.months,
+        });
+        $('[data-b-year]').textContent = fill(
+          r.project?.plan.from ? t.bundle.yearFrom : t.bundle.year,
+          {
+            bundle: fromMoney(r.offer.year, b.from),
+            separate: money(r.offer.separate),
+          },
+        );
+        toggle.textContent = r.useBundle ? t.bundle.hide : t.bundle.show;
+        toggle.setAttribute('aria-pressed', String(r.useBundle));
+      }
+
+      // trimiterea
+      const text = message(s, r, nowText, monthText);
+      wa.href = `${root.dataset.wa}?text=${encodeURIComponent(text)}`;
+      const nowShort = split ? `${t.deposit} ${money(split.deposit)}` : nowText;
+      const totals = [r.now ? nowShort : '', r.month ? fill(t.perMonth, { x: monthText }) : '']
+        .filter(Boolean)
+        .join(' + ');
+      pillText.textContent = totals;
+      last = { s, r, nowText, monthText };
+
+      if (animate) {
+        restart($('[data-rc-scan]'), 'run');
+        clearTimeout(liveTimer);
+        liveTimer = window.setTimeout(() => {
+          live.textContent = fill(t.live, {
+            now: r.now ? nowText : money(0),
+            monthly: r.month ? monthText : money(0),
+          });
+        }, 600);
+        history.replaceState(history.state, '', `?${query(s)}`);
+      }
+      updatePill();
+    };
+
+    /* ---------------------------------------------------------------- evenimente */
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('change', () => render(true));
+    toggle.addEventListener('click', () => {
+      bundleOn = !bundleOn;
+      render(true);
+    });
+
+    $('[data-rc-form]').addEventListener('click', () => {
+      if (!last) return;
+      const { s, r, nowText, monthText } = last;
+      const key =
+        s.kind !== 'none'
+          ? s.kind
+          : s.rows.ads || (s.rows.social && 'social') || (s.rows.care && 'care') || s.extras[0];
+      try {
+        sessionStorage.setItem(
+          'nvt-calc',
+          JSON.stringify({
+            service: (key && d.services[key]) ?? '',
+            message: message(s, r, nowText, monthText),
+          }),
+        );
+      } catch {
+        /* fără sessionStorage, formularul se deschide gol */
+      }
+    });
+
+    const copy = $<HTMLButtonElement>('[data-rc-copy]');
+    const copyLabel = copy.textContent ?? '';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl(read()));
+        copy.textContent = copy.dataset.copied ?? copyLabel;
+        setTimeout(() => (copy.textContent = copyLabel), 2000);
+      } catch {
+        /* fără clipboard: linkul e oricum în bara de adrese */
+      }
+    });
+
+    // oferta PDF: bonul de acum, într-o foaie A4 (modulul se încarcă doar la click)
+    const pdf = $<HTMLButtonElement>('[data-rc-pdf]');
+    pdf.addEventListener('click', async () => {
+      const txt = (el: Element | null) => el?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+      const shown = (sel: string) => {
+        const el = root.querySelector<HTMLElement>(sel);
+        return el && !el.hidden ? txt(el) : '';
+      };
+      const lines = [...root.querySelectorAll('[data-rc-lines] .rc-line')].map((li) => ({
+        name: txt(li.querySelector('.rc-name')),
+        sub:
+          (li.querySelector<HTMLElement>('.rc-sub')?.hidden ?? true)
+            ? ''
+            : txt(li.querySelector('.rc-sub')),
+        price: txt(li.querySelector('.rc-price')),
+      }));
+      const from = shown('[data-rc-from]');
+      const month = root.querySelector<HTMLElement>('[data-rc-month]');
+      const monthly = month && !month.hidden ? txt(month) : '';
+      const cfg = JSON.parse(pdf.dataset.offer ?? '{}');
+      const { printOffer } = await import('../../scripts/oferta-pdf');
+      printOffer({
+        ...cfg,
+        locale: document.documentElement.lang || 'ro',
+        lines,
+        total: {
+          label: txt(root.querySelector('[data-rc-now-label]')),
+          value: [from, txt(root.querySelector('[data-odo-sr="now"]'))].filter(Boolean).join(' '),
+          after: shown('[data-rc-after]'),
+        },
+        monthly,
+        url: shareUrl(read()),
+      });
+    });
+
+    // lumina care urmărește cursorul pe cardurile mari
+    root.querySelectorAll<HTMLElement>('[data-spot]').forEach((grid) => {
+      grid.addEventListener('pointermove', (e) => {
+        const card = (e.target as Element).closest<HTMLElement>('.kind');
+        if (!card) return;
+        const box = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - box.left}px`);
+        card.style.setProperty('--my', `${e.clientY - box.top}px`);
+      });
+    });
+
+    // pe telefon: totalul plutește deasupra barei de jos cât timp bonul nu se vede
+    const pill = $('[data-calc-pill]');
+    const receipt = $('#oferta');
+    let formIn = false;
+    let receiptIn = false;
+    function updatePill() {
+      pill.hidden = !(formIn && !receiptIn && pillText.textContent);
+    }
+    new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === form) formIn = e.isIntersecting;
+        else receiptIn = e.isIntersecting;
+      }
+      updatePill();
+    }).observe(form);
+    new IntersectionObserver(
+      ([e]) => {
+        receiptIn = e.isIntersecting;
+        updatePill();
+      },
+      { rootMargin: '0px 0px -30% 0px' },
+    ).observe(receipt);
+
+    // bonul lipicios: dacă e mai înalt decât ecranul, se lipește cu partea de jos (totalul și
+    // butoanele rămân la vedere), altfel cu cea de sus, sub header
+    const rcBox = $('[data-rc]');
+    const fit = () => {
+      const top = Math.min(104, innerHeight - rcBox.offsetHeight - 16);
+      receipt.style.setProperty('--rc-top', `${top}px`);
+    };
+    new ResizeObserver(fit).observe(rcBox);
+    addEventListener('resize', fit, { passive: true });
+
+    restore(new URLSearchParams(location.search));
+    render(false);
+    requestAnimationFrame(() => root.classList.add('is-ready'));
+  }
+</script>
+
+<style>
+  .calc {
+    position: relative;
+    padding-bottom: 6rem;
+  }
+  @media (min-width: 64rem) {
+    .calc {
+      padding-bottom: 8rem;
+    }
+  }
+  .calc-noscript {
+    margin-bottom: 2rem;
+    color: var(--color-text-2);
+  }
+  .calc-noscript a,
+  .rc-note a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-blue);
+    text-underline-offset: 4px;
+  }
+
+  .calc-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .calc-grid {
+      grid-template-columns: minmax(0, 1fr) 25rem;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .rc-wrap {
+      position: sticky;
+      top: var(--rc-top, 6.5rem);
+    }
+  }
+  @media (min-width: 80rem) {
+    .calc-grid {
+      grid-template-columns: minmax(0, 1fr) 28rem;
+      gap: 3.5rem;
+    }
+  }
+
+  /* ------------------------------------------------------------------ pașii */
+  .steps {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    counter-reset: calc-step;
+  }
+  .step {
+    min-width: 0;
+    padding: 1.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.75rem;
+    background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+    counter-increment: calc-step;
+  }
+  @media (min-width: 40rem) {
+    .step {
+      padding: 2rem;
+    }
+  }
+  /* legend-ul stă implicit pe rama fieldset-ului; cu float intră în card, ca un titlu obișnuit */
+  .step-head,
+  .mrow-head {
+    float: left;
+    width: 100%;
+    padding: 0;
+  }
+  .step > :not(legend),
+  .mrow > :not(legend) {
+    clear: both;
+  }
+  .step-num {
+    color: var(--color-text-2);
+  }
+  .step-num::before {
+    content: '[' counter(calc-step, decimal-leading-zero) '] · ';
+  }
+  .step-title {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  /* ce se vede pentru fiecare tip */
+  .calc:has(input[name='kind'][value='site']:checked) [data-for='shop'],
+  .calc:has(input[name='kind'][value='shop']:checked) [data-for='site'],
+  .calc:has(input[name='kind'][value='none']:checked) [data-step] {
+    display: none;
+  }
+
+  /* ------------------------------------------------------------------ 1. tipul */
+  .kinds {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 40rem) {
+    .kinds {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .kind {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: rgb(0 0 0 / 0.35);
+    cursor: pointer;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease,
+      box-shadow 0.4s var(--ease-out-expo);
+  }
+  .kind::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(46 123 255 / 0.16),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .kind:hover::before {
+    opacity: 1;
+  }
+  .kind:hover {
+    border-color: rgb(46 123 255 / 0.45);
+  }
+  .kind:has(:checked) {
+    border-color: var(--color-blue);
+    background: rgb(46 123 255 / 0.08);
+    box-shadow: 0 24px 60px -36px rgb(46 123 255 / 0.9);
+  }
+  .kind:has(:focus-visible),
+  .size:has(:focus-visible),
+  .feat:has(:focus-visible),
+  .chip:has(:focus-visible),
+  .pay:has(:focus-visible) {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+  .kind-ico {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0.6rem;
+    border-radius: 0.9rem;
+    background: rgb(46 123 255 / 0.12);
+    color: var(--color-blue-soft);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  .kind-ico svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .kind:has(:checked) .kind-ico {
+    background: var(--color-blue);
+    color: var(--color-text);
+  }
+  .kind-label {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+  .kind-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+  .kind-from {
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-blue-soft);
+  }
+  .tick {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .tick svg,
+  .box svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .tick path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.4s 0.1s var(--ease-out-expo);
+  }
+  .kind:has(:checked) .tick {
+    border-color: var(--color-mint);
+    background: var(--color-mint);
+  }
+  .kind:has(:checked) .tick path {
+    stroke-dashoffset: 0;
+  }
+
+  /* ------------------------------------------------------------------ 2. mărimea */
+  .sizes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+  }
+  @media (min-width: 40rem) {
+    .sizes {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .sizes[data-n='3'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .size {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.2rem;
+    padding: 1.1rem 1rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    cursor: pointer;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease,
+      box-shadow 0.5s var(--ease-out-expo);
+  }
+  .size:hover {
+    border-color: rgb(46 123 255 / 0.45);
+  }
+  .size:has(:checked) {
+    border-color: var(--color-blue);
+    background: rgb(46 123 255 / 0.1);
+  }
+  .size[data-result] {
+    box-shadow:
+      inset 0 0 0 1px var(--color-mint),
+      0 0 44px -14px rgb(46 230 198 / 0.55);
+  }
+  .size-yours {
+    position: absolute;
+    top: -0.65rem;
+    left: 0.85rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0;
+    translate: 0 0.35rem;
+    transition:
+      opacity 0.3s ease,
+      translate 0.5s var(--ease-out-expo);
+  }
+  .size[data-result] .size-yours {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .size-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .size-plan {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+  .size-price {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* bara de sub mărimi: până unde ajunge pachetul tău */
+  .rail {
+    display: none;
+  }
+  @media (min-width: 40rem) {
+    .rail {
+      position: relative;
+      display: block;
+      height: 2px;
+      margin-top: 1.1rem;
+      border-radius: 2px;
+      background: var(--color-line);
+    }
+    .rail-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--color-blue), var(--color-mint));
+      transform: scaleX(var(--p, 0.375));
+      transform-origin: left;
+      transition: transform 0.9s var(--ease-out-expo);
+    }
+    .rail-run {
+      position: absolute;
+      inset: 0;
+      translate: calc(var(--p, 0.375) * 100%) 0;
+      transition: translate 0.9s var(--ease-out-expo);
+    }
+    .rail-dot {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      background: var(--color-mint);
+      box-shadow: 0 0 18px 2px rgb(46 230 198 / 0.6);
+      translate: -50% -50%;
+    }
+  }
+
+  .feat-title {
+    margin-top: 1.75rem;
+    font-weight: 700;
+  }
+  .feats {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+  @media (min-width: 40rem) {
+    .feats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .feats-one {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .feat {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    cursor: pointer;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .feat:hover {
+    border-color: rgb(46 123 255 / 0.45);
+  }
+  .feat:has(:checked) {
+    border-color: rgb(46 123 255 / 0.7);
+    background: rgb(46 123 255 / 0.08);
+  }
+  .box {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1.5px solid var(--color-text-2);
+    border-radius: 0.4rem;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .box svg {
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity 0.2s ease,
+      scale 0.3s var(--ease-out-expo);
+  }
+  .feat:has(:checked) .box {
+    border-color: var(--color-mint);
+    background: var(--color-mint);
+  }
+  .feat:has(:checked) .box svg {
+    opacity: 1;
+    scale: 1;
+  }
+  .feat-label {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+  .feat-sub {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.82rem;
+    color: var(--color-text-2);
+  }
+  .feat-from,
+  .feat-price {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+  .feat-price {
+    font-size: 0.85rem;
+    color: var(--color-text);
+  }
+
+  /* ------------------------------------------------------------------ 3. lunar */
+  .mrow {
+    min-width: 0;
+    margin-top: 1.5rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .mrow-label {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+  .mrow-text {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .chip:hover {
+    border-color: rgb(46 123 255 / 0.45);
+  }
+  .chip-price {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-2);
+  }
+  .chip:has(:checked) {
+    border-color: var(--color-blue);
+    background: rgb(46 123 255 / 0.16);
+  }
+  .chip:has(:checked) .chip-price {
+    color: var(--color-blue-soft);
+  }
+
+  /* ------------------------------------------------------------------ 4. plata */
+  .pays {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 40rem) {
+    .pays {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .pay {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.2rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    cursor: pointer;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .pay:hover {
+    border-color: rgb(46 123 255 / 0.45);
+  }
+  .pay:has(:checked) {
+    border-color: var(--color-blue);
+    background: rgb(46 123 255 / 0.1);
+  }
+  .radio {
+    grid-row: span 2;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.15rem;
+    border: 1.5px solid var(--color-text-2);
+    border-radius: 50%;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.3s var(--ease-out-expo);
+  }
+  .pay:has(:checked) .radio {
+    border-color: var(--color-mint);
+    box-shadow: inset 0 0 0 4px var(--color-ink);
+    background: var(--color-mint);
+  }
+  .pay-label {
+    font-weight: 800;
+  }
+  .pay-text {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--color-text-2);
+  }
+
+  /* ------------------------------------------------------------------ bonul */
+  .rc {
+    position: relative;
+    overflow: hidden;
+    padding: 1.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgb(46 123 255 / 0.16), transparent 60%),
+      linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+    box-shadow: 0 40px 90px -50px rgb(46 123 255 / 0.55);
+  }
+  @media (min-width: 40rem) {
+    .rc {
+      padding: 2rem;
+    }
+  }
+  .rc-scan {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 45%;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgb(46 230 198 / 0.07), transparent);
+    opacity: 0;
+  }
+  .rc-scan:global(.run) {
+    animation: calc-scan 0.9s var(--ease-out-expo);
+  }
+  @keyframes calc-scan {
+    from {
+      opacity: 1;
+      translate: 0 -100%;
+    }
+    to {
+      opacity: 0;
+      translate: 0 240%;
+    }
+  }
+  .rc-eyebrow {
+    color: var(--color-text-2);
+  }
+  .rc-lines {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.25rem;
+  }
+  .rc-line {
+    display: grid;
+    grid-template-columns: auto minmax(1rem, 1fr) auto;
+    align-items: baseline;
+    column-gap: 0.5rem;
+    row-gap: 0.2rem;
+    transition:
+      opacity 0.4s ease,
+      translate 0.6s var(--ease-out-expo);
+  }
+  @starting-style {
+    .rc-line {
+      opacity: 0;
+      translate: 0 0.6rem;
+    }
+  }
+  .rc-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .rc-dots {
+    border-bottom: 1px dotted rgb(126 156 200 / 0.4);
+    translate: 0 -0.3em;
+  }
+  .rc-price {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .rc-line[data-included] .rc-price {
+    color: var(--color-mint);
+  }
+  .rc-line:global(.is-changed) .rc-price {
+    animation: calc-flash 1s ease-out;
+  }
+  @keyframes calc-flash {
+    from {
+      color: var(--color-mint);
+      text-shadow: 0 0 14px rgb(46 230 198 / 0.8);
+    }
+  }
+  .rc-sub {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--color-text-2);
+  }
+  .rc-empty {
+    margin-top: 1.25rem;
+    color: var(--color-text-2);
+  }
+  .rc-totals {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed rgb(126 156 200 / 0.3);
+  }
+  .rc-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+  .rc-big,
+  .rc-mid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5rem;
+    margin-top: 0.4rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .rc-big {
+    font-size: clamp(2.6rem, 5vw, 3.5rem);
+    color: var(--color-mint);
+  }
+  .rc-mid {
+    font-size: 1.8rem;
+  }
+  .rc-from,
+  .rc-per {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-text-2);
+  }
+  .rc-after {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-text-2);
+  }
+
+  /* cifrele care se rotesc (create din script, deci :global) */
+  .odo {
+    display: inline-flex;
+    line-height: 1;
+  }
+  .odo :global(.odo-d),
+  .odo :global(.odo-c) {
+    display: inline-block;
+    height: 1em;
+    line-height: 1;
+  }
+  .odo :global(.odo-d) {
+    overflow: hidden;
+  }
+  .odo :global(.odo-c) {
+    white-space: pre;
+  }
+  .odo :global(.odo-s) {
+    display: flex;
+    flex-direction: column;
+  }
+  .odo :global(.odo-s > span) {
+    height: 1em;
+    line-height: 1;
+  }
+  .calc:global(.is-ready) .odo :global(.odo-s) {
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+
+  .rc-tl {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+  .rc-tl::before {
+    content: '';
+    position: absolute;
+    top: 0.33rem;
+    left: 0.35rem;
+    right: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-mint), var(--color-blue));
+    transform-origin: left;
+    animation: calc-draw 0.9s var(--ease-out-expo) both;
+  }
+  @keyframes calc-draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .rc-tl li {
+    position: relative;
+    display: grid;
+    gap: 0.3rem;
+    justify-items: start;
+  }
+  .tl-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--color-blue);
+    box-shadow: 0 0 0 4px rgb(46 123 255 / 0.2);
+  }
+  .rc-tl li:first-child .tl-dot {
+    background: var(--color-mint);
+    box-shadow: 0 0 0 4px rgb(46 230 198 / 0.2);
+  }
+  .tl-label {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--color-text-2);
+  }
+  .tl-x {
+    font-weight: 800;
+  }
+
+  .rc-bundle {
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid rgb(46 123 255 / 0.4);
+    border-radius: 1.1rem;
+    background: rgb(46 123 255 / 0.08);
+    transition:
+      opacity 0.4s ease,
+      translate 0.6s var(--ease-out-expo);
+  }
+  @starting-style {
+    .rc-bundle {
+      opacity: 0;
+      translate: 0 0.6rem;
+    }
+  }
+  .b-eyebrow {
+    color: var(--color-blue-soft);
+  }
+  .b-title {
+    margin-top: 0.4rem;
+    font-weight: 800;
+  }
+  .b-text {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+  .b-btn {
+    margin-top: 0.8rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-blue);
+    text-underline-offset: 4px;
+  }
+
+  .rc-actions {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+  .wa-ico {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: currentColor;
+  }
+  .rc-sec {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .rc-link {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-blue);
+    text-underline-offset: 4px;
+  }
+  .rc-link:hover {
+    text-decoration-color: var(--color-mint);
+  }
+  .rc-note {
+    margin-top: 1.25rem;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--color-text-2);
+  }
+
+  /* ------------------------------------------------------------------ totalul de pe telefon */
+  .calc-pill {
+    position: fixed;
+    z-index: 25;
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    left: 1rem;
+    right: 4.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1.1rem;
+    border: 1px solid rgb(46 123 255 / 0.45);
+    border-radius: 999px;
+    background: rgb(14 19 29 / 0.94);
+    box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.9);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-mint);
+  }
+  .calc-pill > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pill-go {
+    flex: none;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  @media (min-width: 64rem) {
+    .calc-pill {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rc-line,
+    .rc-bundle,
+    .rail-fill,
+    .rail-run,
+    .size-yours,
+    .tick path,
+    .calc:global(.is-ready) .odo :global(.odo-s) {
+      transition: none;
+    }
+    .rc-scan:global(.run),
+    .rc-line:global(.is-changed) .rc-price,
+    .rc-tl::before {
+      animation: none;
+    }
+  }
+
+  /* Oferta PDF (scripts/oferta-pdf.ts): foaia A4 apare doar la print, restul paginii dispare */
+  :global(.of-sheet) {
+    display: none;
+  }
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  @media print {
+    :global(html.of-printing body > *:not(.of-sheet)) {
+      display: none !important;
+    }
+    :global(html.of-printing body) {
+      background: #fff;
+    }
+    :global(html.of-printing .of-sheet) {
+      display: block;
+      color: #0a0f1a;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    :global(.of-head) {
+      display: flex;
+      justify-content: space-between;
+      gap: 10mm;
+      padding-bottom: 5mm;
+      border-bottom: 0.6mm solid #2ee6be;
+    }
+    :global(.of-company) {
+      font-size: 15pt;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    :global(.of-legal) {
+      margin-top: 1mm;
+      font-size: 8.5pt;
+      color: #55606f;
+    }
+    :global(.of-meta) {
+      display: grid;
+      gap: 1mm;
+      text-align: right;
+      font-size: 9pt;
+    }
+    :global(.of-meta div) {
+      display: flex;
+      justify-content: flex-end;
+      gap: 3mm;
+    }
+    :global(.of-meta dt) {
+      color: #55606f;
+    }
+    :global(.of-meta dd) {
+      font-weight: 700;
+    }
+    :global(.of-title) {
+      margin-top: 10mm;
+      font-size: 22pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    :global(.of-for) {
+      margin-top: 6mm;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #55606f;
+    }
+    :global(.of-lines) {
+      margin-top: 3mm;
+      border-top: 0.2mm solid #d5dbe3;
+    }
+    :global(.of-line) {
+      display: flex;
+      justify-content: space-between;
+      gap: 8mm;
+      padding: 3mm 0;
+      border-bottom: 0.2mm solid #d5dbe3;
+    }
+    :global(.of-sub) {
+      display: block;
+      font-size: 8.5pt;
+      color: #55606f;
+    }
+    :global(.of-price) {
+      flex: none;
+      font-weight: 700;
+    }
+    :global(.of-total) {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 5mm;
+      padding: 4mm 5mm;
+      border-radius: 2mm;
+      background: #0a0f1a;
+      color: #fff;
+    }
+    :global(.of-total strong) {
+      font-size: 18pt;
+      font-weight: 800;
+      color: #2ee6be;
+    }
+    :global(.of-after) {
+      margin-top: 2.5mm;
+      font-size: 9.5pt;
+      color: #33404f;
+    }
+    :global(.of-foot) {
+      display: flex;
+      gap: 10mm;
+      align-items: flex-end;
+      margin-top: 12mm;
+      padding-top: 5mm;
+      border-top: 0.2mm solid #d5dbe3;
+      font-size: 9pt;
+      color: #33404f;
+    }
+    :global(.of-notes) {
+      display: grid;
+      flex: 1;
+      gap: 2mm;
+    }
+    :global(.of-validity) {
+      font-weight: 700;
+      color: #0a0f1a;
+    }
+    :global(.of-qrbox) {
+      flex: none;
+      width: 32mm;
+      text-align: center;
+      font-size: 7pt;
+      color: #55606f;
+    }
+    :global(.of-qr) {
+      display: block;
+      width: 32mm;
+      height: 32mm;
+    }
+  }
+</style>

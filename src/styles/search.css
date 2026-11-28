@@ -1,0 +1,466 @@
+/*
+ * Fereastra căutării rapide. Fișierul se încarcă doar la prima deschidere, ca <link> pus din
+ * src/scripts/search.ts (importat cu ?url, nu direct: altfel Astro l-ar pune în fiecare pagină).
+ *
+ * Fereastra e din „sticlă”: pagina se vede încețoșată prin ea (backdrop-filter), cu două lumini
+ * colorate în colțuri și o rază de lumină care înconjoară rama o dată, la deschidere.
+ */
+@property --qs-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.qs {
+  width: min(44rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: min(40rem, calc(100dvh - 8rem));
+  margin: 11dvh auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1.6rem;
+  color: var(--color-text);
+  background:
+    radial-gradient(60% 45% at 100% 0%, rgb(46 123 255 / 0.24), transparent 70%),
+    radial-gradient(50% 40% at 0% 100%, rgb(46 230 198 / 0.1), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015) 40%),
+    rgb(10 14 22 / 0.58);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 -1px 0 rgb(255 255 255 / 0.03),
+    0 40px 120px -30px rgb(0 0 0 / 0.9),
+    0 0 0 1px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  translate: 0 -0.75rem;
+  scale: 0.98;
+  transition-property: opacity, translate, scale, display, overlay;
+  transition-duration: 0.4s;
+  transition-timing-function: var(--ease-out-expo);
+  transition-behavior: allow-discrete;
+}
+.qs[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+@starting-style {
+  .qs[open] {
+    opacity: 0;
+    translate: 0 -0.75rem;
+    scale: 0.98;
+  }
+}
+/* raza de lumină de pe ramă: un con colorat văzut doar pe 1 px (mască), rotit o dată */
+.qs::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--qs-a),
+    transparent 0 52%,
+    rgb(46 230 198 / 0.95) 68%,
+    rgb(46 123 255 / 0.9) 80%,
+    transparent 94%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+}
+.qs[open]::before {
+  animation: qs-rim 1.8s var(--ease-out-expo) 0.08s;
+}
+@keyframes qs-rim {
+  0% {
+    --qs-a: 0deg;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    --qs-a: 420deg;
+    opacity: 0;
+  }
+}
+/* pagina rămâne vizibilă prin sticlă, puțin întunecată, cu un halou albastru sub fereastră */
+.qs::backdrop {
+  background:
+    radial-gradient(42rem 24rem at 50% 22%, rgb(46 123 255 / 0.16), transparent 70%),
+    rgb(3 6 12 / 0.42);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:has(.qs[open]) {
+  overflow: hidden;
+}
+
+.qs-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.05rem 1.15rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.07);
+}
+.qs-ico {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: var(--color-blue-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 0.25s;
+}
+/* lupa se aprinde în mentă cât timp e ceva scris */
+.qs-bar:has(input:not(:placeholder-shown)) .qs-ico {
+  stroke: var(--color-mint);
+}
+.qs-bar input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  font-size: 1.12rem;
+  color: var(--color-text);
+  caret-color: var(--color-mint);
+  outline: none;
+}
+.qs-bar input::placeholder {
+  color: var(--color-text-2);
+}
+.qs-bar input::-webkit-search-cancel-button {
+  display: none;
+}
+/* tastele: mici taste de sticlă, cu „grosime” jos */
+.qs-esc,
+.qs kbd {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-bottom-width: 2px;
+  border-radius: 0.45rem;
+  background: rgb(255 255 255 / 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-2);
+}
+.qs-esc {
+  flex: none;
+  min-width: 2.75rem;
+  min-height: 2rem;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.qs-esc:hover {
+  border-color: rgb(255 255 255 / 0.22);
+  color: var(--color-text);
+}
+.qs-esc .qs-km {
+  display: none;
+}
+
+.qs-list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.35rem 0.55rem 0.8rem;
+  color: var(--color-text-2);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+}
+.qs-g {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 0.75rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.qs-g::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.09), transparent);
+}
+
+/* „cursorul”: o bucată de sticlă mai deschisă care alunecă sub rândul ales */
+.qs-hl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: var(--w, 0);
+  height: var(--h, 0);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background:
+    radial-gradient(
+      15rem 7rem at var(--mx, 22%) var(--my, 50%),
+      rgb(46 230 198 / 0.14),
+      transparent 70%
+    ),
+    linear-gradient(
+      90deg,
+      rgb(46 123 255 / 0.24),
+      rgb(46 123 255 / 0.07) 70%,
+      rgb(46 123 255 / 0.03)
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 14px 34px -20px rgb(46 123 255 / 0.9);
+  translate: var(--x, 0) var(--y, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 0.42s var(--ease-out-expo),
+    width 0.42s var(--ease-out-expo),
+    height 0.42s var(--ease-out-expo),
+    opacity 0.2s;
+}
+.qs-hl.on {
+  opacity: 1;
+}
+/* bara de mentă din stânga, cu strălucire */
+.qs-hl::before {
+  content: '';
+  position: absolute;
+  top: 24%;
+  bottom: 24%;
+  left: -1px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--color-mint);
+  box-shadow: 0 0 14px 1px rgb(46 230 198 / 0.75);
+}
+
+.qs-item {
+  --qs-c: var(--color-mint);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'tile title end'
+    'tile desc end';
+  align-items: center;
+  column-gap: 0.95rem;
+  row-gap: 0.12rem;
+  padding: 0.62rem 0.8rem;
+  border-radius: 1rem;
+  scroll-margin: 0.5rem;
+  color: var(--color-text);
+}
+.qs-new {
+  animation: qs-row 0.5s var(--ease-out-expo) both;
+  animation-delay: calc(min(var(--i, 0), 9) * 30ms);
+}
+@keyframes qs-row {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    filter: blur(4px);
+  }
+}
+
+/* pătrățelul din stânga: iconița grupei sau miniatura (proiect, articol) */
+.qs-tile {
+  grid-area: tile;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: 0.85rem;
+  color: var(--color-blue-soft);
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.015));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09);
+  transition:
+    scale 0.4s var(--ease-out-expo),
+    color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.3s;
+}
+.qs-tile svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.qs-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qs-item[data-k='tool'] .qs-tile {
+  color: var(--color-mint);
+  background: linear-gradient(145deg, rgb(46 230 198 / 0.18), rgb(46 230 198 / 0.03));
+}
+.qs-item[aria-selected='true'] .qs-tile {
+  color: var(--color-mint);
+  border-color: color-mix(in srgb, var(--qs-c) 60%, transparent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--qs-c) 14%, transparent),
+    0 8px 24px -8px var(--qs-c);
+  scale: 1.06;
+}
+
+.qs-t {
+  grid-area: title;
+  align-self: end;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.qs-t mark {
+  border-radius: 0.2em;
+  background: linear-gradient(transparent 62%, rgb(46 230 198 / 0.22) 0);
+  color: var(--color-mint);
+}
+.qs-d {
+  grid-area: desc;
+  align-self: start;
+  overflow: hidden;
+  font-size: 0.85rem;
+  color: var(--color-text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qs-end {
+  grid-area: end;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+/* eticheta (preț, rezultat, temă): pastilă de sticlă; la unelte, „gratuit” e în mentă */
+.qs-m {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgb(143 192 255 / 0.22);
+  border-radius: 99px;
+  background: rgb(46 123 255 / 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-blue-soft);
+  white-space: nowrap;
+}
+.qs-item[data-k='tool'] .qs-m,
+.qs-item[data-k='case'] .qs-m {
+  border-color: rgb(46 230 198 / 0.28);
+  background: rgb(46 230 198 / 0.09);
+  color: var(--color-mint);
+}
+.qs-go {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--color-mint);
+  opacity: 0;
+  translate: -0.4rem 0;
+  transition:
+    opacity 0.2s,
+    translate 0.35s var(--ease-out-expo);
+}
+.qs-item[aria-selected='true'] .qs-go {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.qs-empty {
+  padding: 1.25rem 1.3rem 1.5rem;
+  color: var(--color-text-2);
+}
+.qs-empty a {
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-mint);
+  text-underline-offset: 4px;
+}
+.qs-foot {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0.7rem 1.15rem;
+  background: rgb(0 0 0 / 0.18);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  font-size: 0.75rem;
+  color: var(--color-text-2);
+}
+.qs-foot kbd {
+  margin-right: 0.2rem;
+}
+
+@media (max-width: 39.99rem), (pointer: coarse) {
+  .qs-foot,
+  .qs-go {
+    display: none;
+  }
+}
+/* pe telefon: pe tot ecranul, sticla mai opacă (textul paginii nu trebuie să se mai citească prin
+   ea), iar eticheta (preț, temă) trece sub descriere */
+@media (max-width: 39.99rem) {
+  .qs {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background:
+      radial-gradient(80% 30% at 100% 0%, rgb(46 123 255 / 0.22), transparent 70%),
+      radial-gradient(70% 30% at 0% 100%, rgb(46 230 198 / 0.08), transparent 70%),
+      rgb(10 14 22 / 0.78);
+  }
+  .qs::before {
+    display: none;
+  }
+  .qs-esc .qs-kd {
+    display: none;
+  }
+  .qs-esc .qs-km {
+    display: inline;
+  }
+  .qs-item {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'tile title'
+      'tile desc'
+      'tile end';
+    align-items: start;
+  }
+  .qs-end {
+    margin-top: 0.3rem;
+  }
+  .qs-end:not(:has(.qs-m)) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qs,
+  .qs[open] {
+    translate: none;
+    scale: none;
+  }
+  .qs[open]::before,
+  .qs-new {
+    animation: none;
+  }
+  .qs-hl {
+    transition: opacity 0.2s;
+  }
+}

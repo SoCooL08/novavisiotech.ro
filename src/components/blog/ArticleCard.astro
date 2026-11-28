@@ -1,0 +1,242 @@
+---
+/* Cardul unui articol: în /blog/ (grilă + cel mai nou, mare) și în „Citește și” de sub articol. */
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { blogIn, categoryLabel, formatDate, readingMinutes, titleTokens } from '../../i18n/blog';
+import { articlePaths, asLocale } from '../../i18n/config';
+import MorphStyles from '../page/MorphStyles.astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  featured?: boolean;
+  /** Nivelul titlului în pagină (h2 în /blog/, h3 sub o secțiune). */
+  level?: 'h2' | 'h3';
+  /** Imaginea celui mai nou articol se încarcă imediat (e în primul ecran). */
+  eager?: boolean;
+}
+const { post, featured = false, level = 'h3', eager = false } = Astro.props;
+const { data } = post;
+const Heading = level;
+const locale = asLocale(Astro.currentLocale);
+const BLOG = blogIn(locale);
+const href = articlePaths(post.id)[locale];
+const minutes = readingMinutes(post.body);
+---
+
+<article
+  class:list={['card wow-scan wow-lift', featured ? 'is-featured' : 'wow-depth']}
+  data-spot
+  data-morph-card
+  data-cat={data.category}
+>
+  <span class="beam" aria-hidden="true">
+    <i></i>
+  </span>
+  <span class="card-glow" aria-hidden="true"></span>
+  <div class="card-media" data-morph="morph">
+    <Picture
+      src={data.cover}
+      alt=""
+      formats={['avif', 'webp']}
+      widths={featured ? [480, 800, 1200] : [400, 640, 800]}
+      sizes={
+        featured
+          ? '(min-width: 1024px) 55vw, calc(100vw - 2rem)'
+          : '(min-width: 1024px) 28rem, (min-width: 768px) 45vw, calc(100vw - 2rem)'
+      }
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      class="card-img"
+    />
+  </div>
+  <div class="card-body">
+    <p class="eyebrow card-cat">{categoryLabel(data.category, locale)}</p>
+    <Heading class="card-title" data-morph="morph-title">
+      <a href={href} class="card-link">
+        {titleTokens(data.title).map((k) =>
+          k.nowrap ? <span class="whitespace-nowrap">{k.t}</span> : k.t,
+        )}
+      </a>
+    </Heading>
+    <p class="card-excerpt">{data.excerpt}</p>
+    <p class="card-meta">
+      <span>{BLOG.minutes(minutes)}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={data.updatedAt.toISOString().slice(0, 10)}>
+        {formatDate(data.updatedAt, locale)}
+      </time>
+    </p>
+    {featured && (
+      <span class="card-more" aria-hidden="true">
+        {BLOG.read} <span class="card-arrow">→</span>
+      </span>
+    )}
+  </div>
+</article>
+<MorphStyles />
+
+<style>
+  .card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1.75rem;
+    background: var(--color-surface);
+    transition:
+      border-color 0.4s ease,
+      translate 0.6s var(--ease-out-expo);
+  }
+  .card-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      22rem circle at var(--mx, 50%) var(--my, 0%),
+      rgb(46 123 255 / 0.16),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .card-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--color-surface-2);
+  }
+  /* imaginea se topește în card, jos */
+  .card-media::after {
+    content: '';
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, var(--color-surface));
+  }
+  .card-media :global(.card-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      scale 1.2s var(--ease-out-expo),
+      filter 0.6s ease;
+  }
+  .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0.5rem 1.6rem 1.6rem;
+  }
+  .card-cat {
+    color: var(--color-mint);
+  }
+  .card-title {
+    margin-top: 0.85rem;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  /* tot cardul e clicabil, dar linkul rămâne doar pe titlu (cititoarele de ecran citesc doar titlul) */
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+  }
+  .card-link:focus-visible {
+    outline: none;
+  }
+  .card:has(.card-link:focus-visible) {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+  .card-excerpt {
+    margin-top: 0.75rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+  .card-more {
+    margin-top: 1.5rem;
+    font-weight: 700;
+    color: var(--color-mint);
+  }
+  .card-arrow {
+    display: inline-block;
+    transition: translate 0.5s var(--ease-out-expo);
+  }
+
+  /* cel mai nou articol: imaginea mare în stânga pe desktop */
+  .is-featured .card-title {
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  .is-featured .card-excerpt {
+    font-size: 1.1rem;
+  }
+  @media (min-width: 1024px) {
+    .is-featured {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+    }
+    .is-featured .card-media {
+      aspect-ratio: auto;
+      min-height: 26rem;
+    }
+    .is-featured .card-media::after {
+      inset: 0 0 0 55%;
+      background: linear-gradient(90deg, transparent, var(--color-surface));
+    }
+    .is-featured .card-body {
+      justify-content: center;
+      padding: 3rem 3rem 3rem 1.5rem;
+    }
+    .is-featured .card-meta {
+      margin-top: 1.5rem;
+    }
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      border-color: rgb(46 123 255 / 0.5);
+      translate: 0 -4px;
+    }
+    .card:hover .card-glow {
+      opacity: 1;
+    }
+    .card:hover :global(.card-img) {
+      scale: 1.05;
+    }
+    .card:hover .card-arrow {
+      translate: 0.35rem 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card-media :global(.card-img) {
+      transition: none;
+    }
+  }
+</style>

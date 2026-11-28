@@ -1,0 +1,20 @@
+<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Răspunsuri bune și semnale de alarmă">
+<g>
+<rect class="s-cyan" x="20" y="20" width="300" height="190" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">RĂSPUNS BUN</text>
+<text x="45" y="90" class="nvg-cardfeat">✓ domeniul pe numele tău</text>
+<text x="45" y="114" class="nvg-cardfeat">✓ acces de administrator</text>
+<text x="45" y="138" class="nvg-cardfeat">✓ ofertă scrisă, pe puncte</text>
+<text x="45" y="162" class="nvg-cardfeat">✓ site-uri live în portofoliu</text>
+<text x="45" y="186" class="nvg-cardfeat">✓ costurile după lansare, clare</text>
+<rect class="s-bad" x="360" y="20" width="300" height="190" rx="14" stroke-width="1.4" fill="rgba(138,151,168,.06)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-bad">SEMNAL DE ALARMĂ</text>
+<text x="385" y="90" class="nvg-cardfeat">— „prima pagină garantat”</text>
+<text x="385" y="114" class="nvg-cardfeat">— doar capturi, fără linkuri</text>
+<text x="385" y="138" class="nvg-cardfeat">— preț fără detalii scrise</text>
+<text x="385" y="162" class="nvg-cardfeat">— taxă ca să pleci</text>
+<text x="385" y="186" class="nvg-cardfeat">— 8 pagini „gata în 2 zile”</text>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Auditul a 2.241 de firme din SUA, publicat în Harvard Business Review în 2011: 37% au răspuns într-o oră, 16% între o oră și 24 de ore, 24% după mai mult de 24 de ore, iar 23% nu au răspuns deloc">
+<text x="20" y="26" class="nvg-cardlbl">CÂT AU RĂSPUNS 2.241 DE FIRME LA O CERERE DE PE SITE</text>
+<rect x="20" y="52" width="252" height="44" rx="8" class="f-cyan"></rect>
+<rect x="272" y="52" width="109" height="44" class="f-blue"></rect>
+<rect x="381" y="52" width="163" height="44" fill="rgba(46,123,255,.45)"></rect>
+<rect x="544" y="52" width="156" height="44" rx="8" class="f-bad"></rect>
+<text x="20" y="130" class="nvg-cardnum" font-size="26">37%</text>
+<text x="20" y="152" class="nvg-cardfeat">într-o oră</text>
+<text x="272" y="130" class="nvg-wt" font-weight="800" font-size="26">16%</text>
+<text x="272" y="152" class="nvg-cardfeat">1–24 de ore</text>
+<text x="381" y="130" class="nvg-wt" font-weight="800" font-size="26">24%</text>
+<text x="381" y="152" class="nvg-cardfeat">peste 24 de ore</text>
+<text x="544" y="130" class="nvg-wt" font-weight="800" font-size="26">23%</text>
+<text x="544" y="152" class="nvg-cardfeat">niciodată</text>
+<text x="20" y="188" class="nvg-cardfeat">Sursa: Oldroyd, McElheran, Elkington, Harvard Business Review, martie 2011 (SUA)</text>
+</svg>

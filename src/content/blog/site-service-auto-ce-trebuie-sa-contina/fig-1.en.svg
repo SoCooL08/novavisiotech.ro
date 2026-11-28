@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two types of client">
+<text x="28" y="32" fill="#EAF1F8" font-size="16" font-weight="700">Two types of client, two different needs</text>
+<rect x="28" y="54" width="322" height="190" rx="12" fill="rgba(138,151,168,.08)" stroke="rgba(138,151,168,.3)">
+</rect>
+<text class="m" x="50" y="84" fill="#8A97A8" font-size="10" letter-spacing="1.4">URGENT — BROKEN DOWN</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="50" y="114">Searches from a phone, right now</text>
+<text x="50" y="140">Wants: phone, hours, address</text>
+<text x="50" y="166">Decides in under 30 seconds</text>
+<text x="50" y="192">Reads nothing about you</text>
+</g>
+<text x="50" y="224" fill="#8A97A8" font-size="12.5" font-weight="700">You win if it’s easy to call</text>
+<rect x="370" y="54" width="322" height="190" rx="12" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.3)">
+</rect>
+<text class="m" x="392" y="84" fill="#2EE6C6" font-size="10" letter-spacing="1.4">PLANNED — COMPARING</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="392" y="114">Searches in the evening, from home</text>
+<text x="392" y="140">Wants: price, equipment, reviews</text>
+<text x="392" y="166">Checks 3–4 repair shops</text>
+<text x="392" y="192">Reads everything it finds</text>
+</g>
+<text x="392" y="224" fill="#2EE6C6" font-size="12.5" font-weight="700">You win if you explain well</text>
+</svg>

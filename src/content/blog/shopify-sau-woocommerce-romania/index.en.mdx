@@ -1,0 +1,150 @@
+---
+title: 'Shopify or WooCommerce for an online store in Romania'
+highlight: 'Shopify or WooCommerce'
+seoTitle: 'Shopify or WooCommerce for a store in Romania'
+description: 'Shopify or WooCommerce in Romania: subscriptions in lei, payment fees, couriers, SmartBill, cash on delivery and a calculation on a 200-lei order.'
+excerpt: 'The comparison for a store in Romania: Shopify subscriptions in lei, payment fees, couriers, invoicing, cash on delivery and what a 200-lei order costs you.'
+lede: 'We build stores on both platforms, so we don’t have a favorite on principle. What we do have are the numbers: what each one costs per month, how much you lose on every card payment and what works out of the box with Romanian couriers and invoicing.'
+kicker: 'Online store'
+coverAlt: 'Two laptops with online stores, parcels with mint tape and a 3D payment card on a desk'
+---
+
+import Fig1 from './fig-1.en.svg';
+import Fig2 from './fig-2.en.svg';
+
+_The prices and fees below are the ones published by Shopify, Stripe and Netopia, checked on October 19, 2026. They change; check them before you decide._
+
+## The fundamental difference
+
+**Shopify** is a rented store. You pay a monthly subscription, and Shopify takes care of the server, security and updates. You add products and sell. Extra features come from apps, many with their own subscription.
+
+**WooCommerce** is a [free](https://wordpress.org/plugins/woocommerce/) plugin for WordPress. The store is yours, on your hosting. You don’t pay a platform subscription, but you pay for hosting, and someone has to keep WordPress and the plugins up to date.
+
+For most small stores in Romania we recommend WooCommerce, as we also wrote in [the guide to opening an online store](/en/blog/how-to-open-an-online-store-in-romania/). Below is why, and when Shopify is the better choice.
+
+## What it costs per month
+
+For Romania, Shopify shows [prices in lei](https://www.shopify.com/ro/pricing):
+
+| Shopify plan | Monthly billing | Yearly billing (per month) | Fee if you DON’T use Shopify Payments |
+| ------------ | --------------- | -------------------------- | ------------------------------------- |
+| Basic        | 139 lei         | 99 lei                     | 2%                                    |
+| Grow         | 369 lei         | 279 lei                    | 1%                                    |
+| Advanced     | 1,940 lei       | 1,460 lei                  | 0.6%                                  |
+
+With WooCommerce there’s no platform subscription. The costs are hosting, any paid extensions and maintenance. We wrote about hosting and maintenance in [the article about maintenance](/en/blog/why-website-maintenance-matters/).
+
+## How much you lose on every card payment
+
+This is the difference many people only discover after launch.
+
+[Shopify Payments works in Romania](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/romania). If you use it, you only pay the plan’s card fee: on Basic, 1.9% + 1.25 lei per transaction.
+
+If you want another processor, Netopia for example, Shopify adds **its own platform fee** (2% on Basic) on top of the processor’s fee. On WooCommerce there’s no platform fee: you only pay the processor.
+
+<Figure caption="Fig. 1: how much of a 200-lei card order goes to the processor and to the platform (public rates, Oct 19, 2026)">
+  <Fig1 />
+</Figure>
+
+The calculation on a 200-lei order, paid with a regular card from an EU country:
+
+- **Shopify Basic + Shopify Payments**: 1.9% + 1.25 lei = **5.05 lei**.
+- **Shopify Basic + Netopia**: 2% (Shopify) + 1.19% + 0.30 lei ([Netopia](https://netopia-payments.com/servicii/plati-online-cu-cardul/), standard rate from August 1, 2026) = **6.68 lei**.
+- **WooCommerce + Stripe**: 1.5% + 1 leu ([Stripe](https://stripe.com/en-ro/pricing), standard EEA cards) = **4 lei**.
+- **WooCommerce + Netopia**: 1.19% + 0.30 lei = **2.68 lei**.
+
+At 300 orders a month, the difference between the first and the last option is over 700 lei a month. At 30 orders, it’s over 70 lei. For a small store, the subscription matters more; for a growing one, the fees.
+
+The full comparison of payment processors in Romania, with all the public rates, is in [the guide to online payments](/en/blog/online-payment-processors-romania/).
+
+### A whole month, with 100 orders of 200 lei
+
+We add up the subscription and the fees, using only the rates above:
+
+- **Shopify Basic (monthly billing) + Shopify Payments**: 139 lei + 100 × 5.05 lei = **644 lei**.
+- **Shopify Basic (monthly billing) + Netopia**: 139 lei + 100 × 6.68 lei = **807 lei**.
+- **WooCommerce + Netopia**: 100 × 2.68 lei = **268 lei**, plus hosting and maintenance.
+
+The last figure isn’t the “total cost”: hosting for a WooCommerce store and someone to keep it up to date come on top, and their price depends on the provider. Use the calculation to find out what _payments_ cost you, not to reach the verdict on its own. If you want to compare the rest too, [how much a website costs in Romania](/en/blog/how-much-does-a-website-cost-in-romania/) shows what goes into a project, not just into the monthly bill.
+
+### Cash on delivery
+
+In Romania, paying on delivery is still important. Shopify treats it as a manual payment, and for manual payments [you aren’t charged third-party transaction fees](https://help.shopify.com/en/manual/payments/manual-payments), so no 2% on Basic. On WooCommerce, cash on delivery is a basic option. There’s no cost difference between the platforms here, only the courier’s charge for cash on delivery.
+
+## Couriers
+
+<Figure caption="Fig. 2: the official integrations, checked on October 19, 2026">
+  <Fig2 />
+</Figure>
+
+- **FAN Courier** has an [official Shopify app](https://apps.shopify.com/fan-courier-delivery), free to install, with automatically generated waybills. For WooCommerce we didn’t find an official FAN plugin; there are plugins made by others.
+- **Sameday** has an [official WooCommerce plugin](https://wordpress.org/plugins/samedaycourier-shipping/). For Shopify we didn’t find an official Sameday app; there are third-party apps that work with several couriers.
+- For both platforms there are third-party apps that connect several couriers at once (FAN, Sameday, Cargus, DPD), with a separate subscription.
+
+One detail to check: shipping rates calculated automatically in the cart, through the courier’s app, may depend on the Shopify plan. Shopify’s help pages don’t say clearly which plan is required (we checked on October 19, 2026), and one review of the FAN Courier app says it only worked on Advanced. Ask the app’s provider before you choose the plan.
+
+## Invoicing and e-Factura
+
+Invoices to private individuals must also be reported in e-Factura, Romania’s e-invoicing system (the obligation has been in force since 2025, and the rules have been adjusted since; confirm the current version with your accountant). In practice you need an invoicing program connected to the store, which issues the invoice and sends it automatically.
+
+- **SmartBill** has [official modules](https://api.smartbill.ro/en/plugins.html) for WooCommerce, PrestaShop, OpenCart and Magento, available in the Platinum, Gestiune Plus and eCommerce plans. Shopify isn’t on the list.
+- On Shopify there’s a SmartBill app made by another company, [SmartBill • Integration](https://apps.shopify.com/smartbill-integration), from $17.99 a month, on top of the SmartBill subscription.
+
+The conclusion: on WooCommerce, Romanian invoicing is easier and cheaper.
+
+## The costs that don’t show up in the subscription
+
+On both platforms, the real bill has more lines than the price on the pricing page:
+
+- **Apps.** On Shopify, many features come from apps with their own subscription (the example above: the SmartBill integration, from $17.99 a month). On WooCommerce, some extensions are free, others are paid yearly.
+- **Hosting and maintenance.** On Shopify they’re included in the subscription. On WooCommerce you pay for them separately.
+- **The payment processor.** Card fees are paid on both, depending on who processes them.
+- **The higher plan.** If you need features from Advanced or from Plus (from €2,100 a month), the switch shows in the bill.
+
+If you already have a WordPress website and wonder whether it’s worth moving, [WordPress or a custom-coded website](/en/blog/wordpress-or-custom-coded-website/) explains what each option means for maintenance.
+
+## When Shopify is the better choice
+
+- **You don’t want to deal with servers, updates and security at all**, and the monthly subscription doesn’t scare you.
+- **You also sell outside Romania**, in several currencies, and want a checkout that foreign buyers recognize.
+- **You use Shopify Payments**, so you don’t pay the platform fee.
+- **You need to launch very quickly**, with a simple catalog.
+- **Your team already knows Shopify.**
+
+## When WooCommerce is the better choice
+
+- **You sell mainly in Romania**, with cash on delivery, Netopia or Stripe, and with SmartBill invoicing.
+- **You want low fees** on card payments as you grow.
+- **You need something special**: business pricing, a product configurator, unusual shipping rules.
+- **You want the store to be yours**, data included, on your hosting.
+
+The condition: someone has to maintain it. A WooCommerce store left without updates is the main risk. In 2025, the Patchstack report found [91% of new vulnerabilities](https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/) in the WordPress ecosystem in plugins.
+
+<Pull>For a small store, the subscription matters more. For a growing one, the fees.</Pull>
+
+## Questions to ask before you choose
+
+1. How many orders a month do you expect in the first year? A few dozen, or hundreds?
+2. Which payment processor do you want, and why?
+3. Which couriers do you already use, or have a contract with?
+4. Which program do you use for invoicing?
+5. Do you also sell abroad?
+6. Who runs the store after launch: you, an employee or an agency?
+
+With the answers to these, the choice almost makes itself. The difference between a business website and a store, if you’re not yet sure you need a store, is in [the comparison: business website or online store](/en/blog/business-website-or-online-store/).
+
+<Next>
+
+**What’s next:** We build stores on Shopify or WooCommerce, with payments, couriers and invoicing connected from day one. See what each [online store](/en/online-store-development/) package includes. Also read: [How to open an online store in Romania](/en/blog/how-to-open-an-online-store-in-romania/).
+
+</Next>
+
+<Cta
+  title="Not sure which platform to start on?"
+  href="/en/online-store-development/"
+  label="See the store packages"
+>
+
+Shop Mini costs <Pret plan="Shop Mini" />, on the right platform for you, with one payment method, one courier and the legal pages.
+
+</Cta>

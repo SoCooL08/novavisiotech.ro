@@ -1,0 +1,17 @@
+<svg aria-label="Fig. 3 — cei 3 piloni, bifați în ordine, înainte să te gândești la conținut nou" role="img" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+<g>
+<circle cx="140" cy="80" r="46" class="nvg-line1" fill="rgba(46,123,255,.08)">
+</circle>
+<text x="140" y="86" text-anchor="middle" class="nvg-t1 f-blue">INDEXARE</text>
+<text x="140" y="146" text-anchor="middle" class="nvg-t2">Google te-a găsit?</text>
+<circle cx="340" cy="80" r="46" class="nvg-line1" fill="rgba(46,230,198,.08)">
+</circle>
+<text x="340" y="86" text-anchor="middle" class="nvg-t1 f-cyan">HARTĂ LOCALĂ</text>
+<text x="340" y="146" text-anchor="middle" class="nvg-t2">Ești în primele 3?</text>
+<circle class="s-cyan" cx="540" cy="80" r="46" stroke-width="1.6" fill="rgba(46,230,198,.14)">
+</circle>
+<text x="540" y="86" text-anchor="middle" class="nvg-t1 f-cyan">CONVERSIE</text>
+<text x="540" y="146" text-anchor="middle" class="nvg-t2">Site-ul transformă?</text>
+<text class="m f-dim" x="340" y="188" text-anchor="middle" font-size="10px" letter-spacing="1px">TREBUIE BIFATE TOATE TREI, ÎN ORDINEA ASTA</text>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg aria-label="Fig. 3 — diferența dintre „am lansat” și „am lansat și am urmărit”" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-bad" x="20" y="20" width="300" height="180" rx="14" stroke-width="1.4" fill="rgba(138,151,168,.06)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-bad">LANSEZI ȘI UIȚI</text>
+<text x="45" y="90" class="nvg-cardfeat">— nimeni nu știe că exiști</text>
+<text x="45" y="112" class="nvg-cardfeat">— formularul poate fi stricat</text>
+<text x="45" y="134" class="nvg-cardfeat">luni întregi, fără să afli</text>
+<text x="45" y="156" class="nvg-cardfeat">— zero recenzii, zero hartă</text>
+<rect class="s-cyan" x="360" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">PRIMELE 30 DE ZILE ACTIVE</text>
+<text x="385" y="90" class="nvg-cardfeat">✓ indexat, vizibil pentru Google</text>
+<text x="385" y="112" class="nvg-cardfeat">✓ profil local optimizat</text>
+<text x="385" y="134" class="nvg-cardfeat">✓ formular și telefon verificate</text>
+<text x="385" y="156" class="nvg-cardfeat">✓ primele recenzii deja acolo</text>
+</g>
+</svg>

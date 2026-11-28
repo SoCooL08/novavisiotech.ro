@@ -1,0 +1,37 @@
+<svg aria-label="Fig. 2 — the 3 maintenance levels, with what each includes" role="img" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect x="10" y="20" width="205" height="260" rx="14" class="nvg-line1" fill="rgba(126,156,200,.04)">
+</rect>
+<text x="112" y="56" text-anchor="middle" class="nvg-cardlbl">ESSENTIAL</text>
+<text x="112" y="86" text-anchor="middle" class="nvg-cardnum">€49</text>
+<text x="112" y="104" text-anchor="middle" class="nvg-cardlbl">/ month</text>
+<text x="35" y="140" class="nvg-cardfeat">✓ daily backup</text>
+<text x="35" y="160" class="nvg-cardfeat">✓ WP updates</text>
+<text x="35" y="180" class="nvg-cardfeat">✓ SSL monitoring</text>
+<text x="35" y="200" class="nvg-cardfeat">— no hours included</text>
+<text x="112" y="250" text-anchor="middle" class="nvg-cardtitle">simple website,</text>
+<text x="112" y="268" text-anchor="middle" class="nvg-cardtitle">no changes</text>
+<rect class="s-cyan" x="237" y="8" width="205" height="284" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.07)">
+</rect>
+<text x="339" y="44" text-anchor="middle" class="nvg-cardlbl f-cyan">PARTNERSHIP</text>
+<text x="339" y="76" text-anchor="middle" class="nvg-cardnum">€129</text>
+<text x="339" y="94" text-anchor="middle" class="nvg-cardlbl">/ month</text>
+<text x="262" y="132" class="nvg-cardfeat">✓ all of Essential</text>
+<text x="262" y="152" class="nvg-cardfeat">✓ 2h of changes/month</text>
+<text x="262" y="172" class="nvg-cardfeat">✓ monthly report</text>
+<text x="262" y="192" class="nvg-cardfeat">✓ priority support</text>
+<text x="339" y="252" text-anchor="middle" class="nvg-cardtitle">small changes,</text>
+<text x="339" y="270" text-anchor="middle" class="nvg-cardtitle">monthly</text>
+<rect x="465" y="20" width="205" height="260" rx="14" class="nvg-line1" fill="rgba(126,156,200,.04)">
+</rect>
+<text x="567" y="56" text-anchor="middle" class="nvg-cardlbl">BUSINESS+</text>
+<text x="567" y="86" text-anchor="middle" class="nvg-cardnum">€249</text>
+<text x="567" y="104" text-anchor="middle" class="nvg-cardlbl">/ month</text>
+<text x="490" y="140" class="nvg-cardfeat">✓ all of Partnership</text>
+<text x="490" y="160" class="nvg-cardfeat">✓ 5h of changes/month</text>
+<text x="490" y="180" class="nvg-cardfeat">✓ shorter response time</text>
+<text x="490" y="200" class="nvg-cardfeat">✓ top priority</text>
+<text x="567" y="250" text-anchor="middle" class="nvg-cardtitle">active website,</text>
+<text x="567" y="268" text-anchor="middle" class="nvg-cardtitle">frequent content</text>
+</g>
+</svg>

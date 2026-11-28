@@ -1,0 +1,158 @@
+---
+title: 'An SEO audit in 30 minutes: what to check yourself, step by step'
+highlight: 'in 30 minutes'
+seoTitle: 'SEO audit in 30 minutes: check your own website'
+description: 'An SEO audit you can do yourself in 30 minutes with free tools: indexing, titles, speed, content, links and your Google Business Profile.'
+excerpt: 'Six checks of 5 minutes each, with Search Console, PageSpeed and our speed test. At the end you know what to fix first and what can wait.'
+lede: 'You don’t need an agency to find out whether your website has a big problem in Google. You need 30 minutes, Search Console and the list below. At the end you know what to fix first and when an audit by someone else is worth it.'
+kicker: 'SEO audit'
+coverAlt: 'A 3D stopwatch next to a laptop with a ticked checklist and three score gauges'
+---
+
+import Fig1 from './fig-1.en.svg';
+import Fig2 from './fig-2.en.svg';
+import Fig3 from './fig-3.en.svg';
+
+## What you need before you start
+
+- **Google Search Console** for your website (free). If you don’t have it yet, set it up now: the data only shows up after a few days, so you do the audit afterwards.
+- **A phone**, on mobile data.
+- **[Our speed test](/en/website-speed-test/)** or [PageSpeed Insights](https://pagespeed.web.dev/). Both use Lighthouse, Google’s tool.
+- A sheet of paper with two columns: “Problem” and “How serious”.
+
+Split the 30 minutes into six chunks of 5. Don’t fix anything along the way, just write it down. The fixing comes afterwards, in the order at the end.
+
+<Figure caption="Fig. 1: the six checks, 5 minutes each">
+  <Fig1 />
+</Figure>
+
+## Minutes 0–5: is the website in Google?
+
+Everything starts here. A page that isn’t indexed doesn’t show up, no matter how good it is.
+
+1. Type `site:yourdomain.com` into Google. Roughly count the results and check whether the important pages show up: services, prices, contact.
+2. In Search Console, open the **Pages** report (indexing). You’re interested in the list “Why pages aren’t indexed”.
+3. Take your most important service page and paste its address into the bar at the top of Search Console (URL inspection). It should say the URL is on Google.
+
+What the reasons in the report mean, in short, based on [Google’s explanations](https://support.google.com/webmasters/answer/7440203):
+
+- **“Page with redirect”** and **“Duplicate”**: usually fine, if they are variants of the same page.
+- **“Excluded by ‘noindex’ tag”**: serious, if it’s a page you want in Google.
+- **“Crawled – currently not indexed”**: Google has seen it and decided not to add it yet. A sign that the page looks thin or too similar to others.
+- **“Blocked by robots.txt”**: serious, unless you blocked it on purpose.
+
+Google says clearly that not every page makes it into the index. Don’t panic over a large number of unindexed pages, as long as the important ones are there.
+
+## Minutes 5–10: titles and descriptions
+
+The `site:` results show you exactly what a person sees in Google. Look at them through a client’s eyes.
+
+- **Identical titles** on several pages (“Home”, the company name everywhere).
+- **Titles cut off** with “…” because they are too long.
+- **Titles that don’t say what you do and where**: “Services” says nothing, “Heating installations in Sibiu” says it all.
+- **Missing descriptions**, so Google picks a random chunk of the page.
+
+Google recommends titles that are [unique, clear and concise](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) and describe the page exactly. On the page itself, also check that there is a single main heading (H1) and that it says the same thing.
+
+Then open the **Performance** report in Search Console for the last 3 months and look at the queries. Do the searches you want show up? Or only your company name?
+
+## Minutes 10–15: speed and mobile
+
+Run the [speed test](/en/website-speed-test/) on your homepage and on a service page, on mobile. The performance score has three bands: [90 and above is good](https://developers.google.com/speed/docs/insights/v5/about), 50–89 needs improvement, below 50 is poor.
+
+More important than the score are three numbers, called Core Web Vitals:
+
+- **LCP**, how long until the main element shows up. Good: under 2.5 seconds.
+- **INP**, how quickly the page responds to a tap. Good: under 200 ms.
+- **CLS**, how much the page shifts while it loads. Good: under 0.1.
+
+The thresholds are the ones on [web.dev](https://web.dev/articles/vitals). The test gives you two kinds of data: lab data (a simulation) and data from real visitors over the last 28 days. A small or new website often doesn’t have enough visitors for the second kind. That’s normal, not an error.
+
+On the phone, also check by hand: can you read the text without zooming? Can you press the call button with your thumb? Is there a pop-up that covers the whole screen? Google retired its [separate mobile-friendly test](https://searchengineland.com/google-officially-drops-mobile-usability-report-mobile-friendly-test-tool-and-mobile-friendly-test-api-435377) in 2023, so this check is up to you.
+
+If it comes out slow, the usual causes are in [the article about slow websites](/en/blog/why-your-website-is-slow/).
+
+## Minutes 15–20: is there a page for everything you sell?
+
+This is where most clients get lost without the owner ever finding out.
+
+Write down the top 3 services or products that bring you money. For each one, ask yourself:
+
+- Does it have **its own page**, or is it just a line in a list on “Services”?
+- Does it say **where you work** (the city, the area)?
+- Does it say **what it costs**, at least “from”?
+- Does it have **a contact button** you can see without searching?
+- Does it have at least a few paragraphs that answer the questions you hear on the phone?
+
+A service without its own page has no way of showing up when someone searches for it. Google shows pages, not websites.
+
+<Pull>
+  Google doesn’t show websites, it shows pages. A service without its own page doesn’t exist for
+  search.
+</Pull>
+
+## Minutes 20–25: links, the good ones and the broken ones
+
+1. Click through the menu and the footer, on your phone. Does every link go where it should?
+2. In Search Console, under indexing, look for **“Not found (404)”**. If important old pages show up, they need a redirect to the new page.
+3. Check whether your service pages link to each other and from your articles. A page that no link on the website points to is hard to find, for people and for Google alike.
+
+If you recently moved your website or changed its addresses, check the redirects: Google recommends redirecting straight to the final address and, if that’s not possible, [keeping chains as short as possible](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes). We wrote a separate guide on [moving a website without losing your rankings](/en/blog/how-to-move-a-website-without-losing-rankings/).
+
+## Minutes 25–30: your Google profile and trust
+
+For a local business, these last 5 minutes can matter as much as all the others.
+
+- Look your business up on Google Maps. Does the profile have **your website linked**, and does it open?
+- Are your **name, address and phone number** the same on the website and in the profile?
+- How many **reviews** do you have, and have you replied to them?
+- On the website: does it have **HTTPS** (the padlock in the bar)? Does it show your company details and the legal pages?
+
+A real example: on October 9, 2026 we checked 60 businesses in Sibiu, 10 from each of six industries. 29 had no website linked to their Google profile, and for 3 of them the website in the profile no longer opened, because the domain had expired. How often this happens and what to do in their place is in [the guide to local SEO](/en/blog/local-seo-google-maps/).
+
+## What to fix first
+
+At the end you have a list. Don’t work through it from top to bottom; go by how serious each problem is and how long the fix takes.
+
+<Figure caption="Fig. 2: the order to fix things in, by impact and effort">
+  <Fig2 />
+</Figure>
+
+1. **Anything that blocks indexing**: a forgotten `noindex`, `robots.txt`, important pages missing. It takes minutes to fix, and without it nothing else matters.
+2. **The titles and descriptions** of your service pages. An hour of work, with an effect within a few weeks.
+3. **The missing pages** for your main services.
+4. **Mobile speed**, if it’s below 50. Above 90, leave it for now.
+5. **Your Google profile**: website linked, identical details, replies to reviews.
+6. **Broken links** and old redirects.
+
+## What the 30-minute audit doesn’t cover
+
+The list above catches the big problems. An advanced audit goes further and takes tools and time:
+
+<Figure caption="Fig. 3: the 30-minute audit and what an advanced audit adds">
+  <Fig3 />
+</Figure>
+
+- **Crawling every page automatically** with a crawler. Screaming Frog, for example, has a free version for [up to 500 URLs](https://www.screamingfrog.co.uk/seo-spider/).
+- **Structured data** (schema) and whether it matches the visible text.
+- **Versions in other languages** (`hreflang`), if the website has several.
+- **Links from other websites** to yours and whether any of them look suspicious.
+- **A comparison with your top 3 competitors** on the searches that bring you money.
+
+If today’s audit came out clean, you can focus on content, following [the 90-day plan](/en/blog/seo-guide-for-startups/). If it turned up problems with indexing or speed, start with those.
+
+<Next>
+
+**What’s next:** The websites we maintain go through these checks every month: updates, speed, broken links. See our [website maintenance](/en/website-maintenance/) plans. Also read: [Why your website is slow and what it costs you](/en/blog/why-your-website-is-slow/).
+
+</Next>
+
+<Cta
+  title="Want us to look at your list?"
+  href="/en/contact/"
+  label="Send us your website address"
+>
+
+Send us the address and what you wrote down. We’ll tell you what we would fix first, in a 20-minute call, with no obligation.
+
+</Cta>

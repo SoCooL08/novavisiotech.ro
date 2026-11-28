@@ -1,0 +1,32 @@
+<svg aria-label="Fig. 2 — categoria principală filtrează înainte ca orice altceva să conteze" role="img" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="google-business-pr-2-arrC" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+<path class="f-dim" d="M0,0 L8,4 L0,8 Z">
+</path>
+</marker>
+</defs>
+<g>
+<rect x="20" y="18" width="290" height="50" rx="10" class="nvg-line1" fill="rgba(126,156,200,.05)">
+</rect>
+<text x="165" y="38" text-anchor="middle" class="nvg-t1">CĂUTARE LOCALĂ</text>
+<text x="165" y="58" text-anchor="middle" class="nvg-t2">„creare site Sibiu”</text>
+<line class="s-dim" x1="310" y1="43" x2="360" y2="43" stroke-width="1.6" marker-end="url(#google-business-pr-2-arrC)">
+</line>
+<rect class="s-cyan" x="364" y="18" width="296" height="50" rx="10" stroke-width="1.6" fill="rgba(46,230,198,.1)">
+</rect>
+<text x="512" y="38" text-anchor="middle" class="nvg-t1 f-cyan">FILTRU GOOGLE</text>
+<text x="512" y="58" text-anchor="middle" class="nvg-t2">categoria principală</text>
+<line class="s-cyan" x1="480" y1="68" x2="330" y2="115" stroke-width="1.6" marker-end="url(#google-business-pr-2-arrC)">
+</line>
+<line class="s-bad" x1="545" y1="68" x2="600" y2="115" stroke-width="1.6" marker-end="url(#google-business-pr-2-arrC)">
+</line>
+<rect class="s-cyan" x="120" y="122" width="230" height="60" rx="10" stroke-width="1.6" fill="rgba(46,230,198,.14)">
+</rect>
+<text x="235" y="148" text-anchor="middle" class="nvg-t2 f-cyan">Categorie potrivită</text>
+<text x="235" y="168" text-anchor="middle" class="nvg-t2 f-cyan">→ apari în hartă</text>
+<rect class="s-bad" x="400" y="122" width="230" height="60" rx="10" stroke-width="1.6" fill="rgba(138,151,168,.1)">
+</rect>
+<text x="515" y="148" text-anchor="middle" class="nvg-t2 f-bad">Categorie greșită</text>
+<text x="515" y="168" text-anchor="middle" class="nvg-t2 f-bad">→ invizibil, orice-ai face</text>
+</g>
+</svg>

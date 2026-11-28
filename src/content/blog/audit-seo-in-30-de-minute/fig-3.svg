@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ce verifici singur în 30 de minute și ce adaugă un audit avansat">
+<rect x="20" y="16" width="330" height="258" rx="16" fill="rgba(46,230,198,.06)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="42" y="46" class="nvg-t1">SINGUR · 30 DE MINUTE</text>
+<text x="42" y="72" class="nvg-cardtitle">Problemele mari</text>
+<circle cx="48" cy="104" r="4" class="f-cyan"></circle><text x="62" y="108" class="nvg-cardfeat">paginile importante în index</text>
+<circle cx="48" cy="132" r="4" class="f-cyan"></circle><text x="62" y="136" class="nvg-cardfeat">titluri și descrieri</text>
+<circle cx="48" cy="160" r="4" class="f-cyan"></circle><text x="62" y="164" class="nvg-cardfeat">viteza pe 2 pagini, pe telefon</text>
+<circle cx="48" cy="188" r="4" class="f-cyan"></circle><text x="62" y="192" class="nvg-cardfeat">o pagină pentru fiecare serviciu</text>
+<circle cx="48" cy="216" r="4" class="f-cyan"></circle><text x="62" y="220" class="nvg-cardfeat">404 și linkuri din meniu</text>
+<circle cx="48" cy="244" r="4" class="f-cyan"></circle><text x="62" y="248" class="nvg-cardfeat">profilul Google și recenziile</text>
+<rect x="370" y="16" width="330" height="258" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="392" y="46" class="nvg-cardlbl">AUDIT AVANSAT · ÎN PLUS</text>
+<text x="392" y="72" class="nvg-cardtitle">Detaliile și contextul</text>
+<circle cx="398" cy="104" r="4" class="f-blue"></circle><text x="412" y="108" class="nvg-cardfeat">toate paginile, cu un crawler</text>
+<circle cx="398" cy="132" r="4" class="f-blue"></circle><text x="412" y="136" class="nvg-cardfeat">date structurate (schema)</text>
+<circle cx="398" cy="160" r="4" class="f-blue"></circle><text x="412" y="164" class="nvg-cardfeat">hreflang, dacă ai mai multe limbi</text>
+<circle cx="398" cy="188" r="4" class="f-blue"></circle><text x="412" y="192" class="nvg-cardfeat">linkurile de pe alte site-uri</text>
+<circle cx="398" cy="216" r="4" class="f-blue"></circle><text x="412" y="220" class="nvg-cardfeat">comparația cu 3 concurenți</text>
+<circle cx="398" cy="244" r="4" class="f-blue"></circle><text x="412" y="248" class="nvg-cardfeat">viteza pe toate tipurile de pagini</text>
+</svg>

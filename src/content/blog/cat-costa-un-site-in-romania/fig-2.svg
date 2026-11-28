@@ -1,0 +1,25 @@
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparație șablon versus construit de la zero">
+<text x="28" y="34" fill="#EAF1F8" font-size="16" font-weight="700">Ce se întâmplă în primul an</text>
+<rect x="28" y="56" width="316" height="240" rx="12" fill="rgba(138,151,168,.07)" stroke="rgba(138,151,168,.28)">
+</rect>
+<text class="m" x="50" y="86" fill="#8A97A8" font-size="10" letter-spacing="1.4">ȘABLON CUMPĂRAT</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="50" y="120">Luna 1 — arată impecabil</text>
+<text x="50" y="150">Luna 3 — se adaugă plugin-uri</text>
+<text x="50" y="180">Luna 6 — se încarcă greu pe telefon</text>
+<text x="50" y="210">Luna 9 — erori la actualizări</text>
+<text x="50" y="240">Luna 12 — „trebuie refcut”</text>
+</g>
+<text x="50" y="274" fill="#8A97A8" font-size="13" font-weight="700">Platești a doua oară</text>
+<rect x="376" y="56" width="316" height="240" rx="12" fill="rgba(46,230,198,.07)" stroke="rgba(46,230,198,.3)">
+</rect>
+<text class="m" x="398" y="86" fill="#2EE6C6" font-size="10" letter-spacing="1.4">CONSTRUIT DE LA ZERO</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="398" y="120">Luna 1 — arată impecabil</text>
+<text x="398" y="150">Luna 3 — la fel</text>
+<text x="398" y="180">Luna 6 — la fel</text>
+<text x="398" y="210">Luna 9 — la fel</text>
+<text x="398" y="240">Luna 12 — la fel</text>
+</g>
+<text x="398" y="274" fill="#2EE6C6" font-size="13" font-weight="700">Platești o singură dată</text>
+</svg>

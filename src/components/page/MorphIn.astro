@@ -1,0 +1,20 @@
+---
+/**
+ * Morph între pagini, partea paginii care primește (studiul de caz, articolul): se pune în
+ * `<head>` cu `<MorphIn slot="head" />`. Țintele din hero au `data-morph-target="<nume>"`, iar
+ * ultima din pagină are și `id="morph-target"`.
+ *
+ * `pagereveal` vine înainte de prima afișare, deci ascultătorul trebuie să existe deja: un script
+ * clasic mic în <head>, nu modulul site.ts (care poate rula după prima afișare). `rel="expect"`
+ * ține afișarea până ajunge parserul la ultima țintă, ca scriptul să le găsească pe toate.
+ * Pe paginile fără card pereche, ținta numită intră ca restul paginii (`:only-child`).
+ *
+ * Scriptul e în morph.ts; pagina trebuie să-i adauge hash-ul în CSP (vezi acolo).
+ */
+import { MORPH_IN } from './morph';
+import MorphStyles from './MorphStyles.astro';
+---
+
+<link rel="expect" href="#morph-target" blocking="render" />
+<script is:inline set:html={MORPH_IN} />
+<MorphStyles />

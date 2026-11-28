@@ -1,0 +1,127 @@
+---
+import { asLocale } from '../../i18n/config';
+import { catalogUi } from '../../i18n/servicii/catalog-limbi';
+import type { TableBlock } from '../../i18n/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  block: TableBlock;
+  n: number;
+}
+const { block, n } = Astro.props;
+const id = block.id ?? `bloc-${n}`;
+/* „Da” devine bifă mentă, „—” devine liniuță gri; textul rămâne pentru cititoarele de ecran. */
+const SERVICES_UI = catalogUi(asLocale(Astro.currentLocale));
+const YES = SERVICES_UI.yes;
+const NO = '—';
+---
+
+<section id={id} aria-labelledby={`${id}-titlu`} class="py-20 sm:py-28">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <SectionHead
+      n={n}
+      eyebrow={block.eyebrow}
+      title={block.title}
+      text={block.text}
+      headingId={`${id}-titlu`}
+    />
+    <div
+      class="t-wrap reveal wow-depth mt-12"
+      role="region"
+      aria-labelledby={`${id}-titlu`}
+      tabindex="0"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span class="sr-only">{block.title.main}</span>
+            </th>
+            {block.columns.map((col, c) => (
+              <th scope="col" class:list={[c === block.highlight && 'is-hl']}>
+                {col}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              {row.values.map((v, c) => (
+                <td class:list={[c === block.highlight && 'is-hl']}>
+                  {v === YES ? (
+                    <span class="yes">
+                      <span aria-hidden="true">✓</span>
+                      <span class="sr-only">{YES}</span>
+                    </span>
+                  ) : v === NO ? (
+                    <span class="no">
+                      <span aria-hidden="true">—</span>
+                      <span class="sr-only">{SERVICES_UI.no}</span>
+                    </span>
+                  ) : (
+                    v
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {block.note && (
+      <p class="reveal mt-6 max-w-3xl text-sm leading-relaxed text-text-2">{block.note}</p>
+    )}
+  </div>
+</section>
+
+<style>
+  /* relative: textul .sr-only (absolut) rămâne în zona care se derulează pe telefon */
+  .t-wrap {
+    position: relative;
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+  }
+  table {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  th,
+  td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+    text-align: center;
+  }
+  tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+  thead th {
+    padding-top: 1.4rem;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  tbody th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-text-2);
+  }
+  .is-hl {
+    background: rgb(46 123 255 / 0.08);
+  }
+  thead .is-hl {
+    box-shadow: inset 0 2px 0 var(--color-mint);
+    color: var(--color-mint);
+  }
+  .yes {
+    color: var(--color-mint);
+    font-weight: 800;
+  }
+  .no {
+    color: var(--color-muted);
+  }
+</style>

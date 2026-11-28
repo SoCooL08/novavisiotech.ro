@@ -1,0 +1,138 @@
+---
+title: 'Core Web Vitals verständlich erklärt: LCP, INP und CLS'
+highlight: 'verständlich erklärt'
+seoTitle: 'Core Web Vitals erklärt: LCP, INP und CLS kurz gefasst'
+description: 'Was LCP, INP und CLS bedeuten, welche Schwellen Google setzt, wie sehr sie fürs Ranking zählen, woher die Zahlen kommen und was Sie vom Entwickler verlangen.'
+excerpt: 'Die drei Zahlen, mit denen Google misst, wie gut sich eine Website anfühlt: was jede bedeutet, die offiziellen Schwellen, die üblichen Ursachen und was Sie vom Entwickler verlangen.'
+lede: 'Sie haben einen Speedtest gemacht und drei Abkürzungen bekommen: LCP, INP, CLS, jede mit einer Farbe. Es sind die Zahlen, mit denen Google misst, wie gut sich eine Website für ihre Nutzer anfühlt. Unten sind sie ohne Fachchinesisch erklärt, mit den offiziellen Schwellen und mit dem, was Sie tun, wenn eine rot wird.'
+kicker: 'Geschwindigkeit und Google'
+coverAlt: 'Ein Bildschirm mit drei runden Geschwindigkeitsanzeigen und einem mintfarbenen 3D-Tacho auf einem dunklen Schreibtisch'
+---
+
+import Fig1 from './fig-1.de.svg';
+import Fig2 from './fig-2.de.svg';
+import Fig3 from './fig-3.de.svg';
+
+## Drei Zahlen, drei Fragen
+
+Core Web Vitals sind drei Messwerte, die Google festgelegt hat. Jeder beantwortet eine Frage, die sich jeder Besucher stellt, ohne es zu merken:
+
+- **LCP** (Largest Contentful Paint): _Wie lange warte ich, bis ich die Seite sehe?_ Der Moment, in dem das größte Element auf dem Bildschirm erscheint, meist das große Bild oder die Überschrift.
+- **INP** (Interaction to Next Paint): _Wenn ich tippe, passiert dann etwas?_ Wie lange es von einem Tippen oder Klick dauert, bis die Seite zeigt, dass sie reagiert hat.
+- **CLS** (Cumulative Layout Shift): _Bleibt die Seite stehen?_ Wie sehr die Elemente springen, während die Seite lädt.
+
+Ein Vergleich mit einem Laden: LCP ist, wie lange Sie an der Tür warten, bis sie aufgeht. INP ist, wie schnell der Verkäufer reagiert, wenn Sie ihn etwas fragen. CLS ist das Regal, das sich genau dann verschiebt, wenn Sie nach einem Produkt greifen, sodass Sie etwas anderes nehmen, als Sie wollten.
+
+## Die offiziellen Schwellen
+
+<Figure caption="Abb. 1: die Schwellen von Google für die drei Zahlen, laut web.dev">
+  <Fig1 />
+</Figure>
+
+Google veröffentlicht auf [web.dev](https://web.dev/articles/vitals) die Schwellen für „gut“ und [die Grenzen für „schlecht“](https://web.dev/articles/defining-core-web-vitals-thresholds) in einem eigenen Artikel:
+
+| Wert    | Gut        | Verbesserungswürdig | Schlecht    |
+| ------- | ---------- | ------------------- | ----------- |
+| **LCP** | bis 2,5 s  | 2,5–4 s             | über 4 s    |
+| **INP** | bis 200 ms | 200–500 ms          | über 500 ms |
+| **CLS** | bis 0,1    | 0,1–0,25            | über 0,25   |
+
+Ein wichtiges Detail: Die Schwelle gilt für das **75. Perzentil**. Eine Seite gilt also als „gut“, wenn mindestens 75 % der Besuche die Schwelle einhalten. Es zählt nicht nur Ihr neues Handy im WLAN, sondern auch das fünf Jahre alte Handy mit mobilen Daten.
+
+INP ist der neueste der drei Werte: Er hat am [12. März 2024](https://web.dev/blog/inp-cwv-launch) offiziell den alten Messwert FID ersetzt. Spricht ein älterer Bericht von FID, ist er veraltet.
+
+## Zählen sie bei Google?
+
+Ja, aber nicht so sehr, wie manche behaupten. Google schreibt direkt, dass [Core Web Vitals von den Ranking-Systemen genutzt werden](https://developers.google.com/search/docs/appearance/page-experience). Dort steht auch, dass Google immer die relevantesten Inhalte zeigt, selbst wenn die Nutzererfahrung schwach ist, und dass gute Werte keinen ersten Platz garantieren.
+
+Kurz gesagt: Eine schnelle Website mit schwachem Text schlägt keine langsame Website mit der genauen Antwort. Zwischen zwei gleich guten Seiten kann die Geschwindigkeit aber den Unterschied machen.
+
+Wichtiger als Google ist die Geldseite. Eine Deloitte-Studie für Google mit 37 Marken fand, dass eine Verbesserung um [0,1 Sekunden](https://web.dev/case-studies/milliseconds-make-millions) bei der mobilen Geschwindigkeit mit 8,4 % mehr Conversions im Einzelhandel und 10,1 % im Tourismus einherging. Das ist eine Korrelation aus einer einzigen Studie, aber sie zeigt, dass Menschen auch kleine Unterschiede wirklich spüren.
+
+<Pull>
+  Eine schnelle Website mit schwachem Text schlägt keine langsame mit der genauen Antwort. Zwischen
+  zwei gleich guten Seiten entscheidet die Geschwindigkeit.
+</Pull>
+
+## Woher die Zahlen kommen: Labor oder echte Menschen
+
+Hier kommen die meisten durcheinander. Tests zeigen Ihnen zwei Arten von Daten, und die können Verschiedenes sagen.
+
+<Figure caption="Abb. 2: Labordaten und Daten echter Besucher">
+  <Fig2 />
+</Figure>
+
+- **Labordaten** stammen aus einer Simulation: ein Mittelklasse-Handy, ein langsames Netz, ein einziger Ladevorgang. Sie eignen sich gut, um die Ursache eines Problems zu finden, und stehen immer zur Verfügung. [PageSpeed Insights](https://developers.google.com/speed/docs/insights/v5/about) nutzt sie für den Wert von 0 bis 100.
+- **Daten echter Besucher** kommen aus Chrome, von Menschen, die Ihre Website in den letzten 28 Tagen tatsächlich geöffnet haben. Auf sie schaut Google, wenn es die Nutzererfahrung bewertet.
+
+Eine kleine oder neue Website hat oft **nicht genug Besuche** für echte Daten. Dann zeigt PageSpeed die Daten für die ganze Website oder gar nichts. Der Core-Web-Vitals-Bericht in der Search Console hat womöglich überhaupt keine Daten. Das ist kein Fehler: Es heißt nur, dass Sie sich vorerst nach dem Labor richten.
+
+INP hat eine Besonderheit: Es braucht einen Menschen, der etwas antippt. Eine Simulation kann INP nicht messen, deshalb sehen Sie im Labor stattdessen einen verwandten Wert, die Zeit, in der die Seite blockiert ist (TBT).
+
+## Warum es meistens rot wird
+
+<Figure caption="Abb. 3: die üblichen Ursachen und welche Zahl jede verschlechtert">
+  <Fig3 />
+</Figure>
+
+### Hoher LCP: Die Seite erscheint langsam
+
+- das Hauptbild ist riesig (mehrere Megabyte statt ein paar Hundert Kilobyte) oder in einem alten Format;
+- der Server antwortet langsam, oft bei sehr billigem Hosting;
+- Schriften und Skripte müssen geladen werden, bevor etwas erscheint;
+- ein Slider auf der Startseite, der fünf Bilder statt eines lädt.
+
+### Hoher INP: Die Seite reagiert langsam
+
+- zu viel JavaScript, meist von Themes und Page-Buildern;
+- externe Skripte: Chat, Karten, Werbepixel, Bewertungs-Widgets, alle gleichzeitig gestartet;
+- Menüs und Filter, die bei jedem Tippen die ganze Seite neu berechnen.
+
+### Hoher CLS: Die Seite springt
+
+- Bilder ohne festgelegte Maße, die den Text beim Laden nach unten schieben;
+- Cookie- oder Aktionsbanner, die über dem Inhalt auftauchen;
+- Schriften, die nach dem Laden wechseln und die Zeilen verschieben.
+
+## Drei Fehler beim Lesen der Ergebnisse
+
+**Die Jagd nach der 100.** Der Wert von 0 bis 100 ist keine Core-Web-Vitals-Zahl, sondern eine Zusammenfassung des Labortests. Über 90 ist nach den [PageSpeed-Schwellen](https://developers.google.com/speed/docs/insights/v5/about) schon „gut“. Der Unterschied zwischen 94 und 100 ist selten die Arbeitstage wert, die er kostet.
+
+**Ein einziger Test.** Laborergebnisse schwanken von Durchlauf zu Durchlauf, je nachdem, wie ausgelastet Server und Netz gerade sind. Lassen Sie den Test dreimal laufen und schauen Sie auf den mittleren Wert, nicht auf den schlechtesten oder den besten.
+
+**Nur die Startseite.** Kunden landen über Google oft direkt auf einer Leistungsseite oder einem Artikel. Und die Search Console fasst ähnliche Seiten zu Gruppen zusammen und bewertet sie gemeinsam. Testen Sie auch die Seiten, die Anfragen bringen, nicht nur das Schaufenster.
+
+## Was Sie von dem verlangen, der Ihre Website baut
+
+Sie müssen nicht wissen, wie man es repariert. Sie müssen wissen, was Sie verlangen:
+
+1. **Die Zahlen auf dem Handy, nicht am Computer**, für die Startseite und eine Leistungsseite.
+2. **LCP unter 2,5 s, INP unter 200 ms, CLS unter 0,1** im Labor, vor dem Launch.
+3. **Große Bilder in einem modernen Format** (WebP oder AVIF), in der Größe, in der sie angezeigt werden.
+4. **Externe Skripte erst laden**, nachdem die Seite erschienen ist, nicht davor.
+5. **Feste Maße für Bilder und Banner**, damit die Seite nicht springt.
+6. **Einen Test nach jeder größeren Änderung**, nicht nur beim Launch.
+
+Als Richtwert: Auf unserer Website laufen bei jeder Änderung automatische Tests, die sie ablehnen, wenn LCP über 2 Sekunden oder CLS über 0,05 steigt, strengere Schwellen als die von Google. In diesen Tests liegt der LCP auf dem Handy bei etwa 1,8 Sekunden.
+
+## So prüfen Sie es jetzt gleich
+
+- Lassen Sie [unseren Speedtest](/de/website-speedtest/) für Ihre Startseite laufen, auf „Handy“. Er zeigt Ihnen die drei Zahlen, das Bild, in dem LCP erscheint, und die fünf größten Probleme, sortiert nach gewonnener Zeit.
+- Öffnen Sie in der Search Console den Bericht **Core Web Vitals**. Haben Sie echte Daten, sehen Sie die Seitengruppen mit Problemen.
+- Fällt es schlecht aus, stehen die genauen Ursachen und was sie kosten im [Artikel über langsame Websites](/de/blog/warum-deine-website-langsam-ist/). Und wenn Sie die ganze Website prüfen wollen, nicht nur die Geschwindigkeit, nehmen Sie sich das [30-Minuten-Audit](/de/blog/seo-audit-in-30-minuten/) vor.
+
+<Next>
+
+**Wie es weitergeht:** Unsere Websites sind von Grund auf programmiert, ohne Plugins und ohne schwere Skripte, optimiert für Geschwindigkeit auf dem Handy. Sehen Sie sich [Webdesign bei Nova Visio Tech](/de/webdesign-leistungen/) an oder die [Wartung](/de/website-wartung/) für eine bestehende Website. Lesen Sie auch: [WordPress oder programmierte Website?](/de/blog/wordpress-oder-programmierte-website/).
+
+</Next>
+
+<Cta
+  title="Ist Ihr Test rot ausgefallen?"
+  href="/de/website-speedtest/"
+  label="Testen Sie Ihre Website"
+>
+
+Lassen Sie den Test auf dem Handy laufen. Wenn Sie möchten, schicken Sie uns das Ergebnis per WhatsApp, und wir sagen Ihnen, was Sie zuerst reparieren.
+
+</Cta>

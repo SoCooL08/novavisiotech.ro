@@ -1,0 +1,116 @@
+---
+import type { CompareBlock } from '../../i18n/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  block: CompareBlock;
+  n: number;
+}
+const { block, n } = Astro.props;
+const id = block.id ?? `bloc-${n}`;
+/* Stânga: cum se pierd bani (gri mat, fără roșu). Dreapta: cum facem noi (albastru + mentă). */
+---
+
+<section id={id} aria-labelledby={`${id}-titlu`} class="py-20 sm:py-28">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <SectionHead
+      n={n}
+      eyebrow={block.eyebrow}
+      title={block.title}
+      text={block.text}
+      headingId={`${id}-titlu`}
+    />
+    <div class="mt-14 grid items-stretch gap-5 lg:grid-cols-[1fr_auto_1fr]">
+      <div class="c-card c-bad reveal wow-depth">
+        <h3 class="text-xl font-extrabold tracking-tight text-text-2">{block.bad.title}</h3>
+        <ul class="mt-6 grid gap-4">
+          {block.bad.items.map((item) => (
+            <li class="flex gap-3 text-text-2">
+              <span class="mark mark-bad" aria-hidden="true">
+                ✕
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="arrow reveal" aria-hidden="true">
+        →
+      </div>
+      <div class="c-card c-good reveal wow-depth beam-on">
+        <span class="beam" aria-hidden="true">
+          <i></i>
+        </span>
+        <h3 class="text-xl font-extrabold tracking-tight">{block.good.title}</h3>
+        <ul class="mt-6 grid gap-4">
+          {block.good.items.map((item) => (
+            <li class="flex gap-3">
+              <span class="mark mark-good" aria-hidden="true">
+                ✓
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .c-card {
+    position: relative;
+    padding: 2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+  }
+  .c-bad {
+    background: rgb(14 19 29 / 0.6);
+  }
+  .c-good {
+    border-color: rgb(46 123 255 / 0.45);
+    background:
+      radial-gradient(80% 100% at 100% 0%, rgb(46 230 198 / 0.1), transparent 60%),
+      radial-gradient(80% 100% at 0% 100%, rgb(46 123 255 / 0.14), transparent 60%),
+      var(--color-surface);
+    box-shadow: 0 40px 80px -40px rgb(46 123 255 / 0.5);
+  }
+  .mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.05rem;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+  .mark-bad {
+    background: rgb(92 107 126 / 0.25);
+    color: var(--color-muted);
+  }
+  .mark-good {
+    background: rgb(46 230 198 / 0.15);
+    color: var(--color-mint);
+  }
+  /* doar pe desktop, între coloane (stilul local ar bate clasa max-lg:hidden) */
+  .arrow {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .arrow {
+      display: grid;
+    }
+  }
+  .arrow {
+    place-items: center;
+    align-self: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    color: var(--color-mint);
+    font-size: 1.3rem;
+  }
+</style>

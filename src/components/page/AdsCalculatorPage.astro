@@ -1,0 +1,355 @@
+---
+/**
+ * /calculator-buget-reclame/ (+ EN/DE): calculatorul de buget pentru reclame. Textele:
+ * i18n/reclame.ts; calculul: scripts/reclame.ts. Taxa noastră vine din i18n/pricing.ts (prețul
+ * pachetelor Google Ads și Meta Ads, plus procentul din nota lor), ca să nu rămână în urmă.
+ */
+import FinalCta from '../home/FinalCta.astro';
+import Faq from '../home/Faq.astro';
+import PageHero from './PageHero.astro';
+import { ORG_ID } from '../../config/seo';
+import { SITE } from '../../config/site';
+import { asLocale } from '../../i18n/config';
+import { reclame, type ReclameClient } from '../../i18n/reclame';
+import { planByName } from '../../i18n/servicii/shared';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = reclame(locale);
+const euros = (text: string) => Number(text.replace(/\D/g, ''));
+const google = planByName('Google Ads');
+const share = Number(google.note?.match(/(\d+)\s?%/)?.[1] ?? 15) / 100;
+const client: ReclameClient = {
+  ...t.client,
+  locale,
+  fee: { google: euros(google.price), meta: euros(planByName('Meta Ads').price), share },
+};
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: t.schema.name,
+    description: t.schema.description,
+    url: new URL(t.crumb.href, SITE.url).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    provider: { '@id': ORG_ID },
+  },
+];
+---
+
+<Base title={t.meta.title} description={t.meta.description} schema={schema}>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[t.crumb]}
+  />
+
+  <section aria-label={t.crumb.label} class="rc pb-20 sm:pb-28">
+    <div class="rc-grid mx-auto max-w-[90rem] px-4 sm:px-8" data-rc>
+      <form class="rc-form" novalidate>
+        <fieldset class="rc-platform">
+          <legend class="rc-label">{t.form.platform}</legend>
+          <label>
+            <input type="radio" name="platforma" value="google" checked /> {t.form.platforms.google}
+          </label>
+          <label>
+            <input type="radio" name="platforma" value="meta" /> {t.form.platforms.meta}
+          </label>
+        </fieldset>
+        <label class="rc-field">
+          <span class="rc-label">{t.form.budget}</span>
+          <span class="rc-budget">
+            <input
+              name="buget-r"
+              type="range"
+              min="200"
+              max="5000"
+              step="50"
+              value="800"
+              aria-hidden="true"
+              tabindex="-1"
+            />
+            <span class="rc-num">
+              <input name="buget" type="number" min="0" step="50" value="800" inputmode="numeric" />{' '}
+              €
+            </span>
+          </span>
+        </label>
+        <div class="rc-row">
+          <label class="rc-field">
+            <span class="rc-label">{t.form.cpc}</span>
+            <input name="cpc" type="number" min="0" step="0.05" value="0.6" inputmode="decimal" />
+          </label>
+          <label class="rc-field">
+            <span class="rc-label">{t.form.conv}</span>
+            <input
+              name="conv"
+              type="number"
+              min="0"
+              max="100"
+              step="0.5"
+              value="5"
+              inputmode="decimal"
+            />
+          </label>
+          <label class="rc-field">
+            <span class="rc-label">{t.form.close}</span>
+            <input
+              name="close"
+              type="number"
+              min="0"
+              max="10"
+              step="0.5"
+              value="3"
+              inputmode="decimal"
+            />
+          </label>
+          <label class="rc-field">
+            <span class="rc-label">{t.form.value}</span>
+            <input
+              name="valoare"
+              type="number"
+              min="0"
+              step="50"
+              placeholder="—"
+              inputmode="numeric"
+            />
+          </label>
+        </div>
+        <p class="rc-assume">{t.form.assumptions}</p>
+      </form>
+
+      <div class="rc-out" aria-live="polite">
+        <p class="eyebrow text-text-2">{t.result.eyebrow}</p>
+        <dl class="rc-stats">
+          <div>
+            <dt>{t.result.clicks}</dt>
+            <dd data-rc-out="clicks"></dd>
+          </div>
+          <div>
+            <dt>{t.result.leads}</dt>
+            <dd data-rc-out="leads"></dd>
+          </div>
+          <div>
+            <dt>{t.result.cpl}</dt>
+            <dd data-rc-out="cpl"></dd>
+          </div>
+          <div>
+            <dt>{t.result.customers}</dt>
+            <dd data-rc-out="clients"></dd>
+          </div>
+          <div class="rc-wide" data-rc-revenue hidden>
+            <dt>{t.result.revenue}</dt>
+            <dd data-rc-out="revenue"></dd>
+          </div>
+        </dl>
+        <p class="rc-warn" data-rc-warn></p>
+        <dl class="rc-money">
+          <div>
+            <dt>
+              {t.result.fee} <small data-rc-fee-note></small>
+            </dt>
+            <dd data-rc-out="fee"></dd>
+          </div>
+          <div class="rc-total">
+            <dt>{t.result.total}</dt>
+            <dd data-rc-out="total"></dd>
+          </div>
+        </dl>
+        <p class="rc-note">{t.result.note}</p>
+      </div>
+      <template data-rc-t set:html={JSON.stringify(client)} />
+    </div>
+  </section>
+
+  <Faq items={t.faq.items} eyebrow={t.faq.eyebrow} title={t.faq.title} />
+  <FinalCta eyebrow={t.cta.eyebrow} title={t.cta.title} text={t.cta.text} message={t.cta.message} />
+</Base>
+
+<script>
+  import '../../scripts/reclame';
+</script>
+
+<style>
+  .rc-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .rc-grid {
+      grid-template-columns: 1fr 26rem;
+      gap: 4rem;
+    }
+    .rc-out {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+  .rc-form {
+    display: grid;
+    gap: 1.6rem;
+  }
+  .rc-label {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+  }
+  .rc-platform {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .rc-platform legend {
+    width: 100%;
+  }
+  .rc-platform label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rc-platform label:has(:checked) {
+    border-color: var(--color-mint);
+  }
+  .rc-platform input {
+    accent-color: var(--color-mint);
+  }
+  .rc-budget {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .rc-budget input[type='range'] {
+    flex: 1 1 14rem;
+    accent-color: var(--color-mint);
+  }
+  .rc-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 800;
+  }
+  .rc-field input[type='number'] {
+    width: 100%;
+    height: 3.2rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+  }
+  .rc-num input[type='number'] {
+    width: 7.5rem;
+  }
+  .rc-field input:focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 2px;
+  }
+  .rc-row {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .rc-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .rc-row .rc-label {
+    min-height: 2.6em;
+  }
+  .rc-assume {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+
+  .rc-out {
+    padding: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  }
+  .rc-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem 1rem;
+    margin-top: 1.25rem;
+  }
+  .rc-stats dd {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+  .rc-stats dt,
+  .rc-money dt {
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .rc-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .rc-wide {
+    grid-column: 1 / -1;
+  }
+  .rc-wide dd {
+    color: var(--color-mint);
+  }
+  .rc-warn:not(:empty) {
+    margin-top: 1.25rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.8rem;
+    background: rgb(126 156 200 / 0.12);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .rc-money {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .rc-money div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .rc-money dd {
+    flex: none;
+    font-weight: 800;
+  }
+  .rc-money small {
+    display: block;
+    font-size: 0.78rem;
+  }
+  .rc-total dt,
+  .rc-total dd {
+    color: var(--color-text);
+    font-weight: 800;
+  }
+  .rc-note {
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+</style>

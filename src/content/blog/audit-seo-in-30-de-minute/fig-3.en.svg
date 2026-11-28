@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="What you check yourself in 30 minutes and what an advanced audit adds">
+<rect x="20" y="16" width="330" height="258" rx="16" fill="rgba(46,230,198,.06)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="42" y="46" class="nvg-t1">YOURSELF · 30 MINUTES</text>
+<text x="42" y="72" class="nvg-cardtitle">The big problems</text>
+<circle cx="48" cy="104" r="4" class="f-cyan"></circle><text x="62" y="108" class="nvg-cardfeat">important pages indexed</text>
+<circle cx="48" cy="132" r="4" class="f-cyan"></circle><text x="62" y="136" class="nvg-cardfeat">titles and descriptions</text>
+<circle cx="48" cy="160" r="4" class="f-cyan"></circle><text x="62" y="164" class="nvg-cardfeat">speed on 2 pages, on mobile</text>
+<circle cx="48" cy="188" r="4" class="f-cyan"></circle><text x="62" y="192" class="nvg-cardfeat">a page for every service</text>
+<circle cx="48" cy="216" r="4" class="f-cyan"></circle><text x="62" y="220" class="nvg-cardfeat">404s and menu links</text>
+<circle cx="48" cy="244" r="4" class="f-cyan"></circle><text x="62" y="248" class="nvg-cardfeat">Google profile and reviews</text>
+<rect x="370" y="16" width="330" height="258" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="392" y="46" class="nvg-cardlbl">ADVANCED AUDIT · EXTRA</text>
+<text x="392" y="72" class="nvg-cardtitle">The details and context</text>
+<circle cx="398" cy="104" r="4" class="f-blue"></circle><text x="412" y="108" class="nvg-cardfeat">every page, with a crawler</text>
+<circle cx="398" cy="132" r="4" class="f-blue"></circle><text x="412" y="136" class="nvg-cardfeat">structured data (schema)</text>
+<circle cx="398" cy="160" r="4" class="f-blue"></circle><text x="412" y="164" class="nvg-cardfeat">hreflang, if multilingual</text>
+<circle cx="398" cy="188" r="4" class="f-blue"></circle><text x="412" y="192" class="nvg-cardfeat">links from other websites</text>
+<circle cx="398" cy="216" r="4" class="f-blue"></circle><text x="412" y="220" class="nvg-cardfeat">comparison with 3 competitors</text>
+<circle cx="398" cy="244" r="4" class="f-blue"></circle><text x="412" y="248" class="nvg-cardfeat">speed on every page type</text>
+</svg>

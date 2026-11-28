@@ -1,0 +1,165 @@
+---
+/**
+ * Un grafic din articol: <Figure caption="…"><Fig1 /></Figure>, cu SVG-ul importat din folderul
+ * articolului. Graficele vin de pe WordPress; culorile și fonturile lor se iau de aici (clasele
+ * nvg-*, f-* = fill, s-* = stroke), deci urmează paleta site-ului. Pe telefon graficul se derulează
+ * pe orizontală, ca textul din el să rămână lizibil.
+ */
+import { blogIn } from '../../../i18n/blog';
+import { asLocale } from '../../../i18n/config';
+
+interface Props {
+  caption: string;
+}
+const { caption } = Astro.props;
+const BLOG = blogIn(asLocale(Astro.currentLocale));
+---
+
+<figure class="fig reveal">
+  <div class="fig-frame" tabindex="0">
+    <slot />
+  </div>
+  <p class="swipe-hint" aria-hidden="true">
+    {BLOG.article.swipe}
+  </p>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .fig {
+    margin-block: 3rem;
+  }
+  .fig-frame {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(30rem 16rem at 0% 0%, rgb(46 123 255 / 0.1), transparent 70%),
+      linear-gradient(rgb(126 156 200 / 0.045) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
+      linear-gradient(90deg, rgb(126 156 200 / 0.045) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
+      var(--color-surface);
+    scrollbar-width: thin;
+    scrollbar-color: rgb(126 156 200 / 0.3) transparent;
+  }
+  .fig-frame :global(svg) {
+    display: block;
+    width: 100%;
+    min-width: 36rem;
+    height: auto;
+    font-family: var(--font-sans);
+  }
+  /* doar pe ecranele mai înguste decât graficul (min-width 36rem + ramă) */
+  .swipe-hint {
+    display: none;
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--color-mint);
+    text-align: right;
+  }
+  @media (max-width: 40rem) {
+    .swipe-hint {
+      display: block;
+    }
+  }
+  figcaption {
+    margin-top: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-2);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* stilurile graficelor (aceleași nume de clase ca pe WordPress) */
+  .fig :global(.m) {
+    font-family: var(--font-mono);
+  }
+  .fig :global(.nvg-t1) {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--color-mint);
+  }
+  .fig :global(:is(.nvg-t2, .nvg-rh)) {
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--color-text);
+  }
+  .fig :global(.nvg-wt) {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--color-text);
+  }
+  .fig :global(.nvg-cardtitle) {
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--color-text);
+  }
+  .fig :global(.nvg-cardnum) {
+    font-size: 20px;
+    font-weight: 800;
+    fill: var(--color-mint);
+  }
+  .fig :global(.nvg-rl) {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    fill: var(--color-text-2);
+  }
+  .fig :global(.nvg-cardlbl) {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    fill: var(--color-text-2);
+  }
+  .fig :global(.nvg-cardfeat) {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--color-text-2);
+  }
+  .fig :global(:is(.nvg-line1, .nvg-wl)) {
+    stroke: rgb(126 156 200 / 0.22);
+    stroke-width: 1.4;
+  }
+  .fig :global(.nvg-gl) {
+    stroke: rgb(126 156 200 / 0.18);
+    stroke-width: 1;
+  }
+  /* culorile puse direct pe elemente (după clasele de mai sus, ca să le poată suprascrie) */
+  .fig :global(.f-cyan) {
+    fill: var(--color-mint);
+  }
+  .fig :global(.s-cyan) {
+    stroke: var(--color-mint);
+  }
+  .fig :global(.f-blue) {
+    fill: var(--color-blue);
+  }
+  .fig :global(.s-blue) {
+    stroke: var(--color-blue);
+  }
+  .fig :global(.f-warn) {
+    fill: var(--color-blue-soft);
+  }
+  .fig :global(.s-warn) {
+    stroke: var(--color-blue-soft);
+  }
+  /* starea „rău” e gri mat, nu roșu (paleta 60-30-10) */
+  .fig :global(.f-bad) {
+    fill: #8a97a8;
+  }
+  .fig :global(.s-bad) {
+    stroke: #8a97a8;
+  }
+  .fig :global(.f-dim) {
+    fill: var(--color-text-2);
+  }
+  .fig :global(.s-dim) {
+    stroke: var(--color-text-2);
+  }
+  .fig :global(.s-line) {
+    stroke: rgb(126 156 200 / 0.22);
+  }
+</style>

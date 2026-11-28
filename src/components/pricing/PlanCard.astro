@@ -1,0 +1,261 @@
+---
+import { CALC_CARD_LINK } from '../../i18n/calculator';
+import { asLocale } from '../../i18n/config';
+import type { Plan, PlanLabels } from '../../i18n/types';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  plan: Plan;
+  t: PlanLabels;
+  /** Linkul butonului (de obicei WhatsApp cu mesaj despre pachet). */
+  href: string;
+  /** Cardul participă la comutatorul „Integral / În 3 tranșe” (doar proiectele, nu abonamentele). */
+  split?: boolean;
+  /** Calculatorul cu pachetul deja ales (`calcHref()` din i18n/calculator.ts); fără el, niciun link. */
+  calc?: string;
+}
+
+const { plan, t, href, split = true, calc } = Astro.props;
+const id = `plan-${plan.name
+  .normalize('NFD')
+  .replace(/\p{Diacritic}/gu, '')
+  .toLowerCase()
+  .replace(/\+/g, '-plus')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '')}`;
+const per = plan.per ?? t.perProject;
+// „de la 1.900 €” / „from €1,900” / „ab 1.900 €”: prefixul merge mic, deasupra sumei, ca suma să nu se rupă pe două rânduri
+const [, from, amount] = plan.price.match(/^(de la|from|ab)\s+(.+)$/i) ?? [, '', plan.price];
+---
+
+<article
+  class:list={['plan reveal wow-depth wow-scan wow-lift', plan.badge && 'featured']}
+  aria-labelledby={id}
+>
+  <span class="beam" aria-hidden="true">
+    <i></i>
+  </span>
+  {plan.badge && <span class="badge">{plan.badge}</span>}
+  <h3 id={id} class="eyebrow text-text-2">
+    {plan.name}
+  </h3>
+  {plan.coded !== undefined && (
+    <p class:list={['stack-chip mt-4', plan.coded && 'coded']}>
+      <span class="chip-icon" aria-hidden="true">
+        {plan.coded ? '</>' : '€'}
+      </span>
+      {plan.coded ? t.chipCoded : t.chipShop}
+    </p>
+  )}
+  {plan.tech && <p class="tech mt-2">{plan.tech}</p>}
+  <div class:list={['price mt-5', !split && 'single']}>
+    <p class="full">
+      {from && <span class="from">{from}</span>}
+      <span class="amount">{amount}</span>
+      <span class="per">{per}</span>
+    </p>
+    {split && (
+      <p class="split">
+        {plan.deposit ? (
+          <>
+            <span class="amount">{plan.deposit}</span>
+            <span class="per">
+              {t.deposit} {plan.installments}
+            </span>
+          </>
+        ) : (
+          <>
+            {from && <span class="from">{from}</span>}
+            <span class="amount">{amount}</span>
+            <span class="per">{t.onRequest}</span>
+          </>
+        )}
+      </p>
+    )}
+  </div>
+  {plan.note && <p class="note mt-1 text-sm text-text-2">{plan.note}</p>}
+  <ul class="mt-7 grid gap-3">
+    {plan.features.map((f) => (
+      <li class="flex items-start gap-3 text-[0.95rem]">
+        <span class="check" aria-hidden="true">
+          ✓
+        </span>
+        {f}
+      </li>
+    ))}
+  </ul>
+  <div class="mt-auto pt-8">
+    <Button href={href} variant={plan.badge ? 'primary' : 'ghost'} class="w-full" magnetic>
+      {plan.cta ?? `${t.choose} ${plan.name}`} <span aria-hidden="true">→</span>
+    </Button>
+    {calc && (
+      <a href={calc} class="calc-link">
+        {CALC_CARD_LINK[asLocale(Astro.currentLocale)]} <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  .calc-link {
+    display: block;
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--color-text-2);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition:
+      color 0.25s ease,
+      text-decoration-color 0.25s ease;
+  }
+  .calc-link:hover {
+    color: var(--color-text);
+    text-decoration-color: var(--color-mint);
+  }
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    transition: border-color 0.4s ease;
+  }
+  .plan:hover {
+    border-color: rgb(46 123 255 / 0.45);
+  }
+  .plan.featured {
+    border-color: rgb(46 230 198 / 0.45);
+    background:
+      radial-gradient(80% 60% at 50% 0%, rgb(46 230 198 / 0.12), transparent 70%),
+      var(--color-surface);
+  }
+  .badge {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(46 230 198 / 0.14);
+    color: var(--color-mint);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  /* Cele două prețuri stau suprapuse; comutatorul (PayToggle) le schimbă cu o mică rulare verticală. */
+  .price {
+    display: grid;
+    overflow: hidden;
+    min-height: 4.5rem;
+  }
+  .price.single {
+    min-height: 0;
+  }
+  .price > p {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    transition:
+      translate 0.6s var(--ease-out-expo),
+      opacity 0.4s ease;
+  }
+  .amount {
+    font-size: clamp(2.6rem, 4vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .per {
+    color: var(--color-text-2);
+    font-size: 0.95rem;
+  }
+  .from {
+    flex-basis: 100%;
+    margin-bottom: -0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+  .amount {
+    white-space: nowrap;
+  }
+  .split {
+    translate: 0 110%;
+    opacity: 0;
+  }
+  :global([data-pay-mode='split']) .full {
+    translate: 0 -110%;
+    opacity: 0;
+  }
+  :global([data-pay-mode='split']) .split {
+    translate: 0 0;
+    opacity: 1;
+  }
+  :global([data-pay-mode='split']) .single .full {
+    translate: 0 0;
+    opacity: 1;
+  }
+  .stack-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: start;
+    padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+  }
+  .stack-chip.coded {
+    border-color: rgb(46 230 198 / 0.35);
+    color: var(--color-text);
+  }
+  .chip-icon {
+    display: grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.4rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: rgb(126 156 200 / 0.14);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+  }
+  .coded .chip-icon {
+    background: rgb(46 230 198 / 0.16);
+    color: var(--color-mint);
+  }
+  .tech {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+  .check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.1rem;
+    border-radius: 50%;
+    background: rgb(46 230 198 / 0.14);
+    color: var(--color-mint);
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .price > p {
+      transition-duration: 0.01s;
+    }
+  }
+</style>

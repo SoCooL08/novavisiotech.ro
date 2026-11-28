@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drumul spre răspunsurile AI: la Google, pagina trebuie indexată și eligibilă pentru fragment, apoi poate apărea ca link în AI Overviews sau în modul AI; la ChatGPT, OAI-SearchBot trebuie să poată citi pagina, apoi poate apărea ca sursă în răspunsurile cu căutare">
+<text x="20" y="26" class="nvg-cardlbl">GOOGLE (AI OVERVIEWS, MODUL AI)</text>
+<rect x="20" y="40" width="200" height="56" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="74" class="nvg-wt">Pagina indexată</text>
+<text x="232" y="74" class="nvg-wt">→</text>
+<rect x="258" y="40" width="210" height="56" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="276" y="74" class="nvg-wt">Eligibilă pentru fragment</text>
+<text x="480" y="74" class="nvg-wt">→</text>
+<rect x="506" y="40" width="194" height="56" rx="12" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="524" y="74" class="nvg-cardnum" font-size="16">Poate fi link-sursă</text>
+<text x="20" y="134" class="nvg-cardlbl">CHATGPT (CĂUTARE)</text>
+<rect x="20" y="148" width="200" height="56" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="182" class="nvg-wt">Robots.txt permite</text>
+<text x="232" y="182" class="nvg-wt">→</text>
+<rect x="258" y="148" width="210" height="56" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="276" y="182" class="nvg-wt">OAI-SearchBot citește</text>
+<text x="480" y="182" class="nvg-wt">→</text>
+<rect x="506" y="148" width="194" height="56" rx="12" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="524" y="182" class="nvg-cardnum" font-size="16">Poate fi sursă</text>
+</svg>

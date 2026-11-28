@@ -1,0 +1,21 @@
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So liest man den PageSpeed-Wert">
+<text x="28" y="32" fill="#EAF1F8" font-size="16" font-weight="700">Was der Wert bedeutet, den Sie sehen</text>
+<rect x="40" y="70" width="200" height="46" rx="10" fill="rgba(138,151,168,.12)" stroke="rgba(138,151,168,.4)">
+</rect>
+<text x="140" y="92" fill="#8A97A8" font-size="19" font-weight="700" text-anchor="middle">0 – 49</text>
+<text x="140" y="108" fill="#97A4B6" font-size="11" text-anchor="middle">Sie verlieren täglich Kunden</text>
+<rect x="260" y="70" width="200" height="46" rx="10" fill="rgba(143,192,255,.12)" stroke="rgba(143,192,255,.4)">
+</rect>
+<text x="360" y="92" fill="#8FC0FF" font-size="19" font-weight="700" text-anchor="middle">50 – 89</text>
+<text x="360" y="108" fill="#97A4B6" font-size="11" text-anchor="middle">akzeptabel, ausbaufähig</text>
+<rect x="480" y="70" width="200" height="46" rx="10" fill="rgba(46,230,198,.12)" stroke="rgba(46,230,198,.4)">
+</rect>
+<text x="580" y="92" fill="#2EE6C6" font-size="19" font-weight="700" text-anchor="middle">90 – 100</text>
+<text x="580" y="108" fill="#97A4B6" font-size="11" text-anchor="middle">Sie sind da, wo Sie sein sollten</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="40" y="160">Schauen Sie auf den MOBIL-Wert, nicht auf Desktop.</text>
+<text x="40" y="184">Desktop sieht fast immer besser aus und interessiert Ihre Kunden nicht,</text>
+<text x="40" y="208">denn sie suchen Sie vom Handy aus, mit mobilen Daten.</text>
+</g>
+<text class="m" x="40" y="236" fill="#2EE6C6" font-size="11">pagespeed.web.dev — kostenlos, dauert 2 Minuten</text>
+</svg>

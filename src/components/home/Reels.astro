@@ -1,0 +1,74 @@
+---
+// Scriptul componentei: src/scripts/home/reels.ts (adus de HomePage.astro); un singur pachet = mai puține cereri.
+import { waLink } from '../../config/site';
+import { asLocale } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import Button from '../ui/Button.astro';
+import uiCss from './reels-ui.css?url';
+
+const content = home(asLocale(Astro.currentLocale));
+const t = content.reels;
+/** Reel-uri NVT publicate (13–18 oct 2026), scurtate la 8 s, fără sunet. Fișierele: public/media/reels/. */
+const REELS = [
+  'audit-3-secunde',
+  'schita-la-site',
+  'recenzie-1-stea',
+  'revizie-49',
+  'chatgpt-locatie',
+  'cafenea-plan',
+].map((id) => ({ id, title: t.titles[id] ?? '' }));
+// pe desktop: 3 coloane a câte 2 telefoane
+const COLUMNS = [REELS.slice(0, 2), REELS.slice(2, 4), REELS.slice(4, 6)];
+const whatsapp = waLink(content.whatsapp.reels);
+---
+
+<section
+  id="reels"
+  data-reels
+  aria-labelledby="reels-titlu"
+  class="cv-mobile reels relative overflow-clip py-16 sm:py-32"
+>
+  <div aria-hidden="true" class="reels-glow pointer-events-none absolute inset-0 -z-10"></div>
+  <div class="mx-auto grid max-w-[90rem] items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal text-text-2">{t.eyebrow}</p>
+      <h2 id="reels-titlu" class="display reveal mt-5 text-[clamp(2.1rem,4.6vw,4rem)]">
+        {t.title.before} <span class="text-mint">{t.title.accent}</span> {t.title.after}
+      </h2>
+      <p class="reveal mt-6 max-w-md text-lg leading-relaxed text-text-2">{t.text}</p>
+      <div class="reveal mt-9">
+        <Button href={whatsapp} size="lg" magnetic>
+          {t.cta} <span aria-hidden="true">→</span>
+        </Button>
+      </div>
+    </div>
+
+    <div class="wall lg:col-span-7">
+      {COLUMNS.map((column, c) => (
+        <div data-reel-col class:list={['col', `reel-col-${c}`]}>
+          {column.map((reel) => (
+            <figure class="phone">
+              <video
+                data-reel
+                muted
+                playsinline
+                loop
+                preload="none"
+                data-poster={`/media/reels/${reel.id}.jpg`}
+                width="432"
+                height="768"
+                aria-label={`Reel: ${reel.title}`}
+              >
+                <source data-src={`/media/reels/${reel.id}.mp4`} type="video/mp4" />
+              </video>
+              <figcaption class="cap">{reel.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<noscript>
+  <link rel="stylesheet" href={uiCss} />
+</noscript>

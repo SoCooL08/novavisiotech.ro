@@ -1,0 +1,20 @@
+<svg aria-label="Fig. 1 — what your website does and what an Ads campaign does, concretely" role="img" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect x="20" y="16" width="300" height="268" rx="14" class="nvg-line1" fill="rgba(126,156,200,.04)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl">YOUR WEBSITE</text>
+<text x="170" y="82" text-anchor="middle" class="nvg-cardtitle">active 24/7</text>
+<text x="45" y="118" class="nvg-cardfeat">✓ works non-stop, no daily budget</text>
+<text x="45" y="140" class="nvg-cardfeat">✓ the effect grows over time (SEO)</text>
+<text x="45" y="162" class="nvg-cardfeat">✓ stays yours at the end</text>
+<text x="45" y="192" class="nvg-cardfeat f-warn">— gradual result, not instant</text>
+<rect class="s-cyan" x="352" y="8" width="308" height="284" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.07)">
+</rect>
+<text x="506" y="44" text-anchor="middle" class="nvg-cardlbl f-cyan">GOOGLE / META ADS</text>
+<text x="506" y="74" text-anchor="middle" class="nvg-cardtitle">instant traffic</text>
+<text x="377" y="110" class="nvg-cardfeat">✓ visitors from day one</text>
+<text x="377" y="132" class="nvg-cardfeat">✓ full control of the budget</text>
+<text x="377" y="154" class="nvg-cardfeat f-warn">— stops when you stop paying</text>
+<text x="377" y="184" class="nvg-cardfeat f-bad">— no good website, budget is wasted</text>
+</g>
+</svg>

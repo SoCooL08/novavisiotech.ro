@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Der Weg einer Nachricht: Der Mensch schickt ab, sieht auf dem Bildschirm, wann die Antwort kommt, Sie bekommen die Benachrichtigung aufs Handy und antworten in der ersten Stunde, während der Geschäftszeiten">
+<rect x="20" y="30" width="150" height="92" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="38" y="62" class="nvg-cardlbl">1</text>
+<text x="38" y="88" class="nvg-wt">Er schickt ab</text>
+<text x="38" y="108" class="nvg-cardfeat">Formular, WhatsApp</text>
+<text x="178" y="82" class="nvg-wt">→</text>
+<rect x="200" y="30" width="150" height="92" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="218" y="62" class="nvg-cardlbl">2</text>
+<text x="218" y="88" class="nvg-wt">Sieht, was folgt</text>
+<text x="218" y="108" class="nvg-cardfeat">„Antwort in ~2 Std.“</text>
+<text x="358" y="82" class="nvg-wt">→</text>
+<rect x="380" y="30" width="150" height="92" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="398" y="62" class="nvg-cardlbl">3</text>
+<text x="398" y="88" class="nvg-wt">Sie wissen es sofort</text>
+<text x="398" y="108" class="nvg-cardfeat">Meldung aufs Handy</text>
+<text x="538" y="82" class="nvg-wt">→</text>
+<rect x="560" y="30" width="140" height="92" rx="14" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="578" y="62" class="nvg-cardlbl">4</text>
+<text x="578" y="88" class="nvg-cardnum" font-size="17">Antworten</text>
+<text x="578" y="108" class="nvg-cardfeat">in der 1. Stunde</text>
+<text x="20" y="152" class="nvg-cardfeat">Schritt 2 und 3 richten Sie einmal ein. Schritt 4 ist eine Regel der Firma, nicht der Website.</text>
+</svg>

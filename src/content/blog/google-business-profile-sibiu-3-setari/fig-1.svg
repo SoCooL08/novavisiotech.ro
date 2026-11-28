@@ -1,0 +1,24 @@
+<svg aria-label="Fig. 1 — harta locală arată doar 3 firme, restul sunt practic invizibile" role="img" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect x="20" y="16" width="640" height="130" rx="12" class="nvg-line1" fill="rgba(46,123,255,.05)">
+</rect>
+<text class="m f-dim" x="40" y="38" font-size="10px" letter-spacing="1px">HARTA LOCALĂ — 3 LOCURI</text>
+<circle class="f-cyan" cx="110" cy="95" r="26">
+</circle>
+<text x="110" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#04120E">A</text>
+<circle class="f-cyan" cx="250" cy="95" r="26">
+</circle>
+<text x="250" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#04120E">B</text>
+<circle class="f-cyan" cx="390" cy="95" r="26">
+</circle>
+<text x="390" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#04120E">C</text>
+<circle cx="560" cy="95" r="26" class="nvg-line1" fill="rgba(126,156,200,.06)" stroke-dasharray="3 3">
+</circle>
+<text x="560" y="100" text-anchor="middle" class="nvg-t1">D+</text>
+<text class="m f-dim" x="560" y="138" text-anchor="middle" font-size="9px">restul, sub pliere</text>
+<rect x="20" y="164" width="640" height="30" rx="6" fill="rgba(126,156,200,.04)" class="nvg-line1">
+</rect>
+<text class="m f-dim" x="40" y="184" font-size="10px">rezultate organice clasice, sub hartă</text>
+<text x="340" y="228" text-anchor="middle" class="nvg-t2">Poziția #4 în hartă înseamnă, practic, invizibil</text>
+</g>
+</svg>

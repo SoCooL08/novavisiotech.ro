@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Planul SEO pe 90 de zile, în trei etape: fundația tehnică, căutările și paginile, încrederea și măsurarea">
+<line x1="40" y1="40" x2="680" y2="40" class="nvg-line1"></line>
+<line x1="40" y1="40" x2="250" y2="40" class="s-cyan" stroke-width="2"></line>
+<circle cx="40" cy="40" r="7" class="f-cyan"></circle>
+<circle cx="257" cy="40" r="7" class="f-blue"></circle>
+<circle cx="473" cy="40" r="7" class="f-blue"></circle>
+<circle cx="680" cy="40" r="7" class="s-cyan" fill="rgba(46,230,198,.12)" stroke-width="2"></circle>
+<text x="40" y="22" class="nvg-t1">ZIUA 1</text>
+<text x="257" y="22" text-anchor="middle" class="nvg-t1">ZIUA 30</text>
+<text x="473" y="22" text-anchor="middle" class="nvg-t1">ZIUA 60</text>
+<text x="680" y="22" text-anchor="end" class="nvg-t1">ZIUA 90</text>
+<rect x="20" y="66" width="210" height="214" rx="14" fill="rgba(46,230,198,.06)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="38" y="94" class="nvg-cardlbl">ETAPA 1 · ZILELE 1–30</text>
+<text x="38" y="120" class="nvg-cardtitle">Fundația tehnică</text>
+<text x="38" y="152" class="nvg-cardfeat">o singură adresă a site-ului</text>
+<text x="38" y="176" class="nvg-cardfeat">Search Console + sitemap</text>
+<text x="38" y="200" class="nvg-cardfeat">fără noindex uitat</text>
+<text x="38" y="224" class="nvg-cardfeat">titluri unice, viteză pe mobil</text>
+<text x="38" y="248" class="nvg-cardfeat">cererile măsurate</text>
+<rect x="255" y="66" width="210" height="214" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="273" y="94" class="nvg-cardlbl">ETAPA 2 · ZILELE 31–60</text>
+<text x="273" y="120" class="nvg-cardtitle">Căutări și pagini</text>
+<text x="273" y="152" class="nvg-cardfeat">20–30 de căutări reale</text>
+<text x="273" y="176" class="nvg-cardfeat">împărțite după intenție</text>
+<text x="273" y="200" class="nvg-cardfeat">o căutare = o pagină</text>
+<text x="273" y="224" class="nvg-cardfeat">un articol pe săptămână</text>
+<text x="273" y="248" class="nvg-cardfeat">linkuri între pagini</text>
+<rect x="490" y="66" width="210" height="214" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="508" y="94" class="nvg-cardlbl">ETAPA 3 · ZILELE 61–90</text>
+<text x="508" y="120" class="nvg-cardtitle">Încredere și măsurare</text>
+<text x="508" y="152" class="nvg-cardfeat">linkuri de la parteneri</text>
+<text x="508" y="176" class="nvg-cardfeat">recenzii, dacă vinzi local</text>
+<text x="508" y="200" class="nvg-cardfeat">titluri rescrise după CTR</text>
+<text x="508" y="224" class="nvg-cardfeat">paginile de pe 11–20 urcate</text>
+<text x="508" y="248" class="nvg-cardfeat">cereri, nu doar vizite</text>
+</svg>

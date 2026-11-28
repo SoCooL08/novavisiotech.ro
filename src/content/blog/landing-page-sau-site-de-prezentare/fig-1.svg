@@ -1,0 +1,20 @@
+<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparație între landing page și site de prezentare">
+<g>
+<rect class="s-cyan" x="20" y="20" width="300" height="190" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">LANDING PAGE</text>
+<text x="45" y="90" class="nvg-cardfeat">✓ o pagină, un singur scop</text>
+<text x="45" y="114" class="nvg-cardfeat">✓ vizitatori aduși de reclame</text>
+<text x="45" y="134" class="nvg-cardfeat">sau de recomandări</text>
+<text x="45" y="158" class="nvg-cardfeat">✓ gata în câteva zile</text>
+<text x="45" y="182" class="nvg-cardfeat">✓ cost mic de pornire</text>
+<rect class="s-blue" x="360" y="20" width="300" height="190" rx="14" stroke-width="1.6" fill="rgba(46,123,255,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-blue">SITE DE PREZENTARE</text>
+<text x="385" y="90" class="nvg-cardfeat">✓ 3–8 pagini, una pe serviciu</text>
+<text x="385" y="114" class="nvg-cardfeat">✓ vizitatori care te caută</text>
+<text x="385" y="134" class="nvg-cardfeat">singuri în Google</text>
+<text x="385" y="158" class="nvg-cardfeat">✓ portofoliu, recenzii, blog</text>
+<text x="385" y="182" class="nvg-cardfeat">✓ crește în timp</text>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg aria-label="Abb. 3 — die 3 Säulen, der Reihe nach abgehakt, bevor Sie an neue Inhalte denken" role="img" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+<g>
+<circle cx="140" cy="80" r="46" class="nvg-line1" fill="rgba(46,123,255,.08)">
+</circle>
+<text x="140" y="86" text-anchor="middle" class="nvg-t1 f-blue">INDEXIERUNG</text>
+<text x="140" y="146" text-anchor="middle" class="nvg-t2">Hat Google Sie gefunden?</text>
+<circle cx="340" cy="80" r="46" class="nvg-line1" fill="rgba(46,230,198,.08)">
+</circle>
+<text x="340" y="86" text-anchor="middle" class="nvg-t1 f-cyan">LOKALE KARTE</text>
+<text x="340" y="146" text-anchor="middle" class="nvg-t2">Sind Sie unter den ersten 3?</text>
+<circle class="s-cyan" cx="540" cy="80" r="46" stroke-width="1.6" fill="rgba(46,230,198,.14)">
+</circle>
+<text x="540" y="86" text-anchor="middle" class="nvg-t1 f-cyan">KONVERSION</text>
+<text x="540" y="146" text-anchor="middle" class="nvg-t2">Überzeugt die Website?</text>
+<text class="m f-dim" x="340" y="188" text-anchor="middle" font-size="10px" letter-spacing="1px">ALLE DREI MÜSSEN ABGEHAKT SEIN, IN DIESER REIHENFOLGE</text>
+</g>
+</svg>

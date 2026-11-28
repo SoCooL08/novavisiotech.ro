@@ -1,0 +1,145 @@
+---
+import { asLocale } from '../../i18n/config';
+import { legalIn } from '../../i18n/legal';
+import Base from '../../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import SectionNav from './SectionNav.astro';
+
+const t = legalIn(asLocale(Astro.currentLocale));
+/* O pagină de citit: cuprins lipicios în stânga pe desktop, textul la lățime de lectură. */
+---
+
+<Base title={t.meta.title} description={t.meta.description}>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[t.crumb]}
+  >
+    <p class="mt-8 font-mono text-xs tracking-[0.14em] text-text-2 uppercase">{t.updated}</p>
+  </PageHero>
+
+  <SectionNav label={t.navAria} items={t.sections.map((s) => ({ id: s.id, label: s.label }))} />
+
+  <div class="mx-auto grid max-w-[90rem] gap-12 px-4 py-16 sm:px-8 sm:py-24 lg:grid-cols-12">
+    <aside class="lg:col-span-4">
+      <div class="company lg:sticky lg:top-36">
+        <h2 class="eyebrow text-mint">{t.company.title}</h2>
+        <dl class="mt-6 grid gap-4">
+          {t.company.rows.map((row) => (
+            <div>
+              <dt class="text-sm text-text-2">{row.label}</dt>
+              <dd class="mt-1 font-semibold">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </aside>
+
+    <div class="prose lg:col-span-7 lg:col-start-6">
+      {t.sections.map((section) => (
+        <section id={section.id} aria-labelledby={`${section.id}-titlu`} class="legal-section">
+          <h2 id={`${section.id}-titlu`} class="display text-[clamp(1.9rem,3.6vw,3rem)]">
+            {section.title}
+          </h2>
+          {section.intro && <p class="lead">{section.intro}</p>}
+          {section.articles.map((article) => (
+            <div class="article">
+              <h3>{article.title}</h3>
+              {article.paragraphs?.map((p) => (
+                <p>{p}</p>
+              ))}
+              {article.list && (
+                <ul>
+                  {article.list.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {article.after?.map((p) => (
+                <p>{p}</p>
+              ))}
+              {article.links?.map((link) => (
+                <p>
+                  <a href={link.href} target="_blank" rel="noopener">
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </p>
+              ))}
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .company {
+    padding: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(90% 60% at 0% 0%, rgb(46 123 255 / 0.14), transparent 70%),
+      var(--color-surface);
+  }
+  .legal-section {
+    scroll-margin-top: 9rem;
+  }
+  .legal-section + .legal-section {
+    margin-top: 5rem;
+    padding-top: 5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .prose {
+    max-width: 46rem;
+    color: var(--color-text-2);
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+  .lead {
+    margin-top: 1.5rem;
+    color: var(--color-text);
+    font-size: 1.15rem;
+  }
+  .article {
+    margin-top: 2.5rem;
+  }
+  .article h3 {
+    color: var(--color-text);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .article p,
+  .article ul {
+    margin-top: 0.85rem;
+  }
+  .article ul {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.25rem;
+    list-style: none;
+  }
+  .article li {
+    position: relative;
+  }
+  .article li::before {
+    content: '';
+    position: absolute;
+    top: 0.75em;
+    left: -1.1rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+  }
+  .article a {
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-mint);
+    text-underline-offset: 0.25em;
+  }
+</style>

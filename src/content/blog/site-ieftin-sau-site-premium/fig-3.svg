@@ -1,0 +1,26 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Premium real: design propriu, texte pentru căutări, viteză măsurată, SEO tehnic, cereri măsurate, întreținere, totul pe numele tău. Ambalaj: animații, cuvântul premium, preț mare">
+<rect x="20" y="16" width="420" height="268" rx="16" fill="rgba(46,230,198,.06)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="42" y="46" class="nvg-t1">PREMIUM REAL · CE PRIMEȘTI</text>
+<g class="nvg-wt">
+<text x="70" y="82">Design făcut pentru firma ta</text>
+<text x="70" y="112">Texte pentru căutările clienților</text>
+<text x="70" y="142">Viteză măsurată: 90+ pe telefon</text>
+<text x="70" y="172">SEO tehnic + redirecturi</text>
+<text x="70" y="202">Cererile măsurate din prima zi</text>
+<text x="70" y="232">Întreținere inclusă o perioadă</text>
+<text x="70" y="262">Domeniu, acces, fișiere: ale tale</text>
+</g>
+<g class="s-cyan" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44 77 l5 5 l9 -10"></path><path d="M44 107 l5 5 l9 -10"></path><path d="M44 137 l5 5 l9 -10"></path>
+<path d="M44 167 l5 5 l9 -10"></path><path d="M44 197 l5 5 l9 -10"></path><path d="M44 227 l5 5 l9 -10"></path><path d="M44 257 l5 5 l9 -10"></path>
+</g>
+<rect x="460" y="16" width="240" height="268" rx="16" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="482" y="46" class="nvg-cardlbl">DOAR AMBALAJ</text>
+<text x="482" y="88" class="nvg-cardfeat">animații spectaculoase</text>
+<text x="482" y="118" class="nvg-cardfeat">cuvântul „premium”</text>
+<text x="482" y="148" class="nvg-cardfeat">un preț mare</text>
+<text x="482" y="178" class="nvg-cardfeat">capturi frumoase în ofertă</text>
+<line x1="482" y1="204" x2="680" y2="204" class="nvg-gl"></line>
+<text x="482" y="232" class="nvg-wt">fără lista din stânga,</text>
+<text x="482" y="256" class="nvg-wt">plătești ambalajul</text>
+</svg>

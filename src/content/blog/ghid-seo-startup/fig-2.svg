@@ -1,0 +1,35 @@
+<svg viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Patru tipuri de căutări: numele firmei, problema, comparația și cumpărarea, cu concurența și apropierea de vânzare pentru fiecare">
+<rect x="186" y="14" width="348" height="262" rx="16" fill="rgba(46,230,198,.05)" class="s-cyan" stroke-width="1.2" stroke-dasharray="5 5"></rect>
+<text x="360" y="38" text-anchor="middle" class="nvg-t1">UN SITE NOU ÎNCEPE AICI</text>
+<text x="98" y="78" text-anchor="middle" class="nvg-cardtitle">Numele tău</text>
+<text x="98" y="100" text-anchor="middle" class="nvg-cardfeat">„nume firmă”</text>
+<text x="272" y="78" text-anchor="middle" class="nvg-cardtitle">Problema</text>
+<text x="272" y="100" text-anchor="middle" class="nvg-cardfeat">„cum fac X”</text>
+<text x="448" y="78" text-anchor="middle" class="nvg-cardtitle">Comparația</text>
+<text x="448" y="100" text-anchor="middle" class="nvg-cardfeat">„X sau Y”</text>
+<text x="622" y="78" text-anchor="middle" class="nvg-cardtitle">Cumpărarea</text>
+<text x="622" y="100" text-anchor="middle" class="nvg-cardfeat">„X preț Sibiu”</text>
+<text x="360" y="140" text-anchor="middle" class="nvg-cardlbl">CONCURENȚA</text>
+<rect x="48" y="152" width="100" height="10" rx="5" fill="rgba(126,156,200,.14)"></rect>
+<rect x="48" y="152" width="14" height="10" rx="5" class="f-dim"></rect>
+<rect x="222" y="152" width="100" height="10" rx="5" fill="rgba(126,156,200,.14)"></rect>
+<rect x="222" y="152" width="42" height="10" rx="5" class="f-dim"></rect>
+<rect x="398" y="152" width="100" height="10" rx="5" fill="rgba(126,156,200,.14)"></rect>
+<rect x="398" y="152" width="58" height="10" rx="5" class="f-dim"></rect>
+<rect x="572" y="152" width="100" height="10" rx="5" fill="rgba(126,156,200,.14)"></rect>
+<rect x="572" y="152" width="96" height="10" rx="5" class="f-dim"></rect>
+<text x="360" y="198" text-anchor="middle" class="nvg-cardlbl">CÂT DE APROAPE E DE CUMPĂRARE</text>
+<rect x="48" y="210" width="100" height="10" rx="5" fill="rgba(126,156,200,.14)"></rect>
+<rect x="48" y="210" width="60" height="10" rx="5" class="f-blue"></rect>
+<rect x="222" y="210" width="100" height="10" rx="5" fill="rgba(126,156,200,.14)"></rect>
+<rect x="222" y="210" width="34" height="10" rx="5" class="f-blue"></rect>
+<rect x="398" y="210" width="100" height="10" rx="5" fill="rgba(126,156,200,.14)"></rect>
+<rect x="398" y="210" width="74" height="10" rx="5" class="f-blue"></rect>
+<rect x="572" y="210" width="100" height="10" rx="5" fill="rgba(126,156,200,.14)"></rect>
+<rect x="572" y="210" width="96" height="10" rx="5" class="f-blue"></rect>
+<text x="98" y="252" text-anchor="middle" class="nvg-cardfeat">le iei aproape singur</text>
+<text x="272" y="252" text-anchor="middle" class="nvg-cardfeat">primii vizitatori</text>
+<text x="448" y="252" text-anchor="middle" class="nvg-cardfeat">primii clienți</text>
+<text x="622" y="252" text-anchor="middle" class="nvg-cardfeat">ținta pe termen lung</text>
+<text x="360" y="300" text-anchor="middle" class="nvg-cardlbl">COMPARAȚIE CALITATIVĂ, NU MĂSURĂTORI</text>
+</svg>

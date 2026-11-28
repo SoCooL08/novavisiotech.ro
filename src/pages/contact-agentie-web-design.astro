@@ -1,0 +1,13 @@
+---
+import BlockPage from '../components/page/BlockPage.astro';
+import { contact } from '../i18n/servicii/contact';
+
+// Turnstile (anti-spam Cloudflare) e permis doar pe pagina cu formularul, nu pe tot site-ul.
+// Trebuie chemat aici, în pagină: meta-ul CSP se scrie în <head>, înaintea componentelor.
+// Odată adăugată o sursă, Astro nu mai pune singur 'self', deci îl punem explicit.
+Astro.csp?.insertScriptResource("'self'");
+Astro.csp?.insertScriptResource('https://challenges.cloudflare.com');
+Astro.csp?.insertDirective('frame-src https://challenges.cloudflare.com');
+---
+
+<BlockPage page={contact} />

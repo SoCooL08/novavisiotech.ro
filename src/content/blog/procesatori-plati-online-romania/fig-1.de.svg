@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Öffentliche Tarife für Kartenzahlungen: Netopia 1,19 % plus 0,30 Lei; Stripe 1,5 % plus 1 Leu; Shopify Payments im Plan Basic 1,9 % plus 1,25 Lei; EuPlătesc ab 1,2 %; Revolut Business 1 % plus eine feste Gebühr">
+<text x="20" y="26" class="nvg-cardlbl">PROZENT + FESTE GEBÜHR, NORMALE EWR-KARTE (ÖFFENTLICHE TARIFE, 19. OKT. 2026)</text>
+<line x1="20" y1="44" x2="700" y2="44" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="76" class="nvg-wt">Netopia</text>
+<text x="210" y="76" class="nvg-cardnum">1,19 % + 0,30 Lei</text>
+<text x="470" y="76" class="nvg-cardfeat">Standard ab 1. August 2026</text>
+<line x1="20" y1="94" x2="700" y2="94" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="126" class="nvg-wt">Stripe</text>
+<text x="210" y="126" class="nvg-wt">1,5 % + 1 Leu</text>
+<text x="470" y="126" class="nvg-cardfeat">EWR-Karten, ohne Abo</text>
+<line x1="20" y1="144" x2="700" y2="144" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="176" class="nvg-wt">Shopify Payments</text>
+<text x="210" y="176" class="nvg-wt">1,9 % + 1,25 Lei</text>
+<text x="470" y="176" class="nvg-cardfeat">nur bei Shopify, Plan Basic</text>
+<line x1="20" y1="194" x2="700" y2="194" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="226" class="nvg-wt">EuPlătesc</text>
+<text x="210" y="226" class="nvg-wt">ab 1,2 %</text>
+<text x="470" y="226" class="nvg-cardfeat">Richtwert; Endpreis im Angebot</text>
+<line x1="20" y1="244" x2="700" y2="244" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="276" class="nvg-wt">Revolut Business</text>
+<text x="210" y="276" class="nvg-wt">1 % + feste Gebühr</text>
+<text x="470" y="276" class="nvg-cardfeat">feste Summe nicht lesbar</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WordPress construiește pagina la fiecare vizită, pe server, din bază de date, temă și pluginuri; site-ul codat trimite o pagină gata făcută dintr-o rețea de servere">
+<text x="20" y="28" class="nvg-cardlbl">WORDPRESS · LA FIECARE VIZITĂ</text>
+<g>
+<rect x="20" y="42" width="110" height="52" rx="10" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="75" y="73" text-anchor="middle" class="nvg-wt">Vizitator</text>
+<rect x="160" y="42" width="110" height="52" rx="10" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="215" y="66" text-anchor="middle" class="nvg-wt">Server</text>
+<text x="215" y="84" text-anchor="middle" class="nvg-cardfeat">PHP</text>
+<rect x="300" y="42" width="110" height="52" rx="10" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="355" y="66" text-anchor="middle" class="nvg-wt">Bază de date</text>
+<text x="355" y="84" text-anchor="middle" class="nvg-cardfeat">texte, setări</text>
+<rect x="440" y="42" width="110" height="52" rx="10" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="495" y="66" text-anchor="middle" class="nvg-wt">Temă +</text>
+<text x="495" y="84" text-anchor="middle" class="nvg-cardfeat">N pluginuri</text>
+<rect x="580" y="42" width="120" height="52" rx="10" fill="rgba(138,151,168,.18)" class="s-bad" stroke-width="1"></rect>
+<text x="640" y="66" text-anchor="middle" class="nvg-wt">Pagina</text>
+<text x="640" y="84" text-anchor="middle" class="nvg-cardfeat">construită acum</text>
+</g>
+<g class="s-dim" stroke-width="1.4" fill="none">
+<path d="M132 68 H156"></path><path d="M150 64 L156 68 L150 72"></path>
+<path d="M272 68 H296"></path><path d="M290 64 L296 68 L290 72"></path>
+<path d="M412 68 H436"></path><path d="M430 64 L436 68 L430 72"></path>
+<path d="M552 68 H576"></path><path d="M570 64 L576 68 L570 72"></path>
+</g>
+<text x="20" y="122" class="nvg-cardfeat">5 pași la fiecare vizită · fiecare plugin = cod în plus de rulat și de actualizat</text>
+<line x1="20" y1="142" x2="700" y2="142" class="nvg-gl"></line>
+<text x="20" y="172" class="nvg-t1">SITE CODAT · LA FIECARE VIZITĂ</text>
+<rect x="20" y="186" width="110" height="52" rx="10" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="75" y="217" text-anchor="middle" class="nvg-wt">Vizitator</text>
+<rect x="160" y="186" width="250" height="52" rx="10" fill="rgba(46,123,255,.1)" class="nvg-line1"></rect>
+<text x="285" y="210" text-anchor="middle" class="nvg-wt">Server apropiat (CDN)</text>
+<text x="285" y="228" text-anchor="middle" class="nvg-cardfeat">fișiere gata făcute</text>
+<rect x="440" y="186" width="260" height="52" rx="10" fill="rgba(46,230,198,.1)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="570" y="210" text-anchor="middle" class="nvg-wt">Pagina</text>
+<text x="570" y="228" text-anchor="middle" class="nvg-cardfeat">construită o dată, la publicare</text>
+<g class="s-cyan" stroke-width="1.6" fill="none">
+<path d="M132 212 H156"></path><path d="M150 208 L156 212 L150 216"></path>
+<path d="M412 212 H436"></path><path d="M430 208 L436 212 L430 216"></path>
+</g>
+<text x="20" y="262" class="nvg-cardfeat">2 pași · nimic care rulează pe server la vizită, în afară de formulare</text>
+</svg>

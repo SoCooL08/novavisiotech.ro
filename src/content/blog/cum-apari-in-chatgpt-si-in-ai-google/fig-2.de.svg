@@ -1,0 +1,18 @@
+<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Die Bots von OpenAI: OAI-SearchBot für die Suche in ChatGPT, muss reingelassen werden, damit Sie in Antworten erscheinen; GPTBot für das Modelltraining, Sie können ihn blockieren, ohne aus der Suche zu fallen; ChatGPT-User kommt, wenn ein Mensch ChatGPT bittet, die Seite zu öffnen">
+<text x="20" y="26" class="nvg-cardlbl">DIE BOTS VON OPENAI UND WAS SIE FÜR DICH BEDEUTEN</text>
+<rect x="20" y="42" width="680" height="62" rx="12" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="70" class="nvg-cardnum" font-size="18">OAI-SearchBot</text>
+<text x="40" y="90" class="nvg-cardfeat">Suche in ChatGPT</text>
+<text x="300" y="70" class="nvg-wt">Lassen Sie ihn rein.</text>
+<text x="300" y="90" class="nvg-cardfeat">Blockieren Sie ihn, erscheinen Sie nicht in Suchantworten.</text>
+<rect x="20" y="116" width="680" height="62" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="144" class="nvg-wt">GPTBot</text>
+<text x="40" y="164" class="nvg-cardfeat">Modelltraining</text>
+<text x="300" y="144" class="nvg-wt">Ihre Entscheidung.</text>
+<text x="300" y="164" class="nvg-cardfeat">Separat von OAI-SearchBot blockierbar.</text>
+<rect x="20" y="190" width="680" height="62" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="218" class="nvg-wt">ChatGPT-User</text>
+<text x="40" y="238" class="nvg-cardfeat">auf Wunsch eines Menschen</text>
+<text x="300" y="218" class="nvg-wt">Kommt, wenn jemand Ihre Seite anfragt.</text>
+<text x="300" y="238" class="nvg-cardfeat">Kein automatischer Such-Crawler.</text>
+</svg>

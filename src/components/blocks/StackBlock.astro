@@ -1,0 +1,79 @@
+---
+import type { StackBlock } from '../../i18n/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  block: StackBlock;
+  n: number;
+}
+const { block, n } = Astro.props;
+const id = block.id ?? `bloc-${n}`;
+---
+
+<section id={id} aria-labelledby={`${id}-titlu`} class="py-20 sm:py-28">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <SectionHead
+      n={n}
+      eyebrow={block.eyebrow}
+      title={block.title}
+      text={block.text}
+      headingId={`${id}-titlu`}
+    />
+    <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {block.groups.map((g, i) => (
+        <div data-spot class="st-card reveal wow-depth wow-scan wow-lift">
+          <span class="beam" aria-hidden="true">
+            <i></i>
+          </span>
+          <span class="st-glow" aria-hidden="true"></span>
+          <p class="font-mono text-xs tracking-[0.2em] text-text-2">
+            {String(i + 1).padStart(2, '0')}
+          </p>
+          <h3 class="mt-6 text-lg font-extrabold tracking-tight">{g.title}</h3>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {g.items.map((item) => (
+              <li class="chip">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .st-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+  }
+  .st-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      18rem circle at var(--mx, 50%) var(--my, 0%),
+      rgb(46 123 255 / 0.18),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  @media (hover: hover) {
+    .st-card:hover .st-glow {
+      opacity: 1;
+    }
+  }
+  .chip {
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+</style>

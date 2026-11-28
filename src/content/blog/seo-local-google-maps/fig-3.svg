@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="60 de firme din Sibiu, câte 10 pe domeniu. Fără site legat: auto 8, saloane 6, stomatologie 6, mobilă 3, construcții 3, recuperare 3. Mediana recenziilor: auto 62, recuperare 53, saloane 26, construcții 22, stomatologie 11, mobilă 10">
+<text x="20" y="26" class="nvg-cardlbl">FIRME DIN SIBIU · GOOGLE MAPS · 9 OCT 2026 · 10 PE DOMENIU</text>
+<text x="230" y="56" class="nvg-cardlbl">FĂRĂ SITE LEGAT (DIN 10)</text>
+<text x="490" y="56" class="nvg-cardlbl">RECENZII (MEDIANA)</text>
+<g class="nvg-wt">
+<text x="20" y="92">Service auto</text>
+<text x="20" y="132">Saloane și frizerii</text>
+<text x="20" y="172">Stomatologie</text>
+<text x="20" y="212">Mobilă la comandă</text>
+<text x="20" y="252">Construcții</text>
+<text x="20" y="292">Recuperare (kineto)</text>
+</g>
+<g>
+<rect x="230" y="78" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="78" width="160" height="18" rx="6" class="f-cyan"></rect>
+<rect x="230" y="118" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="118" width="120" height="18" rx="6" class="f-cyan" opacity=".8"></rect>
+<rect x="230" y="158" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="158" width="120" height="18" rx="6" class="f-cyan" opacity=".8"></rect>
+<rect x="230" y="198" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="198" width="60" height="18" rx="6" class="f-cyan" opacity=".6"></rect>
+<rect x="230" y="238" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="238" width="60" height="18" rx="6" class="f-cyan" opacity=".6"></rect>
+<rect x="230" y="278" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="278" width="60" height="18" rx="6" class="f-cyan" opacity=".6"></rect>
+</g>
+<g class="nvg-wt">
+<text x="440" y="92">8</text><text x="440" y="132">6</text><text x="440" y="172">6</text><text x="440" y="212">3</text><text x="440" y="252">3</text><text x="440" y="292">3</text>
+</g>
+<g>
+<rect x="490" y="78" width="174" height="18" rx="6" class="f-blue"></rect>
+<rect x="490" y="118" width="73" height="18" rx="6" class="f-blue" opacity=".8"></rect>
+<rect x="490" y="158" width="31" height="18" rx="6" class="f-blue" opacity=".7"></rect>
+<rect x="490" y="198" width="28" height="18" rx="6" class="f-blue" opacity=".7"></rect>
+<rect x="490" y="238" width="62" height="18" rx="6" class="f-blue" opacity=".8"></rect>
+<rect x="490" y="278" width="149" height="18" rx="6" class="f-blue"></rect>
+</g>
+<g class="nvg-wt">
+<text x="672" y="92">62</text><text x="571" y="132">26</text><text x="529" y="172">11</text><text x="526" y="212">10</text><text x="560" y="252">22</text><text x="647" y="292">53</text>
+</g>
+<text x="20" y="322" class="nvg-cardfeat">Toată lista: 29 din 60 fără site legat de profil · mediana 23 de recenzii (0–266)</text>
+</svg>

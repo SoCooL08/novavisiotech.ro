@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drumul unui mesaj: omul trimite, vede pe ecran în cât timp primește răspuns, tu primești notificarea pe telefon, răspunzi în prima oră, în timpul programului">
+<rect x="20" y="30" width="150" height="92" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="38" y="62" class="nvg-cardlbl">1</text>
+<text x="38" y="88" class="nvg-wt">Omul trimite</text>
+<text x="38" y="108" class="nvg-cardfeat">formular sau WhatsApp</text>
+<text x="178" y="82" class="nvg-wt">→</text>
+<rect x="200" y="30" width="150" height="92" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="218" y="62" class="nvg-cardlbl">2</text>
+<text x="218" y="88" class="nvg-wt">Vede ce urmează</text>
+<text x="218" y="108" class="nvg-cardfeat">„răspundem în ~2 ore”</text>
+<text x="358" y="82" class="nvg-wt">→</text>
+<rect x="380" y="30" width="150" height="92" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="398" y="62" class="nvg-cardlbl">3</text>
+<text x="398" y="88" class="nvg-wt">Tu afli imediat</text>
+<text x="398" y="108" class="nvg-cardfeat">notificare pe telefon</text>
+<text x="538" y="82" class="nvg-wt">→</text>
+<rect x="560" y="30" width="140" height="92" rx="14" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="578" y="62" class="nvg-cardlbl">4</text>
+<text x="578" y="88" class="nvg-cardnum" font-size="17">Răspunzi</text>
+<text x="578" y="108" class="nvg-cardfeat">în prima oră</text>
+<text x="20" y="152" class="nvg-cardfeat">Pașii 2 și 3 se setează o singură dată. Pasul 4 e o regulă a firmei, nu a site-ului.</text>
+</svg>

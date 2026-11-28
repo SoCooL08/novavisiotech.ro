@@ -1,0 +1,18 @@
+<svg aria-label="Fig. 3 — the difference between a budget that tests and one that just burns" role="img" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-bad" x="20" y="20" width="300" height="160" rx="14" stroke-width="1.4" fill="rgba(138,151,168,.06)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-bad">BUDGET TOO SMALL</text>
+<text x="45" y="88" class="nvg-cardfeat">— too few clicks</text>
+<text x="45" y="110" class="nvg-cardfeat">to draw a conclusion</text>
+<text x="45" y="132" class="nvg-cardfeat">— it seems “Ads doesn’t work”</text>
+<text x="45" y="154" class="nvg-cardfeat">— it never got to test</text>
+<rect class="s-cyan" x="360" y="20" width="300" height="160" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">SUFFICIENT BUDGET</text>
+<text x="385" y="88" class="nvg-cardfeat">✓ enough data to</text>
+<text x="385" y="108" class="nvg-cardfeat">truly optimize</text>
+<text x="385" y="132" class="nvg-cardfeat">✓ you see what works</text>
+<text x="385" y="154" class="nvg-cardfeat">✓ decisions on data, not feeling</text>
+</g>
+</svg>

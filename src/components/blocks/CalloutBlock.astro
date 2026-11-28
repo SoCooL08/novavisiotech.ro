@@ -1,0 +1,97 @@
+---
+import type { CalloutBlock } from '../../i18n/types';
+
+interface Props {
+  block: CalloutBlock;
+  n: number;
+}
+const { block, n } = Astro.props;
+const id = block.id ?? `bloc-${n}`;
+/* Un mesaj sincer, scos în evidență: ramă în degradeu albastru → mentă și ghilimele mari. */
+---
+
+<section id={id} aria-labelledby={`${id}-titlu`} class="py-16 sm:py-24">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <div class="callout reveal wow-depth">
+      <span class="quote" aria-hidden="true">
+        “
+      </span>
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="eyebrow text-mint">
+            [{String(n).padStart(2, '0')}] · {block.eyebrow}
+          </p>
+          <h2 id={`${id}-titlu`} class="display mt-5 text-[clamp(1.9rem,3.6vw,3rem)]">
+            {block.title.main}
+            {block.title.accent && (
+              <>
+                {' '}
+                <span class="text-mint">{block.title.accent}</span>
+              </>
+            )}
+          </h2>
+        </div>
+        <div class="grid content-center gap-5 text-lg leading-relaxed text-text-2 lg:col-span-6 lg:col-start-7">
+          {block.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          {block.link && (
+            <a
+              href={block.link.href}
+              class="more mt-2 inline-flex items-center gap-2 font-semibold text-text"
+            >
+              {block.link.label} <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .callout {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2rem, 5vw, 4rem);
+    border-radius: 2rem;
+    background:
+      radial-gradient(60% 90% at 100% 100%, rgb(46 230 198 / 0.1), transparent 60%),
+      radial-gradient(60% 90% at 0% 0%, rgb(46 123 255 / 0.16), transparent 60%),
+      var(--color-surface);
+  }
+  /* ramă în degradeu: un strat cu mască, ca să rămână subțire și cu colțuri rotunde */
+  .callout::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgb(46 123 255 / 0.7),
+      transparent 40%,
+      transparent 60%,
+      rgb(46 230 198 / 0.6)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  .quote {
+    position: absolute;
+    top: -2.5rem;
+    right: 2rem;
+    font-size: 14rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgb(46 123 255 / 0.12);
+    pointer-events: none;
+  }
+  .more {
+    text-decoration: underline;
+    text-decoration-color: var(--color-mint);
+    text-underline-offset: 0.3em;
+  }
+</style>

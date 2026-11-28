@@ -1,0 +1,17 @@
+<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BrightLocal 2026: Der Anteil der Menschen, die einen KI-Assistenten nutzen, um ein lokales Unternehmen zu finden, stieg in einem Jahr von 6 % auf 45 %; ChatGPT hat 900 Millionen Nutzer pro Woche; der KI-Modus von Google ist seit dem 8. Oktober 2025 in Rumänien und auf Rumänisch verfügbar">
+<rect x="20" y="16" width="216" height="160" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="44" class="nvg-cardlbl">KI FÜR LOKALE FIRMEN</text>
+<text x="40" y="98" class="f-cyan" font-weight="800" font-size="32">6% → 45%</text>
+<text x="40" y="130" class="nvg-wt">in einem Jahr</text>
+<text x="40" y="152" class="nvg-cardfeat">BrightLocal 2026, USA</text>
+<rect x="252" y="16" width="216" height="160" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="272" y="44" class="nvg-cardlbl">CHATGPT</text>
+<text x="272" y="98" class="nvg-wt" font-weight="800" font-size="32">900 Mio.</text>
+<text x="272" y="130" class="nvg-wt">Nutzer pro Woche</text>
+<text x="272" y="152" class="nvg-cardfeat">OpenAI, Februar 2026</text>
+<rect x="484" y="16" width="216" height="160" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="44" class="nvg-cardlbl">GOOGLE, KI-MODUS</text>
+<text x="504" y="98" class="nvg-wt" font-weight="800" font-size="32">auf Rumänisch</text>
+<text x="504" y="130" class="nvg-wt">verfügbar in Rumänien</text>
+<text x="504" y="152" class="nvg-cardfeat">seit 8. Oktober 2025</text>
+</svg>

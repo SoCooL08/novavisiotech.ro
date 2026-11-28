@@ -1,0 +1,22 @@
+---
+/**
+ * Prețul unui pachet, luat din /preturi/ (i18n/pricing.ts), ca articolele să nu rămână în urmă
+ * când se schimbă un preț: <Pret plan="Start" /> → „550 €”; part="deposit" → avansul;
+ * bare → fără „de la” / „from” / „ab” (<Pret plan="Premium" bare /> → „1.900 €”). Pachetul se dă mereu
+ * după numele românesc; prețul vine în limba paginii.
+ */
+import { asLocale } from '../../../i18n/config';
+import { planByName } from '../../../i18n/servicii/shared';
+
+interface Props {
+  plan: string;
+  part?: 'price' | 'deposit' | 'installments';
+  bare?: boolean;
+}
+const { plan, part = 'price', bare = false } = Astro.props;
+const p = planByName(plan, asLocale(Astro.currentLocale));
+const value = p[part];
+if (!value) throw new Error(`Pachetul „${plan}” nu are „${part}” în i18n/pricing.ts`);
+---
+
+{bare ? value.replace(/^(de la|from|ab) /, '') : value}

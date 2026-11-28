@@ -1,0 +1,81 @@
+---
+import BrowserBuild from '../home/visuals/BrowserBuild.astro';
+import ReelFeed from '../home/visuals/ReelFeed.astro';
+import SearchAd from '../home/visuals/SearchAd.astro';
+import UptimeMonitor from '../home/visuals/UptimeMonitor.astro';
+import AppStage from '../page/AppStage.astro';
+import { APPS } from '../../data/aplicatii';
+import { appsIn } from '../../i18n/aplicatii.limbi';
+import { asLocale } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import type { VisualKey } from '../../i18n/types';
+import LocalProfile from './visuals/LocalProfile.astro';
+import ShopFlow from './visuals/ShopFlow.astro';
+
+interface Props {
+  visual: VisualKey;
+}
+const { visual } = Astro.props;
+const locale = asLocale(Astro.currentLocale);
+const t = home(locale).services.visuals;
+// „apps”: telefoanele reale din prima aplicație proprie (pagina de aplicații la comandă)
+const showcase = APPS[0];
+/* Ilustrația din hero, într-o „vitrină” 3D care se înclină după mouse (blocks.ts).
+   Animațiile ei stau pe pauză cât hero-ul nu se vede (data-offscreen, tot din blocks.ts). */
+---
+
+<div data-hero-visual data-tilt class="hv">
+  <div class="hv-glow" aria-hidden="true"></div>
+  <div class="hv-card">
+    {visual === 'build' && <BrowserBuild t={t} />}
+    {visual === 'search' && <SearchAd t={t} />}
+    {visual === 'reels' && <ReelFeed t={t} />}
+    {visual === 'uptime' && <UptimeMonitor t={t} />}
+    {visual === 'shop' && <ShopFlow />}
+    {visual === 'local' && <LocalProfile />}
+    {visual === 'apps' && (
+      <AppStage
+        app={showcase}
+        alts={appsIn(locale)[showcase.id].screens}
+        eager
+        sizes="(min-width: 1024px) 13rem, 40vw"
+      />
+    )}
+  </div>
+</div>
+
+<style>
+  .hv {
+    position: relative;
+    max-width: 30rem;
+    margin-inline: auto;
+    perspective: 1200px;
+  }
+  .hv-glow {
+    position: absolute;
+    inset: -12% -10%;
+    z-index: -1;
+    background:
+      radial-gradient(50% 50% at 50% 45%, rgb(46 123 255 / 0.28), transparent 70%),
+      radial-gradient(30% 30% at 70% 70%, rgb(46 230 198 / 0.14), transparent 70%);
+  }
+  .hv-card {
+    min-height: 21rem;
+    border-radius: 1.4rem;
+    box-shadow:
+      0 50px 90px -40px rgb(46 123 255 / 0.55),
+      0 0 0 1px rgb(234 241 248 / 0.06);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+  .hv-card > :global(.vis) {
+    min-height: 21rem;
+  }
+  .hv:hover .hv-card {
+    transition-duration: 0.35s;
+  }
+  .hv[data-offscreen] :global(.vis),
+  .hv[data-offscreen] :global(.vis *) {
+    animation-play-state: paused;
+  }
+</style>

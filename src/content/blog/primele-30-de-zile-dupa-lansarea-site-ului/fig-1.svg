@@ -1,0 +1,26 @@
+<svg aria-label="Fig. 1 — cele 4 săptămâni, în ordinea în care contează" role="img" viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="primele-30-de-zile-1-arrW" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+<path class="f-dim" d="M0,0 L8,4 L0,8 Z">
+</path>
+</marker>
+</defs>
+<g>
+<rect class="s-cyan" x="30" y="16" width="560" height="56" rx="10" stroke-width="1.6" fill="rgba(46,230,198,.1)">
+</rect>
+<text x="60" y="40" class="nvg-t1 f-cyan">SĂPT. 1</text>
+<text x="150" y="46" class="nvg-t2">Fundația tehnică — indexare, Search Console, analytics</text>
+<line class="s-dim" x1="310" y1="72" x2="310" y2="98" stroke-width="1.6" marker-end="url(#primele-30-de-zile-1-arrW)">
+</line>
+<rect x="30" y="104" width="560" height="56" rx="10" class="nvg-line1" fill="rgba(126,156,200,.05)">
+</rect>
+<text x="60" y="128" class="nvg-t1">SĂPT. 2</text>
+<text x="150" y="134" class="nvg-t2">Vizibilitate locală — Google Business, recenzii</text>
+<line class="s-dim" x1="310" y1="160" x2="310" y2="186" stroke-width="1.6" marker-end="url(#primele-30-de-zile-1-arrW)">
+</line>
+<rect x="30" y="192" width="560" height="56" rx="10" class="nvg-line1" fill="rgba(126,156,200,.05)">
+</rect>
+<text x="60" y="216" class="nvg-t1">SĂPT. 3-4</text>
+<text x="150" y="222" class="nvg-t2">Testezi tot: formular, telefon, viteză</text>
+</g>
+</svg>

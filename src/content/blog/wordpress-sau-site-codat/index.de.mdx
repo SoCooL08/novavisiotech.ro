@@ -1,0 +1,127 @@
+---
+title: 'WordPress oder programmierte Website? Ein ehrlicher Vergleich'
+highlight: 'Ein ehrlicher Vergleich'
+seoTitle: 'WordPress oder programmierte Website? Ehrlicher Vergleich'
+description: 'WordPress oder eine Website in Code: Geschwindigkeit, Sicherheit, Kosten, Bearbeitung und Onlineshops, plus die Fälle, in denen WordPress besser bleibt.'
+excerpt: 'Wir sind selbst von WordPress weggegangen, empfehlen es aber manchen Kunden weiterhin. Wann sich was lohnt, verglichen nach Geschwindigkeit, Sicherheit, Kosten und wie viel Sie selbst bearbeiten können.'
+lede: 'Wir bauen programmierte Websites und haben unsere eigene Website von WordPress weggezogen. Trotzdem empfehlen wir manchen Kunden weiterhin WordPress. Das ist kein Widerspruch: Jede Variante passt zu einer anderen Art von Firma. Unten steht der Vergleich, ohne Marketing.'
+kicker: 'Die Wahl der Plattform'
+coverAlt: 'Ein Laptop mit einem dunklen Code-Editor neben einem Bildschirm mit einer Website aus Blöcken, getrennt durch eine 3D-Waage'
+---
+
+import Fig1 from './fig-1.de.svg';
+import Fig2 from './fig-2.de.svg';
+
+## Was beides bedeutet, kurz gesagt
+
+**WordPress** ist ein Programm, das auf dem Server läuft. Wenn jemand eine Seite öffnet, liest der Server aus der Datenbank, geht durch das Theme und die Plugins und baut die Seite sofort zusammen. Es ist die meistgenutzte Plattform der Welt: [39,6 % aller Websites](https://w3techs.com/technologies/details/cm-wordpress) und 58,4 % derjenigen, deren Plattform sich erkennen lässt (W3Techs, 19. Oktober 2026).
+
+**Eine programmierte Website** (bei uns mit Astro) wird einmal gebaut, beim Veröffentlichen. Das Ergebnis sind fertige Dateien, die direkt aus einem Netz von Servern in der Nähe des Besuchers geschickt werden. Es gibt keine Datenbank und keine Plugins auf dem Server, also läuft bei einem Besuch nichts.
+
+<Figure caption="Abb. 1: was passiert, wenn jemand eine Seite öffnet">
+  <Fig1 />
+</Figure>
+
+Dieser technische Unterschied erklärt fast alle Unterschiede unten.
+
+## Der Vergleich, Punkt für Punkt
+
+| Kriterium                    | WordPress                                           | Programmierte Website                                                      |
+| ---------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------- |
+| **Geschwindigkeit am Handy** | Gut mit viel Sorgfalt; sinkt mit jedem Plugin       | Sehr gut von Anfang an; man muss sie kaputt machen, damit sie langsam wird |
+| **Sicherheit**               | Hängt von den Plugin-Updates ab                     | Nichts auf dem Server anzugreifen, außer Formularen                        |
+| **Selbst bearbeiten**        | Jede Seite, jederzeit, im Dashboard                 | Texte und Artikel in einem einfacheren Dashboard; den Rest wir             |
+| **Fertige Funktionen**       | Zehntausende Plugins                                | Was für Sie geschrieben wird, oder ein externer Dienst                     |
+| **Onlineshop**               | WooCommerce, mit fertigen rumänischen Integrationen | Möglich, aber teurer zu bauen                                              |
+| **Wartung**                  | Monatliche Updates: Kern, Theme, Plugins, PHP       | Selten: Updates beim Veröffentlichen, kein Server zu bewachen              |
+| **Hosting**                  | Server mit PHP und Datenbank, monatlich bezahlt     | Statische Dateien, beim Traffic einer kleinen Website oft gratis           |
+| **Wer weitermachen kann**    | Fast jede Webfirma im Land                          | Eine Firma, die mit derselben Art Code arbeitet                            |
+
+Ein paar Erklärungen, wo es darauf ankommt.
+
+### Geschwindigkeit
+
+Auch mit WordPress lässt sich eine schnelle Website bauen. Aber jedes Plugin, jeder Effekt aus dem Page Builder und jedes Werbeskript fügt etwas hinzu. Auf unserer alten Website, gebaut mit Elementor, gab Lighthouse 83 am Handy. Auf der neuen, in Code geschrieben, geben die automatischen Tests 99. Die ganze Geschichte steht in der [Fallstudie zum Umzug](/de/blog/website-umziehen-ohne-rankings-zu-verlieren/).
+
+### Sicherheit
+
+Der WordPress-Kern ist solide. Die Probleme kommen aus dem Umfeld: 2025 steckten [91 % der neuen Schwachstellen](https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/) im WordPress-Ökosystem in Plugins, und fast die Hälfte hatte noch keinen Fix, als sie öffentlich wurden (Patchstack, 2026). Eine monatlich aktualisierte WordPress-Website ist in Ordnung. Eine, die zwei Jahre allein gelassen wurde, nicht.
+
+Eine programmierte Website hat keine Plugins auf dem Server und kein Admin-Dashboard unter einer Adresse, die jeder kennt. Zu schützen bleiben die Formulare, und das passiert einmal, beim Bauen.
+
+### Kosten
+
+Bei WordPress zahlen Sie das Hosting mit PHP und Datenbank, die Lizenzen für Premium-Plugins (viele werden jährlich bezahlt) und die monatliche Wartung. Bei einer programmierten Website kann das Hosting beim Traffic einer kleinen Firma gratis sein: Bei Cloudflare zum Beispiel sind [Anfragen an statische Dateien kostenlos und unbegrenzt](https://developers.cloudflare.com/workers/platform/pricing/). Dafür kann der Bau mehr kosten, weil man nicht von einer Vorlage ausgeht.
+
+### Bearbeitung
+
+Hier gewinnt WordPress klar. Sie können alles ändern, jederzeit, ohne jemanden anzurufen. Bei einer programmierten Website bearbeiten Sie Texte und Artikel selbst in einem Dashboard (bei uns ab dem Paket Business), und die Änderungen an der Struktur machen wir.
+
+Die ehrliche Frage lautet: Wie oft ändern Sie etwas auf der Website? Wenn die Antwort „zweimal im Jahr“ ist, nützt Ihnen das volle Dashboard nichts. Wenn sie „täglich“ ist, zählt es enorm.
+
+<Pull>
+  Die Frage, die meist entscheidet, ist keine technische: Wie oft ändern Sie etwas auf der Website?
+</Pull>
+
+## Wann WordPress die bessere Wahl ist
+
+Wir empfehlen es ohne Zögern in diesen Fällen:
+
+- **Sie veröffentlichen oft.** Ein Blog mit wöchentlichen Artikeln, mehrere Autoren, ein Onlinemagazin.
+- **Sie brauchen eine Funktion, die es schon als gutes Plugin gibt**: Online-Terminbuchung, Kurse mit Schülerkonto, Abos mit Mitgliederbereich.
+- **Sie haben einen kleinen oder mittleren Onlineshop.** WooCommerce hat fertige rumänische Integrationen: SmartBill bietet ein [offizielles Modul für WooCommerce](https://api.smartbill.ro/en/plugins.html), und Sameday hat ein [offizielles Plugin](https://wordpress.org/plugins/samedaycourier-shipping/). Die Schritte haben wir im [Leitfaden für einen Onlineshop](/de/blog/onlineshop-in-rumaenien-eroeffnen/) erklärt.
+- **Sie haben jemanden in der Firma, der WordPress kennt** und es monatlich wartet.
+- **Sie haben schon eine WordPress-Website, die funktioniert**, schnell ist und gewartet wird. Schreiben Sie sie nicht neu, nur weil es gerade Mode ist.
+
+## Wann eine programmierte Website die bessere Wahl ist
+
+- **Eine Unternehmenswebsite, die sich selten ändert**: Leistungen, Preise, Referenzen, Kontakt.
+- **Geschwindigkeit zählt**, weil viele Leute vom Handy oder über bezahlte Anzeigen kommen.
+- **Sie wollen nicht an Updates denken** und daran, welches Plugin verlängert werden muss.
+- **Sie wollen ein Design, das nicht nach Vorlage aussieht**, mit Animationen, die die Seite nicht bremsen.
+- **Sie hatten schon eine gehackte WordPress-Website** oder eine voller Plugins, die niemand mehr versteht.
+
+## Vier Mythen, kurz
+
+**„Google bevorzugt WordPress“** (oder umgekehrt programmierte Websites). Google schaut nicht auf die Plattform. Es schaut darauf, wie relevant die Seite ist und wie die Nutzererfahrung ist. Google schreibt selbst, dass es, obwohl [Core Web Vitals fürs Ranking zählen](https://developers.google.com/search/docs/appearance/page-experience), immer den relevantesten Inhalt zeigt, auch wenn die Seitenerfahrung schwach ist. Geschwindigkeit hilft, ersetzt aber keinen guten Text.
+
+**„WordPress ist unsicher.“** Der WordPress-Kern hatte 2025 laut demselben Patchstack-Bericht nur 6 gemeldete Schwachstellen. Das Risiko kommt von nicht aktualisierten Plugins und schwachen Passwörtern, nicht von WordPress an sich.
+
+**„Eine programmierte Website lässt sich nicht bearbeiten.“** Texte, Artikel und Fotos lassen sich in einem einfachen Dashboard bearbeiten. Was Sie nicht selbst machen können, ist Abschnitte verschieben und die Struktur der Seiten ändern.
+
+**„Wenn ich die Agentur verlasse, sitze ich fest.“** Nur, wenn Sie den Code nicht bekommen. Verlangen Sie von Anfang an Zugang zum Code-Repository und zum Hosting-Konto, auf Ihren Namen. Damit kann jeder Entwickler, der mit derselben Technologie arbeitet, weitermachen.
+
+## So entscheiden Sie in zwei Minuten
+
+<Figure caption="Abb. 2: vier Fragen, die fast immer entscheiden">
+  <Fig2 />
+</Figure>
+
+1. Ändern Sie mehrmals pro Woche Inhalte? **WordPress.**
+2. Verkaufen Sie online, mit Zahlung, Kurier und Rechnungsstellung? **Eine Shop-Plattform** (WooCommerce oder Shopify), keine von Grund auf geschriebene Website.
+3. Brauchen Sie eine bestimmte Funktion, die es als gutes Plugin gibt? **WordPress.**
+4. Nichts davon, und die Website muss schnell sein und braucht keine monatliche Pflege? **Programmierte Website.**
+
+Es gibt eine Mittelvariante: WordPress nur für die Inhalte, die sichtbare Website separat in Code gebaut. Das ergibt bei großen Projekten Sinn. Für eine kleine Firma macht es die Dinge meist komplizierter, ohne echten Gewinn.
+
+## Was wir gewählt haben und warum
+
+Für unsere eigene Website haben wir Code gewählt: Sie ändert sich selten, sie muss schnell sein, und als Agentur wollen wir auf der eigenen Website zeigen, was wir verkaufen. Onlineshops dagegen schreiben wir nicht von Grund auf: Wir bauen sie auf WooCommerce oder Shopify, weil Zahlungen, Kuriere, Rechnungen und Lagerbestand von Anfang an funktionieren und der Kunde Produkte selbst hinzufügt.
+
+Der Preisunterschied zwischen einer günstigen und einer Premium-Variante, egal auf welcher Plattform, steht im [Artikel über günstige oder Premium-Websites](/de/blog/guenstige-website-oder-premium-website/).
+
+<Next>
+
+**Wie es weitergeht:** Unsere Unternehmenswebsites sind von Grund auf programmiert, und bei Business bearbeiten Sie Texte und Artikel selbst. Sehen Sie sich die [Webdesign-Pakete](/de/webdesign-leistungen/) an. Für Shops: [Onlineshop erstellen](/de/onlineshop-erstellen/). Lesen Sie auch: [Wie Sie eine Website von WordPress umziehen, ohne Rankings zu verlieren](/de/blog/website-umziehen-ohne-rankings-zu-verlieren/).
+
+</Next>
+
+<Cta
+  title="Sie wissen nicht, was zu Ihnen passt?"
+  href="/de/kontakt/"
+  label="Ein 20-Minuten-Gespräch anfragen"
+>
+
+Sagen Sie uns, was Sie oft auf der Website ändern und was sie können soll. Wir sagen Ihnen ehrlich, ob Sie WordPress oder Code brauchen, auch wenn die Antwort nicht die ist, die wir verkaufen.
+
+</Cta>

@@ -1,0 +1,551 @@
+---
+/**
+ * Terminalul de pe /serban-hila/ (27 nov 2026: pagina e pentru recrutori tehnici, „mai dev”).
+ * Comenzile (în engleză, ca într-un terminal adevărat, plus câteva sinonime în română și germană)
+ * răspund cu text scris la build în <template>-uri, deci fără innerHTML (CSP cu Trusted Types):
+ * scriptul doar clonează. Pe telefon nu trebuie tastat nimic: butoanele de sub fereastră rulează
+ * comenzile. Fără JavaScript se vede doar fereastra cu mesajul de bun venit.
+ */
+import { SITE } from '../../config/site';
+import data from '../../data/activitate.json';
+import { asLocale, casePaths } from '../../i18n/config';
+import { founder } from '../../i18n/fondator';
+
+const locale = asLocale(Astro.currentLocale);
+const f = founder(locale);
+const t = f.term;
+
+const sums = data.days.map((x) => x.c.reduce((a, b) => a + b, 0));
+const total = sums.reduce((a, b) => a + b, 0);
+const activeDays = sums.filter(Boolean).length;
+const peak = Math.max(...sums);
+
+/** Comanda, sinonimele ei (fără diacritice, litere mici) și dacă apare ca buton rapid. */
+const COMMANDS = [
+  { cmd: 'help', alias: ['ajutor', 'hilfe', '?', 'man'], chip: false },
+  { cmd: 'whoami', alias: ['cine', 'about', 'despre'], chip: true },
+  { cmd: 'projects', alias: ['proiecte', 'projekte', 'ls'], chip: true },
+  { cmd: 'stack', alias: ['skills', 'unelte', 'tools'], chip: true },
+  { cmd: 'activity', alias: ['git log', 'log', 'activitate', 'aktivitat'], chip: true },
+  { cmd: 'contact', alias: ['kontakt', 'email', 'mail'], chip: true },
+  {
+    cmd: 'sudo hire-me',
+    alias: ['hire-me', 'hire', 'angajeaza-ma', 'sudo angajeaza-ma'],
+    chip: true,
+  },
+  { cmd: 'clear', alias: ['cls', 'reset'], chip: false },
+] as const;
+const desc = (cmd: string) =>
+  ({
+    help: t.desc.help,
+    whoami: t.desc.whoami,
+    projects: t.desc.projects,
+    stack: t.desc.stack,
+    activity: t.desc.activity,
+    contact: t.desc.contact,
+    'sudo hire-me': t.desc.hire,
+    clear: t.desc.clear,
+  })[cmd];
+const aliases: Record<string, string> = Object.fromEntries(
+  COMMANDS.flatMap((c) => [c.cmd, ...c.alias].map((a) => [a, c.cmd])),
+);
+// comanda ascunsă: nu apare în help și nici ca buton
+for (const a of ['rm -rf /', 'sudo rm -rf /', 'rm -rf', 'rm -rf /*']) aliases[a] = 'rm';
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(t.hireSubject)}`;
+---
+
+<section aria-labelledby="tm-titlu" class="py-14 sm:py-20">
+  <div class="mx-auto grid max-w-[90rem] items-start gap-x-14 gap-y-10 px-4 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <p class="eyebrow reveal text-mint">{t.eyebrow}</p>
+      <h2 id="tm-titlu" class="display reveal mt-4 text-[clamp(2rem,4.4vw,3.6rem)]">
+        {t.title} <span class="text-mint">{t.accent}</span>
+      </h2>
+      <p class="reveal mt-4 text-lg leading-relaxed text-text-2">{t.text}</p>
+    </div>
+
+    <div class="reveal lg:col-span-8">
+      <div class="tm" data-tm data-aliases={JSON.stringify(aliases)}>
+        <div class="tm-bar" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+          <span>serban@nvt: ~</span>
+        </div>
+        <div class="tm-out" data-tm-out role="log" aria-live="polite" aria-label={t.eyebrow}>
+          <p class="tm-muted">Last login: {data.to} on ttys001</p>
+          <p>{t.welcome}</p>
+        </div>
+        <form class="tm-form" data-tm-form hidden>
+          <label for="tm-in" class="tm-ps">
+            <span aria-hidden="true">serban@nvt:~$</span>
+            <span class="sr-only">{t.label}</span>
+          </label>
+          <input
+            id="tm-in"
+            name="cmd"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="send"
+            placeholder={t.hint}
+          />
+        </form>
+      </div>
+      <div class="tm-chips" role="group" aria-label={t.chips} data-tm-chips hidden>
+        {COMMANDS.filter((c) => c.chip).map((c) => (
+          <button type="button" data-cmd={c.cmd}>
+            <span aria-hidden="true">$</span> {c.cmd}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <template data-tm-cmd="help">
+    <p>{t.commands}</p>
+    <dl class="tm-help">
+      {COMMANDS.map((c) => (
+        <>
+          <dt>{c.cmd}</dt>
+          <dd>{desc(c.cmd)}</dd>
+        </>
+      ))}
+    </dl>
+  </template>
+
+  <template data-tm-cmd="whoami">
+    <p>
+      <strong class="tm-hi">{f.crumb}</strong> · {f.card.role} · {f.card.city}
+    </p>
+    <p class="tm-muted">{f.card.tagline}</p>
+    <p class="tm-ok">→ {f.open}</p>
+  </template>
+
+  <template data-tm-cmd="projects">
+    {f.projects.items.map((p) => (
+      <p>
+        <a
+          href={p.id === 'site' ? (locale === 'ro' ? '/' : `/${locale}/`) : casePaths(p.id)[locale]}
+          class="tm-hi"
+        >
+          {p.name}
+        </a>{' '}
+        <span class="tm-muted">— {p.status}</span>
+      </p>
+    ))}
+  </template>
+
+  <template data-tm-cmd="stack">
+    {f.skills.groups.map((g) => (
+      <p>
+        <span class="tm-key">{g.name}:</span> {g.items.join(', ')}
+      </p>
+    ))}
+  </template>
+
+  <template data-tm-cmd="activity">
+    <p>
+      <span class="tm-key">commits</span> <strong class="tm-hi">{total}</strong>
+    </p>
+    <p>
+      <span class="tm-key">active_days</span> {activeDays}
+    </p>
+    <p>
+      <span class="tm-key">busiest_day</span> {peak}
+    </p>
+    <p>
+      <span class="tm-key">repos</span> {data.repos.join(', ')}
+    </p>
+    <p>
+      <a href="#ac-titlu" class="tm-ok">
+        {t.chart} ↓
+      </a>
+    </p>
+  </template>
+
+  <template data-tm-cmd="contact">
+    <p>
+      <span class="tm-key">linkedin</span>
+      <a href={SITE.founder.linkedin} target="_blank" rel="noopener">
+        {SITE.founder.linkedin.replace(/^https?:\/\/(www\.)?/, '')} ↗
+        <span class="sr-only">{f.links.newTab}</span>
+      </a>
+    </p>
+    <p>
+      <span class="tm-key">email</span> <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </p>
+    <p>
+      <span class="tm-key">vcard</span>
+      <a href="/serban-hila.vcf" download="serban-hila.vcf">
+        {f.card.save} ↓
+      </a>
+    </p>
+  </template>
+
+  <template data-tm-cmd="sudo hire-me">
+    <p class="tm-muted">[sudo] password for recruiter: ********</p>
+    <p class="tm-ok">{t.hire}</p>
+    <p>
+      <a href={mail} class="tm-hi" data-tm-mail>
+        {t.hireLink} →
+      </a>
+    </p>
+    <p class="tm-copyline">
+      <span class="tm-key">email</span> {SITE.email}
+      <button type="button" class="tm-copy" data-tm-copy={SITE.email} data-done={t.hireCopied}>
+        {t.hireCopy}
+      </button>
+    </p>
+  </template>
+
+  <template data-tm-cmd="rm">
+    <p class="tm-err">rm: refusing to remove '/'</p>
+    <p class="tm-ok">{t.nope}</p>
+  </template>
+
+  <template data-tm-cmd="404">
+    <p>
+      <span class="tm-err">{t.notFound}</span> <span data-tm-what></span>
+    </p>
+    <p class="tm-muted">{t.tryHelp}</p>
+  </template>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-tm]');
+  if (root) {
+    const section = root.closest('section')!;
+    const out = root.querySelector<HTMLElement>('[data-tm-out]')!;
+    const form = root.querySelector<HTMLFormElement>('[data-tm-form]')!;
+    const input = form.querySelector<HTMLInputElement>('input')!;
+    const chips = section.querySelector<HTMLElement>('[data-tm-chips]')!;
+    const aliases: Record<string, string> = JSON.parse(root.dataset.aliases ?? '{}');
+    const names = Object.values(aliases).filter((v, i, a) => v !== 'rm' && a.indexOf(v) === i);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const history: string[] = [];
+    let pos = 0;
+    let busy = false;
+
+    const tpl = (name: string) =>
+      section.querySelector<HTMLTemplateElement>(`template[data-tm-cmd="${name}"]`)!;
+    const norm = (s: string) =>
+      s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ');
+
+    const run = (raw: string) => {
+      const typed = raw.trim();
+      const echo = document.createElement('p');
+      echo.className = 'tm-echo';
+      const ps = document.createElement('span');
+      ps.className = 'tm-ps';
+      ps.textContent = 'serban@nvt:~$';
+      echo.appendChild(ps);
+      echo.appendChild(document.createTextNode(` ${typed}`));
+      out.appendChild(echo);
+      if (typed) history.push(typed);
+      pos = history.length;
+      if (!typed) return;
+
+      const cmd = aliases[norm(typed)];
+      if (cmd === 'clear') {
+        out.replaceChildren();
+        return;
+      }
+      const block = document.createElement('div');
+      block.className = 'tm-block';
+      block.appendChild(tpl(cmd ?? '404').content.cloneNode(true));
+      if (!cmd) block.querySelector('[data-tm-what]')!.textContent = typed;
+      out.appendChild(block);
+      out.scrollTop = out.scrollHeight;
+      // „sudo hire-me” deschide și emailul (comanda vine din tastatură sau din buton, deci e un gest
+      // al vizitatorului); dacă nu are aplicație de email, rămân linkul și butonul de copiere
+      if (cmd === 'sudo hire-me') {
+        const href = block.querySelector<HTMLAnchorElement>('[data-tm-mail]')?.href;
+        if (href) setTimeout(() => (location.href = href), 700);
+      }
+    };
+
+    // un buton „scrie” comanda literă cu literă, apoi o rulează (instant cu „reduce motion”)
+    const type = (cmd: string) => {
+      if (busy) return;
+      if (calm) return run(cmd);
+      busy = true;
+      let i = 0;
+      const step = () => {
+        input.value = cmd.slice(0, ++i);
+        if (i < cmd.length) return void setTimeout(step, 38);
+        setTimeout(() => {
+          input.value = '';
+          run(cmd);
+          busy = false;
+        }, 180);
+      };
+      step();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = input.value;
+      input.value = '';
+      run(v);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && pos > 0) {
+        e.preventDefault();
+        input.value = history[--pos];
+      } else if (e.key === 'ArrowDown' && pos < history.length) {
+        e.preventDefault();
+        input.value = history[++pos] ?? '';
+      } else if (e.key === 'Tab' && input.value.trim()) {
+        const hit = names.filter((n) => n.startsWith(norm(input.value)));
+        if (hit.length === 1) {
+          e.preventDefault();
+          input.value = hit[0];
+        }
+      } else if (e.key === 'l' && e.ctrlKey) {
+        e.preventDefault();
+        out.replaceChildren();
+      }
+    });
+    // butonul „Copiază adresa” din răspunsul la „sudo hire-me”
+    out.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-tm-copy]');
+      if (!b) return;
+      void navigator.clipboard
+        ?.writeText(b.dataset.tmCopy!)
+        .then(() => {
+          b.textContent = b.dataset.done!;
+        })
+        .catch(() => {});
+    });
+    chips.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-cmd]');
+      if (b) type(b.dataset.cmd!);
+    });
+    // un click oriunde în fereastră pune cursorul în linia de comandă (doar cu mouse-ul)
+    root.addEventListener('click', (e) => {
+      if (!(e.target as HTMLElement).closest('a') && matchMedia('(pointer: fine)').matches) {
+        input.focus({ preventScroll: true });
+      }
+    });
+
+    form.hidden = false;
+    chips.hidden = false;
+
+    // prima dată când ajunge în ecran, terminalul își „tastează” singur prezentarea
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        type('whoami');
+      },
+      { rootMargin: '0px 0px -25% 0px' },
+    );
+    io.observe(root);
+  }
+</script>
+
+<style>
+  .tm {
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1.1rem;
+    background:
+      radial-gradient(90% 60% at 100% 0%, rgb(46 230 198 / 0.08), transparent 60%),
+      color-mix(in srgb, var(--color-ink) 86%, transparent);
+    box-shadow:
+      0 40px 90px -50px color-mix(in srgb, var(--color-mint) 55%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.05);
+    font-family: var(--font-mono);
+    font-size: clamp(0.8rem, 1.1vw, 0.92rem);
+    line-height: 1.7;
+    cursor: text;
+  }
+  .tm-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.75rem;
+    color: var(--color-text-2);
+  }
+  .tm-bar i {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .tm-bar i:nth-child(2) {
+    background: #febc2e;
+  }
+  .tm-bar i:nth-child(3) {
+    background: #28c840;
+  }
+  .tm-bar span {
+    flex: 1;
+    margin-right: 2.2rem;
+    text-align: center;
+  }
+  .tm-out {
+    height: clamp(16rem, 34vw, 22rem);
+    overflow-y: auto;
+    padding: 1rem 1.2rem 0.25rem;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    overflow-wrap: anywhere;
+  }
+  .tm-out :global(p) {
+    margin: 0;
+  }
+  .tm-out :global(.tm-block) {
+    margin: 0.15rem 0 0.75rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tm-out :global(.tm-block > *) {
+      animation: tm-in 0.35s ease-out both;
+    }
+    .tm-out :global(.tm-block > :nth-child(2)) {
+      animation-delay: 60ms;
+    }
+    .tm-out :global(.tm-block > :nth-child(3)) {
+      animation-delay: 120ms;
+    }
+    .tm-out :global(.tm-block > :nth-child(4)) {
+      animation-delay: 180ms;
+    }
+    .tm-out :global(.tm-block > :nth-child(n + 5)) {
+      animation-delay: 240ms;
+    }
+  }
+  @keyframes tm-in {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  .tm :global(.tm-ps) {
+    color: var(--color-mint);
+  }
+  .tm :global(.tm-echo) {
+    color: var(--color-text);
+  }
+  .tm :global(.tm-muted) {
+    color: var(--color-text-2);
+  }
+  .tm :global(.tm-hi) {
+    color: var(--color-blue-soft);
+    font-weight: 700;
+  }
+  .tm :global(.tm-copy) {
+    margin-left: 0.5rem;
+    min-height: 2rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .tm :global(.tm-copy:hover) {
+    border-color: var(--color-mint);
+  }
+  .tm :global(.tm-ok) {
+    color: var(--color-mint);
+  }
+  .tm :global(.tm-err) {
+    color: #ff7a7a;
+  }
+  .tm :global(.tm-key) {
+    display: inline-block;
+    min-width: 7.5rem;
+    color: #c9a7ff;
+  }
+  .tm :global(a) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+  }
+  .tm :global(.tm-help) {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0 1.5rem;
+    margin-top: 0.25rem;
+  }
+  .tm :global(.tm-help dt) {
+    color: var(--color-blue-soft);
+  }
+  .tm :global(.tm-help dd) {
+    color: var(--color-text-2);
+  }
+
+  .tm-form {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 1.2rem 1rem;
+  }
+  .tm-form[hidden],
+  .tm-chips[hidden] {
+    display: none;
+  }
+  .tm-form input {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    caret-color: var(--color-mint);
+    outline: none;
+  }
+  .tm-form input::placeholder {
+    color: var(--color-muted);
+  }
+  .tm:focus-within {
+    border-color: color-mix(in srgb, var(--color-mint) 45%, var(--color-line));
+  }
+
+  .tm-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .tm-chips button {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .tm-chips button span {
+    color: var(--color-mint);
+  }
+  .tm-chips button:hover {
+    border-color: color-mix(in srgb, var(--color-mint) 55%, var(--color-line));
+  }
+
+  @media (width < 40rem) {
+    .tm :global(.tm-key) {
+      min-width: 6rem;
+    }
+    .tm :global(.tm-help) {
+      grid-template-columns: 1fr;
+    }
+    .tm :global(.tm-help dd) {
+      margin-bottom: 0.35rem;
+    }
+  }
+</style>

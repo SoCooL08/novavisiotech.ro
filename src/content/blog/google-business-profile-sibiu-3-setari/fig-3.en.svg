@@ -1,0 +1,22 @@
+<svg aria-label="Fig. 3 — the difference between a neglected profile and a maintained one" role="img" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect x="20" y="16" width="300" height="248" rx="14" class="nvg-line1" fill="rgba(138,151,168,.05)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-bad">INACTIVE PROFILE</text>
+<text x="45" y="94" class="nvg-cardfeat">— last photo: 8 months ago</text>
+<text x="45" y="118" class="nvg-cardfeat">— no post, ever</text>
+<text x="45" y="142" class="nvg-cardfeat">— reviews without replies</text>
+<text x="45" y="166" class="nvg-cardfeat">— generic category</text>
+<text x="170" y="220" text-anchor="middle" class="nvg-cardtitle f-bad">invisible</text>
+<text x="170" y="238" text-anchor="middle" class="nvg-cardtitle f-bad">on the map</text>
+<rect class="s-cyan" x="352" y="8" width="308" height="264" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.07)">
+</rect>
+<text x="506" y="44" text-anchor="middle" class="nvg-cardlbl f-cyan">ACTIVE PROFILE</text>
+<text x="377" y="86" class="nvg-cardfeat">✓ new photos every month</text>
+<text x="377" y="110" class="nvg-cardfeat">✓ weekly post</text>
+<text x="377" y="134" class="nvg-cardfeat">✓ replies to reviews within 48h</text>
+<text x="377" y="158" class="nvg-cardfeat">✓ the exact right category</text>
+<text x="506" y="216" text-anchor="middle" class="nvg-cardtitle f-cyan">shows up in</text>
+<text x="506" y="234" text-anchor="middle" class="nvg-cardtitle f-cyan">the top 3</text>
+</g>
+</svg>

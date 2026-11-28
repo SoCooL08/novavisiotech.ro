@@ -1,0 +1,55 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2026-10-12",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "name": "novavisiotech-site",
+  // handler-ul Astro + clasa Durable Object a calendarului de programări (src/worker.ts)
+  "main": "./src/worker.ts",
+  // Producția e pe novavisiotech.ro: ruta `novavisiotech.ro/*` e pusă din dashboard (Worker →
+  // Domains, „fail open” spre WordPress cât mai e găzduirea), deci nu e scrisă aici: un deploy
+  // fără `routes` nu atinge rutele existente. Adresa *.workers.dev e oprită, ca site-ul să nu apară
+  // dublat în Google; linkurile de preview de pe PR-uri rămân (preview_urls).
+  "workers_dev": false,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  // Limita de cereri per IP în rutele din Worker (src/lib/limite.ts): comună tuturor instanțelor
+  // din același centru de date Cloudflare. Perioada poate fi doar 10 sau 60 de secunde; fereastra
+  // lungă (10 minute) o ține fiecare rută în memorie. namespace_id: orice număr unic în cont.
+  "ratelimits": [
+    { "name": "CONTACT_LIMIT", "namespace_id": "4101", "simple": { "limit": 3, "period": 60 } },
+    { "name": "SPEED_LIMIT", "namespace_id": "4102", "simple": { "limit": 4, "period": 60 } },
+    { "name": "DOMAIN_LIMIT", "namespace_id": "4103", "simple": { "limit": 8, "period": 60 } },
+    { "name": "AUDIT_LIMIT", "namespace_id": "4104", "simple": { "limit": 6, "period": 60 } },
+    { "name": "ASSIST_LIMIT", "namespace_id": "4105", "simple": { "limit": 10, "period": 60 } },
+  ],
+  // Măsurătorile trimise de browsere (src/lib/raport.ts): vitezele reale (/api/vitale/), rapoartele
+  // CSP (/api/csp/) și conversațiile pornite de pe site (/api/click/ + formularul). Seturile de date
+  // se creează singure la prima scriere.
+  // Calendarul programărilor (/api/programare/, src/lib/calendar.ts): un Durable Object cu SQLite,
+  // creat de deploy (migrarea v1). Un singur obiect, „nvt”, ține toate programările.
+  // Monitorizarea site-urilor cu mentenanță (src/lib/monitor.ts, pagina /status/): al doilea
+  // Durable Object (migrarea v2), pornit de cron: la 5 minute verificarea, pe 1 ale lunii la 7:00
+  // UTC rapoartele lunare. Site-urile verificate: src/data/monitorizare.ts.
+  "durable_objects": {
+    "bindings": [
+      { "name": "CALENDAR", "class_name": "Calendar" },
+      { "name": "MONITOR", "class_name": "Monitor" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Calendar"] },
+    { "tag": "v2", "new_sqlite_classes": ["Monitor"] },
+  ],
+  "triggers": { "crons": ["*/5 * * * *", "0 7 1 * *"] },
+  "analytics_engine_datasets": [
+    { "binding": "VITALE", "dataset": "nvt_vitale" },
+    { "binding": "CSP_RAPOARTE", "dataset": "nvt_csp" },
+    { "binding": "CLICKURI", "dataset": "nvt_clickuri" },
+  ],
+}

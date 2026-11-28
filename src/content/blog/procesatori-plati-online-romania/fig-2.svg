@@ -1,0 +1,21 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comision pe o comandă de 200 de lei: Netopia standard 2,68 lei; Stripe standard 4 lei; Netopia carduri speciale 4,90 lei; Shopify Payments 5,05 lei; Stripe carduri premium din SEE 6,60 lei; Stripe carduri internaționale 7,30 lei">
+<text x="20" y="26" class="nvg-cardlbl">COMISION PE O COMANDĂ DE 200 LEI</text>
+<text x="20" y="66" class="nvg-wt">Netopia, standard</text>
+<rect x="230" y="48" width="147" height="26" rx="7" class="f-cyan"></rect>
+<text x="387" y="67" class="nvg-cardnum">2,68 lei</text>
+<text x="20" y="108" class="nvg-wt">Stripe, standard</text>
+<rect x="230" y="90" width="219" height="26" rx="7" class="f-blue"></rect>
+<text x="459" y="109" class="nvg-wt">4,00 lei</text>
+<text x="20" y="150" class="nvg-wt">Netopia, carduri speciale</text>
+<rect x="230" y="132" width="268" height="26" rx="7" class="f-blue"></rect>
+<text x="508" y="151" class="nvg-wt">4,90 lei</text>
+<text x="20" y="192" class="nvg-wt">Shopify Payments</text>
+<rect x="230" y="174" width="277" height="26" rx="7" class="f-blue"></rect>
+<text x="517" y="193" class="nvg-wt">5,05 lei</text>
+<text x="20" y="234" class="nvg-wt">Stripe, carduri premium</text>
+<rect x="230" y="216" width="362" height="26" rx="7" class="f-blue"></rect>
+<text x="602" y="235" class="nvg-wt">6,60 lei</text>
+<text x="20" y="276" class="nvg-wt">Stripe, internaționale</text>
+<rect x="230" y="258" width="400" height="26" rx="7" class="f-bad"></rect>
+<text x="640" y="277" class="nvg-wt">7,30 lei</text>
+</svg>

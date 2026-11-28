@@ -1,0 +1,257 @@
+---
+import type { HomeContent } from '../../../i18n/home';
+
+interface Props {
+  t: HomeContent['services']['visuals'];
+}
+const { t } = Astro.props;
+/* Card „Mentenanță”: monitorul site-ului, cu linia de răspuns și verificările zilnice care se bifează. */
+const checks = t.checks;
+---
+
+<div class="vis monitor" aria-hidden="true">
+  <div class="head">
+    <span class="name" data-f="d">
+      {t.domain}
+    </span>
+    <span class="status">
+      <span class="pulse"></span>
+      {t.online}
+    </span>
+  </div>
+
+  <div class="chart">
+    <svg viewBox="0 0 300 90" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="uptime-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2E7BFF" stop-opacity="0.35"></stop>
+          <stop offset="1" stop-color="#2E7BFF" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+      <path
+        class="area"
+        d="M0 60 L25 55 L50 62 L75 48 L100 52 L125 40 L150 46 L175 38 L200 44 L225 34 L250 40 L275 30 L300 34 L300 90 L0 90 Z"
+      ></path>
+      <path
+        class="line"
+        pathLength="100"
+        d="M0 60 L25 55 L50 62 L75 48 L100 52 L125 40 L150 46 L175 38 L200 44 L225 34 L250 40 L275 30 L300 34"
+      ></path>
+    </svg>
+    <span class="scan"></span>
+    <span class="label">{t.response}</span>
+  </div>
+
+  <ul class="checks">
+    {checks.map((c, i) => (
+      <li class:list={['check', `c${i}`]}>
+        <span class="tick">✓</span>
+        {c}
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .vis {
+    --dur: 8s;
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.9rem;
+    height: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+    padding: 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, #101827, #0a0f18);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .name {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-2);
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid rgb(46 230 198 / 0.35);
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-mint);
+  }
+  .pulse {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+    box-shadow: 0 0 0 0 rgb(46 230 198 / 0.6);
+  }
+  .chart {
+    position: relative;
+    min-height: 5.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    background:
+      linear-gradient(var(--color-line) 1px, transparent 1px) 0 0 / 100% 25%,
+      rgb(255 255 255 / 0.02);
+    overflow: hidden;
+  }
+  .chart svg {
+    position: absolute;
+    inset: 0.6rem 0 0;
+    width: 100%;
+    height: calc(100% - 0.6rem);
+  }
+  .area {
+    fill: url(#uptime-fill);
+  }
+  .line {
+    fill: none;
+    stroke: var(--color-blue-soft);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+  }
+  /* linia de scanare e marginea dreaptă a unui strat cât tot graficul, mutat cu translate */
+  .scan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent calc(100% - 2px), var(--color-mint) 0);
+    mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+    opacity: 0;
+  }
+  .label {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+  .checks {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    color: var(--color-text);
+  }
+  .tick {
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: rgb(46 230 198 / 0.15);
+    color: var(--color-mint);
+    font-size: 0.65rem;
+    font-weight: 800;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse {
+      animation: up-pulse 2s ease-out infinite;
+    }
+    .line {
+      animation: draw var(--dur) ease-in-out infinite;
+    }
+    .area {
+      animation: area var(--dur) ease-in-out infinite;
+    }
+    .scan {
+      animation: scan var(--dur) linear infinite;
+    }
+    .c0 {
+      animation: tick var(--dur) var(--ease-out-expo) infinite;
+    }
+    .c1 {
+      animation: tick var(--dur) var(--ease-out-expo) infinite;
+      animation-delay: 0.5s;
+    }
+    .c2 {
+      animation: tick var(--dur) var(--ease-out-expo) infinite;
+      animation-delay: 1s;
+    }
+  }
+
+  @keyframes up-pulse {
+    to {
+      box-shadow: 0 0 0 8px rgb(46 230 198 / 0);
+    }
+  }
+  @keyframes draw {
+    0% {
+      stroke-dashoffset: 100;
+    }
+    45%,
+    92% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes area {
+    0%,
+    20% {
+      opacity: 0;
+    }
+    50%,
+    92% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes scan {
+    0% {
+      translate: -100% 0;
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    45% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    50%,
+    100% {
+      translate: 0 0;
+      opacity: 0;
+    }
+  }
+  @keyframes tick {
+    0%,
+    48% {
+      opacity: 0.25;
+      translate: -0.4rem 0;
+    }
+    56%,
+    92% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0.25;
+    }
+  }
+</style>

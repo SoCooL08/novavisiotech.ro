@@ -1,0 +1,18 @@
+<svg aria-label="Fig. 3 — diferența dintre un buget care testează și unul care doar consumă" role="img" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-bad" x="20" y="20" width="300" height="160" rx="14" stroke-width="1.4" fill="rgba(138,151,168,.06)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-bad">BUGET PREA MIC</text>
+<text x="45" y="88" class="nvg-cardfeat">— prea puține click-uri</text>
+<text x="45" y="110" class="nvg-cardfeat">ca să tragi o concluzie</text>
+<text x="45" y="132" class="nvg-cardfeat">— pare că „Ads nu merge”</text>
+<text x="45" y="154" class="nvg-cardfeat">— de fapt n-a apucat să testeze</text>
+<rect class="s-cyan" x="360" y="20" width="300" height="160" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">BUGET SUFICIENT</text>
+<text x="385" y="88" class="nvg-cardfeat">✓ destule date ca să</text>
+<text x="385" y="108" class="nvg-cardfeat">optimizezi cu adevărat</text>
+<text x="385" y="132" class="nvg-cardfeat">✓ vezi ce funcționează</text>
+<text x="385" y="154" class="nvg-cardfeat">✓ decizie pe date, nu senzație</text>
+</g>
+</svg>

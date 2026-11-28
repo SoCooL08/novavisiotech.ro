@@ -1,0 +1,28 @@
+<svg aria-label="Abb. 2 — die Checkliste zum Abhaken, der Reihe nach, im ersten Monat" role="img" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+<g>
+<circle class="f-cyan" cx="45" cy="34" r="12">
+</circle>
+<text x="45" y="39" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="40" class="nvg-t2">Die Website in der Search Console zur Indexierung schicken</text>
+<circle class="f-cyan" cx="45" cy="74" r="12">
+</circle>
+<text x="45" y="79" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="80" class="nvg-t2">Analytics installieren, um zu sehen, wer wirklich kommt</text>
+<circle class="f-cyan" cx="45" cy="114" r="12">
+</circle>
+<text x="45" y="119" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="120" class="nvg-t2">Das Google-Business-Profil beanspruchen oder aktualisieren</text>
+<circle class="f-cyan" cx="45" cy="154" r="12">
+</circle>
+<text x="45" y="159" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="160" class="nvg-t2">Zufriedene Kunden um die ersten Bewertungen bitten</text>
+<circle class="f-cyan" cx="45" cy="194" r="12">
+</circle>
+<text x="45" y="199" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="200" class="nvg-t2">Das Kontaktformular testen — kommt es wirklich bei Ihnen an?</text>
+<circle class="f-cyan" cx="45" cy="234" r="12">
+</circle>
+<text x="45" y="239" text-anchor="middle" font-size="13" fill="#04120E">✓</text>
+<text x="70" y="240" class="nvg-t2">Die Ladegeschwindigkeit auf dem Handy prüfen, nicht nur am Laptop</text>
+</g>
+</svg>

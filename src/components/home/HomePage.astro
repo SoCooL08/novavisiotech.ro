@@ -1,0 +1,36 @@
+---
+import { asLocale } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import Base from '../../layouts/Base.astro';
+import Apps from './Apps.astro';
+import ClientsMarquee from './ClientsMarquee.astro';
+import Faq from './Faq.astro';
+import FinalCta from './FinalCta.astro';
+import Hero from './Hero.astro';
+import Portfolio from './Portfolio.astro';
+import Pricing from './Pricing.astro';
+import Process from './Process.astro';
+import Promises from './Promises.astro';
+import Reels from './Reels.astro';
+import Services from './Services.astro';
+
+// Prima pagină, aceeași în toate limbile: limba vine din URL (/, /en/, /de/).
+const { meta } = home(asLocale(Astro.currentLocale));
+---
+
+<Base title={meta.title} description={meta.description} routeKey="home">
+  <Hero />
+  <ClientsMarquee />
+  <Apps />
+  <Services />
+  <Portfolio />
+  <Reels />
+  <Process />
+  <Pricing />
+  <Promises />
+  <Faq schema={false} />
+  <FinalCta />
+  <script>
+    import '../../scripts/home';
+  </script>
+</Base>

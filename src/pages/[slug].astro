@@ -1,0 +1,19 @@
+---
+/**
+ * Un articol de pe blog, la rădăcină (/cat-costa-un-site-in-romania/), ca pe WordPress. Pagina
+ * (și traducerile ei, /en/blog/…, /de/blog/…) e componenta ArticlePage.
+ */
+import { getCollection } from 'astro:content';
+import ArticlePage from '../components/page/ArticlePage.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  // Un articol nu poate lua adresa unei pagini (ex. un folder „preturi” ar fi umbrit de /preturi/).
+  const pages = Object.keys(import.meta.glob('./*.astro')).map((f) => f.slice(2, -6));
+  const clash = posts.find((p) => pages.includes(p.id));
+  if (clash) throw new Error(`Articolul „${clash.id}” are aceeași adresă ca pagina /${clash.id}/`);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { id: post.id } }));
+}
+---
+
+<ArticlePage id={Astro.props.id} />

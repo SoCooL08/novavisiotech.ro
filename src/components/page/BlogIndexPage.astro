@@ -1,0 +1,230 @@
+---
+/**
+ * Lista articolelor (/blog/, /en/blog/, /de/blog/), cel mai nou primul (pe toată lățimea), cu filtre pe
+ * teme. Filtrele sunt butoane radio + CSS :has(), deci merg și fără JavaScript; scriptul doar ține tema
+ * în adresă (/blog/#tema-reclame), ca linkul de pe eticheta unui articol să deschidă filtrul.
+ */
+import ArticleCard from '../blog/ArticleCard.astro';
+import Subscribe from '../blog/Subscribe.astro';
+import FinalCta from '../home/FinalCta.astro';
+import PageHero from './PageHero.astro';
+import { ORG_ID } from '../../config/seo';
+import { SITE } from '../../config/site';
+import { BLOG_CATEGORY_IDS, blogIn, categoryLabel, rssHref } from '../../i18n/blog';
+import { articlePaths, asLocale, LOCALE_META } from '../../i18n/config';
+import { articlesIn, newestFirst } from '../../lib/articole';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const BLOG = blogIn(locale);
+const posts = newestFirst(await articlesIn(locale));
+const counts = Object.fromEntries(
+  BLOG_CATEGORY_IDS.map((id) => [id, posts.filter((p) => p.data.category === id).length]),
+);
+const topics = BLOG_CATEGORY_IDS.filter((id) => counts[id] > 0);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: BLOG.rssTitle,
+    description: BLOG.meta.description,
+    url: new URL(BLOG.crumb.href, SITE.url).href,
+    inLanguage: LOCALE_META[locale].html,
+    publisher: { '@id': ORG_ID },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.data.title,
+      url: new URL(articlePaths(p.id)[locale] ?? '', SITE.url).href,
+      datePublished: p.data.publishedAt.toISOString(),
+      dateModified: p.data.updatedAt.toISOString(),
+    })),
+  },
+];
+---
+
+<Base title={BLOG.meta.title} description={BLOG.meta.description} schema={schema}>
+  <PageHero
+    eyebrow={BLOG.hero.eyebrow}
+    title={BLOG.hero.title}
+    accent={BLOG.hero.accent}
+    lead={BLOG.hero.lead}
+    crumbs={[BLOG.crumb]}
+  >
+    <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs tracking-[0.14em] text-text-2 uppercase">
+      <span>{BLOG.count(posts.length)}</span>
+      <span aria-hidden="true">·</span>
+      <span>{BLOG.topics(topics.length)}</span>
+      <span aria-hidden="true">·</span>
+      <a href={rssHref(locale)} class="rss">
+        {BLOG.rss}
+      </a>
+    </p>
+  </PageHero>
+
+  <section id="articole" aria-label={BLOG.listAria} class="blog pb-24 sm:pb-32">
+    <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+      <fieldset class="flt">
+        <legend class="sr-only">{BLOG.filters.aria}</legend>
+        <input type="radio" name="tema" id="tema-toate" value="" checked class="sr-only" />
+        <label for="tema-toate">
+          {BLOG.filters.all} <span class="flt-n">{posts.length}</span>
+        </label>
+        {topics.map((id) => (
+          <>
+            <input type="radio" name="tema" id={`tema-${id}`} value={id} class="sr-only" />
+            <label for={`tema-${id}`}>
+              {categoryLabel(id, locale)} <span class="flt-n">{counts[id]}</span>
+            </label>
+          </>
+        ))}
+      </fieldset>
+
+      <ul class="list mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((p, i) => (
+          <li data-cat={p.data.category} class:list={['item', i === 0 && 'is-first']}>
+            <ArticleCard post={p} featured={i === 0} level="h2" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Subscribe />
+  <FinalCta />
+</Base>
+
+<script>
+  /* Tema aleasă stă în adresă (#tema-reclame): se poate trimite și se deschide direct filtrată. */
+  const pick = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const input = id
+      ? document.querySelector<HTMLInputElement>(`.flt input#${CSS.escape(id)}`)
+      : null;
+    if (input) input.checked = true;
+  };
+  pick();
+  addEventListener('hashchange', pick);
+  document.querySelector('.flt')?.addEventListener('change', (e) => {
+    const input = e.target as HTMLInputElement;
+    const hash = input.value ? `#${input.id}` : location.pathname;
+    history.replaceState(null, '', hash);
+  });
+</script>
+
+<style>
+  .rss {
+    color: var(--color-mint);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .flt {
+    /* relative: altfel butoanele radio ascunse (.sr-only) ies din rândul derulabil și lățesc pagina */
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  /* pe telefon: un singur rând care se derulează lateral, nu patru rânduri de butoane */
+  @media (max-width: 767px) {
+    .flt {
+      flex-wrap: nowrap;
+      margin-inline: -1rem;
+      padding: 0.25rem 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 1rem,
+        #000 calc(100% - 2.5rem),
+        transparent
+      );
+    }
+    .flt::-webkit-scrollbar {
+      display: none;
+    }
+    .flt label {
+      flex: none;
+    }
+  }
+  .flt label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.9rem;
+    padding: 0 1.15rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .flt label:hover {
+    border-color: rgb(46 123 255 / 0.5);
+    color: var(--color-text);
+  }
+  .flt-n {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--color-text-2);
+  }
+  .flt input:checked + label {
+    border-color: var(--color-mint);
+    background: rgb(46 230 198 / 0.08);
+    color: var(--color-mint);
+    box-shadow: 0 0 24px rgb(46 230 198 / 0.12);
+  }
+  .flt input:checked + label .flt-n {
+    color: var(--color-mint);
+  }
+  .flt input:focus-visible + label {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+
+  /* cel mai nou articol ocupă tot rândul */
+  @media (min-width: 768px) {
+    .is-first {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* filtrele (aceleași id-uri ca BLOG_CATEGORY_IDS din i18n/blog.ts) */
+  .blog:has(#tema-site-uri:checked) .item:not([data-cat='site-uri']),
+  .blog:has(#tema-magazine:checked) .item:not([data-cat='magazine']),
+  .blog:has(#tema-reclame:checked) .item:not([data-cat='reclame']),
+  .blog:has(#tema-seo:checked) .item:not([data-cat='seo']),
+  .blog:has(#tema-vizibilitate:checked) .item:not([data-cat='vizibilitate']),
+  .blog:has(#tema-dupa-lansare:checked) .item:not([data-cat='dupa-lansare']) {
+    display: none;
+  }
+  /* filtrat, primul card rămas nu mai e „cel mai nou” pe tot rândul */
+  .blog:has(.flt input:not(#tema-toate):checked) .is-first {
+    grid-column: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .item {
+      /* fără tranziție la ieșire (display): cardurile ascunse dispar imediat, cele noi intră */
+      transition:
+        scale 0.6s var(--ease-out-expo),
+        filter 0.6s var(--ease-out-expo);
+    }
+    /* cardurile care reapar după schimbarea filtrului intră din estompat */
+    .blog:has(.flt input:checked) .item {
+      @starting-style {
+        scale: 0.96;
+        filter: blur(6px);
+      }
+    }
+  }
+</style>

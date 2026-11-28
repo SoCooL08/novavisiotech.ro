@@ -1,0 +1,132 @@
+---
+/**
+ * Graficul cu prețurile pachetelor, calculat din /preturi/ (i18n/pricing.ts):
+ * <PriceChart caption="…" items={[{ plan: 'Landing', label: 'Landing (o pagină)' }, …]} />.
+ * Barele sunt SVG (lățimea ca atribut, fără stiluri inline, pe care CSP-ul le blochează) și cresc
+ * la scroll prin CSS; fără suport, apar direct la lungimea finală.
+ */
+import { asLocale } from '../../../i18n/config';
+import { planByName } from '../../../i18n/servicii/shared';
+
+interface Props {
+  caption: string;
+  items: { plan: string; label: string }[];
+}
+const { caption, items } = Astro.props;
+const locale = asLocale(Astro.currentLocale);
+// „1.900 €” (RO, DE) și „€1,900” (EN) → 1900
+const amount = (text: string) => Number(text.replace(/[.,]/g, '').match(/\d+/)?.[0] ?? 0);
+const rows = items.map((i) => {
+  const plan = planByName(i.plan, locale);
+  return { ...i, price: plan.price, value: amount(plan.price) };
+});
+const max = Math.max(...rows.map((r) => r.value));
+---
+
+<figure class="pc reveal">
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="pc-grad" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#2e7bff"></stop>
+        <stop offset="1" stop-color="#2ee6c6"></stop>
+      </linearGradient>
+    </defs>
+  </svg>
+  <ul class="pc-list">
+    {rows.map((r) => (
+      <li class="pc-row">
+        <span class="pc-label">{r.label}</span>
+        <svg class="pc-track" width="100%" height="10" aria-hidden="true">
+          <rect width="100%" height="10" rx="5" class="pc-bg" />
+          <rect
+            width={`${Math.max(3, Math.round((r.value / max) * 100))}%`}
+            height="10"
+            rx="5"
+            class="pc-bar"
+            fill="url(#pc-grad)"
+          />
+        </svg>
+        <span class="pc-price">{r.price}</span>
+      </li>
+    ))}
+  </ul>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .pc {
+    position: relative;
+    margin-block: 3rem;
+  }
+  .pc-list {
+    display: grid;
+    gap: 0.9rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(30rem 16rem at 100% 0%, rgb(46 123 255 / 0.12), transparent 70%),
+      var(--color-surface);
+  }
+  .pc-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 15rem) 1fr auto;
+    align-items: center;
+    gap: 1rem;
+  }
+  .pc-label {
+    font-size: 0.92rem;
+    color: var(--color-text-2);
+  }
+  .pc-track {
+    display: block;
+    overflow: visible;
+  }
+  .pc-bg {
+    fill: rgb(126 156 200 / 0.08);
+  }
+  .pc-bar {
+    filter: drop-shadow(0 0 6px rgb(46 230 198 / 0.35));
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+  }
+  .pc-price {
+    min-width: 6.5rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    text-align: right;
+  }
+  @media (max-width: 639px) {
+    .pc-row {
+      grid-template-columns: 1fr auto;
+      gap: 0.45rem 1rem;
+    }
+    .pc-track {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pc-bar {
+        animation: pc-grow linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 40%;
+      }
+    }
+  }
+  @keyframes pc-grow {
+    from {
+      scale: 0 1;
+    }
+  }
+  figcaption {
+    margin-top: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-2);
+    text-align: center;
+  }
+</style>

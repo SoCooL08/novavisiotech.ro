@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab data: a simulation, always available, good for causes. Real data: visitors from the last 28 days, 75th percentile, what Google judges by; a small website may not have enough">
+<rect x="20" y="16" width="330" height="214" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="42" y="46" class="nvg-cardlbl">LAB (SIMULATION)</text>
+<text x="42" y="74" class="nvg-cardtitle">One load, one simulated phone</text>
+<text x="42" y="108" class="nvg-cardfeat">· you always get it, on every test</text>
+<text x="42" y="132" class="nvg-cardfeat">· the 0–100 score in PageSpeed</text>
+<text x="42" y="156" class="nvg-cardfeat">· good for finding the cause</text>
+<text x="42" y="180" class="nvg-cardfeat">· no INP: TBT in its place</text>
+<text x="42" y="212" class="nvg-wt">Use it for fixing</text>
+<rect x="370" y="16" width="330" height="214" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="392" y="46" class="nvg-t1">REAL VISITORS (CHROME)</text>
+<text x="392" y="74" class="nvg-cardtitle">Last 28 days, 75th percentile</text>
+<text x="392" y="108" class="nvg-cardfeat">· Google judges the page on it</text>
+<text x="392" y="132" class="nvg-cardfeat">· includes INP, from real clicks</text>
+<text x="392" y="156" class="nvg-cardfeat">· also shows in Search Console</text>
+<text x="392" y="180" class="nvg-cardfeat">· needs enough visits</text>
+<text x="392" y="212" class="nvg-wt">Use it for the verdict</text>
+<rect x="20" y="246" width="680" height="34" rx="10" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="360" y="268" text-anchor="middle" class="nvg-cardfeat">small or new website, no real data? → data for the whole website or nothing; go by the lab</text>
+</svg>

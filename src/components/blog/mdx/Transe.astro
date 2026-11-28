@@ -1,0 +1,27 @@
+---
+/**
+ * Tranșele pachetelor, generate din /preturi/ (i18n/pricing.ts): <Transe plans={['Start', …]} />.
+ * Pachetele fără tranșe stabilite apar cu „tranșe la cerere”.
+ */
+import { blogIn } from '../../../i18n/blog';
+import { asLocale } from '../../../i18n/config';
+import { planByName } from '../../../i18n/servicii/shared';
+
+interface Props {
+  plans: string[];
+}
+const locale = asLocale(Astro.currentLocale);
+const BLOG = blogIn(locale);
+const rows = Astro.props.plans.map((name) => planByName(name, locale));
+---
+
+<ul>
+  {rows.map((p) => (
+    <li>
+      <strong>
+        {p.name}, {p.price}:
+      </strong>{' '}
+      {BLOG.article.installments(p.deposit, p.installments)}
+    </li>
+  ))}
+</ul>

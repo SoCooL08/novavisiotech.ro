@@ -1,0 +1,236 @@
+---
+/**
+ * Un articol de pe blog, în limba din adresă: la rădăcină în română (/cat-costa-un-site-in-romania/),
+ * sub /en/blog/ și /de/blog/ în traduceri. Textul vine din src/content/blog/<adresa>/index[.en|.de].mdx;
+ * componentele din MDX (<Pull>, <Box>, <Figure>, <Pret>…) se dau aici, deci articolele nu au nevoie
+ * de importuri pentru ele.
+ */
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import ArticleCard from '../blog/ArticleCard.astro';
+import ArticleHero from '../blog/ArticleHero.astro';
+import MorphIn from './MorphIn.astro';
+import { MORPH_IN_HASH } from './morph';
+import Box from '../blog/mdx/Box.astro';
+import Cta from '../blog/mdx/Cta.astro';
+import Figure from '../blog/mdx/Figure.astro';
+import Next from '../blog/mdx/Next.astro';
+import Pret from '../blog/mdx/Pret.astro';
+import PriceChart from '../blog/mdx/PriceChart.astro';
+import Pull from '../blog/mdx/Pull.astro';
+import Table from '../blog/mdx/Table.astro';
+import Transe from '../blog/mdx/Transe.astro';
+import Prose from '../blog/Prose.astro';
+import Share from '../blog/Share.astro';
+import Subscribe from '../blog/Subscribe.astro';
+import Toc from '../blog/Toc.astro';
+import RelatedBlock from '../blocks/RelatedBlock.astro';
+import NvtMark from '../../assets/brand/nvt-mark.svg';
+import { ORG_ID } from '../../config/seo';
+import { SITE } from '../../config/site';
+import { BLOG_CATEGORIES, blogIn, categoryLabel, readingMinutes } from '../../i18n/blog';
+import { articlePaths, asLocale, LOCALE_META } from '../../i18n/config';
+import { articlesIn, type Article } from '../../lib/articole';
+import Base from '../../layouts/Base.astro';
+
+interface Props {
+  /** Adresa românească a articolului (numele folderului). */
+  id: string;
+}
+const locale = asLocale(Astro.currentLocale);
+/** Google taie titlurile peste ~60 de caractere: numele firmei se adaugă doar când încape. */
+const withBrand = (t: string) => (t.length + 18 <= 60 ? `${t} | Nova Visio Tech` : t);
+const BLOG = blogIn(locale);
+const posts = await articlesIn(locale);
+const post = posts.find((p) => p.id === Astro.props.id) as Article;
+// scriptul din <head> pentru morph-ul de la cardul articolului la copertă (MorphIn.astro)
+Astro.csp?.insertScriptHash(MORPH_IN_HASH);
+const { data } = post;
+const { Content, headings } = await render(post.source);
+const minutes = readingMinutes(post.body);
+const path = articlePaths(post.id)[locale] ?? '';
+const url = new URL(path, SITE.url).href;
+const t = BLOG.article;
+const categoryName = categoryLabel(data.category, locale);
+
+// Imaginea pentru Facebook/WhatsApp: JPEG de 1200 px din copertă.
+const og = await getImage({ src: data.cover, width: 1200, format: 'jpeg' });
+
+// „Citește și”: întâi articolele din aceeași temă, apoi cele mai noi.
+const byDate = (a: Article, b: Article) => b.data.updatedAt.valueOf() - a.data.updatedAt.valueOf();
+const others = posts.filter((p) => p.id !== post.id).sort(byDate);
+const related = [
+  ...others.filter((p) => p.data.category === data.category),
+  ...others.filter((p) => p.data.category !== data.category),
+].slice(0, 3);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: data.title,
+    description: data.description,
+    image: new URL(og.src, SITE.url).href,
+    datePublished: data.publishedAt.toISOString(),
+    dateModified: data.updatedAt.toISOString(),
+    inLanguage: LOCALE_META[locale].html,
+    articleSection: categoryName,
+    wordCount: post.body?.split(/\s+/).length,
+    mainEntityOfPage: url,
+    author: {
+      '@type': 'Person',
+      name: t.author.name,
+      jobTitle: t.author.role,
+      url: new URL(t.author.href, SITE.url).href,
+      worksFor: { '@id': ORG_ID },
+    },
+    publisher: { '@id': ORG_ID },
+  },
+];
+---
+
+<Base
+  title={withBrand(data.seoTitle)}
+  description={data.description}
+  image={og.src}
+  schema={schema}
+  article={{
+    publishedTime: data.publishedAt.toISOString(),
+    modifiedTime: data.updatedAt.toISOString(),
+    section: categoryName,
+  }}
+>
+  <MorphIn slot="head" />
+  <div class="read-progress" aria-hidden="true"></div>
+  <ArticleHero post={post} minutes={minutes} />
+
+  <div class="mx-auto mt-14 max-w-[90rem] px-4 sm:mt-20 sm:px-8">
+    <div class="grid gap-x-12 lg:grid-cols-12">
+      <aside class="hidden lg:col-span-3 lg:block">
+        <div class="sticky top-28 grid gap-10">
+          <Toc headings={headings} variant="desktop" />
+          <Share url={url} title={data.title} />
+        </div>
+      </aside>
+
+      <article class="min-w-0 lg:col-span-8 xl:col-span-7">
+        <div class="mb-10 lg:hidden">
+          <Toc headings={headings} variant="mobile" />
+        </div>
+        <Prose>
+          <Content
+            components={{ Box, Cta, Figure, Next, Pret, PriceChart, Pull, Transe, table: Table }}
+          />
+        </Prose>
+
+        <footer class="mt-14 grid gap-8 border-t border-line pt-10">
+          <a href={t.author.href} class="author" data-spot>
+            <span class="author-mark" aria-hidden="true">
+              <NvtMark class="h-7 w-auto" />
+            </span>
+            <span>
+              <span class="block text-lg font-extrabold tracking-tight">{t.author.name}</span>
+              <span class="block text-sm text-text-2">{t.author.role}</span>
+              <span class="mt-3 block leading-relaxed text-text-2">{t.author.bio}</span>
+              <span class="mt-3 block text-sm font-bold text-mint">
+                {t.author.more} <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </a>
+          <div class="lg:hidden">
+            <Share url={url} title={data.title} />
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <Subscribe />
+
+  <RelatedBlock
+    block={{
+      type: 'related',
+      id: 'te-putem-ajuta',
+      eyebrow: t.help.eyebrow,
+      title: { main: t.help.title },
+      services: data.services ?? BLOG_CATEGORIES[data.category].services,
+    }}
+  />
+
+  <section aria-labelledby="citeste-si" class="cv-auto pb-24 sm:pb-32">
+    <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow reveal text-text-2">{t.related.eyebrow}</p>
+          <h2 id="citeste-si" class="display reveal mt-5 text-[clamp(2rem,4.4vw,3.8rem)]">
+            {t.related.title}
+          </h2>
+        </div>
+        <a href={BLOG.crumb.href} class="reveal font-bold text-mint">
+          {t.all} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {related.map((p) => (
+          <li class="reveal">
+            <ArticleCard post={p} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/article';
+</script>
+
+<style>
+  /* bara de progres a citirii, sus pe ecran (CSS pur; fără suport nu apare) */
+  .read-progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .read-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 70;
+      display: block;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-blue), var(--color-mint));
+      box-shadow: 0 0 12px rgb(46 230 198 / 0.6);
+      transform-origin: 0 50%;
+      animation: read-grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @keyframes read-grow {
+    from {
+      scale: 0 1;
+    }
+  }
+  .author {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    transition: border-color 0.3s ease;
+  }
+  .author:hover {
+    border-color: rgb(46 123 255 / 0.5);
+  }
+  .author-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border: 1px solid rgb(46 230 198 / 0.35);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, rgb(46 123 255 / 0.3), var(--color-ink));
+  }
+</style>

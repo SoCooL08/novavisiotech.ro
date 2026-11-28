@@ -1,0 +1,35 @@
+<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Die beim Audit gefundenen Probleme nach Wirkung und Aufwand geordnet; große Wirkung bei wenig Aufwand wird zuerst repariert">
+<rect x="90" y="20" width="300" height="140" rx="14" fill="rgba(46,230,198,.08)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="108" y="44" class="nvg-t1">SOFORT ANGEHEN</text>
+<rect x="400" y="20" width="300" height="140" rx="14" fill="rgba(46,123,255,.07)" class="nvg-line1"></rect>
+<text x="418" y="44" class="nvg-cardlbl">EINPLANEN</text>
+<rect x="90" y="170" width="300" height="130" rx="14" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="108" y="194" class="nvg-cardlbl">WENN ZEIT IST</text>
+<rect x="400" y="170" width="300" height="130" rx="14" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="418" y="194" class="nvg-cardlbl">ZULETZT</text>
+<circle cx="130" cy="82" r="13" class="f-cyan"></circle>
+<text x="130" y="87" text-anchor="middle" font-size="13" font-weight="800" fill="#04120E">1</text>
+<text x="152" y="87" class="nvg-wt">noindex, robots.txt</text>
+<circle cx="130" cy="124" r="13" class="f-cyan"></circle>
+<text x="130" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#04120E">2</text>
+<text x="152" y="129" class="nvg-wt">Titel und Beschreibungen</text>
+<circle cx="440" cy="82" r="13" class="f-blue"></circle>
+<text x="440" y="87" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">3</text>
+<text x="462" y="87" class="nvg-wt">fehlende Leistungsseiten</text>
+<circle cx="440" cy="124" r="13" class="f-blue"></circle>
+<text x="440" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">4</text>
+<text x="462" y="129" class="nvg-wt">Handy-Tempo unter 50</text>
+<circle cx="130" cy="232" r="13" class="f-dim"></circle>
+<text x="130" y="237" text-anchor="middle" font-size="13" font-weight="800" fill="#0b111b">5</text>
+<text x="152" y="237" class="nvg-wt">Google-Profil, Bewertungen</text>
+<circle cx="130" cy="272" r="13" class="f-dim"></circle>
+<text x="130" y="277" text-anchor="middle" font-size="13" font-weight="800" fill="#0b111b">6</text>
+<text x="152" y="277" class="nvg-wt">kaputte Links, 404</text>
+<text x="440" y="237" class="nvg-cardfeat">Tempo über 90: so lassen</text>
+<text x="440" y="257" class="nvg-cardfeat">Design-Details ohne</text>
+<text x="440" y="277" class="nvg-cardfeat">Bezug zur Suche</text>
+<text x="40" y="92" class="nvg-rl" transform="rotate(-90 40 92)" text-anchor="middle">große Wirkung</text>
+<text x="40" y="236" class="nvg-rl" transform="rotate(-90 40 236)" text-anchor="middle">kleine Wirkung</text>
+<text x="240" y="326" text-anchor="middle" class="nvg-rl">wenig Aufwand</text>
+<text x="550" y="326" text-anchor="middle" class="nvg-rl">viel Aufwand</text>
+</svg>

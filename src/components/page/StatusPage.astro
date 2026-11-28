@@ -1,0 +1,425 @@
+---
+/**
+ * /status/ (+ EN/DE): pagina de status a unui client cu mentenanță, deschisă din linkul lui
+ * personal (?s=<cod>). Pagina e statică (noindex, scoasă din sitemap); datele le aduce
+ * src/scripts/status.ts de la /api/status/. Textele: i18n/status.ts; site-urile:
+ * src/data/monitorizare.ts. „Descarcă raportul” tipărește doar blocul cu datele, pe fundal alb.
+ */
+import PageHero from './PageHero.astro';
+import { asLocale, ROUTES } from '../../i18n/config';
+import { status } from '../../i18n/status';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = status(locale);
+const paths = Object.values(ROUTES.status);
+---
+
+<Base title={t.meta.title} description={t.meta.description} routeKey="status" noindex>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[t.crumb]}
+  />
+
+  <section class="st" data-st data-lang={locale} data-paths={JSON.stringify(paths)}>
+    <div class="mx-auto max-w-5xl px-4 sm:px-8">
+      <p class="st-msg" data-st-msg aria-live="polite">
+        {t.client.loading}
+      </p>
+
+      <div class="st-nocode" data-st-nocode hidden>
+        <h2 class="st-name">{t.noCode.title}</h2>
+        <p class="st-text">{t.noCode.text}</p>
+        <p class="st-links">
+          <a href={t.noCode.service.href}>{t.noCode.service.label}</a>
+          <a href={t.noCode.contact.href}>{t.noCode.contact.label}</a>
+        </p>
+      </div>
+
+      <div data-st-body hidden>
+        <p class="st-brand">Nova Visio Tech · novavisiotech.ro</p>
+        <div class="st-head">
+          <div>
+            <h2 class="st-name" data-st-name></h2>
+            <a class="st-url" data-st-url rel="noopener" target="_blank"></a>
+          </div>
+          <p class="st-now" data-st-now>
+            <span class="st-icon" data-st-now-icon aria-hidden="true"></span>
+            <span>
+              <strong data-st-now-title></strong>
+              <span class="st-now-sub" data-st-now-sub></span>
+            </span>
+          </p>
+        </div>
+
+        <div class="st-bar-row">
+          <p class="eyebrow text-text-2" data-st-period></p>
+          <div class="st-actions">
+            <label class="st-pick">
+              <span class="sr-only">{t.client.pick}</span>
+              <select data-st-months></select>
+            </label>
+            <button type="button" class="st-pdf" data-st-pdf>
+              {t.client.pdf}
+            </button>
+          </div>
+        </div>
+
+        <div class="st-kpis">
+          <div class="st-kpi">
+            <p class="st-k">{t.client.uptime}</p>
+            <p class="st-v" data-st-uptime></p>
+            <p class="st-s" data-st-uptime-sub></p>
+          </div>
+          <div class="st-kpi">
+            <p class="st-k">{t.client.response}</p>
+            <p class="st-v" data-st-response></p>
+            <p class="st-s">{t.client.responseSub}</p>
+          </div>
+          <div class="st-kpi">
+            <p class="st-k">{t.client.ssl}</p>
+            <p class="st-v" data-st-ssl></p>
+            <p class="st-s" data-st-ssl-sub></p>
+          </div>
+          <div class="st-kpi">
+            <p class="st-k">{t.client.backup}</p>
+            <p class="st-v" data-st-backup></p>
+            <p class="st-s" data-st-backup-sub></p>
+          </div>
+        </div>
+
+        <h3 class="st-h">{t.client.days}</h3>
+        <div class="st-strip-wrap">
+          <ol class="st-strip" data-st-days></ol>
+          <p class="st-tip" data-st-tip hidden></p>
+        </div>
+        <ul class="st-legend">
+          {(['good', 'warn', 'bad', 'none'] as const).map((k) => (
+            <li data-level={k}>
+              <span class="st-sw" aria-hidden="true">
+                {k === 'good' ? '✓' : k === 'warn' ? '!' : k === 'bad' ? '✕' : '–'}
+              </span>
+              {t.client.legend[k]}
+            </li>
+          ))}
+        </ul>
+
+        <h3 class="st-h">{t.client.incidents}</h3>
+        <ul class="st-incidents" data-st-incidents></ul>
+
+        <p class="st-note">{t.client.note}</p>
+      </div>
+    </div>
+    <template data-st-t set:html={JSON.stringify(t.client)} />
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/status';
+</script>
+
+<style>
+  .st {
+    padding: 1rem 0 6rem;
+    /* paleta de status (fixă, validată pentru daltonism; mereu cu iconiță și etichetă) */
+    --st-good: #0ca30c;
+    --st-warn: #fab219;
+    --st-bad: #d03b3b;
+    --st-none: rgb(126 156 200 / 0.18);
+  }
+  .st-msg:not(:empty) {
+    color: var(--color-text-2);
+  }
+  .st-brand {
+    display: none;
+  }
+  .st-name {
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .st-text {
+    max-width: 40rem;
+    margin-top: 0.8rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .st-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+  }
+  .st-links a,
+  .st-url {
+    color: var(--color-mint);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .st-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+  }
+  .st-now {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-surface);
+  }
+  .st-now strong {
+    display: block;
+  }
+  .st-now-sub {
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .st-icon {
+    display: grid;
+    flex: none;
+    place-content: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--st-none);
+    color: #000;
+    font-weight: 800;
+  }
+  .st-now[data-state='up'] .st-icon {
+    background: var(--st-good);
+  }
+  .st-now[data-state='down'] .st-icon {
+    background: var(--st-bad);
+    color: #fff;
+  }
+  .st-bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .st-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .st-pick select,
+  .st-pdf {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .st-pdf {
+    border-color: transparent;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .st-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+  }
+  .st-kpi {
+    padding: 1.2rem 1.3rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.2rem;
+    background: var(--color-surface);
+  }
+  .st-k {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+  }
+  .st-v {
+    margin-top: 0.4rem;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-s {
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .st-h {
+    margin-top: 3rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .st-strip-wrap {
+    position: relative;
+    margin-top: 1rem;
+  }
+  /* o bară pe zi: înălțime egală, culoarea spune starea; 2 px între bare, capete rotunjite */
+  .st-strip {
+    display: flex;
+    gap: 2px;
+    height: 3rem;
+  }
+  .st-strip :global(li) {
+    flex: 1;
+    border-radius: 4px;
+    background: var(--st-none);
+    cursor: default;
+  }
+  .st-strip :global(li[data-level='good']) {
+    background: var(--st-good);
+  }
+  .st-strip :global(li[data-level='warn']) {
+    background: var(--st-warn);
+  }
+  .st-strip :global(li[data-level='bad']) {
+    background: var(--st-bad);
+  }
+  .st-strip :global(li:hover) {
+    outline: 2px solid var(--color-text);
+    outline-offset: 1px;
+  }
+  .st-tip {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    z-index: 2;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.6rem;
+    background: var(--color-ink);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+  .st-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.2rem;
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .st-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .st-sw {
+    display: grid;
+    place-content: center;
+    width: 1.1rem;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: var(--st-none);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+  .st-legend [data-level='good'] .st-sw {
+    background: var(--st-good);
+  }
+  .st-legend [data-level='warn'] .st-sw {
+    background: var(--st-warn);
+  }
+  .st-legend [data-level='bad'] .st-sw {
+    background: var(--st-bad);
+    color: #fff;
+  }
+  .st-legend [data-level='none'] .st-sw {
+    color: var(--color-text-2);
+  }
+  .st-incidents {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .st-incidents :global(li) {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.8rem;
+    background: var(--color-surface);
+    font-variant-numeric: tabular-nums;
+  }
+  .st-incidents :global(li.st-empty) {
+    border-style: dashed;
+    background: none;
+    color: var(--color-text-2);
+  }
+  .st-note {
+    max-width: 48rem;
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+
+  /* raportul tipărit / PDF: doar blocul cu datele, negru pe alb, culorile barelor păstrate */
+  @media print {
+    :global(body > :not(main)),
+    :global(main > :not(.st)) {
+      display: none !important;
+    }
+    :global(html),
+    :global(body) {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .st {
+      padding: 0;
+      color: #000;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .st-brand {
+      display: block;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      color: #444;
+    }
+    .st-kpis {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .st-actions,
+    .st-msg,
+    .st-tip {
+      display: none !important;
+    }
+    .st-now,
+    .st-kpi,
+    .st-incidents :global(li) {
+      border-color: #ccc;
+      background: #fff;
+    }
+    .st-k,
+    .st-s,
+    .st-now-sub,
+    .st-legend,
+    .st-note,
+    .st-bar-row :global(.eyebrow) {
+      color: #444 !important;
+    }
+    .st-url {
+      color: #000;
+    }
+    .st-kpi,
+    .st-incidents :global(li) {
+      break-inside: avoid;
+    }
+  }
+</style>

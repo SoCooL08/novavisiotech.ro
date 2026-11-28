@@ -1,0 +1,18 @@
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Nielsen Norman Group study: compared with promotional copy, concise copy was 58% more usable, scannable copy 47%, objective copy 27%, and all three together 124%">
+<text x="20" y="26" class="nvg-cardlbl">HOW USABLE, COMPARED WITH PROMOTIONAL COPY</text>
+<text x="20" y="72" class="nvg-wt">Concise</text>
+<text x="20" y="90" class="nvg-cardfeat">half the words</text>
+<rect x="230" y="60" width="187" height="26" rx="7" class="f-blue"></rect>
+<text x="427" y="79" class="nvg-wt">+58%</text>
+<text x="20" y="128" class="nvg-wt">Scannable</text>
+<text x="20" y="146" class="nvg-cardfeat">headings, lists, keywords</text>
+<rect x="230" y="116" width="152" height="26" rx="7" class="f-blue"></rect>
+<text x="392" y="135" class="nvg-wt">+47%</text>
+<text x="20" y="184" class="nvg-wt">Objective</text>
+<text x="20" y="202" class="nvg-cardfeat">no praise, just facts</text>
+<rect x="230" y="172" width="87" height="26" rx="7" class="f-blue"></rect>
+<text x="327" y="191" class="nvg-wt">+27%</text>
+<text x="20" y="236" class="nvg-wt">All three</text>
+<rect x="230" y="222" width="400" height="26" rx="7" class="f-cyan"></rect>
+<text x="640" y="241" class="nvg-cardnum">+124%</text>
+</svg>

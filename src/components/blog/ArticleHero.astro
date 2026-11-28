@@ -1,0 +1,271 @@
+---
+/* Antetul unui articol: cale de navigare, temă, titlul cu bucata în mentă, autor, data, coperta. */
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import NvtMark from '../../assets/brand/nvt-mark.svg';
+import { breadcrumbSchema } from '../../config/seo';
+import { blogIn, categoryLabel, formatDate, titleTokens } from '../../i18n/blog';
+import { articlePaths, asLocale, ROUTES } from '../../i18n/config';
+import { ui } from '../../i18n/ui';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  minutes: number;
+}
+const { post, minutes } = Astro.props;
+const { data } = post;
+const locale = asLocale(Astro.currentLocale);
+const BLOG = blogIn(locale);
+const t = ui(locale).breadcrumb;
+const crumbs = [
+  { label: t.home, href: ROUTES.home[locale] },
+  BLOG.crumb,
+  { label: data.title, href: articlePaths(post.id)[locale] ?? '' },
+];
+const schema = breadcrumbSchema(crumbs);
+
+// „Cât costă un site în România în 2026 — cifre reale, pe categorii” → normal / mentă / normal
+const tokens = titleTokens(data.title, data.highlight);
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const updated = iso(data.updatedAt) !== iso(data.publishedAt);
+---
+
+<header class="a-hero relative isolate pt-28 sm:pt-36">
+  <div class="a-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <nav aria-label={t.aria} class="a-in">
+      <ol class="crumbs flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-text-2">
+        {crumbs.map((c, i) => (
+          <li class="flex min-w-0 items-center gap-2">
+            {i > 0 && (
+              <span class="text-muted" aria-hidden="true">
+                /
+              </span>
+            )}
+            {i === crumbs.length - 1 ? (
+              <span aria-current="page" class="crumb-current text-text">
+                {c.label}
+              </span>
+            ) : (
+              <a href={c.href}>{c.label}</a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="max-w-5xl">
+      <p class="a-in d1 mt-10 flex flex-wrap items-center gap-3">
+        <a href={`${BLOG.crumb.href}#tema-${data.category}`} class="a-chip">
+          {categoryLabel(data.category, locale)}
+        </a>
+        <span class="eyebrow text-text-2">{data.kicker}</span>
+      </p>
+      <!-- o singură expresie: rândurile noi dintre bucăți ar pune un spațiu înainte de virgulă -->
+      <h1 data-morph-target="morph-title" class="a-title mt-6">
+        {tokens.map((k) =>
+          k.mint || k.nowrap ? (
+            <span class:list={[k.mint && 'text-mint', k.nowrap && 'whitespace-nowrap']}>{k.t}</span>
+          ) : (
+            k.t
+          ),
+        )}
+      </h1>
+      <p class="a-in d2 mt-7 max-w-3xl text-lg leading-relaxed text-text-2 sm:text-xl">
+        {data.lede}
+      </p>
+      <div class="a-in d3 mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
+        <a href={BLOG.article.author.href} class="a-author">
+          <span class="a-avatar" aria-hidden="true">
+            <NvtMark class="h-5 w-auto" />
+          </span>
+          <span>
+            <span class="block font-bold text-text">{BLOG.article.author.name}</span>
+            <span class="block text-text-2">{BLOG.article.author.role}</span>
+          </span>
+        </a>
+        <dl class="a-meta">
+          <div>
+            <dt>{updated ? BLOG.updated : BLOG.published}</dt>
+            <dd>
+              <time datetime={iso(data.updatedAt)}>{formatDate(data.updatedAt, locale)}</time>
+            </dd>
+          </div>
+          <div>
+            <dt class="sr-only">{BLOG.readingTime}</dt>
+            <dd>{BLOG.minutes(minutes)}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div id="morph-target" data-morph-target="morph" class="a-cover a-in d3 mt-12 sm:mt-16">
+      <Picture
+        src={data.cover}
+        alt={data.coverAlt}
+        formats={['avif', 'webp']}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1440px) 86rem, calc(100vw - 2rem)"
+        loading="eager"
+        fetchpriority="high"
+        class="a-cover-img"
+      />
+    </div>
+  </div>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+</header>
+
+<style>
+  .crumbs a {
+    transition: color 0.3s ease;
+  }
+  .crumbs a:hover {
+    color: var(--color-text);
+  }
+  .crumb-current {
+    display: block;
+    max-width: min(32ch, 60vw);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .a-glow {
+    background:
+      radial-gradient(42rem 28rem at 80% 0%, rgb(46 123 255 / 0.2), transparent 70%),
+      radial-gradient(30rem 20rem at 15% 30%, rgb(46 230 198 / 0.07), transparent 70%);
+  }
+  .a-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0 1rem;
+    border: 1px solid rgb(46 230 198 / 0.35);
+    border-radius: 999px;
+    background: rgb(46 230 198 / 0.06);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-mint);
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .a-chip::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+    box-shadow: 0 0 10px var(--color-mint);
+  }
+  .a-chip:hover {
+    border-color: var(--color-mint);
+    background: rgb(46 230 198 / 0.12);
+  }
+  .a-title {
+    font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .a-author {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .a-avatar {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 1px solid rgb(46 230 198 / 0.35);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, rgb(46 123 255 / 0.3), var(--color-surface));
+    box-shadow: 0 0 24px rgb(46 230 198 / 0.12);
+  }
+  .a-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+  .a-meta div {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .a-meta dt {
+    color: var(--color-text-2);
+  }
+  .a-cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--color-line);
+    border-radius: clamp(1.25rem, 3vw, 2.25rem);
+    background: var(--color-surface);
+    box-shadow:
+      0 40px 120px -40px rgb(46 123 255 / 0.35),
+      0 0 0 1px rgb(0 0 0 / 0.4);
+  }
+  @media (min-width: 1024px) {
+    .a-cover {
+      aspect-ratio: 21 / 9;
+    }
+  }
+  .a-cover :global(.a-cover-img) {
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* titlul și textul pornesc estompate, nu invizibile (candidați LCP) */
+    .a-title {
+      animation: a-focus 1.1s var(--ease-out-expo) backwards;
+    }
+    .a-in {
+      animation: a-in 1s var(--ease-out-expo) backwards;
+    }
+    .a-in.d1 {
+      animation-delay: 0.1s;
+    }
+    .a-in.d2 {
+      animation-delay: 0.3s;
+    }
+    .a-in.d3 {
+      animation-delay: 0.45s;
+    }
+    /* coperta urcă puțin mai încet decât pagina (paralaxă, CSS pur) */
+    @supports (animation-timeline: view()) {
+      .a-cover :global(.a-cover-img) {
+        animation: a-parallax linear both;
+        animation-timeline: view();
+        animation-range: cover 40% exit;
+      }
+    }
+  }
+  @keyframes a-focus {
+    from {
+      opacity: 0.2;
+      filter: blur(12px);
+      translate: 0 0.2em;
+    }
+  }
+  @keyframes a-in {
+    from {
+      opacity: 0.2;
+      filter: blur(6px);
+      translate: 0 14px;
+    }
+  }
+  @keyframes a-parallax {
+    to {
+      translate: 0 -10%;
+    }
+  }
+</style>

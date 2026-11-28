@@ -1,0 +1,432 @@
+---
+/**
+ * Diagrama arhitecturii de pe /serban-hila/ (27 nov 2026, pentru recrutori full-stack: cum e făcut
+ * site-ul, nu doar cum arată). Nodurile sunt carduri HTML (citibile pe orice ecran), iar firul unui
+ * drum se desenează cu JavaScript peste ele, din pozițiile reale ale cardurilor; un „pachet” merge pe
+ * fir și pașii din dreapta se aprind pe rând. Fără JavaScript se văd cardurile și toți pașii, ca listă.
+ *
+ * Faptele sunt verificate în cod pe 27 nov: limitele din wrangler.jsonc (audit 6, asistent 10,
+ * formulare 3 pe minut), Calendar = Durable Object cu SQLite, Monitor pornit de cron și raportul lunar
+ * pe email (src/lib/monitor.ts), Web Vitals prin sendBeacon (src/scripts/vitale.ts).
+ */
+import { asLocale } from '../../i18n/config';
+import { founder, type ArchNode, type ArchScenario } from '../../i18n/fondator';
+
+const locale = asLocale(Astro.currentLocale);
+const t = founder(locale).arch;
+
+const ROWS: { key: keyof typeof t.rows; nodes: ArchNode[] }[] = [
+  { key: 'start', nodes: ['visitor', 'cron', 'dev'] },
+  { key: 'edge', nodes: ['static', 'worker', 'deploy'] },
+  { key: 'worker', nodes: ['limit', 'turnstile', 'api'] },
+  { key: 'state', nodes: ['calendar', 'monitor', 'analytics'] },
+  { key: 'outside', nodes: ['claude', 'resend', 'web', 'ci'] },
+];
+const PATHS: Record<ArchScenario, ArchNode[]> = {
+  ai: ['visitor', 'worker', 'limit', 'api', 'claude'],
+  page: ['visitor', 'static'],
+  audit: ['visitor', 'worker', 'limit', 'api', 'web'],
+  booking: ['visitor', 'worker', 'limit', 'turnstile', 'calendar', 'resend'],
+  monitor: ['cron', 'worker', 'monitor', 'web', 'resend'],
+  vitals: ['visitor', 'worker', 'api', 'analytics'],
+  pr: ['dev', 'ci', 'deploy', 'static'],
+};
+const order = Object.keys(PATHS) as ArchScenario[];
+// un pas de text pentru fiecare nod din drum: altfel animația și lista nu s-ar potrivi
+for (const id of order) {
+  if (t.scenarios[id].steps.length !== PATHS[id].length)
+    throw new Error(
+      `arch.${id}: ${t.scenarios[id].steps.length} pași pentru ${PATHS[id].length} noduri`,
+    );
+}
+---
+
+<section aria-labelledby="ar-titlu" class="py-14 sm:py-20">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <p class="eyebrow reveal text-mint">{t.eyebrow}</p>
+    <h2 id="ar-titlu" class="display reveal mt-4 text-[clamp(2rem,4.4vw,3.6rem)]">
+      {t.title} <span class="text-mint">{t.accent}</span>
+    </h2>
+    <p class="reveal mt-4 max-w-3xl text-lg leading-relaxed text-text-2">{t.text}</p>
+
+    <div class="ar reveal mt-10" data-ar data-paths={JSON.stringify(PATHS)}>
+      <div class="ar-picks" role="group" aria-label={t.pick} data-ar-picks hidden>
+        {order.map((id) => (
+          <button type="button" data-sc={id} aria-pressed="false">
+            {t.scenarios[id].label}
+          </button>
+        ))}
+      </div>
+
+      <div class="ar-layout">
+        <div class="ar-board" data-ar-board>
+          <svg class="ar-wires" aria-hidden="true" data-ar-svg>
+            <path class="ar-ghost" data-ar-ghost></path>
+            <path class="ar-wire" data-ar-wire></path>
+            <circle class="ar-dot" data-ar-dot r="6" cx="-20" cy="-20"></circle>
+          </svg>
+          {ROWS.map((row) => (
+            <div class="ar-row">
+              <p class="ar-rowlabel">{t.rows[row.key]}</p>
+              <ul class="ar-nodes">
+                {row.nodes.map((n) => (
+                  <li class="ar-node" data-node={n}>
+                    <strong>{t.nodes[n].label}</strong>
+                    <span>{t.nodes[n].sub}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div class="ar-steps" aria-live="polite">
+          {order.map((id) => (
+            <div class="ar-sc" data-panel={id}>
+              <h3>{t.scenarios[id].label}</h3>
+              <ol>
+                {t.scenarios[id].steps.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ol>
+            </div>
+          ))}
+          <button type="button" class="ar-replay" data-ar-replay hidden>
+            <span aria-hidden="true">↻</span>
+            {t.replay}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ar]');
+  if (root) {
+    const paths: Record<string, string[]> = JSON.parse(root.dataset.paths ?? '{}');
+    const board = root.querySelector<HTMLElement>('[data-ar-board]')!;
+    const svg = root.querySelector<SVGSVGElement>('[data-ar-svg]')!;
+    const ghost = root.querySelector<SVGPathElement>('[data-ar-ghost]')!;
+    const wire = root.querySelector<SVGPathElement>('[data-ar-wire]')!;
+    const dot = root.querySelector<SVGCircleElement>('[data-ar-dot]')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-sc]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const replay = root.querySelector<HTMLButtonElement>('[data-ar-replay]')!;
+    const nodeEl = (id: string) => board.querySelector<HTMLElement>(`[data-node="${id}"]`)!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = '';
+    let raf = 0;
+
+    // firul: curbe între centrele cardurilor, în pixelii tablei
+    const geometry = (ids: string[]) => {
+      const b = board.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
+      const pts = ids.map((id) => {
+        const r = nodeEl(id).getBoundingClientRect();
+        return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 };
+      });
+      let d = `M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      const marks = [0];
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1];
+        const c = pts[i];
+        const dy = c.y - a.y;
+        if (Math.abs(dy) < 8) {
+          // aceeași linie: un arc pe deasupra
+          d += ` C${a.x} ${a.y - 70} ${c.x} ${c.y - 70} ${c.x} ${c.y}`;
+        } else {
+          d += ` C${a.x} ${a.y + dy * 0.55} ${c.x} ${c.y - dy * 0.55} ${c.x} ${c.y}`;
+        }
+        ghost.setAttribute('d', d);
+        marks.push(ghost.getTotalLength());
+      }
+      ghost.setAttribute('d', d);
+      wire.setAttribute('d', d);
+      return marks;
+    };
+
+    const mark = (ids: string[], step: number) => {
+      board.querySelectorAll<HTMLElement>('[data-node]').forEach((n) => {
+        const at = ids.indexOf(n.dataset.node!);
+        n.classList.toggle('in-path', at >= 0);
+        n.classList.toggle('on', at >= 0 && at <= step);
+      });
+      const panel = panels.find((p) => p.dataset.panel === current);
+      panel?.querySelectorAll('li').forEach((li, i) => {
+        li.classList.toggle('done', i < step);
+        li.classList.toggle('now', i === step);
+      });
+    };
+
+    const play = (id: string, animate = !calm) => {
+      cancelAnimationFrame(raf);
+      current = id;
+      root.setAttribute('data-active', '');
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sc === id)));
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+      const ids = paths[id];
+      const marks = geometry(ids);
+      const total = marks.at(-1)!;
+      wire.style.strokeDasharray = `${total} ${total}`;
+      if (!animate) {
+        wire.style.strokeDashoffset = '0';
+        dot.setAttribute('cx', '-20');
+        mark(ids, ids.length - 1);
+        replay.hidden = calm;
+        return;
+      }
+      replay.hidden = true;
+      const perSeg = 750;
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const k = Math.min((now - t0) / (perSeg * (ids.length - 1)), 1);
+        const len = total * k;
+        wire.style.strokeDashoffset = String(total - len);
+        const p = wire.getPointAtLength(len);
+        dot.setAttribute('cx', p.x.toFixed(1));
+        dot.setAttribute('cy', p.y.toFixed(1));
+        const step = marks.filter((m) => m <= len + 0.5).length - 1;
+        mark(ids, step);
+        if (k < 1) raf = requestAnimationFrame(tick);
+        else replay.hidden = false;
+      };
+      raf = requestAnimationFrame(tick);
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => play(b.dataset.sc!)));
+    replay.addEventListener('click', () => play(current));
+    // la redimensionare, firul se recalculează (fără să reia animația)
+    new ResizeObserver(() => current && play(current, false)).observe(board);
+
+    root.querySelector<HTMLElement>('[data-ar-picks]')!.hidden = false;
+    panels.forEach((p) => (p.hidden = true));
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        play(buttons[0].dataset.sc!);
+      },
+      { rootMargin: '0px 0px -30% 0px' },
+    );
+    io.observe(board);
+  }
+</script>
+
+<style>
+  .ar-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .ar-picks[hidden] {
+    display: none;
+  }
+  .ar-picks button {
+    min-height: 2.75rem;
+    padding: 0 1.05rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+    color: var(--color-text);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      color 0.2s;
+  }
+  .ar-picks button:hover {
+    border-color: color-mix(in srgb, var(--color-mint) 55%, var(--color-line));
+  }
+  .ar-picks button[aria-pressed='true'] {
+    background: var(--color-mint);
+    border-color: var(--color-mint);
+    color: var(--color-ink);
+  }
+
+  .ar-layout {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    .ar-layout {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      align-items: start;
+    }
+  }
+
+  .ar-board {
+    position: relative;
+    display: grid;
+    gap: 0.9rem;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(90% 70% at 50% 0%, rgb(46 123 255 / 0.1), transparent 65%),
+      color-mix(in srgb, var(--color-surface) 70%, transparent);
+  }
+  .ar-wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .ar-ghost {
+    fill: none;
+    stroke: color-mix(in srgb, var(--color-text) 18%, transparent);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+  }
+  .ar-wire {
+    fill: none;
+    stroke: var(--color-mint);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgb(46 230 198 / 0.7));
+  }
+  .ar-dot {
+    fill: #fff;
+    filter: drop-shadow(0 0 8px var(--color-mint)) drop-shadow(0 0 16px var(--color-mint));
+  }
+
+  .ar-row {
+    display: grid;
+    gap: 0.4rem;
+  }
+  @media (width >= 48rem) {
+    .ar-row {
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      align-items: center;
+      gap: 1rem;
+    }
+  }
+  .ar-rowlabel {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+  .ar-nodes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.6rem;
+  }
+  .ar-node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--color-ink) 92%, var(--color-surface));
+    transition:
+      opacity 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+  .ar-node strong {
+    font-size: 0.92rem;
+    line-height: 1.25;
+  }
+  .ar-node span {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--color-text-2);
+  }
+  /* doar textul se estompează: fundalul rămâne opac, ca firul să nu se vadă prin card */
+  [data-active] .ar-node:not(.in-path) > * {
+    opacity: 0.32;
+  }
+  .ar-node > * {
+    transition: opacity 0.3s;
+  }
+  .ar-node.on {
+    border-color: var(--color-mint);
+    box-shadow:
+      0 0 0 1px var(--color-mint),
+      0 0 26px -6px rgb(46 230 198 / 0.7);
+  }
+
+  .ar-steps {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  }
+  .ar-sc + .ar-sc {
+    margin-top: 1.5rem;
+  }
+  .ar-sc[hidden] {
+    display: none;
+  }
+  .ar-sc h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  .ar-sc ol {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+    counter-reset: ar;
+  }
+  .ar-sc li {
+    position: relative;
+    padding-left: 2.1rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+    counter-increment: ar;
+    transition:
+      color 0.3s,
+      opacity 0.3s;
+  }
+  .ar-sc li::before {
+    content: counter(ar);
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-2);
+  }
+  [data-active] .ar-sc li:not(.done, .now) {
+    opacity: 0.45;
+  }
+  .ar-sc li.now {
+    color: var(--color-text);
+  }
+  .ar-sc li:is(.done, .now)::before {
+    border-color: var(--color-mint);
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  .ar-replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    margin-top: 1.2rem;
+    padding: 0 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-text) 28%, transparent);
+    border-radius: 999px;
+    color: var(--color-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ar-replay[hidden] {
+    display: none;
+  }
+</style>

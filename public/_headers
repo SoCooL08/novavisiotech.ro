@@ -1,0 +1,36 @@
+# Header-e de securitate pentru toate paginile.
+# script-src / style-src vin din <meta> CSP generat de Astro (cu hash-uri); aici stau doar
+# directivele care nu funcționează în <meta>. Cele două politici se aplică împreună.
+#
+# Rapoartele (report-uri / report-to → /api/csp/, src/pages/api/csp.ts): <meta> nu poate raporta,
+# deci politica „doar raportare” de mai jos repetă regulile importante fără hash-uri ('unsafe-inline'
+# = scripturile noastre inline nu apar în rapoarte) și raportează ce ar fi blocat: un script de pe alt
+# domeniu (o funcție Cloudflare, o extensie), plus Trusted Types (un innerHTML din cod). Dacă rapoartele
+# de Trusted Types rămân goale după lansare, require-trusted-types-for 'script' poate trece în <meta>.
+#
+# HSTS cu includeSubDomains: pe 19 oct toate subdomeniile cu site (www, crm, mail) aveau HTTPS valid
+# (ftp n-are site). Orice subdomeniu nou trebuie să aibă HTTPS: browserele nu-l mai deschid pe http.
+#
+# Speculation-Rules = pagini instant (Chrome, Edge): pagina din link se pregătește în fundal la
+# hover (desktop) sau la atingere (telefon). Regulile stau într-un fișier, nu într-un <script> din
+# pagină: nu adaugă octeți la HTML și nu cer hash în CSP. Detalii în docs/STADIU.md, „Pagini instant”.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Reporting-Endpoints: csp="/api/csp/"
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'; report-uri /api/csp/; report-to csp
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; require-trusted-types-for 'script'; report-uri /api/csp/; report-to csp
+  Speculation-Rules: "/speculation-rules.json"
+
+# Contactul lui Serban (cartea de vizită de pe /serban-hila/): telefonul îl deschide direct în agendă.
+/serban-hila.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="serban-hila.vcf"
+
+# Chrome citește regulile doar cu tipul ăsta (fără el le ignoră, iar site-ul merge ca înainte).
+/speculation-rules.json
+  Content-Type: application/speculationrules+json

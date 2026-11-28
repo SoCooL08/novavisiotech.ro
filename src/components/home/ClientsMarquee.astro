@@ -1,0 +1,117 @@
+---
+import { CLIENTS } from '../../data/clients';
+import { asLocale } from '../../i18n/config';
+import { home } from '../../i18n/home';
+
+const t = home(asLocale(Astro.currentLocale));
+const typeOf = (id: string) => t.portfolio.clients[id]?.type.split(' · ')[0] ?? '';
+---
+
+<section aria-labelledby="clienti-titlu" class="relative border-y border-line py-10 sm:py-14">
+  <div class="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-8">
+    <h2 id="clienti-titlu" class="eyebrow text-text-2">
+      {t.marquee.title}
+    </h2>
+    <button
+      type="button"
+      data-marquee-toggle
+      class="eyebrow rounded-full border border-line px-3 py-1.5 text-text-2 hover:text-text"
+      aria-pressed="false"
+      data-pause={t.marquee.pause}
+      data-play={t.marquee.play}
+    >
+      {t.marquee.pause}
+    </button>
+  </div>
+
+  <div data-marquee class="marquee mt-8">
+    <div class="marquee-track">
+      {[0, 1].map((copy) => (
+        <ul class="marquee-list" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {CLIENTS.map((c) => (
+            <li class="flex items-center gap-4">
+              <span class="client-name text-[clamp(1.6rem,4vw,3rem)] font-extrabold tracking-[-0.03em] uppercase">
+                {c.name}
+              </span>
+              <span class="eyebrow hidden text-text-2 sm:inline">{typeOf(c.id)}</span>
+              <span class="text-mint" aria-hidden="true">
+                ✦
+              </span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
+  const marquee = document.querySelector<HTMLElement>('[data-marquee]');
+  toggle?.addEventListener('click', () => {
+    const paused = marquee?.toggleAttribute('data-paused') ?? false;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = (paused ? toggle.dataset.play : toggle.dataset.pause) ?? '';
+  });
+</script>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+  }
+  .marquee-list {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+  }
+  .client-name {
+    color: var(--color-text-2);
+    transition: color 0.3s ease;
+  }
+  .client-name:hover {
+    color: var(--color-text);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee-track {
+      animation: marquee 45s linear infinite;
+    }
+    .marquee:hover .marquee-track,
+    .marquee[data-paused] .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  /* Fără mișcare: lista se așază pe rânduri, fără copia duplicată și fără butonul de pauză. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      mask-image: none;
+    }
+    .marquee-track {
+      width: auto;
+      justify-content: center;
+      padding-inline: 1rem;
+    }
+    .marquee-list {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 1rem;
+      padding-right: 0;
+    }
+    .marquee-list[aria-hidden],
+    [data-marquee-toggle] {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nielsen Norman Group: 79 % der Nutzer scannen eine neue Seite, nur 16 % lesen Wort für Wort; 2018 entfielen 57 % der Zeit auf einer Seite auf den ersten Bildschirm, 74 % auf die ersten zwei und 81 % auf die ersten drei">
+<rect x="20" y="16" width="330" height="190" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="46" class="nvg-cardlbl">WIE SIE LESEN (NN/G, 1997)</text>
+<text x="40" y="104" class="f-cyan" font-weight="800" font-size="46">79%</text>
+<text x="150" y="88" class="nvg-wt">scannen</text>
+<text x="150" y="108" class="nvg-cardfeat">jede neue Seite</text>
+<text x="40" y="168" class="nvg-wt" font-weight="800" font-size="34">16%</text>
+<text x="132" y="154" class="nvg-wt">lesen alles</text>
+<text x="132" y="174" class="nvg-cardfeat">Wort für Wort</text>
+<rect x="370" y="16" width="330" height="190" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="390" y="46" class="nvg-cardlbl">WOHIN SIE SCHAUEN (NN/G, 2018)</text>
+<text x="390" y="88" class="nvg-wt">erster Bildschirm</text>
+<rect x="520" y="74" width="91" height="18" rx="5" class="f-cyan"></rect>
+<text x="620" y="88" class="nvg-cardnum" font-size="18">57%</text>
+<text x="390" y="132" class="nvg-wt">erste 2 Bildschirme</text>
+<rect x="520" y="118" width="118" height="18" rx="5" class="f-blue"></rect>
+<text x="646" y="132" class="nvg-wt">74%</text>
+<text x="390" y="176" class="nvg-wt">erste 3 Bildschirme</text>
+<rect x="520" y="162" width="130" height="18" rx="5" class="f-blue"></rect>
+<text x="658" y="176" class="nvg-wt">81%</text>
+</svg>

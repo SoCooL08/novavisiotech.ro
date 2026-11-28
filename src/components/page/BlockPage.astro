@@ -1,0 +1,170 @@
+---
+import { serviceSchema } from '../../config/seo';
+import { waLink } from '../../config/site';
+import type { BlockPage, PlansBlock } from '../../i18n/types';
+import Base from '../../layouts/Base.astro';
+import Blocks from '../blocks/Blocks.astro';
+import HeroVisual from '../blocks/HeroVisual.astro';
+import FinalCta from '../home/FinalCta.astro';
+import Button from '../ui/Button.astro';
+import PageHero from './PageHero.astro';
+
+interface Props {
+  page: BlockPage;
+}
+const { page } = Astro.props;
+const { hero, cta } = page;
+const url = page.crumbs.at(-1)?.href ?? Astro.url.pathname;
+/* Cifrele din hero ca „odometru”: fiecare cifră e o coloană de 10 cifre, cu cea reală sus (deci
+   fără CSS sau cu „reduce motion” se vede direct valoarea), iar animația o rulează de jos în sus.
+   Cititoarele de ecran citesc valoarea întreagă din .sr-only. */
+const odometer = (value: string) =>
+  [...value].map((ch) =>
+    /\d/.test(ch) ? Array.from({ length: 10 }, (_, k) => (Number(ch) - k + 10) % 10) : ch,
+  );
+// Pachetele din pagină devin ofertele serviciului în JSON-LD (aceleași prețuri ca pe /preturi/).
+const plans = page.blocks
+  .filter((b): b is PlansBlock => b.type === 'plans')
+  .flatMap((b) => b.plans);
+const schema = page.service
+  ? [
+      serviceSchema({
+        name: page.service.name,
+        type: page.service.type,
+        description: page.meta.description,
+        url,
+        plans,
+      }),
+    ]
+  : [];
+/* Pagina construită din blocuri: hero (cu ilustrație), blocurile în ordine, CTA-ul paginii. */
+---
+
+<Base title={page.meta.title} description={page.meta.description} schema={schema}>
+  <PageHero
+    eyebrow={hero.eyebrow}
+    title={hero.title}
+    accent={hero.accent}
+    lead={hero.lead}
+    crumbs={page.crumbs}
+  >
+    <div class="mt-9 flex flex-wrap items-center gap-3">
+      <Button href={waLink(hero.primary.message)} size="lg" magnetic>
+        {hero.primary.label} <span aria-hidden="true">→</span>
+      </Button>
+      {hero.secondary && (
+        <Button href={hero.secondary.href} size="lg" variant="ghost">
+          {hero.secondary.label}
+        </Button>
+      )}
+    </div>
+    {hero.facts && (
+      <dl class="mt-10 grid max-w-2xl grid-cols-3 gap-4 border-t border-line pt-6 sm:gap-8">
+        {hero.facts.map((f) => (
+          <div class="flex flex-col-reverse justify-end">
+            <dt class="mt-1 text-sm leading-snug text-text-2">{f.label}</dt>
+            <dd class="text-[clamp(1.4rem,3vw,2.2rem)] font-extrabold tracking-tight">
+              <span class="sr-only">{f.value}</span>
+              <span class="odo" aria-hidden="true">
+                {odometer(f.value).map((part) =>
+                  typeof part === 'string' ? (
+                    part
+                  ) : (
+                    <span class="odo-d">
+                      <span>
+                        {part.map((n) => (
+                          <i>{n}</i>
+                        ))}
+                      </span>
+                    </span>
+                  ),
+                )}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    {hero.visual && (
+      <Fragment slot="aside">
+        <HeroVisual visual={hero.visual} />
+      </Fragment>
+    )}
+  </PageHero>
+
+  <Blocks blocks={page.blocks} />
+
+  {cta && (
+    <FinalCta
+      eyebrow={cta.eyebrow}
+      title={cta.title}
+      text={cta.text}
+      label={cta.label}
+      message={cta.message}
+      secondary={cta.secondary}
+    />
+  )}
+</Base>
+
+<style>
+  .odo {
+    display: inline-block;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .odo-d {
+    display: inline-block;
+    height: 1.15em;
+    overflow: clip;
+    vertical-align: top;
+  }
+  .odo-d > span,
+  .odo-d i {
+    display: block;
+    font-style: normal;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .odo-d > span {
+      animation: odo-roll 1.9s cubic-bezier(0.2, 0.7, 0.1, 1) 0.6s backwards;
+    }
+    .odo-d:nth-child(2) > span {
+      animation-delay: 0.75s;
+    }
+    .odo-d:nth-child(3) > span {
+      animation-delay: 0.9s;
+    }
+    dl > :nth-child(2) .odo-d > span {
+      animation-duration: 2.2s;
+    }
+    dl > :nth-child(3) .odo-d > span {
+      animation-duration: 2.5s;
+    }
+  }
+  /* Pe telefon cifrele stau sub ecran la încărcare: se rotesc cu degetul, când intră în ecran. */
+  @media (prefers-reduced-motion: no-preference) and (max-width: 1023.98px) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      .odo {
+        view-timeline: --odo block;
+      }
+      .odo-d > span {
+        animation: odo-roll linear both;
+        animation-timeline: --odo;
+        animation-range: entry 0% cover 40%;
+      }
+      .odo-d:nth-child(2) > span,
+      dl > :nth-child(2) .odo-d > span {
+        animation-range: entry 20% cover 46%;
+      }
+      .odo-d:nth-child(3) > span,
+      dl > :nth-child(3) .odo-d > span {
+        animation-range: entry 40% cover 52%;
+      }
+    }
+  }
+  @keyframes odo-roll {
+    from {
+      transform: translateY(calc(-100% + 1.15em));
+    }
+  }
+</style>

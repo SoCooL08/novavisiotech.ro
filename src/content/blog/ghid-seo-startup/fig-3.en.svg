@@ -1,0 +1,27 @@
+<svg viewBox="0 0 720 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="What to do with a page based on its impressions and click-through rate in Search Console">
+<text x="34" y="164" class="nvg-cardlbl" transform="rotate(-90 34 164)" text-anchor="middle">IMPRESSIONS</text>
+<text x="56" y="94" class="nvg-rl">many</text>
+<text x="56" y="242" class="nvg-rl">few</text>
+<rect x="110" y="24" width="290" height="130" rx="14" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="130" y="52" class="nvg-cardlbl">MANY IMPRESSIONS · LOW CTR</text>
+<text x="130" y="80" class="nvg-cardtitle">Rewrite the title and description</text>
+<text x="130" y="106" class="nvg-cardfeat">Google shows you, but people don’t see</text>
+<text x="130" y="126" class="nvg-cardfeat">the answer they want in the result</text>
+<rect x="416" y="24" width="290" height="130" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="436" y="52" class="nvg-cardlbl">MANY IMPRESSIONS · HIGH CTR</text>
+<text x="436" y="80" class="nvg-cardtitle">The page works: strengthen it</text>
+<text x="436" y="106" class="nvg-cardfeat">link to it from other pages and add</text>
+<text x="436" y="126" class="nvg-cardfeat">answers to related questions</text>
+<rect x="110" y="172" width="290" height="130" rx="14" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="130" y="200" class="nvg-cardlbl">FEW IMPRESSIONS · LOW CTR</text>
+<text x="130" y="228" class="nvg-cardtitle">Check indexing and intent</text>
+<text x="130" y="254" class="nvg-cardfeat">is the page in Google? does it really</text>
+<text x="130" y="274" class="nvg-cardfeat">answer what people are looking for?</text>
+<rect x="416" y="172" width="290" height="130" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="436" y="200" class="nvg-cardlbl">FEW IMPRESSIONS · HIGH CTR</text>
+<text x="436" y="228" class="nvg-cardtitle">Expand the topic</text>
+<text x="436" y="254" class="nvg-cardfeat">whoever finds it wants it; cover</text>
+<text x="436" y="274" class="nvg-cardfeat">the neighboring searches too</text>
+<text x="255" y="328" text-anchor="middle" class="nvg-rl">low click-through rate</text>
+<text x="561" y="328" text-anchor="middle" class="nvg-rl">high click-through rate</text>
+</svg>

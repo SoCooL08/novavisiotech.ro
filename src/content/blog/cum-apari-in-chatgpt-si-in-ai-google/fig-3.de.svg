@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Der Weg zu KI-Antworten: Bei Google muss die Seite indexiert und für ein Snippet berechtigt sein, dann kann sie als Link in AI Overviews oder im KI-Modus erscheinen; bei ChatGPT muss OAI-SearchBot die Seite lesen können, dann kann sie als Quelle in Suchantworten erscheinen">
+<text x="20" y="26" class="nvg-cardlbl">GOOGLE (AI OVERVIEWS, KI-MODUS)</text>
+<rect x="20" y="40" width="200" height="56" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="74" class="nvg-wt">Seite indexiert</text>
+<text x="232" y="74" class="nvg-wt">→</text>
+<rect x="258" y="40" width="210" height="56" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="276" y="74" class="nvg-wt">Berechtigt für Snippet</text>
+<text x="480" y="74" class="nvg-wt">→</text>
+<rect x="506" y="40" width="194" height="56" rx="12" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="524" y="74" class="nvg-cardnum" font-size="16">Link als Quelle</text>
+<text x="20" y="134" class="nvg-cardlbl">CHATGPT (SUCHE)</text>
+<rect x="20" y="148" width="200" height="56" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="182" class="nvg-wt">Robots.txt erlaubt</text>
+<text x="232" y="182" class="nvg-wt">→</text>
+<rect x="258" y="148" width="210" height="56" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="276" y="182" class="nvg-wt">OAI-SearchBot liest</text>
+<text x="480" y="182" class="nvg-wt">→</text>
+<rect x="506" y="148" width="194" height="56" rx="12" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="524" y="182" class="nvg-cardnum" font-size="16">Kann Quelle sein</text>
+</svg>

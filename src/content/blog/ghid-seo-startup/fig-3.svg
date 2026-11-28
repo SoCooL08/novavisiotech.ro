@@ -1,0 +1,27 @@
+<svg viewBox="0 0 720 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ce faci cu o pagină în funcție de afișări și rata de clic din Search Console">
+<text x="34" y="164" class="nvg-cardlbl" transform="rotate(-90 34 164)" text-anchor="middle">AFIȘĂRI</text>
+<text x="56" y="94" class="nvg-rl">multe</text>
+<text x="56" y="242" class="nvg-rl">puține</text>
+<rect x="110" y="24" width="290" height="130" rx="14" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="130" y="52" class="nvg-cardlbl">MULTE AFIȘĂRI · CTR MIC</text>
+<text x="130" y="80" class="nvg-cardtitle">Rescrie titlul și descrierea</text>
+<text x="130" y="106" class="nvg-cardfeat">Google te arată, dar omul nu vede</text>
+<text x="130" y="126" class="nvg-cardfeat">în rezultat răspunsul căutat</text>
+<rect x="416" y="24" width="290" height="130" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="436" y="52" class="nvg-cardlbl">MULTE AFIȘĂRI · CTR MARE</text>
+<text x="436" y="80" class="nvg-cardtitle">Pagina merge: întărește-o</text>
+<text x="436" y="106" class="nvg-cardfeat">leag-o din alte pagini și adaugă</text>
+<text x="436" y="126" class="nvg-cardfeat">răspunsuri la întrebări înrudite</text>
+<rect x="110" y="172" width="290" height="130" rx="14" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="130" y="200" class="nvg-cardlbl">PUȚINE AFIȘĂRI · CTR MIC</text>
+<text x="130" y="228" class="nvg-cardtitle">Verifică indexarea și intenția</text>
+<text x="130" y="254" class="nvg-cardfeat">e pagina în Google? răspunde</text>
+<text x="130" y="274" class="nvg-cardfeat">chiar la ce caută omul?</text>
+<rect x="416" y="172" width="290" height="130" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="436" y="200" class="nvg-cardlbl">PUȚINE AFIȘĂRI · CTR MARE</text>
+<text x="436" y="228" class="nvg-cardtitle">Extinde subiectul</text>
+<text x="436" y="254" class="nvg-cardfeat">cine o găsește o vrea; acoperă</text>
+<text x="436" y="274" class="nvg-cardfeat">și căutările vecine</text>
+<text x="255" y="328" text-anchor="middle" class="nvg-rl">rată de clic mică</text>
+<text x="561" y="328" text-anchor="middle" class="nvg-rl">rată de clic mare</text>
+</svg>

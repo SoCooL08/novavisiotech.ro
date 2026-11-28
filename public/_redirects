@@ -1,0 +1,19 @@
+# Redirecturi 301 de la adresele vechi de pe WordPress care nu mai există pe site-ul nou.
+# Cele 37 de pagini din docs/url-uri-existente.txt au aceeași adresă și nu apar aici.
+
+# Fluxul RSS al blogului și fluxurile pe articol
+/feed/ /rss.xml 301
+/feed /rss.xml 301
+/comments/feed/ /rss.xml 301
+/:slug/feed/ /:slug/ 301
+
+# Arhivele WordPress (categorii, autor) duc la blog, respectiv la „Despre noi”
+/category/* /blog/ 301
+/author/* /agentie-marketing-digital-sibiu/ 301
+
+# Sitemap-urile vechi din Yoast (încă trimise în Search Console) duc la sitemap-ul nou
+/sitemap_index.xml /sitemap-index.xml 301
+/sitemap.xml /sitemap-index.xml 301
+/page-sitemap.xml /sitemap-index.xml 301
+/post-sitemap.xml /sitemap-index.xml 301
+/category-sitemap.xml /sitemap-index.xml 301

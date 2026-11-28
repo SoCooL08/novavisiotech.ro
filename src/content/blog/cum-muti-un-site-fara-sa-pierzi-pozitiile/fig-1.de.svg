@@ -1,0 +1,35 @@
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="37 URLs identisch erhalten; WordPress-Adressen, die es nicht mehr gibt, führen mit 301 zu ihrem Gegenstück">
+<rect x="20" y="18" width="680" height="72" rx="14" fill="rgba(46,230,198,.08)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="44" y="64" class="f-cyan" font-weight="800" font-size="34">37</text>
+<text x="108" y="48" class="nvg-cardtitle">URLs identisch erhalten</text>
+<text x="108" y="70" class="nvg-cardfeat">17 Seiten + 20 Artikel: gleiche Adresse, gleicher Text, Status 200</text>
+<text x="20" y="122" class="nvg-cardlbl">WORDPRESS-ADRESSEN, DIE ES NICHT MEHR GIBT</text>
+<text x="440" y="122" class="nvg-cardlbl">WOHIN SIE JETZT FÜHREN (301)</text>
+<rect x="20" y="134" width="300" height="30" rx="8" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="34" y="154" class="nvg-rl">/feed/ · /comments/feed/</text>
+<rect x="20" y="172" width="300" height="30" rx="8" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="34" y="192" class="nvg-rl">/&lt;artikel&gt;/feed/</text>
+<rect x="20" y="210" width="300" height="30" rx="8" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="34" y="230" class="nvg-rl">/category/…</text>
+<rect x="20" y="248" width="300" height="30" rx="8" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="34" y="268" class="nvg-rl">/author/…</text>
+<rect x="20" y="286" width="300" height="30" rx="8" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="34" y="306" class="nvg-rl">Yoast-Sitemaps</text>
+<g class="s-cyan" stroke-width="1.6" fill="none">
+<path d="M328 149 H424"></path><path d="M416 144 L424 149 L416 154"></path>
+<path d="M328 187 H424"></path><path d="M416 182 L424 187 L416 192"></path>
+<path d="M328 225 H424"></path><path d="M416 220 L424 225 L416 230"></path>
+<path d="M328 263 H424"></path><path d="M416 258 L424 263 L416 268"></path>
+<path d="M328 301 H424"></path><path d="M416 296 L424 301 L416 306"></path>
+</g>
+<rect x="432" y="134" width="268" height="30" rx="8" fill="rgba(46,123,255,.1)" class="nvg-line1"></rect>
+<text x="446" y="154" class="nvg-wt">/rss.xml</text>
+<rect x="432" y="172" width="268" height="30" rx="8" fill="rgba(46,123,255,.1)" class="nvg-line1"></rect>
+<text x="446" y="192" class="nvg-wt">der Artikel selbst</text>
+<rect x="432" y="210" width="268" height="30" rx="8" fill="rgba(46,123,255,.1)" class="nvg-line1"></rect>
+<text x="446" y="230" class="nvg-wt">/blog/</text>
+<rect x="432" y="248" width="268" height="30" rx="8" fill="rgba(46,123,255,.1)" class="nvg-line1"></rect>
+<text x="446" y="268" class="nvg-wt">„Über uns“</text>
+<rect x="432" y="286" width="268" height="30" rx="8" fill="rgba(46,123,255,.1)" class="nvg-line1"></rect>
+<text x="446" y="306" class="nvg-wt">/sitemap-index.xml</text>
+</svg>

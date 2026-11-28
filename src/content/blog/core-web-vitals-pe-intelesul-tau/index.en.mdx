@@ -1,0 +1,138 @@
+---
+title: 'Core Web Vitals in plain English: LCP, INP and CLS'
+highlight: 'in plain English'
+seoTitle: 'Core Web Vitals explained: LCP, INP and CLS in short'
+description: 'What LCP, INP and CLS mean, which thresholds Google sets, how much they matter for rankings, where the numbers come from and what to ask your developer for.'
+excerpt: 'The three numbers Google uses to measure how good a website feels: what each one means, the official thresholds, the usual causes and what to ask your developer.'
+lede: 'You ran a speed test and got three abbreviations: LCP, INP, CLS, each with a color. They are the numbers Google uses to measure how good a website feels for the people using it. Below they are explained without jargon, with the official thresholds and what to do when one comes out red.'
+kicker: 'Speed and Google'
+coverAlt: 'A screen with three circular speed gauges and a mint 3D speedometer on a dark desk'
+---
+
+import Fig1 from './fig-1.en.svg';
+import Fig2 from './fig-2.en.svg';
+import Fig3 from './fig-3.en.svg';
+
+## Three numbers, three questions
+
+Core Web Vitals are three measurements defined by Google. Each one answers a question every visitor asks without realizing it:
+
+- **LCP** (Largest Contentful Paint): _how long until I see the page?_ The moment the largest element on the screen shows up, usually the big image or the headline.
+- **INP** (Interaction to Next Paint): _when I tap, does anything happen?_ How long it takes from a tap or a click until the page shows it has reacted.
+- **CLS** (Cumulative Layout Shift): _does the page stay put?_ How much the elements jump around while the page loads.
+
+Compare it with a physical shop: LCP is how long you wait at the door until it opens. INP is how quickly the shop assistant reacts when you ask something. CLS is the shelf that moves just as you reach for a product, so you grab something other than what you wanted.
+
+## The official thresholds
+
+<Figure caption="Fig. 1: Google’s thresholds for the three numbers, according to web.dev">
+  <Fig1 />
+</Figure>
+
+Google publishes the thresholds for “good” on [web.dev](https://web.dev/articles/vitals), and [the limits for “poor”](https://web.dev/articles/defining-core-web-vitals-thresholds) in a separate article:
+
+| Metric  | Good         | Needs improvement | Poor        |
+| ------- | ------------ | ----------------- | ----------- |
+| **LCP** | up to 2.5 s  | 2.5–4 s           | over 4 s    |
+| **INP** | up to 200 ms | 200–500 ms        | over 500 ms |
+| **CLS** | up to 0.1    | 0.1–0.25          | over 0.25   |
+
+One important detail: the threshold applies at the **75th percentile**. In other words, a page counts as “good” if at least 75% of visits meet the threshold. It’s not just your new phone on Wi-Fi that counts, it’s also the five-year-old phone on mobile data.
+
+INP is the newest of the three: it officially replaced the old FID measurement on [March 12, 2024](https://web.dev/blog/inp-cwv-launch). If an older report talks about FID, it’s out of date.
+
+## Do they matter in Google?
+
+Yes, but not as much as some people claim. Google says directly that [Core Web Vitals are used by its ranking systems](https://developers.google.com/search/docs/appearance/page-experience). The same page says Google always shows the most relevant content, even if the page experience is poor, and that good scores don’t guarantee first place.
+
+In short: a fast website with weak copy doesn’t beat a slow website with the exact answer. Between two equally good pages, though, speed can make the difference.
+
+More important than Google is the money side. A Deloitte study for Google across 37 brands found that a [0.1-second](https://web.dev/case-studies/milliseconds-make-millions) improvement in mobile speed came with 8.4% more conversions in retail and 10.1% in travel. It’s a correlation from a single study, but it shows that people really do feel small differences.
+
+<Pull>
+  A fast website with weak copy doesn’t beat a slow website with the exact answer. Between two
+  equally good pages, speed decides.
+</Pull>
+
+## Where the numbers come from: lab or real people
+
+This is where most people get confused. Tests show you two kinds of data, and they can say different things.
+
+<Figure caption="Fig. 2: lab data and data from real visitors">
+  <Fig2 />
+</Figure>
+
+- **Lab data** comes from a simulation: a mid-range phone, a slow network, a single load. It’s good for finding the cause of a problem, and you always get it. [PageSpeed Insights](https://developers.google.com/speed/docs/insights/v5/about) uses it for the score from 0 to 100.
+- **Real-visitor data** comes from Chrome, from people who actually opened your website over the last 28 days. That’s what Google looks at when it judges page experience.
+
+A small or new website often **doesn’t have enough visits** for real data. In that case PageSpeed shows data for the whole website, or nothing. The Core Web Vitals report in Search Console may have no data at all. It’s not an error: it just means that, for now, you go by the lab.
+
+INP has a quirk: it needs a person who taps something. A simulation can’t measure INP, so in the lab you see a related number in its place, the time the page is blocked (TBT).
+
+## Why it usually comes out red
+
+<Figure caption="Fig. 3: the usual causes and the number each one hurts">
+  <Fig3 />
+</Figure>
+
+### High LCP: the page shows up slowly
+
+- the main image is huge (several megabytes instead of a few hundred kilobytes) or in an old format;
+- the server responds slowly, often on very cheap hosting;
+- fonts and scripts have to download before anything shows up;
+- a slider on the homepage that loads five images instead of one.
+
+### High INP: the page reacts slowly
+
+- too much JavaScript, usually from themes and page builders;
+- third-party scripts: chat, maps, ad pixels, review widgets, all starting at once;
+- menus and filters that recalculate the whole page on every tap.
+
+### High CLS: the page jumps
+
+- images without set dimensions, which push the text down when they load;
+- cookie or promo banners that appear above the content;
+- fonts that swap after loading and shift the lines.
+
+## Three mistakes in reading the results
+
+**Chasing 100.** The score from 0 to 100 isn’t a Core Web Vitals number, it’s a summary of the lab test. Above 90 already counts as “good” under the [PageSpeed thresholds](https://developers.google.com/speed/docs/insights/v5/about). The difference between 94 and 100 is rarely worth the days of work it takes.
+
+**A single test.** Lab results vary from one run to the next, depending on how busy the server and the network are at that moment. Run the test three times and look at the middle value, not the worst or the best.
+
+**Only the homepage.** Clients often land straight on a service page or an article, from Google. And Search Console groups similar pages and judges them together. Test the pages that bring in inquiries too, not just the shop window.
+
+## What to ask the person building your website for
+
+You don’t need to know how to fix it. You need to know what to ask for:
+
+1. **The numbers on mobile, not on desktop**, for the homepage and for a service page.
+2. **LCP under 2.5 s, INP under 200 ms, CLS under 0.1** in the lab, before launch.
+3. **Large images in a modern format** (WebP or AVIF), at the size they are displayed.
+4. **Third-party scripts loaded after** the page has appeared, not before.
+5. **Fixed dimensions for images and banners**, so the page doesn’t jump.
+6. **A test after every major change**, not only at launch.
+
+As a benchmark: on our own website, automated tests run on every change and reject it if LCP goes over 2 seconds or CLS over 0.05, thresholds stricter than Google’s. In these tests, LCP on mobile is around 1.8 seconds.
+
+## How to check right now
+
+- Run [our speed test](/en/website-speed-test/) on your homepage, on “Phone”. It shows you the three numbers, the frame in which LCP appears and the top five problems, sorted by time saved.
+- In Search Console, open the **Core Web Vitals** report. If you have real data, you’ll see the groups of pages with problems.
+- If it comes out poor, the detailed causes and what they cost you are in [the article about slow websites](/en/blog/why-your-website-is-slow/). And if you want to check the whole website, not just speed, take [the 30-minute audit](/en/blog/seo-audit-in-30-minutes/).
+
+<Next>
+
+**What’s next:** Our websites are coded from scratch, with no plugins and no heavy scripts, optimized for speed on mobile. See [web design at Nova Visio Tech](/en/web-design-services/) or [maintenance](/en/website-maintenance/) for an existing website. Also read: [WordPress or a custom-coded website?](/en/blog/wordpress-or-custom-coded-website/).
+
+</Next>
+
+<Cta
+  title="Did your test come out red?"
+  href="/en/website-speed-test/"
+  label="Test your website"
+>
+
+Run the test on mobile. If you like, send us the result on WhatsApp and we’ll tell you what to fix first.
+
+</Cta>

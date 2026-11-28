@@ -1,0 +1,24 @@
+<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Testul de cinci secunde">
+<text x="28" y="32" fill="#EAF1F8" font-size="16" font-weight="700">Testul de 5 secunde</text>
+<text x="28" y="56" fill="#97A4B6" font-size="12.5">Deschide site-ul pe telefon. În cinci secunde trebuie să fie clare patru lucruri:</text>
+<g>
+<rect x="28" y="76" width="156" height="60" rx="10" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.32)">
+</rect>
+<text x="106" y="102" fill="#2EE6C6" font-size="13" font-weight="700" text-anchor="middle">CE FACI</text>
+<text x="106" y="122" fill="#97A4B6" font-size="11" text-anchor="middle">service auto, clar</text>
+<rect x="196" y="76" width="156" height="60" rx="10" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.32)">
+</rect>
+<text x="274" y="102" fill="#2EE6C6" font-size="13" font-weight="700" text-anchor="middle">UNDE EȘTI</text>
+<text x="274" y="122" fill="#97A4B6" font-size="11" text-anchor="middle">orașul, vizibil</text>
+<rect x="364" y="76" width="156" height="60" rx="10" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.32)">
+</rect>
+<text x="442" y="102" fill="#2EE6C6" font-size="13" font-weight="700" text-anchor="middle">CUM SUN</text>
+<text x="442" y="122" fill="#97A4B6" font-size="11" text-anchor="middle">număr clicabil</text>
+<rect x="532" y="76" width="156" height="60" rx="10" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.32)">
+</rect>
+<text x="610" y="102" fill="#2EE6C6" font-size="12" font-weight="700" text-anchor="middle">CÂND E DESCHIS</text>
+<text x="610" y="122" fill="#97A4B6" font-size="11" text-anchor="middle">programul de azi</text>
+</g>
+<text x="28" y="176" fill="#97A4B6" font-size="12.5">Dacă oricare dintre ele lipsește sau cere derulare, l-ai pierdut.</text>
+<text x="28" y="206" fill="#8FC0FF" font-size="12.5">Testează-l pe cineva care nu știe ce faci. E singurul test onest.</text>
+</svg>

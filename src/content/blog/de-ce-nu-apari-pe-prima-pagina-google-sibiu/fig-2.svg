@@ -1,0 +1,18 @@
+<svg aria-label="Fig. 2 — diferența de competiție între un termen generic și unul de nișă" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-bad" x="20" y="20" width="300" height="180" rx="14" stroke-width="1.4" fill="rgba(138,151,168,.06)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-bad">TERMEN GENERIC</text>
+<text x="170" y="78" text-anchor="middle" class="nvg-t1 f-bad">„agenție marketing Sibiu”</text>
+<text x="45" y="112" class="nvg-cardfeat">— 10+ agenții stabilite de ani</text>
+<text x="45" y="134" class="nvg-cardfeat">— luni-ani ca să urci</text>
+<text x="45" y="156" class="nvg-cardfeat">— autoritate de domeniu, nu conținut</text>
+<rect class="s-cyan" x="360" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">TERMEN DE NIȘĂ</text>
+<text x="510" y="78" text-anchor="middle" class="nvg-t1 f-cyan">„site service auto Sibiu”</text>
+<text x="385" y="112" class="nvg-cardfeat">✓ puțini competitori specializați</text>
+<text x="385" y="134" class="nvg-cardfeat">✓ săptămâni, nu ani</text>
+<text x="385" y="156" class="nvg-cardfeat">✓ relevanța bate autoritatea</text>
+</g>
+</svg>

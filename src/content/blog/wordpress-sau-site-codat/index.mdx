@@ -1,0 +1,129 @@
+---
+title: 'WordPress sau site codat? O comparație cinstită'
+highlight: 'O comparație cinstită'
+seoTitle: 'WordPress sau site codat? Comparație cinstită'
+description: 'WordPress sau site scris în cod: viteză, securitate, costuri, editare și magazine online, plus cazurile în care WordPress rămâne alegerea mai bună.'
+excerpt: 'Am plecat noi înșine de pe WordPress, dar încă îl recomandăm unor clienți. Când merită fiecare, comparat pe viteză, securitate, costuri și cât poți edita singur.'
+lede: 'Noi facem site-uri codate și ne-am mutat propriul site de pe WordPress. Totuși, unor clienți le recomandăm în continuare WordPress. Nu e o contradicție: fiecare variantă e bună pentru alt fel de firmă. Mai jos e comparația, fără marketing.'
+kicker: 'Alegerea platformei'
+category: site-uri
+publishedAt: 2026-10-20
+updatedAt: 2026-10-20
+cover: ./cover.jpg
+coverAlt: 'Un laptop cu un editor de cod întunecat lângă un ecran cu un site din blocuri, despărțite de o balanță 3D'
+---
+
+import Fig1 from './fig-1.svg';
+import Fig2 from './fig-2.svg';
+
+## Ce înseamnă fiecare, pe scurt
+
+**WordPress** e un program care rulează pe server. Când cineva deschide o pagină, serverul citește din baza de date, trece prin temă și prin pluginuri și construiește pagina pe loc. E cea mai folosită platformă din lume: [39,6% din toate site-urile](https://w3techs.com/technologies/details/cm-wordpress) și 58,4% din cele la care se poate identifica platforma (W3Techs, 19 octombrie 2026).
+
+**Un site codat** (la noi, cu Astro) e construit o singură dată, la publicare. Rezultatul sunt fișiere gata făcute, trimise direct dintr-o rețea de servere apropiate de vizitator. Nu există bază de date sau pluginuri pe server, deci nu există nimic care să ruleze la fiecare vizită.
+
+<Figure caption="Fig. 1: ce se întâmplă când cineva deschide o pagină">
+  <Fig1 />
+</Figure>
+
+Diferența asta tehnică explică aproape toate diferențele de mai jos.
+
+## Comparația, punct cu punct
+
+| Criteriu                   | WordPress                                        | Site codat                                                    |
+| -------------------------- | ------------------------------------------------ | ------------------------------------------------------------- |
+| **Viteza pe telefon**      | Bună cu multă grijă; scade cu fiecare plugin     | Foarte bună din start; trebuie stricată ca să fie lentă       |
+| **Securitatea**            | Depinde de actualizările pluginurilor            | Nimic de atacat pe server, în afară de formulare              |
+| **Editarea de către tine** | Orice pagină, oricând, din panou                 | Textele și articolele, dintr-un panou mai simplu; restul, noi |
+| **Funcții gata făcute**    | Zeci de mii de pluginuri                         | Ce se scrie pentru tine sau un serviciu extern                |
+| **Magazin online**         | WooCommerce, cu integrări românești gata făcute  | Posibil, dar mai scump de construit                           |
+| **Întreținerea**           | Actualizări lunare: nucleu, temă, pluginuri, PHP | Rară: actualizări la publicare, fără server de păzit          |
+| **Găzduirea**              | Server cu PHP și bază de date, plătit lunar      | Fișiere statice, adesea gratuite la traficul unui site mic    |
+| **Cine poate continua**    | Aproape orice firmă web din țară                 | O firmă care lucrează cu același tip de cod                   |
+
+Câteva explicații, unde contează.
+
+### Viteza
+
+Pe WordPress se poate face un site rapid. Dar fiecare plugin, fiecare efect din constructorul de pagini și fiecare script de reclame adaugă ceva. Pe site-ul nostru vechi, făcut cu Elementor, Lighthouse dădea 83 pe telefon. Pe cel nou, scris în cod, testele automate dau 99. Povestea completă e în [studiul de caz despre mutare](/cum-muti-un-site-fara-sa-pierzi-pozitiile/).
+
+### Securitatea
+
+Nucleul WordPress e solid. Problemele vin din jur: în 2025, [91% din vulnerabilitățile noi](https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/) găsite în ecosistemul WordPress erau în pluginuri, iar aproape jumătate nu aveau încă reparație când au fost făcute publice (Patchstack, 2026). Un site WordPress actualizat lunar e în regulă. Unul lăsat singur doi ani, nu.
+
+Un site codat nu are pluginuri pe server și nici un panou de administrare la o adresă cunoscută de toți. Rămân de protejat formularele, iar asta se face o dată, la construire.
+
+### Costurile
+
+La WordPress plătești găzduirea cu PHP și bază de date, licențele pluginurilor premium (multe se plătesc anual) și întreținerea lunară. La un site codat, găzduirea poate fi gratuită la traficul unei firme mici: la Cloudflare, de exemplu, [cererile spre fișierele statice sunt gratuite și nelimitate](https://developers.cloudflare.com/workers/platform/pricing/). În schimb, construirea poate costa mai mult, pentru că nu pornești de la un șablon.
+
+### Editarea
+
+Aici WordPress câștigă clar. Poți schimba orice, oricând, fără să suni pe nimeni. La un site codat, editezi singur textele și articolele dintr-un panou (la noi, de la pachetul Business), iar schimbările de structură le facem noi.
+
+Întrebarea cinstită e: cât de des schimbi ceva pe site? Dacă răspunsul e „de două ori pe an”, panoul complet nu-ți folosește. Dacă e „zilnic”, contează enorm.
+
+<Pull>Întrebarea care decide de obicei nu e tehnică: cât de des schimbi ceva pe site?</Pull>
+
+## Când WordPress e alegerea mai bună
+
+Îl recomandăm, fără ezitare, în cazurile astea:
+
+- **Publici des.** Un blog cu articole săptămânale, mai mulți autori, o revistă online.
+- **Ai nevoie de o funcție care există deja ca plugin bun**: programări online, cursuri cu cont de elev, abonamente cu zonă de membri.
+- **Ai un magazin online mic sau mediu.** WooCommerce are integrări românești gata făcute: SmartBill oferă [modul oficial pentru WooCommerce](https://api.smartbill.ro/en/plugins.html), iar Sameday are [plugin oficial](https://wordpress.org/plugins/samedaycourier-shipping/). Am explicat pașii în [ghidul pentru un magazin online](/cum-deschizi-un-magazin-online-romania/).
+- **Ai pe cineva în firmă care știe WordPress** și îl întreține lunar.
+- **Ai deja un site WordPress care merge**, e rapid și e întreținut. Nu-l rescrie doar pentru că e la modă.
+
+## Când un site codat e alegerea mai bună
+
+- **Site de prezentare care se schimbă rar**: servicii, prețuri, portofoliu, contact.
+- **Viteza contează** pentru că vin mulți oameni de pe telefon sau din reclame plătite.
+- **Nu vrei să te gândești la actualizări** și la ce plugin trebuie reînnoit.
+- **Vrei un design care nu arată ca un șablon**, cu animații care nu încetinesc pagina.
+- **Ai avut deja un site WordPress spart** sau plin de pluginuri pe care nu le mai înțelege nimeni.
+
+## Patru mituri, pe scurt
+
+**„Google preferă WordPress”** (sau, invers, site-urile codate). Google nu se uită la platformă. Se uită la cât de relevantă e pagina și la experiența ei. Chiar Google scrie că, deși [Core Web Vitals contează în clasament](https://developers.google.com/search/docs/appearance/page-experience), arată mereu conținutul cel mai relevant, chiar dacă experiența paginii e slabă. Viteza ajută, dar nu înlocuiește un text bun.
+
+**„WordPress e nesigur.”** Nucleul WordPress a avut doar 6 vulnerabilități raportate în 2025, după același raport Patchstack. Riscul vine din pluginurile neactualizate și din parolele slabe, nu din WordPress ca atare.
+
+**„Un site codat nu se poate edita.”** Textele, articolele și pozele se pot edita dintr-un panou simplu. Ce nu poți face singur e să muți secțiuni și să schimbi structura paginilor.
+
+**„Dacă plec de la agenție, rămân blocat.”** Doar dacă nu primești codul. Cere de la început acces la depozitul de cod și la contul de găzduire, pe numele tău. Cu ele, orice programator care lucrează cu aceeași tehnologie poate continua.
+
+## Cum decizi în două minute
+
+<Figure caption="Fig. 2: patru întrebări care decid aproape mereu">
+  <Fig2 />
+</Figure>
+
+1. Schimbi conținut de mai multe ori pe săptămână? **WordPress.**
+2. Vinzi online cu plată, curier și facturare? **O platformă de magazin** (WooCommerce sau Shopify), nu un site scris de la zero.
+3. Ai nevoie de o funcție anume care există ca plugin bun? **WordPress.**
+4. Niciuna de mai sus, iar site-ul trebuie să fie rapid și să nu ceară grijă lunară? **Site codat.**
+
+Varianta de mijloc există: WordPress doar pentru texte, iar site-ul vizibil construit separat, în cod. Are sens la proiecte mari. Pentru o firmă mică, de obicei complică lucrurile fără un câștig real.
+
+## Ce am ales noi și de ce
+
+Pentru site-ul nostru am ales cod: se schimbă rar, trebuie să fie rapid, iar ca agenție vrem să arătăm pe propriul site ce vindem. Magazinele online, în schimb, nu le scriem de la zero: le facem pe WooCommerce sau pe Shopify, pentru că plățile, curierii, facturarea și stocurile merg din prima, iar clientul adaugă singur produse.
+
+Diferența de preț dintre o variantă ieftină și una premium, indiferent de platformă, e în [articolul despre site ieftin sau premium](/site-ieftin-sau-site-premium/).
+
+<Next>
+
+**Mai departe:** Site-urile noastre de prezentare sunt codate de la zero, iar la Business editezi singur textele și articolele. Vezi [pachetele de web design](/servicii-web-design/). Pentru magazine: [magazin online în Sibiu](/magazin-online-sibiu/). Citește și: [Cum muți un site de pe WordPress fără să pierzi pozițiile](/cum-muti-un-site-fara-sa-pierzi-pozitiile/).
+
+</Next>
+
+<Cta
+  title="Nu știi ce ți se potrivește?"
+  href="/contact-agentie-web-design/"
+  label="Cere o discuție de 20 de minute"
+>
+
+Spune-ne ce schimbi des pe site și ce vrei să facă. Îți spunem cinstit dacă îți trebuie WordPress sau cod, chiar dacă răspunsul nu e cel pe care îl vindem noi.
+
+</Cta>

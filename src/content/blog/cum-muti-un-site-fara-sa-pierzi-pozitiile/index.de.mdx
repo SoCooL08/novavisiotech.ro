@@ -1,0 +1,160 @@
+---
+title: 'So ziehen Sie eine Website von WordPress um, ohne Ihre Google-Rankings zu verlieren'
+highlight: 'ohne Ihre Google-Rankings zu verlieren'
+seoTitle: 'Website-Umzug von WordPress ohne Ranking-Verluste'
+description: 'Wie wir novavisiotech.ro von WordPress auf eine programmierte Website umgezogen haben: 37 URLs erhalten, 301-Weiterleitungen, neue Sitemap und Notfallplan.'
+excerpt: 'Eine echte Fallstudie: der Umzug von novavisiotech.ro weg von WordPress am 19. Oktober 2026. Die URL-Liste, die Weiterleitungen, die Tests vorher und was Sie danach beobachten.'
+lede: 'Am 19. Oktober 2026 um 21:30 Uhr haben wir unsere Website von WordPress auf eine in Code geschriebene Website umgezogen. Dieselben Adressen, ein anderer Motor. Unten steht genau, was wir gemacht haben, der Reihe nach, plus die Checkliste, die Sie beim Umzug Ihrer eigenen Website nutzen können.'
+kicker: 'Fallstudie · Migration'
+coverAlt: 'Zwei Bildschirme auf einem Schreibtisch, ein grauer mit einer alten Website und ein heller mit der neuen, verbunden durch einen mintfarbenen Pfeil'
+---
+
+import Fig1 from './fig-1.de.svg';
+import Fig2 from './fig-2.de.svg';
+import Fig3 from './fig-3.de.svg';
+
+## Warum bei einem Umzug Rankings verloren gehen
+
+Eine neue Website verliert ihre Rankings nicht, weil sie neu ist. Sie verliert sie, weil unterwegs die Verbindung zwischen dem, was Google kannte, und dem, was es jetzt findet, kaputtgeht. Die üblichen Ursachen:
+
+- **geänderte URLs ohne Weiterleitung**: Google und Menschen landen auf einer Fehlerseite;
+- **alles auf die Startseite weitergeleitet**: Google sieht, dass die alte Seite verschwunden ist, nicht, dass sie umgezogen ist;
+- **ein übrig gebliebenes `noindex`** aus der Testversion;
+- **gekürzte Texte** oder durch kürzere, „aufgeräumtere“ ersetzt;
+- **kaputte interne Links** in Menü, Footer und Artikeln.
+
+Ein paar Schwankungen wird es trotzdem geben. Google sagt offen, dass [Rankings während eines Umzugs vorübergehend schwanken können](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) und dass es bei einer kleinen oder mittleren Website ein paar Wochen dauert, bis die meisten Seiten umgezogen sind. Das Ziel sind nicht null Schwankungen, sondern nichts endgültig zu verlieren.
+
+<Pull>
+  Das Ziel sind nicht null Schwankungen bei Google. Das Ziel ist, nichts endgültig zu verlieren.
+</Pull>
+
+## Was wir hatten und was wir wollten
+
+Die alte Website lief auf WordPress, gebaut mit Elementor und Yoast. Sie funktionierte, aber auf dem Handy gab ihr Lighthouse 83 für die Leistung, und jedes Plugin-Update war ein kleines Risiko.
+
+Die neue Website ist in Code geschrieben (Astro), läuft auf Cloudflare, ohne Datenbank und ohne Plugins. Vom Umzug wollten wir drei Dinge:
+
+1. keine alte Adresse, die bei einem Fehler endet;
+2. dieselben Texte unter denselben Adressen, damit Google die Seiten wiedererkennt;
+3. einen Weg zurück in zwei Minuten, falls etwas nicht funktioniert.
+
+## Schritt 1: die URL-Liste
+
+Google empfiehlt, [die Liste der alten URLs](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) aus Sitemaps, Statistiken, Server-Logs und dem CMS zusammenzustellen, einschließlich Bildern und Dateien.
+
+Unsere Liste begann mit der Yoast-Sitemap, am 18. Oktober: **37 URLs**, also 17 Seiten und 20 Artikel. Wir haben sie in eine Datei im Projekt gelegt, und die Arbeitsregel war einfach: Jede Adresse auf der Liste muss auf der neuen Website identisch existieren oder eine Weiterleitung haben.
+
+## Schritt 2: eine Entscheidung für jede URL
+
+Für jede alte Adresse haben Sie drei Möglichkeiten:
+
+- **Sie behalten sie identisch**, das Sicherste;
+- **Sie leiten sie dauerhaft weiter (301)**, auf die neue Seite, die dasselbe sagt;
+- **Sie lassen sie verschwinden**, wenn sie kein Gegenstück und keinen Traffic hat.
+
+Wir haben **alle 37 identisch** behalten. Derselbe Text, dieselbe Adresse, Titel und Beschreibungen aus Yoast übernommen und dort verbessert, wo sie schwach waren. Für Google ist die Seite dieselbe, nur schneller.
+
+Was Sie nicht tun: Sie leiten nicht Dutzende URLs auf die Startseite weiter. Google sagt ausdrücklich, dass Sie [Weiterleitungen auf themenfremde Seiten](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) vermeiden sollen.
+
+## Schritt 3: Weiterleitungen für das, was verschwindet
+
+WordPress legt von selbst Adressen an, die eine programmierte Website nicht hat: RSS-Feeds, Kategorie- und Autorenarchive, Yoast-Sitemaps. Wir haben jede auf ihr nächstes Gegenstück umgeleitet:
+
+<Figure caption="Abb. 1: was identisch blieb und wohin die Adressen führen, die es nicht mehr gibt">
+  <Fig1 />
+</Figure>
+
+| Alte Adresse (WordPress)                    | Wohin sie jetzt führt | Typ |
+| ------------------------------------------- | --------------------- | --- |
+| `/feed/`, `/comments/feed/`                 | `/rss.xml`            | 301 |
+| `/<artikel>/feed/`                          | `/<artikel>/`         | 301 |
+| `/category/…`                               | `/blog/`              | 301 |
+| `/author/…`                                 | die Seite „Über uns“  | 301 |
+| `/sitemap_index.xml` und die Yoast-Sitemaps | `/sitemap-index.xml`  | 301 |
+
+Warum 301: Das ist die dauerhafte Weiterleitung, und Google bestätigt, dass [dauerhafte Weiterleitungen keinen Linkwert verlieren](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes). Die Yoast-Sitemaps haben wir umgeleitet, weil sie noch in der Search Console eingereicht waren.
+
+Was wir absichtlich ohne Weiterleitung gelassen haben: Die technischen WordPress-Adressen (`/wp-admin/`, `/wp-json/`, `/wp-login.php`) antworten jetzt mit 404. Das sind keine Seiten für Menschen. Die alten Bilder unter `/wp-content/` haben wir nicht umgeleitet. **Wenn Ihre Website Besuche über die Google-Bildersuche bekommt**, nehmen Sie auch sie in die Liste auf.
+
+## Schritt 4: der Test vor dem Launch
+
+Vor dem Umzug lief die neue Website unter einer Testadresse, mit `noindex`, damit sie nicht vor der echten bei Google erscheint. Dort haben wir geprüft:
+
+- alle 37 URLs antworten normal (Status 200);
+- jede Weiterleitung führt dahin, wo sie soll, in einem einzigen Schritt, ohne Ketten;
+- Menü, Formular und Artikel, auf Handy- und Computer-Bildschirm;
+- die Geschwindigkeit auf dem Handy, mit denselben Tests, die Google nutzt.
+
+## Schritt 5: der Umzugstag
+
+<Figure caption="Abb. 2: der Umzug in Etappen, von der Liste bis zur Beobachtung in den Wochen danach">
+  <Fig2 />
+</Figure>
+
+Die Domain lag schon bei Cloudflare, also haben wir den DNS nicht umgezogen. Die Schritte, der Reihe nach:
+
+1. **Wir haben die neue Website über eine Route mit der Domain verbunden**, mit der Option „fail open“: Antwortet die neue Website nicht, gehen die Anfragen an WordPress. Der alte Server blieb an.
+2. **`www.novavisiotech.ro` leitet mit 301** auf die Adresse ohne `www` weiter und behält den Rest der URL.
+3. **Wir haben die Indexierung eingeschaltet**: `robots.txt` mit `Allow`, ohne `noindex`, mit der neuen Sitemap darin.
+4. **Wir haben die neue Sitemap** in der Search Console eingereicht.
+
+Der Weg zurück: Hätte etwas nicht funktioniert, hätten wir die Route gelöscht, und in zwei Minuten hätte wieder WordPress geantwortet. Das alte Hosting bleibt nach dem Umzug noch ein paar Wochen bezahlt, genau dafür.
+
+## Schritt 6: die Prüfung auf der Live-Website
+
+Am selben Abend, auf der echten Domain:
+
+- alle **37 URLs haben mit 200 geantwortet**;
+- `/feed/` führt zu `/rss.xml`, `/category/seo/` zum Blog, `/author/admin/` zu „Über uns“, die alten Sitemaps zur neuen;
+- `www` leitet mit 301 auf die Adresse ohne `www` weiter.
+
+<Box>
+
+### Was wir in den Wochen danach beobachten
+
+- **Den Bericht „Seiten“ in der Search Console**: neue URLs mit „Nicht gefunden (404)“ oder „Durch ‚noindex‘-Tag ausgeschlossen“.
+- **Den Bericht „Leistung“**: Impressionen und Positionen der 20 Artikel, verglichen mit den Monaten davor.
+- **Die Weiterleitungen bleiben**. Google empfiehlt, sie [mindestens ein Jahr](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) zu behalten; wir behalten sie unbegrenzt, weil sie nichts kosten.
+
+</Box>
+
+## Was sich schon geändert hat
+
+<Figure caption="Abb. 3: Lighthouse auf dem Handy, die Leistung vor und nach dem Umzug">
+  <Fig3 />
+</Figure>
+
+Die Leistung auf dem Handy, gemessen mit Lighthouse: **83** auf WordPress, **99** auf der neuen Website, in den automatischen Tests, die bei jeder Änderung laufen. Was [Geschwindigkeit für Kunden bedeutet](/de/blog/warum-deine-website-langsam-ist/), haben wir separat beschrieben.
+
+Was wir noch nicht wissen: die Wirkung auf die Rankings. Der Artikel entstand am Tag nach dem Umzug, und Google braucht ein paar Wochen. Wir melden uns nach den ersten 8 Wochen mit den Zahlen aus der Search Console, im selben Artikel.
+
+## Checkliste für den Umzug Ihrer Website
+
+1. Exportieren Sie alle URLs: Sitemap, Search Console (Seiten mit Impressionen), Statistiken.
+2. Für jede URL: behalten, mit 301 auf das Gegenstück weiterleiten oder verschwinden lassen.
+3. Behalten Sie die Texte und Titel der Seiten, die Traffic bringen. Verbessern Sie sie danach, nicht am Umzugstag.
+4. Stellen Sie die neue Website unter eine Testadresse, mit `noindex`, und prüfen Sie jede URL auf der Liste.
+5. Bereite den Weg zurück vor dem Umzug vor, nicht danach.
+6. Am Umzugstag: Domain, `www`-Weiterleitung, `noindex` entfernt, neue Sitemap eingereicht.
+7. Prüfen Sie auf der echten Domain alle URLs der Liste und ein paar Weiterleitungen.
+8. Beobachten Sie die Search Console wöchentlich, mindestens zwei Monate lang.
+9. Behalten Sie die Weiterleitungen mindestens ein Jahr, am besten für immer.
+
+Wenn Sie sich fragen, ob es sich lohnt, WordPress zu verlassen: Wir haben einen [ehrlichen Vergleich zwischen WordPress und einer programmierten Website](/de/blog/wordpress-oder-programmierte-website/) geschrieben, einschließlich der Fälle, in denen WordPress die richtige Wahl ist.
+
+<Next>
+
+**Wie es weitergeht:** Wir erneuern alte Websites mit erhaltenen Adressen und korrekt gesetzten Weiterleitungen, damit Sie nicht verlieren, was Sie bei Google aufgebaut haben. Sehen Sie sich an, wie wir beim [Webdesign](/de/webdesign-leistungen/) arbeiten. Lesen Sie auch: [SEO-Leitfaden für Startups: die ersten 90 Tage](/de/blog/seo-leitfaden-fuer-startups/).
+
+</Next>
+
+<Cta
+  title="Möchten Sie Ihre Website umziehen, ohne zu verlieren, was Sie bei Google haben?"
+  href="/de/kontakt/"
+  label="Ein 20-Minuten-Gespräch anfragen"
+>
+
+Wir erstellen zuerst die URL-Liste und sagen Ihnen, was bleibt, was weitergeleitet wird und wie lange es dauert.
+
+</Cta>

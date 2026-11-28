@@ -1,0 +1,446 @@
+---
+/**
+ * /cod-qr-recenzii-google/ (+ EN/DE): codul QR pentru recenzii Google și cardul de pe tejghea.
+ * Textele: i18n/qr.ts; scriptul (totul în browser): scripts/qr.ts. Cardul se printează de 4 ori pe
+ * o foaie A4 (A6 fiecare): scriptul îl clonează într-un .qr-sheet pus direct în <body>, iar la
+ * print restul paginii dispare (html.qr-printing).
+ */
+import FinalCta from '../home/FinalCta.astro';
+import Faq from '../home/Faq.astro';
+import PageHero from './PageHero.astro';
+import { ORG_ID } from '../../config/seo';
+import { SITE } from '../../config/site';
+import { asLocale } from '../../i18n/config';
+import { CARD, qr, type QrClient } from '../../i18n/qr';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = qr(locale);
+const client: QrClient = { ...t.client, cards: CARD, locale };
+const FINDER = 'https://developers.google.com/maps/documentation/places/web-service/place-id';
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: t.schema.name,
+    description: t.schema.description,
+    url: new URL(t.crumb.href, SITE.url).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    provider: { '@id': ORG_ID },
+  },
+];
+---
+
+<Base title={t.meta.title} description={t.meta.description} schema={schema}>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[t.crumb]}
+  >
+    <div class="qr-tool" data-qr>
+      <form data-qr-form class="qr-form" novalidate>
+        <label for="qr-link" class="qr-label">
+          {t.form.link}
+        </label>
+        <input
+          id="qr-link"
+          name="link"
+          type="text"
+          inputmode="url"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder={t.form.linkPlaceholder}
+          aria-describedby="qr-msg"
+          class="qr-input"
+        />
+        <label for="qr-firma" class="qr-label">
+          {t.form.name}
+        </label>
+        <input
+          id="qr-firma"
+          name="firma"
+          type="text"
+          autocomplete="organization"
+          maxlength="60"
+          placeholder={t.form.namePlaceholder}
+          class="qr-input"
+        />
+        <button type="submit" class="qr-btn qr-btn-main">
+          {t.form.submit} <span aria-hidden="true">→</span>
+        </button>
+        <p id="qr-msg" class="qr-msg" data-qr-msg aria-live="polite"></p>
+        <details class="qr-help">
+          <summary>{t.form.help}</summary>
+          <ol>
+            {t.form.steps.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ol>
+          <p>
+            {t.form.finder.before}{' '}
+            <a href={FINDER} target="_blank" rel="noopener">
+              {t.form.finder.label}
+            </a>
+            {t.form.finder.after}
+          </p>
+        </details>
+      </form>
+      <template data-qr-t set:html={JSON.stringify(client)} />
+    </div>
+  </PageHero>
+
+  <section data-qr-result hidden aria-labelledby="qr-rezultat" class="qr-result py-20 sm:py-28">
+    <div class="qr-grid mx-auto max-w-[90rem] px-4 sm:px-8">
+      <div class="qr-head">
+        <p class="eyebrow text-text-2">{t.result.eyebrow}</p>
+        <h2 id="qr-rezultat" class="display mt-5 text-[clamp(1.9rem,3.8vw,3.2rem)]">
+          {t.result.title}
+        </h2>
+      </div>
+      <figure class="qr-preview" aria-label={t.result.preview}>
+        <div class="qr-card" data-qr-card data-theme="light">
+          <div class="qr-c-in">
+            <p class="qr-c-stars" aria-hidden="true">
+              ★★★★★
+            </p>
+            <p class="qr-c-title" data-c-title></p>
+            <div class="qr-c-box">
+              <svg class="qr-c-code" role="img" aria-label="QR"></svg>
+            </div>
+            <p class="qr-c-text" data-c-text></p>
+            <p class="qr-c-name" data-c-name></p>
+            <p class="qr-c-thanks" data-c-thanks></p>
+          </div>
+        </div>
+      </figure>
+      <div class="qr-controls">
+        <div class="qr-opts">
+          <label>
+            <span>{t.result.lang}</span>
+            <select name="limba">
+              <option value="ro">Română</option>
+              <option value="en">English</option>
+              <option value="de">Deutsch</option>
+            </select>
+          </label>
+          <label>
+            <span>{t.result.theme}</span>
+            <select name="culori">
+              <option value="light">{t.result.themes.light}</option>
+              <option value="dark">{t.result.themes.dark}</option>
+            </select>
+          </label>
+        </div>
+        <div class="qr-actions">
+          <button type="button" class="qr-btn qr-btn-main" data-qr-print>
+            {t.result.print}
+          </button>
+          <p class="qr-note">{t.result.printNote}</p>
+          <div class="qr-row">
+            <button type="button" class="qr-btn" data-qr-png>
+              {t.result.png}
+            </button>
+            <button type="button" class="qr-btn" data-qr-svg>
+              {t.result.svg}
+            </button>
+            <a class="qr-btn" data-qr-test href="#" target="_blank" rel="noopener">
+              {t.result.test} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <p class="qr-more">
+          {t.more.text} <a href={t.more.link.href}>{t.more.link.label}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={t.faq.items} eyebrow={t.faq.eyebrow} title={t.faq.title} />
+  <FinalCta eyebrow={t.cta.eyebrow} title={t.cta.title} text={t.cta.text} message={t.cta.message} />
+</Base>
+
+<script>
+  import '../../scripts/qr';
+</script>
+
+<style>
+  .qr-form {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 38rem;
+    margin-top: 2.5rem;
+  }
+  .qr-label {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+  }
+  .qr-input,
+  .qr-opts select {
+    height: 3.4rem;
+    padding-inline: 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+  }
+  .qr-input:focus-visible,
+  .qr-opts select:focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 2px;
+  }
+  .qr-input[aria-invalid='true'] {
+    border-color: var(--color-blue-soft);
+  }
+  .qr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.3rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-weight: 700;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .qr-btn:hover {
+    border-color: var(--color-blue);
+    background: var(--color-surface);
+  }
+  .qr-btn-main {
+    min-height: 3.5rem;
+    margin-top: 0.9rem;
+    border-color: transparent;
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  .qr-btn-main:hover {
+    border-color: transparent;
+    background: var(--color-mint);
+    filter: brightness(1.06);
+  }
+  .qr-msg {
+    min-height: 1.5rem;
+    font-size: 0.95rem;
+  }
+  .qr-msg[data-kind='err'] {
+    color: var(--color-blue-soft);
+  }
+  .qr-msg[data-kind='warn'] {
+    color: var(--color-text);
+  }
+  .qr-msg[data-kind='ok'] {
+    color: var(--color-mint);
+  }
+  .qr-help {
+    margin-top: 0.4rem;
+    color: var(--color-text-2);
+  }
+  .qr-help summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .qr-help ol {
+    margin-top: 0.8rem;
+    padding-left: 1.3rem;
+    list-style: decimal;
+    line-height: 1.6;
+  }
+  .qr-help p {
+    margin-top: 0.6rem;
+  }
+  .qr-help a,
+  .qr-more a {
+    color: var(--color-mint);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .qr-result {
+    border-top: 1px solid var(--color-line);
+  }
+  .qr-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  /* telefon: titlu, card, opțiuni; desktop: cardul în dreapta, pe toată înălțimea */
+  @media (min-width: 1024px) {
+    .qr-grid {
+      grid-template-columns: 1fr 24rem;
+      grid-template-areas: 'head preview' 'controls preview';
+      column-gap: 5rem;
+      row-gap: 0;
+    }
+    .qr-head {
+      grid-area: head;
+    }
+    .qr-preview {
+      grid-area: preview;
+    }
+    .qr-controls {
+      grid-area: controls;
+    }
+  }
+  .qr-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .qr-opts label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+  }
+  .qr-actions {
+    margin-top: 1.5rem;
+  }
+  .qr-note {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--color-text-2);
+  }
+  .qr-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+  }
+  .qr-more {
+    max-width: 34rem;
+    margin-top: 2.2rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+
+  /*
+   * cardul: A6 (105 × 148 mm); mărimile în cqi, ca previzualizarea și printul să arate la fel. Cardul
+   * e containerul, iar spațierea stă în .qr-c-in: pe containerul însuși, cqi s-ar raporta la fereastră.
+   */
+  .qr-preview {
+    justify-self: center;
+    width: min(100%, 24rem);
+  }
+  .qr-card {
+    container-type: inline-size;
+    aspect-ratio: 105 / 148;
+    border-radius: 1.25rem;
+    background: #fff;
+    color: #0a0f1a;
+    text-align: center;
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.45);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .qr-card[data-theme='dark'] {
+    background:
+      radial-gradient(90cqi 60cqi at 50% 0%, rgb(46 123 255 / 0.28), transparent 70%), #0b1220;
+    color: #e8eef7;
+  }
+  .qr-c-in {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 8cqi 9cqi;
+  }
+  .qr-c-stars {
+    font-size: 9cqi;
+    letter-spacing: 1.5cqi;
+    color: #fbbc04;
+  }
+  .qr-c-title {
+    margin-top: 2cqi;
+    font-size: 8cqi;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .qr-c-box {
+    width: 64cqi;
+    margin-top: 6cqi;
+    padding: 2cqi;
+    border-radius: 3cqi;
+    background: #fff;
+  }
+  .qr-c-code {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .qr-c-text {
+    margin-top: 6cqi;
+    font-size: 4.6cqi;
+    line-height: 1.45;
+  }
+  .qr-c-name {
+    margin-top: 5cqi;
+    font-size: 5cqi;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .qr-c-name:empty {
+    display: none;
+  }
+  .qr-c-thanks {
+    margin-top: 2cqi;
+    font-size: 4cqi;
+    color: #2e7bff;
+  }
+  .qr-card[data-theme='dark'] .qr-c-thanks {
+    color: #5eead4;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  @media print {
+    :global(html.qr-printing body > *:not(.qr-sheet)) {
+      display: none !important;
+    }
+    :global(html.qr-printing body) {
+      background: #fff;
+    }
+    :global(.qr-sheet) {
+      display: grid;
+      grid-template-columns: 105mm 105mm;
+      grid-template-rows: 148mm 148mm;
+      width: 210mm;
+      height: 296mm;
+    }
+    :global(.qr-sheet) .qr-card {
+      width: 105mm;
+      height: 148mm;
+      aspect-ratio: auto;
+      border-radius: 0;
+      box-shadow: none;
+      outline: 0.2mm dashed #b8c0cc;
+      outline-offset: -0.1mm;
+    }
+  }
+  :global(.qr-sheet) {
+    display: none;
+  }
+  @media print {
+    :global(html.qr-printing .qr-sheet) {
+      display: grid;
+    }
+  }
+</style>

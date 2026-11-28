@@ -1,0 +1,158 @@
+---
+title: 'SEO-Audit in 30 Minuten: was Sie selbst prüfen, Schritt für Schritt'
+highlight: 'in 30 Minuten'
+seoTitle: 'SEO-Audit in 30 Minuten: Website selbst prüfen'
+description: 'Ein SEO-Audit, das Sie in 30 Minuten selbst machen, mit kostenlosen Tools: Indexierung, Titel, Geschwindigkeit, Inhalte, Links und Google-Profil.'
+excerpt: 'Sechs Prüfungen zu je 5 Minuten, mit Search Console, PageSpeed und unserem Speedtest. Am Ende wissen Sie, was Sie zuerst reparieren und was warten kann.'
+lede: 'Sie brauchen keine Agentur, um herauszufinden, ob Ihre Website ein großes Problem bei Google hat. Sie brauchen 30 Minuten, die Search Console und die Liste unten. Am Ende wissen Sie, was Sie zuerst reparieren und wann sich ein Audit durch jemand anderen lohnt.'
+kicker: 'SEO-Audit'
+coverAlt: 'Eine 3D-Stoppuhr neben einem Laptop mit abgehakter Checkliste und drei Score-Anzeigen'
+---
+
+import Fig1 from './fig-1.de.svg';
+import Fig2 from './fig-2.de.svg';
+import Fig3 from './fig-3.de.svg';
+
+## Was Sie brauchen, bevor Sie anfangen
+
+- **Google Search Console** für Ihre Website (kostenlos). Wenn Sie sie noch nicht haben, richten Sie sie jetzt ein: Die Daten erscheinen erst nach ein paar Tagen, das Audit machen Sie also danach.
+- **Ein Handy**, mit mobilen Daten.
+- **[Unseren Speedtest](/de/website-speedtest/)** oder [PageSpeed Insights](https://pagespeed.web.dev/). Beide nutzen Lighthouse, das Tool von Google.
+- Ein Blatt Papier mit zwei Spalten: „Problem“ und „Wie schlimm“.
+
+Teile die 30 Minuten in sechs Blöcke zu je 5. Repariere zwischendurch nichts, schreib nur auf. Repariert wird danach, in der Reihenfolge am Ende.
+
+<Figure caption="Abb. 1: die sechs Prüfungen, je 5 Minuten">
+  <Fig1 />
+</Figure>
+
+## Minute 0–5: Ist die Website bei Google?
+
+Hier fängt alles an. Eine Seite, die nicht indexiert ist, erscheint nicht, egal wie gut sie ist.
+
+1. Geben Sie bei Google `site:ihredomain.de` ein. Zählen Sie ungefähr die Ergebnisse und schauen Sie, ob die wichtigen Seiten auftauchen: Leistungen, Preise, Kontakt.
+2. Öffnen Sie in der Search Console den Bericht **Seiten** (Indexierung). Sie interessiert die Liste „Warum Seiten nicht indexiert werden“.
+3. Nehmen Sie Ihre wichtigste Leistungsseite und geben Sie ihre Adresse oben in die Leiste der Search Console ein (URL-Prüfung). Dort muss stehen, dass die URL bei Google ist.
+
+Was die Gründe im Bericht bedeuten, kurz gefasst nach [den Erklärungen von Google](https://support.google.com/webmasters/answer/7440203):
+
+- **„Seite mit Weiterleitung“** und **„Duplikat“**: meist in Ordnung, wenn es Varianten derselben Seite sind.
+- **„Durch ‚noindex‘-Tag ausgeschlossen“**: schlimm, wenn es eine Seite ist, die Sie bei Google haben wollen.
+- **„Gecrawlt – zurzeit nicht indexiert“**: Google hat sie gesehen und beschlossen, sie noch nicht aufzunehmen. Ein Zeichen, dass die Seite dünn oder anderen zu ähnlich wirkt.
+- **„Durch robots.txt blockiert“**: schlimm, wenn Sie sie nicht absichtlich blockiert haben.
+
+Google sagt klar, dass nicht alle Seiten in den Index kommen. Lassen Sie sich von einer großen Zahl nicht indexierter Seiten nicht erschrecken, solange die wichtigen dabei sind.
+
+## Minute 5–10: Titel und Beschreibungen
+
+Die `site:`-Ergebnisse zeigen Ihnen genau, was ein Mensch bei Google sieht. Schauen Sie sie sich mit den Augen eines Kunden an.
+
+- **Gleiche Titel** auf mehreren Seiten („Startseite“, überall der Firmenname).
+- **Abgeschnittene Titel** mit „…“, weil sie zu lang sind.
+- **Titel, die nicht sagen, was Sie machen und wo**: „Leistungen“ sagt nichts, „Heizungsinstallation in Hermannstadt (Sibiu)“ sagt alles.
+- **Fehlende Beschreibungen**, sodass Google irgendein Stück der Seite nimmt.
+
+Google empfiehlt Titel, die [eindeutig, klar und kurz](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) sind und die Seite genau beschreiben. Prüfen Sie auf der Seite auch, dass es nur eine Hauptüberschrift (H1) gibt und dass sie dasselbe sagt.
+
+Öffnen Sie dann in der Search Console den Bericht **Leistung** für die letzten 3 Monate und schauen Sie sich die Suchanfragen an. Tauchen die Suchen auf, die Sie wollen? Oder nur Ihr Firmenname?
+
+## Minute 10–15: Geschwindigkeit und Handy
+
+Lassen Sie den [Speedtest](/de/website-speedtest/) für die Startseite und eine Leistungsseite laufen, auf dem Handy. Der Performance-Score hat drei Stufen: [ab 90 ist gut](https://developers.google.com/speed/docs/insights/v5/about), 50–89 braucht Verbesserungen, unter 50 ist schwach.
+
+Wichtiger als der Score sind drei Zahlen, die Core Web Vitals:
+
+- **LCP**, wie lange es dauert, bis das Hauptelement erscheint. Gut: unter 2,5 Sekunden.
+- **INP**, wie schnell die Seite auf ein Tippen reagiert. Gut: unter 200 ms.
+- **CLS**, wie sehr sich die Seite beim Laden verschiebt. Gut: unter 0,1.
+
+Die Schwellen sind die von [web.dev](https://web.dev/articles/vitals). Der Test liefert zwei Arten von Daten: Labordaten (eine Simulation) und Daten echter Besucher aus den letzten 28 Tagen. Eine kleine oder neue Website hat für die zweite Art oft nicht genug Besucher. Das ist normal, kein Fehler.
+
+Prüfen Sie auf dem Handy auch von Hand: Lässt sich der Text ohne Zoomen lesen? Können Sie den Anrufen-Button mit dem Daumen drücken? Gibt es ein Pop-up, das den ganzen Bildschirm verdeckt? Google hat den [separaten Test auf Mobilfreundlichkeit](https://searchengineland.com/google-officially-drops-mobile-usability-report-mobile-friendly-test-tool-and-mobile-friendly-test-api-435377) 2023 eingestellt, diese Prüfung bleibt also bei Ihnen.
+
+Ist die Website langsam, stehen die üblichen Ursachen im [Artikel über langsame Websites](/de/blog/warum-deine-website-langsam-ist/).
+
+## Minute 15–20: Gibt es eine Seite für alles, was Sie verkaufen?
+
+Hier gehen die meisten Kunden verloren, ohne dass der Inhaber es je erfährt.
+
+Schreiben Sie die 3 Leistungen oder Produkte auf, die Ihnen das meiste Geld bringen. Fragen Sie sich bei jeder:
+
+- Hat sie **eine eigene Seite**, oder ist sie nur eine Zeile in einer Liste unter „Leistungen“?
+- Steht dort, **wo Sie arbeiten** (Stadt, Region)?
+- Steht dort, **was sie kostet**, wenigstens „ab“?
+- Gibt es **einen Kontakt-Button**, den man ohne Suchen sieht?
+- Gibt es wenigstens ein paar Absätze, die die Fragen beantworten, die Sie am Telefon hören?
+
+Eine Leistung ohne eigene Seite kann nicht erscheinen, wenn jemand danach sucht. Google zeigt Seiten, nicht Websites.
+
+<Pull>
+  Google zeigt keine Websites, sondern Seiten. Eine Leistung ohne eigene Seite existiert für die
+  Suche nicht.
+</Pull>
+
+## Minute 20–25: Links, die guten und die kaputten
+
+1. Klicken Sie sich auf dem Handy durch Menü und Footer. Führt jeder Link dahin, wo er soll?
+2. Suchen Sie in der Search Console unter Indexierung nach **„Nicht gefunden (404)“**. Tauchen dort wichtige alte Seiten auf, brauchen sie eine Weiterleitung auf die neue Seite.
+3. Schauen Sie, ob Ihre Leistungsseiten untereinander und aus Ihren Artikeln verlinkt sind. Eine Seite, auf die kein Link der Website zeigt, ist schwer zu finden, für Menschen wie für Google.
+
+Haben Sie die Website vor Kurzem umgezogen oder die Adressen geändert, prüfen Sie die Weiterleitungen: Google empfiehlt, direkt auf die endgültige Adresse weiterzuleiten und, wenn das nicht geht, [Ketten so kurz wie möglich zu halten](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes). Wir haben einen eigenen Leitfaden zum [Website-Umzug, ohne Rankings zu verlieren](/de/blog/website-umziehen-ohne-rankings-zu-verlieren/) geschrieben.
+
+## Minute 25–30: Google-Profil und Vertrauen
+
+Für ein lokales Unternehmen können die letzten 5 Minuten so viel zählen wie alle anderen zusammen.
+
+- Suchen Sie Ihre Firma auf Google Maps. Ist im Profil **die Website verlinkt**, und öffnet sie sich?
+- Sind **Name, Adresse und Telefonnummer** auf der Website und im Profil gleich?
+- Wie viele **Bewertungen** haben Sie, und haben Sie darauf geantwortet?
+- Auf der Website: Gibt es **HTTPS** (das Schloss in der Leiste)? Stehen die Firmendaten und die rechtlichen Seiten drauf?
+
+Ein echtes Beispiel: Am 9. Oktober 2026 haben wir 60 Firmen in Hermannstadt (Sibiu) geprüft, je 10 aus sechs Branchen. 29 hatten keine Website mit ihrem Google-Profil verknüpft, und bei 3 öffnete sich die Website aus dem Profil nicht mehr, weil die Domain abgelaufen war. Wie oft das passiert und was Sie an ihrer Stelle machen, steht im [Leitfaden zu lokalem SEO](/de/blog/lokales-seo-google-maps/).
+
+## Was Sie zuerst reparieren
+
+Am Ende haben Sie eine Liste. Arbeiten Sie sie nicht von oben nach unten ab, sondern danach, wie schlimm jedes Problem ist und wie lange die Reparatur dauert.
+
+<Figure caption="Abb. 2: die Reihenfolge der Reparaturen, nach Wirkung und Aufwand">
+  <Fig2 />
+</Figure>
+
+1. **Alles, was die Indexierung blockiert**: ein vergessenes `noindex`, `robots.txt`, fehlende wichtige Seiten. Das ist in Minuten repariert, und ohne das zählt nichts anderes.
+2. **Titel und Beschreibungen** Ihrer Leistungsseiten. Eine Stunde Arbeit, Wirkung innerhalb weniger Wochen.
+3. **Die fehlenden Seiten** für Ihre wichtigsten Leistungen.
+4. **Die Geschwindigkeit auf dem Handy**, wenn sie unter 50 liegt. Über 90 lass sie vorerst, wie sie ist.
+5. **Ihr Google-Profil**: Website verlinkt, gleiche Daten, Antworten auf Bewertungen.
+6. **Kaputte Links** und alte Weiterleitungen.
+
+## Was das 30-Minuten-Audit nicht abdeckt
+
+Die Liste oben erwischt die großen Probleme. Ein ausführliches Audit geht weiter und braucht Tools und Zeit:
+
+<Figure caption="Abb. 3: das 30-Minuten-Audit und was ein ausführliches Audit ergänzt">
+  <Fig3 />
+</Figure>
+
+- **Alle Seiten automatisch durchgehen** mit einem Crawler. Screaming Frog zum Beispiel hat eine kostenlose Version für [bis zu 500 URLs](https://www.screamingfrog.co.uk/seo-spider/).
+- **Strukturierte Daten** (Schema) und ob sie zum sichtbaren Text passen.
+- **Versionen in anderen Sprachen** (`hreflang`), wenn die Website mehrere hat.
+- **Links von anderen Websites** zu Ihnen und ob einer davon verdächtig aussieht.
+- **Der Vergleich mit Ihren 3 stärksten Konkurrenten** bei den Suchen, die Ihnen Geld bringen.
+
+Ist das heutige Audit sauber ausgefallen, können Sie sich um Inhalte kümmern, nach dem [90-Tage-Plan](/de/blog/seo-leitfaden-fuer-startups/). Hat es Probleme bei Indexierung oder Geschwindigkeit gezeigt, fangen Sie mit denen an.
+
+<Next>
+
+**Wie es weitergeht:** Die Websites, die wir betreuen, gehen jeden Monat durch diese Prüfungen: Updates, Geschwindigkeit, kaputte Links. Sehen Sie sich unsere Pakete für [Website-Wartung](/de/website-wartung/) an. Lesen Sie auch: [Warum Ihre Website langsam ist und was sie kostet](/de/blog/warum-deine-website-langsam-ist/).
+
+</Next>
+
+<Cta
+  title="Sollen wir uns Ihre Liste ansehen?"
+  href="/de/kontakt/"
+  label="Schicken Sie uns Ihre Website-Adresse"
+>
+
+Schicken Sie uns die Adresse und was Sie aufgeschrieben haben. Wir sagen Ihnen in einem 20-minütigen Gespräch, was wir zuerst reparieren würden, unverbindlich.
+
+</Cta>

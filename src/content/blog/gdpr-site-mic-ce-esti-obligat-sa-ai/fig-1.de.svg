@@ -1,0 +1,19 @@
+<svg aria-label="Abb. 1 — was für jede Website Pflicht ist und was davon abhängt, was Sie erheben" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-cyan" x="20" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">PFLICHT</text>
+<text x="45" y="88" class="nvg-cardfeat">✓ Datenschutzseite</text>
+<text x="45" y="110" class="nvg-cardfeat">✓ Hinweis am</text>
+<text x="45" y="130" class="nvg-cardfeat">Kontaktformular</text>
+<text x="45" y="152" class="nvg-cardfeat">✓ Cookie-Banner, wenn</text>
+<text x="45" y="172" class="nvg-cardfeat">Sie Analytics nutzen</text>
+<rect x="360" y="20" width="300" height="180" rx="14" class="nvg-line1" fill="rgba(126,156,200,.05)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl">OPTIONAL</text>
+<text x="385" y="88" class="nvg-cardfeat">— separate Einwilligung</text>
+<text x="385" y="108" class="nvg-cardfeat">für Marketing</text>
+<text x="385" y="132" class="nvg-cardfeat">— DSB, nur bei großen</text>
+<text x="385" y="152" class="nvg-cardfeat">Datenmengen, nicht kleine Firmen</text>
+</g>
+</svg>

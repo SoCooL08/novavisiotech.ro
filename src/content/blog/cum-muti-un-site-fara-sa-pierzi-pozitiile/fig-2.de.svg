@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Etappen des Umzugs: die Liste, der Test, der Umzug am 19. Oktober um 21:30, die Live-Prüfung, die Beobachtung in der Search Console und die Weiterleitungen, die bleiben">
+<line x1="60" y1="70" x2="660" y2="70" class="nvg-line1"></line>
+<line x1="60" y1="70" x2="420" y2="70" class="s-cyan" stroke-width="2"></line>
+<circle cx="60" cy="70" r="8" class="f-cyan"></circle>
+<circle cx="180" cy="70" r="8" class="f-cyan"></circle>
+<circle cx="300" cy="70" r="12" class="f-cyan"></circle>
+<circle cx="420" cy="70" r="8" class="f-cyan"></circle>
+<circle cx="540" cy="70" r="8" class="f-blue"></circle>
+<circle cx="660" cy="70" r="8" class="s-blue" fill="rgba(46,123,255,.15)" stroke-width="2"></circle>
+<text x="60" y="40" text-anchor="middle" class="nvg-t1">18. OKT</text>
+<text x="180" y="40" text-anchor="middle" class="nvg-t1">VORHER</text>
+<text x="300" y="40" text-anchor="middle" class="nvg-t1">19. OKT · 21:30</text>
+<text x="420" y="40" text-anchor="middle" class="nvg-t1">AM SELBEN ABEND</text>
+<text x="540" y="40" text-anchor="middle" class="nvg-cardlbl">WOCHE 1–8</text>
+<text x="660" y="40" text-anchor="middle" class="nvg-cardlbl">1 JAHR +</text>
+<text x="60" y="108" text-anchor="middle" class="nvg-wt">Liste</text>
+<text x="60" y="130" text-anchor="middle" class="nvg-cardfeat">37 URLs</text>
+<text x="60" y="148" text-anchor="middle" class="nvg-cardfeat">aus der Sitemap</text>
+<text x="180" y="108" text-anchor="middle" class="nvg-wt">Test</text>
+<text x="180" y="130" text-anchor="middle" class="nvg-cardfeat">Testadresse,</text>
+<text x="180" y="148" text-anchor="middle" class="nvg-cardfeat">mit noindex</text>
+<text x="300" y="108" text-anchor="middle" class="nvg-wt">Umzug</text>
+<text x="300" y="130" text-anchor="middle" class="nvg-cardfeat">Route „fail open“,</text>
+<text x="300" y="148" text-anchor="middle" class="nvg-cardfeat">www → 301, Sitemap</text>
+<text x="420" y="108" text-anchor="middle" class="nvg-wt">Prüfung</text>
+<text x="420" y="130" text-anchor="middle" class="nvg-cardfeat">37 × 200,</text>
+<text x="420" y="148" text-anchor="middle" class="nvg-cardfeat">Weiterleitungen</text>
+<text x="540" y="108" text-anchor="middle" class="nvg-wt">Beobachtung</text>
+<text x="540" y="130" text-anchor="middle" class="nvg-cardfeat">Search Console,</text>
+<text x="540" y="148" text-anchor="middle" class="nvg-cardfeat">wöchentlich</text>
+<text x="660" y="108" text-anchor="middle" class="nvg-wt">Weiterleitungen</text>
+<text x="660" y="130" text-anchor="middle" class="nvg-cardfeat">bleiben,</text>
+<text x="660" y="148" text-anchor="middle" class="nvg-cardfeat">nie gelöscht</text>
+<rect x="60" y="184" width="600" height="44" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="360" y="211" text-anchor="middle" class="nvg-cardfeat">Weg zurück: Route löschen → in 2 Minuten antwortet wieder WordPress</text>
+</svg>

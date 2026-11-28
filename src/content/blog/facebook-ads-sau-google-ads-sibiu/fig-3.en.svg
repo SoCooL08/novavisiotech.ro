@@ -1,0 +1,22 @@
+<svg aria-label="Fig. 3 — the combination works because the two channels do different things" role="img" viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="facebook-ads-sau-g-3-arrS" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+<path class="f-dim" d="M0,0 L8,4 L0,8 Z">
+</path>
+</marker>
+</defs>
+<g>
+<rect class="s-blue" x="30" y="70" width="220" height="60" rx="12" stroke-width="1.6" fill="rgba(46,123,255,.1)">
+</rect>
+<text x="140" y="96" text-anchor="middle" class="nvg-t2 f-blue">Meta creates</text>
+<text x="140" y="116" text-anchor="middle" class="nvg-t2 f-blue">awareness</text>
+<line class="s-dim" x1="250" y1="100" x2="330" y2="100" stroke-width="1.6" marker-end="url(#facebook-ads-sau-g-3-arrS)">
+</line>
+<text x="290" y="90" class="nvg-t1">over time</text>
+<rect class="s-cyan" x="370" y="70" width="220" height="60" rx="12" stroke-width="1.6" fill="rgba(46,230,198,.14)">
+</rect>
+<text x="480" y="96" text-anchor="middle" class="nvg-t2 f-cyan">Google catches</text>
+<text x="480" y="116" text-anchor="middle" class="nvg-t2 f-cyan">the search that was created</text>
+<text class="m f-dim" x="310" y="30" text-anchor="middle" font-size="10px" letter-spacing="1px">WHY THE COMBINATION IS WORTH IT, NOT THE CHOICE</text>
+</g>
+</svg>

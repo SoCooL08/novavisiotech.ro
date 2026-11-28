@@ -1,0 +1,15 @@
+<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google: with a complete profile, customers are 2.7 times more likely to consider the business reputable, 70% more likely to visit it and 50% more likely to buy">
+<rect x="20" y="16" width="216" height="150" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="78" class="f-cyan" font-weight="800" font-size="40">2.7×</text>
+<text x="40" y="112" class="nvg-wt">more likely to consider</text>
+<text x="40" y="132" class="nvg-wt">it reputable</text>
+<rect x="252" y="16" width="216" height="150" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="272" y="78" class="f-cyan" font-weight="800" font-size="40">+70%</text>
+<text x="272" y="112" class="nvg-wt">more likely to</text>
+<text x="272" y="132" class="nvg-wt">visit the business</text>
+<rect x="484" y="16" width="216" height="150" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="78" class="f-cyan" font-weight="800" font-size="40">+50%</text>
+<text x="504" y="112" class="nvg-wt">more likely to</text>
+<text x="504" y="132" class="nvg-wt">buy from it</text>
+<text x="20" y="192" class="nvg-cardfeat">Source: Google Business Profile Help, a “complete profile” versus an incomplete one</text>
+</svg>

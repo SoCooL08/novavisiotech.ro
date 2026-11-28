@@ -1,0 +1,17 @@
+<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BrightLocal 2026: the share of people who use an AI assistant to find a local business grew from 6% to 45% in one year; ChatGPT has 900 million weekly users; Google’s AI Mode has been available in Romania and in Romanian since October 8, 2025">
+<rect x="20" y="16" width="216" height="160" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="44" class="nvg-cardlbl">AI FOR LOCAL BUSINESSES</text>
+<text x="40" y="98" class="f-cyan" font-weight="800" font-size="32">6% → 45%</text>
+<text x="40" y="130" class="nvg-wt">in one year</text>
+<text x="40" y="152" class="nvg-cardfeat">BrightLocal 2026, US</text>
+<rect x="252" y="16" width="216" height="160" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="272" y="44" class="nvg-cardlbl">CHATGPT</text>
+<text x="272" y="98" class="nvg-wt" font-weight="800" font-size="32">900M</text>
+<text x="272" y="130" class="nvg-wt">users per week</text>
+<text x="272" y="152" class="nvg-cardfeat">OpenAI, February 2026</text>
+<rect x="484" y="16" width="216" height="160" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="44" class="nvg-cardlbl">GOOGLE, AI MODE</text>
+<text x="504" y="98" class="nvg-wt" font-weight="800" font-size="32">in Romanian</text>
+<text x="504" y="130" class="nvg-wt">available in Romania</text>
+<text x="504" y="152" class="nvg-cardfeat">since October 8, 2025</text>
+</svg>

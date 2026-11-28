@@ -1,0 +1,67 @@
+---
+import type { Block } from '../../i18n/types';
+import Faq from '../home/Faq.astro';
+import BentoBlock from './BentoBlock.astro';
+import BreakdownBlock from './BreakdownBlock.astro';
+import CalloutBlock from './CalloutBlock.astro';
+import CompareBlock from './CompareBlock.astro';
+import ContactBlock from './ContactBlock.astro';
+import FounderBlock from './FounderBlock.astro';
+import PlansBlock from './PlansBlock.astro';
+import ProofBlock from './ProofBlock.astro';
+import RelatedBlock from './RelatedBlock.astro';
+import StackBlock from './StackBlock.astro';
+import StepsBlock from './StepsBlock.astro';
+import StoryBlock from './StoryBlock.astro';
+import TableBlock from './TableBlock.astro';
+
+interface Props {
+  blocks: Block[];
+}
+const { blocks } = Astro.props;
+/* Blocurile paginii, în ordinea din fișierul de texte. Numerotarea [01], [02]… e automată. */
+---
+
+{blocks.map((block, i) => {
+  const n = i + 1;
+  switch (block.type) {
+    case 'contact':
+      return <ContactBlock block={block} n={n} />;
+    case 'story':
+      return <StoryBlock block={block} n={n} />;
+    case 'bento':
+      return <BentoBlock block={block} n={n} />;
+    case 'compare':
+      return <CompareBlock block={block} n={n} />;
+    case 'table':
+      return <TableBlock block={block} n={n} />;
+    case 'breakdown':
+      return <BreakdownBlock block={block} n={n} />;
+    case 'steps':
+      return <StepsBlock block={block} n={n} />;
+    case 'callout':
+      return <CalloutBlock block={block} n={n} />;
+    case 'plans':
+      return <PlansBlock block={block} n={n} />;
+    case 'proof':
+      return <ProofBlock block={block} n={n} />;
+    case 'stack':
+      return <StackBlock block={block} n={n} />;
+    case 'founder':
+      return <FounderBlock block={block} n={n} />;
+    case 'faq':
+      return (
+        <Faq
+          items={block.items}
+          eyebrow={`[${String(n).padStart(2, '0')}] · ${block.eyebrow}`}
+          title={{ main: block.title.main, accent: block.title.accent ?? '' }}
+        />
+      );
+    case 'related':
+      return <RelatedBlock block={block} n={n} />;
+  }
+})}
+
+<script>
+  import '../../scripts/blocks';
+</script>

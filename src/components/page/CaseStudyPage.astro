@@ -1,0 +1,240 @@
+---
+import Blocks from '../blocks/Blocks.astro';
+import FinalCta from '../home/FinalCta.astro';
+import Button from '../ui/Button.astro';
+import CaseVisual from './CaseVisual.astro';
+import MorphIn from './MorphIn.astro';
+import { MORPH_IN_HASH } from './morph';
+import PageHero from './PageHero.astro';
+import { ORG_ID } from '../../config/seo';
+import { waLink } from '../../config/site';
+import { ALL_CLIENTS, type Client } from '../../data/clients';
+import { asLocale, casePaths } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import { CASE_IDS, caseUi, casesIn, tagLabelsIn } from '../../i18n/portofoliu.limbi';
+import type { Block } from '../../i18n/types';
+import Base from '../../layouts/Base.astro';
+
+/* Studiul de caz al unui proiect, în limba din adresă: /portofoliu/<id>/, /en/portfolio/<id>/, /de/referenzen/<id>/. */
+interface Props {
+  id: string;
+}
+const locale = asLocale(Astro.currentLocale);
+const list = ALL_CLIENTS.filter((c) => CASE_IDS.includes(c.id));
+const at = list.findIndex((c) => c.id === Astro.props.id);
+const c: Client = list[at];
+const prev = list[(at - 1 + list.length) % list.length];
+const next = list[(at + 1) % list.length];
+const cs = casesIn(locale)[c.id];
+// scriptul din <head> pentru morph-ul de la cardul proiectului la laptop (MorphIn.astro)
+Astro.csp?.insertScriptHash(MORPH_IN_HASH);
+const t = caseUi(locale);
+const texts = home(locale).portfolio.clients[c.id];
+const work =
+  c.tags.map((tag) => tagLabelsIn(locale)[tag] ?? tag).join(', ') +
+  (c.collab ? ` (${t.facts.collab})` : '');
+const result = [c.metric, texts?.result].filter(Boolean).join(' ');
+// „Rezultatul” și blocul mare cu cifra apar doar unde clientul a raportat o cifră.
+const hasMetric = Boolean(c.metric);
+const message = t.similarMessage(c.name);
+
+const blocks: Block[] = [
+  ...(cs.story
+    ? [
+        {
+          type: 'callout' as const,
+          eyebrow: t.story.eyebrow,
+          title: t.story.title,
+          paragraphs: cs.story,
+        },
+      ]
+    : []),
+  {
+    type: 'bento',
+    id: 'ce-face',
+    eyebrow: t.features.eyebrow,
+    title: t.features.title,
+    items: cs.features,
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: `${c.name}: ${texts?.type ?? c.type}`,
+    url: c.url,
+    about: cs.industry,
+    creator: { '@id': ORG_ID },
+    image: new URL(c.desktop.src, Astro.site).href,
+    inLanguage: locale,
+    // pagina de pe site-ul nostru care descrie proiectul (url e site-ul clientului)
+    mainEntityOfPage: new URL(casePaths(c.id)[locale] ?? '', Astro.site).href,
+  },
+];
+---
+
+<Base title={cs.meta.title} description={cs.meta.description} schema={schema}>
+  <MorphIn slot="head" />
+  <PageHero
+    eyebrow={texts?.type ?? c.type}
+    title={c.name}
+    lead={cs.summary}
+    crumbs={[t.crumb, { label: c.name, href: casePaths(c.id)[locale] ?? '' }]}
+  >
+    <div class="mt-9 flex flex-wrap items-center gap-3">
+      <Button href={c.url} size="lg" magnetic target="_blank" rel="noopener">
+        {t.live} <span aria-hidden="true">↗</span>
+        <span class="sr-only">{t.newTab}</span>
+      </Button>
+      <Button href={waLink(message)} size="lg" variant="ghost">
+        {t.similar}
+      </Button>
+    </div>
+    <dl class="facts mt-10 grid max-w-2xl gap-x-8 gap-y-5 border-t border-line pt-6 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm text-text-2">{t.facts.industry}</dt>
+        <dd class="mt-1 font-bold">{cs.industry}</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-text-2">{t.facts.location}</dt>
+        <dd class="mt-1 font-bold">{cs.location}</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-text-2">{t.facts.work}</dt>
+        <dd class="mt-1 font-bold">{work}</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-text-2">{hasMetric ? t.facts.result : t.facts.highlight}</dt>
+        <dd class:list={['mt-1 font-bold', hasMetric && 'text-mint']}>{result}</dd>
+      </div>
+    </dl>
+    <Fragment slot="aside">
+      <CaseVisual client={c} />
+    </Fragment>
+  </PageHero>
+
+  <Blocks blocks={blocks} />
+
+  {hasMetric && (
+    <section aria-labelledby="rezultat-titlu" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+        <div class="result reveal" data-accent={c.accent}>
+          <p class="eyebrow text-text-2">{t.result.eyebrow}</p>
+          <h2 id="rezultat-titlu" class="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            {c.metric && <span class="r-metric">{c.metric}</span>}
+            <span class="r-label">{texts?.result ?? c.result}</span>
+          </h2>
+          <p class="mt-6 text-sm text-text-2">{t.result.note}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <nav aria-label={t.nav.aria} class="pb-8">
+    <div class="mx-auto grid max-w-[90rem] gap-4 px-4 sm:grid-cols-2 sm:px-8">
+      {[
+        { c: prev, label: t.nav.prev, dir: 'prev' },
+        { c: next, label: t.nav.next, dir: 'next' },
+      ].map(({ c: other, label, dir }) => (
+        <a
+          href={casePaths(other.id)[locale]}
+          data-spot
+          class:list={['nb', dir === 'next' && 'is-next']}
+        >
+          <span class="eyebrow text-text-2">{label}</span>
+          <span class="mt-3 block text-2xl font-extrabold tracking-tight">{other.name}</span>
+          <span class="mt-1 block text-sm text-text-2">
+            {home(locale).portfolio.clients[other.id]?.type ?? other.type}
+          </span>
+          <span class="nb-arrow" aria-hidden="true">
+            {dir === 'next' ? '→' : '←'}
+          </span>
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <FinalCta
+    eyebrow={t.cta.eyebrow}
+    title={t.cta.title}
+    text={t.cta.text}
+    label={t.cta.label}
+    message={message}
+    secondary={{ label: t.crumb.label, href: t.crumb.href }}
+  />
+</Base>
+
+<style>
+  .result {
+    --accent: #2e7bff;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2rem, 5vw, 4rem);
+    border: 1px solid var(--color-line);
+    border-radius: 2rem;
+    background:
+      radial-gradient(
+        60% 120% at 0% 100%,
+        color-mix(in srgb, var(--accent) 22%, transparent),
+        transparent 60%
+      ),
+      var(--color-surface);
+  }
+  .r-metric {
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--color-mint);
+    text-shadow: 0 0 60px rgb(46 230 198 / 0.35);
+  }
+  .r-label {
+    font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  /* anterior: săgeata în stânga; următorul: textul aliniat la dreapta, săgeata în dreapta */
+  .nb {
+    position: relative;
+    display: block;
+    padding: 1.75rem 1.75rem 1.75rem 4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    transition: border-color 0.3s ease;
+  }
+  .nb.is-next {
+    padding: 1.75rem 4rem 1.75rem 1.75rem;
+    text-align: right;
+  }
+  .nb-arrow {
+    position: absolute;
+    top: 50%;
+    left: 1.5rem;
+    translate: 0 -50%;
+    font-size: 1.4rem;
+    color: var(--color-text-2);
+    transition:
+      translate 0.4s var(--ease-out-expo),
+      color 0.3s ease;
+  }
+  .nb.is-next .nb-arrow {
+    right: 1.5rem;
+    left: auto;
+  }
+  @media (hover: hover) {
+    .nb:hover {
+      border-color: rgb(46 123 255 / 0.5);
+    }
+    .nb:hover .nb-arrow {
+      color: var(--color-mint);
+    }
+    .nb.is-next:hover .nb-arrow {
+      translate: 0.35rem -50%;
+    }
+    .nb:not(.is-next):hover .nb-arrow {
+      translate: -0.35rem -50%;
+    }
+  }
+</style>

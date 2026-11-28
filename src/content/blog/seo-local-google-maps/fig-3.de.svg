@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="60 Firmen in Hermannstadt, je 10 pro Branche. Ohne verknüpfte Website: Auto 8, Salons 6, Zahnmedizin 6, Möbel 3, Bau 3, Reha 3. Median der Bewertungen: Auto 62, Reha 53, Salons 26, Bau 22, Zahnmedizin 11, Möbel 10">
+<text x="20" y="26" class="nvg-cardlbl">FIRMEN IN HERMANNSTADT · GOOGLE MAPS · 9. OKT. 2026 · 10 PRO BRANCHE</text>
+<text x="230" y="56" class="nvg-cardlbl">OHNE VERKNÜPFTE WEBSITE (VON 10)</text>
+<text x="490" y="56" class="nvg-cardlbl">BEWERTUNGEN (MEDIAN)</text>
+<g class="nvg-wt">
+<text x="20" y="92">Autowerkstatt</text>
+<text x="20" y="132">Salons und Friseure</text>
+<text x="20" y="172">Zahnmedizin</text>
+<text x="20" y="212">Möbel nach Maß</text>
+<text x="20" y="252">Bau</text>
+<text x="20" y="292">Reha (Physio)</text>
+</g>
+<g>
+<rect x="230" y="78" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="78" width="160" height="18" rx="6" class="f-cyan"></rect>
+<rect x="230" y="118" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="118" width="120" height="18" rx="6" class="f-cyan" opacity=".8"></rect>
+<rect x="230" y="158" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="158" width="120" height="18" rx="6" class="f-cyan" opacity=".8"></rect>
+<rect x="230" y="198" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="198" width="60" height="18" rx="6" class="f-cyan" opacity=".6"></rect>
+<rect x="230" y="238" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="238" width="60" height="18" rx="6" class="f-cyan" opacity=".6"></rect>
+<rect x="230" y="278" width="200" height="18" rx="6" fill="rgba(126,156,200,.1)"></rect><rect x="230" y="278" width="60" height="18" rx="6" class="f-cyan" opacity=".6"></rect>
+</g>
+<g class="nvg-wt">
+<text x="440" y="92">8</text><text x="440" y="132">6</text><text x="440" y="172">6</text><text x="440" y="212">3</text><text x="440" y="252">3</text><text x="440" y="292">3</text>
+</g>
+<g>
+<rect x="490" y="78" width="174" height="18" rx="6" class="f-blue"></rect>
+<rect x="490" y="118" width="73" height="18" rx="6" class="f-blue" opacity=".8"></rect>
+<rect x="490" y="158" width="31" height="18" rx="6" class="f-blue" opacity=".7"></rect>
+<rect x="490" y="198" width="28" height="18" rx="6" class="f-blue" opacity=".7"></rect>
+<rect x="490" y="238" width="62" height="18" rx="6" class="f-blue" opacity=".8"></rect>
+<rect x="490" y="278" width="149" height="18" rx="6" class="f-blue"></rect>
+</g>
+<g class="nvg-wt">
+<text x="672" y="92">62</text><text x="571" y="132">26</text><text x="529" y="172">11</text><text x="526" y="212">10</text><text x="560" y="252">22</text><text x="647" y="292">53</text>
+</g>
+<text x="20" y="322" class="nvg-cardfeat">Ganze Liste: 29 von 60 ohne verknüpfte Website · Median 23 Bewertungen (0–266)</text>
+</svg>

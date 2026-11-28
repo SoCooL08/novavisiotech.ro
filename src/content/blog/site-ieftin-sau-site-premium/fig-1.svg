@@ -1,0 +1,26 @@
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="60 de firme din Sibiu: 31 au site legat de profil, 28 funcționează, 10 dintre ele fără buton de apel">
+<text x="20" y="28" class="nvg-cardlbl">60 DE FIRME DIN SIBIU · GOOGLE MAPS · 9 OCT 2026</text>
+<text x="20" y="66" class="nvg-wt">Firme verificate</text>
+<rect x="230" y="50" width="420" height="24" rx="7" class="f-blue" opacity=".55"></rect>
+<text x="660" y="68" class="nvg-wt">60</text>
+<text x="20" y="108" class="nvg-wt">Cu site legat de profil</text>
+<rect x="230" y="92" width="217" height="24" rx="7" class="f-blue" opacity=".75"></rect>
+<text x="457" y="110" class="nvg-wt">31</text>
+<text x="20" y="150" class="nvg-wt">Site-ul se deschide</text>
+<rect x="230" y="134" width="196" height="24" rx="7" class="f-blue"></rect>
+<text x="436" y="152" class="nvg-wt">28</text>
+<text x="20" y="192" class="nvg-wt">Fără buton de apel</text>
+<rect x="230" y="176" width="70" height="24" rx="7" class="f-cyan"></rect>
+<text x="310" y="194" class="nvg-cardnum">10</text>
+<line x1="20" y1="222" x2="700" y2="222" class="nvg-gl"></line>
+<text x="20" y="246" class="nvg-cardlbl">ALTE SEMNE, PE CELE 28 DE SITE-URI CARE MERG</text>
+<rect x="20" y="258" width="154" height="44" rx="10" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="36" y="286" class="nvg-wt">4 · © an vechi</text>
+<rect x="186" y="258" width="164" height="44" rx="10" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="202" y="286" class="nvg-wt">3 · răspund greu</text>
+<rect x="362" y="258" width="180" height="44" rx="10" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="378" y="286" class="nvg-wt">2 · WordPress vechi</text>
+<rect x="554" y="258" width="146" height="44" rx="10" fill="rgba(126,156,200,.06)" class="nvg-line1"></rect>
+<text x="570" y="286" class="nvg-wt">1 · fără HTTPS</text>
+<text x="470" y="152" class="nvg-cardfeat">3 nu se mai deschid: domeniu expirat</text>
+</svg>

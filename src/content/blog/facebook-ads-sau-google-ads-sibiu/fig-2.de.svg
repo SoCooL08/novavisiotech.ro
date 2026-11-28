@@ -1,0 +1,20 @@
+<svg aria-label="Abb. 2 — die Betreuung kostet unterschiedlich, weil die Arbeit dahinter unterschiedlich ist" role="img" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-cyan" x="20" y="16" width="300" height="228" rx="14" stroke-width="1.4" fill="rgba(46,230,198,.06)">
+</rect>
+<text x="170" y="48" text-anchor="middle" class="nvg-cardlbl f-cyan">GOOGLE ADS</text>
+<text x="170" y="76" text-anchor="middle" class="nvg-t1 f-cyan">290 €/Monat Betreuung</text>
+<text x="45" y="112" class="nvg-cardfeat">✓ fängt bestehende Nachfrage ab</text>
+<text x="45" y="134" class="nvg-cardfeat">✓ klare Kaufabsicht</text>
+<text x="45" y="156" class="nvg-cardfeat">✓ kurzer Entscheidungsweg</text>
+<text x="45" y="178" class="nvg-cardfeat f-warn">— erzeugt keine neue Nachfrage</text>
+<rect class="s-blue" x="360" y="16" width="300" height="228" rx="14" stroke-width="1.4" fill="rgba(46,123,255,.06)">
+</rect>
+<text x="510" y="48" text-anchor="middle" class="nvg-cardlbl f-blue">META ADS</text>
+<text x="510" y="76" text-anchor="middle" class="nvg-t1 f-blue">250 €/Monat Betreuung</text>
+<text x="385" y="112" class="nvg-cardfeat">✓ baut Bekanntheit auf</text>
+<text x="385" y="134" class="nvg-cardfeat">✓ präzises visuelles Targeting</text>
+<text x="385" y="156" class="nvg-cardfeat">✓ kostet weniger pro Einblendung</text>
+<text x="385" y="178" class="nvg-cardfeat f-warn">— keine Kaufabsicht</text>
+</g>
+</svg>

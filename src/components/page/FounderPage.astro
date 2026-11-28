@@ -1,0 +1,780 @@
+---
+/**
+ * /serban-hila/ (+ /en/serban-hila/, /de/serban-hila/): pagina lui Serban pentru recrutori și
+ * colaborări. Proiectele cu detaliile tehnice, uneltele, cum lucrează cu Claude Code și contactul
+ * (LinkedIn + email, nu WhatsApp: cine vine aici nu e un client al agenției). Textele și cifrele:
+ * i18n/fondator.ts. Schema: ProfilePage cu Person (același om ca `founder` din schema firmei).
+ */
+import ActivityChart from './ActivityChart.astro';
+import AppStage from './AppStage.astro';
+import Architecture from './Architecture.astro';
+import BusinessCard from './BusinessCard.astro';
+import CodeShowcase from './CodeShowcase.astro';
+import LiveStatus from './LiveStatus.astro';
+import PageHero from './PageHero.astro';
+import Terminal from './Terminal.astro';
+import { SITE } from '../../config/site';
+import { ORG_ID } from '../../config/seo';
+import { APPS } from '../../data/aplicatii';
+import { appsIn } from '../../i18n/aplicatii.limbi';
+import { asLocale, casePaths, ROUTES } from '../../i18n/config';
+import { founder } from '../../i18n/fondator';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = founder(locale);
+const appTexts = appsIn(locale);
+// inelele din cardul „site”: lungimea cercului (r = 28) pentru stroke-dasharray
+const RING = 2 * Math.PI * 28;
+const href = ROUTES.fondator[locale] ?? ROUTES.fondator.ro;
+const url = new URL(href, Astro.site).href;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url,
+    name: t.meta.title,
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${SITE.url}/#serban-hila`,
+      name: SITE.founder.name,
+      jobTitle: 'Full-stack developer',
+      url,
+      sameAs: [SITE.founder.linkedin],
+      worksFor: { '@id': ORG_ID },
+      address: { '@type': 'PostalAddress', addressLocality: 'Sibiu', addressCountry: 'RO' },
+      knowsAbout: [...new Set(t.projects.items.flatMap((p) => p.stack))],
+    },
+  },
+];
+
+// Imaginea de distribuire a paginii: numele, rolul, stack-ul și cifrele (integrations/og-images.mjs)
+const ogCard = {
+  name: t.crumb,
+  role: t.card.role,
+  open: t.openShort,
+  chips: ['TypeScript', 'React', 'React Native', 'Node.js', 'PostgreSQL', 'Cloudflare'],
+  facts: t.facts,
+  url: url.replace(/^https?:\/\//, '').replace(/\/$/, ''),
+};
+
+// Un „fișier” de cod în hero: aceleași chei în toate limbile (e cod, nu text de tradus).
+const code: [string, string][] = [
+  ['role', "'full-stack'"],
+  ['frontend', "['TypeScript', 'React', 'Astro']"],
+  ['mobile', "['React Native', 'Expo']"],
+  ['backend', "['Workers', 'Postgres', 'Supabase']"],
+  ['ships', "'PR → CI → Lighthouse'"],
+];
+---
+
+<Base title={t.meta.title} description={t.meta.description} routeKey="fondator" schema={schema}>
+  {/* imaginea de distribuire (LinkedIn, WhatsApp): carte de vizită, desenată de og-images.mjs */}
+  <meta slot="head" name="nvt-og-person" content={JSON.stringify(ogCard)} />
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[{ label: t.crumb, href }]}
+  >
+    <p class="fp-open mt-7">
+      <span class="fp-pulse" aria-hidden="true"></span>
+      {t.open}
+    </p>
+    <div class="mt-7 flex flex-wrap items-center gap-3">
+      <a href={SITE.founder.linkedin} target="_blank" rel="noopener" class="fp-btn">
+        {t.links.linkedin} <span aria-hidden="true">↗</span>
+        <span class="sr-only">{t.links.newTab}</span>
+      </a>
+      <a href={`mailto:${SITE.email}`} class="fp-btn fp-btn-ghost">
+        {t.links.email}
+      </a>
+    </div>
+    <dl class="fp-facts mt-10">
+      {t.facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <div slot="aside" class="fp-code" aria-hidden="true">
+      <div class="fp-code-bar">
+        <i></i>
+        <i></i>
+        <i></i>
+        <span>serban.ts</span>
+      </div>
+      <pre><code><span class="ln"><span class="k">export const</span> serban = {'{'}</span>{code.map(([k, v]) => (
+        <span class="ln">{'  '}<span class="p">{k}</span>: <span class="s">{v}</span>,</span>
+      ))}<span class="ln">{'};'}<span class="caret"></span></span></code></pre>
+    </div>
+  </PageHero>
+
+  <BusinessCard />
+
+  <section aria-labelledby="fp-proiecte" class="py-14 sm:py-20">
+    <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+      <p class="eyebrow reveal text-mint">{t.projects.eyebrow}</p>
+      <h2 id="fp-proiecte" class="display reveal mt-4 text-[clamp(2rem,4.4vw,3.6rem)]">
+        {t.projects.title}
+      </h2>
+      <p class="reveal mt-4 max-w-2xl text-lg leading-relaxed text-text-2">{t.projects.text}</p>
+
+      <div class="mt-12 grid gap-6">
+        {t.projects.items.map((p, i) => {
+          const app = APPS.find((a) => a.id === p.id);
+          return (
+            <article data-spot class="fp-card reveal wow-depth wow-scan wow-lift" data-app={p.id}>
+              <span class="beam" aria-hidden="true">
+                <i></i>
+              </span>
+              <div class="fp-card-grid">
+                <div class="fp-card-body">
+                  <div class="fp-card-top">
+                    <span class="fp-index" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <p class="fp-status" data-live={app ? undefined : ''}>
+                      <span class="fp-dot" aria-hidden="true"></span>
+                      {p.status}
+                    </p>
+                  </div>
+                  <h3 class="fp-name">{p.name}</h3>
+                  <p class="mt-3 max-w-2xl text-lg leading-relaxed">{p.summary}</p>
+                  <dl class="fp-metrics mt-7">
+                    {p.metrics.map((m) => (
+                      <div>
+                        <dt>{m.label}</dt>
+                        <dd>{m.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <ul class="fp-points mt-7">
+                    {p.points.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                  <ul class="fp-chips mt-6" aria-label={t.projects.stack}>
+                    {p.stack.map((s) => (
+                      <li>{s}</li>
+                    ))}
+                  </ul>
+                  {app && (
+                    <a href={casePaths(p.id)[locale]} class="fp-btn fp-btn-ghost mt-7">
+                      {t.projects.page} <span aria-hidden="true">→</span>
+                      <span class="sr-only">{p.name}</span>
+                    </a>
+                  )}
+                </div>
+                <div class="fp-visual">
+                  {app ? (
+                    <AppStage
+                      app={app}
+                      alts={appTexts[app.id].screens}
+                      count={2}
+                      sizes="(min-width: 1024px) 15rem, 45vw"
+                    />
+                  ) : (
+                    <figure class="fp-gauges">
+                      <ul>
+                        {t.projects.gauges.items.map((g) => (
+                          <li>
+                            <svg viewBox="0 0 64 64" aria-hidden="true">
+                              <circle class="track" cx="32" cy="32" r="28" />
+                              <circle
+                                class="bar"
+                                cx="32"
+                                cy="32"
+                                r="28"
+                                stroke-dasharray={`${(RING * Number(g.value)) / 100} ${RING}`}
+                              />
+                            </svg>
+                            <span class="v">{g.value}</span>
+                            <span class="l">
+                              {g.label}
+                              <small>
+                                {t.projects.gauges.min} {g.value}
+                              </small>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      <figcaption>
+                        <strong>{t.projects.gauges.title}</strong> {t.projects.gauges.note}
+                      </figcaption>
+                    </figure>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <p class="reveal mt-8 max-w-3xl text-text-2">{t.projects.note}</p>
+    </div>
+  </section>
+
+  <ActivityChart />
+
+  <Architecture />
+
+  <LiveStatus />
+
+  <CodeShowcase />
+
+  <section aria-labelledby="fp-unelte" class="py-14 sm:py-20">
+    <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+      <p class="eyebrow reveal text-mint">{t.skills.eyebrow}</p>
+      <h2 id="fp-unelte" class="display reveal mt-4 text-[clamp(2rem,4.4vw,3.6rem)]">
+        {t.skills.title}
+      </h2>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {t.skills.groups.map((g) => (
+          <div data-spot class="fp-group reveal wow-depth wow-scan wow-lift">
+            <span class="beam" aria-hidden="true">
+              <i></i>
+            </span>
+            <h3 class="text-lg font-extrabold">{g.name}</h3>
+            <ul class="fp-chips mt-4">
+              {g.items.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="fp-ai" class="py-14 sm:py-20">
+    <div class="mx-auto grid max-w-[90rem] gap-x-14 gap-y-8 px-4 sm:px-8 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="eyebrow reveal text-mint">{t.ai.eyebrow}</p>
+        <h2 id="fp-ai" class="display reveal mt-4 text-[clamp(2rem,4.4vw,3.6rem)]">
+          {t.ai.title}
+        </h2>
+        <p class="reveal mt-4 text-lg leading-relaxed text-text-2">{t.ai.text}</p>
+      </div>
+      <ol class="fp-steps lg:col-span-7">
+        {t.ai.points.map((x) => (
+          <li class="reveal">{x}</li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="fp-cum" class="py-14 sm:py-20">
+    <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+      <p class="eyebrow reveal text-mint">{t.how.eyebrow}</p>
+      <h2 id="fp-cum" class="display reveal mt-4 text-[clamp(2rem,4.4vw,3.6rem)]">
+        {t.how.title}
+      </h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {t.how.items.map((x) => (
+          <div data-spot class="fp-group reveal wow-depth wow-scan wow-lift">
+            <span class="beam" aria-hidden="true">
+              <i></i>
+            </span>
+            <h3 class="text-lg font-extrabold">{x.title}</h3>
+            <p class="mt-3 leading-relaxed text-text-2">{x.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="fp-clients reveal mt-10">
+        <div>
+          <h3 class="text-lg font-extrabold">{t.clients.title}</h3>
+          <p class="mt-2 text-text-2">{t.clients.text}</p>
+        </div>
+        <div class="flex flex-wrap gap-x-6 gap-y-3">
+          <a href={ROUTES.portfolio[locale]} class="fp-link">
+            {t.clients.portfolio} <span aria-hidden="true">→</span>
+          </a>
+          <a href={ROUTES.laborator[locale]} class="fp-link">
+            {t.clients.lab} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Terminal />
+
+  <section aria-labelledby="fp-contact" class="py-16 sm:py-24">
+    <div class="reveal mx-auto max-w-4xl px-4 text-center sm:px-8">
+      <h2 id="fp-contact" class="display text-[clamp(2.2rem,5vw,4rem)]">
+        {t.cta.title}
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-text-2">{t.cta.text}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={SITE.founder.linkedin} target="_blank" rel="noopener" class="fp-btn">
+          {t.links.linkedin} <span aria-hidden="true">↗</span>
+          <span class="sr-only">{t.links.newTab}</span>
+        </a>
+        <a href={`mailto:${SITE.email}`} class="fp-btn fp-btn-ghost">
+          {SITE.email}
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .fp-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-mint) 45%, var(--color-line));
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .fp-pulse {
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+  }
+  .fp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.9rem;
+    padding: 0 1.3rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .fp-btn-ghost {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid color-mix(in srgb, var(--color-text) 28%, transparent);
+  }
+  .fp-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 40rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .fp-facts div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .fp-facts dd {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-mint);
+  }
+  .fp-facts dt {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--color-text-2);
+  }
+  /* „fișierul” din hero: un editor mic, decorativ (același conținut e în text, mai jos) */
+  .fp-code {
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1.1rem;
+    background: color-mix(in srgb, var(--color-ink) 82%, transparent);
+    box-shadow: 0 30px 80px -40px color-mix(in srgb, var(--color-mint) 45%, transparent);
+  }
+  .fp-code-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-2);
+  }
+  .fp-code-bar i {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-line);
+  }
+  .fp-code-bar span {
+    margin-left: 0.5rem;
+  }
+  .fp-code pre {
+    margin: 0;
+    padding: 1.2rem 1.2rem 1.4rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+    line-height: 1.75;
+    color: var(--color-text);
+  }
+  .fp-code .k {
+    color: #8fb4ff;
+  }
+  .fp-code .p {
+    color: var(--color-text-2);
+  }
+  .fp-code .s {
+    color: var(--color-mint);
+  }
+  .fp-code .ln {
+    display: block;
+  }
+  .fp-code .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.15em;
+    margin-left: 0.15em;
+    vertical-align: -0.22em;
+    background: var(--color-mint);
+  }
+  /* codul se „tastează” rând cu rând, apoi cursorul clipește (doar fără „reduce motion”) */
+  @media (prefers-reduced-motion: no-preference) {
+    .fp-code .ln {
+      clip-path: inset(0 100% 0 0);
+      animation: fp-type 0.5s steps(26, end) forwards;
+      animation-delay: 0.5s;
+    }
+    .fp-code .ln:nth-child(2) {
+      animation-delay: 1s;
+    }
+    .fp-code .ln:nth-child(3) {
+      animation-delay: 1.5s;
+    }
+    .fp-code .ln:nth-child(4) {
+      animation-delay: 2s;
+    }
+    .fp-code .ln:nth-child(5) {
+      animation-delay: 2.5s;
+    }
+    .fp-code .ln:nth-child(6) {
+      animation-delay: 3s;
+    }
+    .fp-code .ln:nth-child(7) {
+      animation-delay: 3.5s;
+    }
+    .fp-code .caret {
+      animation: fp-blink 1.05s steps(1) infinite;
+    }
+  }
+  @keyframes fp-type {
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes fp-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  /* culoarea fiecărui proiect, prin data-app (style="" e blocat de CSP) */
+  [data-app='site'] {
+    --app: var(--color-mint);
+  }
+  [data-app='mai-e-loc'] {
+    --app: #ff7a1a;
+  }
+  [data-app='azi-pot'] {
+    --app: #2ee6c6;
+  }
+  .fp-card,
+  .fp-group {
+    position: relative;
+  }
+  /* placă de sticlă neagră: ramă de 1 px, o margine de lumină sus și culoarea proiectului doar ca
+     lumină moale din colțul vizualului (fără banda colorată de sus; Serban, 27 nov: „mai modern”) */
+  .fp-card {
+    padding: clamp(1.4rem, 3.2vw, 2.75rem);
+    border: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(
+        55% 75% at 100% 0%,
+        color-mix(in srgb, var(--app) 12%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-text) 4.5%, transparent),
+        color-mix(in srgb, var(--color-text) 1.2%, transparent)
+      );
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-text) 9%, transparent),
+      0 40px 90px -60px color-mix(in srgb, var(--app) 45%, transparent);
+    transition: border-color 0.4s ease;
+  }
+  .fp-card:hover {
+    border-color: color-mix(in srgb, var(--app) 35%, transparent);
+  }
+  /* cardul de proiect: textul în stânga, vizualul real în dreapta (telefoanele aplicației sau
+     pragurile Lighthouse pentru site); pe telefon, vizualul vine primul */
+  .fp-card-grid {
+    display: grid;
+    gap: 2rem;
+  }
+  .fp-visual {
+    order: -1;
+    min-width: 0;
+  }
+  @media (width >= 64rem) {
+    .fp-card-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      gap: 3.5rem;
+    }
+    .fp-visual {
+      order: 0;
+    }
+  }
+  .fp-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .fp-index {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--app);
+  }
+  .fp-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--app) 40%, var(--color-line));
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-2);
+  }
+  .fp-dot {
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--app);
+  }
+  .fp-name {
+    margin-top: 1.1rem;
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  /* cifrele-cheie: mari, în culoarea proiectului */
+  .fp-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-block: 1px solid var(--color-line);
+  }
+  .fp-metrics div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .fp-metrics dd {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--app);
+  }
+  .fp-metrics dt {
+    margin-top: 0.45rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--color-text-2);
+  }
+  /* pragurile Lighthouse: patru inele, ca în raportul Lighthouse */
+  .fp-gauges {
+    padding: clamp(1.2rem, 3vw, 2rem);
+    border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--color-ink) 70%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-text) 7%, transparent);
+  }
+  .fp-gauges ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 1rem;
+  }
+  .fp-gauges li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    text-align: center;
+  }
+  .fp-gauges svg {
+    width: 5.2rem;
+    height: 5.2rem;
+    rotate: -90deg;
+  }
+  .fp-gauges circle {
+    fill: none;
+    stroke-width: 5;
+  }
+  .fp-gauges .track {
+    stroke: color-mix(in srgb, var(--color-mint) 14%, transparent);
+  }
+  .fp-gauges .bar {
+    stroke: var(--color-mint);
+    stroke-linecap: round;
+  }
+  .fp-gauges .v {
+    position: absolute;
+    top: 2.6rem;
+    translate: 0 -50%;
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-mint);
+  }
+  .fp-gauges .l {
+    display: grid;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .fp-gauges small {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--color-text-2);
+  }
+  .fp-gauges figcaption {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+  .fp-gauges figcaption strong {
+    color: var(--color-text);
+  }
+  .fp-points {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 62rem;
+  }
+  .fp-points li {
+    position: relative;
+    padding-left: 1.3rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .fp-points li::before {
+    content: '';
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--app, var(--color-mint));
+  }
+  .fp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .fp-chips li {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+  .fp-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-mint);
+    text-underline-offset: 4px;
+  }
+  .fp-group {
+    padding: 1.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.1rem;
+  }
+  .fp-steps {
+    display: grid;
+    gap: 0.9rem;
+    counter-reset: fp;
+  }
+  .fp-steps li {
+    position: relative;
+    padding: 1rem 1.2rem 1rem 3.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    line-height: 1.55;
+    counter-increment: fp;
+  }
+  .fp-steps li::before {
+    content: counter(fp, decimal-leading-zero);
+    position: absolute;
+    top: 1rem;
+    left: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-mint);
+  }
+  .fp-clients {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem 2rem;
+    padding: 1.4rem;
+    border: 1px dashed var(--color-line);
+    border-radius: 1.1rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fp-status[data-live] .fp-dot {
+      animation: fp-pulse 2s ease-in-out infinite;
+    }
+    @supports (animation-timeline: view()) {
+      .fp-gauges .bar {
+        animation: fp-ring linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 40%;
+      }
+    }
+    .fp-pulse {
+      animation: fp-pulse 2s ease-in-out infinite;
+    }
+  }
+  @keyframes fp-ring {
+    from {
+      stroke-dashoffset: 176;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes fp-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-mint) 60%, transparent);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 9px color-mix(in srgb, var(--color-mint) 0%, transparent);
+    }
+  }
+  @media (width < 40rem) {
+    .fp-facts {
+      gap: 0.6rem;
+    }
+  }
+</style>

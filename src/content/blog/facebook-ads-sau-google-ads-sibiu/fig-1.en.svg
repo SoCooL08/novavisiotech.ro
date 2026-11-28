@@ -1,0 +1,18 @@
+<svg aria-label="Fig. 1 — Google catches an intent that’s already formed, Meta has to create it" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-cyan" x="20" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">GOOGLE ADS</text>
+<text x="170" y="82" text-anchor="middle" class="nvg-cardtitle">actively searching</text>
+<text x="45" y="118" class="nvg-cardfeat">someone types exactly what</text>
+<text x="45" y="138" class="nvg-cardfeat">they need — the intent</text>
+<text x="45" y="158" class="nvg-cardfeat">already exists, you just show up</text>
+<rect class="s-blue" x="360" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,123,255,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-blue">FACEBOOK / META ADS</text>
+<text x="510" y="82" text-anchor="middle" class="nvg-cardtitle">scrolling, not searching</text>
+<text x="385" y="118" class="nvg-cardfeat">nobody is searching for anything —</text>
+<text x="385" y="138" class="nvg-cardfeat">you have to stop</text>
+<text x="385" y="158" class="nvg-cardfeat">the scroll and create interest</text>
+</g>
+</svg>

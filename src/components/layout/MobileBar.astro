@@ -1,0 +1,88 @@
+---
+import { SITE, waLink } from '../../config/site';
+import { APP_IDS } from '../../data/aplicatii';
+import { asLocale, casePaths, pathIn } from '../../i18n/config';
+import { founder } from '../../i18n/fondator';
+import { home } from '../../i18n/home';
+import { ui } from '../../i18n/ui';
+
+const locale = asLocale(Astro.currentLocale);
+const t = ui(locale);
+// Pe paginile de aplicații (serviciul, Laboratorul și cele două aplicații) bara vorbește despre idee, nu despre ofertă.
+const path = Astro.url.pathname;
+const apps = [
+  pathIn('aplicatii', locale),
+  pathIn('laborator', locale),
+  ...APP_IDS.map((id) => casePaths(id)[locale]),
+];
+const idea = apps.includes(path);
+const quote = waLink(idea ? t.idea.message : home(locale).whatsapp.general);
+// Pe pagina lui Serban (/serban-hila/) vin recrutori, nu clienți: LinkedIn și email în loc de WhatsApp și telefon.
+const me = path === pathIn('fondator', locale) ? founder(locale).links : null;
+---
+
+<div
+  data-mobile-bar
+  class="mobile-bar fixed inset-x-0 bottom-0 z-30 border-t border-line px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
+>
+  <div class="grid grid-cols-[1fr_auto] gap-3">
+    {me ? (
+      <>
+        <a
+          href={SITE.founder.linkedin}
+          target="_blank"
+          rel="noopener"
+          class="flex h-12 items-center justify-center rounded-full bg-mint font-bold text-ink"
+        >
+          {me.linkedin} <span aria-hidden="true">&nbsp;↗</span>
+          <span class="sr-only">{me.newTab}</span>
+        </a>
+        <a
+          href={`mailto:${SITE.email}`}
+          class="flex h-12 items-center justify-center rounded-full border border-line px-5 font-semibold"
+        >
+          Email
+        </a>
+      </>
+    ) : (
+      <>
+        <a
+          href={quote}
+          class="flex h-12 items-center justify-center rounded-full bg-mint font-bold text-ink"
+        >
+          {idea ? t.idea.label : t.whatsapp}
+        </a>
+        <a
+          href={`tel:${SITE.phone}`}
+          class="flex h-12 items-center justify-center rounded-full border border-line px-5 font-semibold"
+        >
+          {t.call}
+        </a>
+      </>
+    )}
+  </div>
+</div>
+
+<style>
+  .mobile-bar {
+    background: rgb(0 0 0 / 0.72);
+    backdrop-filter: blur(14px) saturate(140%);
+    translate: 0 110%;
+    visibility: hidden;
+    transition:
+      translate 0.5s var(--ease-out-expo),
+      visibility 0s linear 0.5s;
+  }
+  .mobile-bar[data-visible] {
+    translate: 0 0;
+    visibility: visible;
+    transition:
+      translate 0.5s var(--ease-out-expo),
+      visibility 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-bar {
+      transition-duration: 0.01s;
+    }
+  }
+</style>

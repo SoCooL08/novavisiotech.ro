@@ -1,0 +1,322 @@
+---
+/**
+ * Cartea de vizită 3D de pe /serban-hila/ (27 nov 2026, Serban: „să fie ca o carte de vizită”).
+ * Fața: numele, rolul, logo-ul, cu un reflex holografic care urmărește cursorul și o ușoară
+ * înclinare (doar cu mouse, fără „reduce motion”). Spatele: codul QR spre pagina asta (desenat la
+ * build, fără script) și contactul. Se întoarce cu butonul (tastatură) sau cu un click pe carte.
+ * „Salvează contactul” descarcă /serban-hila.vcf (src/pages/serban-hila.vcf.ts).
+ */
+import { encode } from 'uqr';
+import NvtMark from '../../assets/brand/nvt-mark.svg';
+import { SITE } from '../../config/site';
+import { asLocale, ROUTES } from '../../i18n/config';
+import { founder } from '../../i18n/fondator';
+
+const locale = asLocale(Astro.currentLocale);
+const t = founder(locale).card;
+const page = new URL(ROUTES.fondator[locale] ?? ROUTES.fondator.ro, Astro.site).href;
+const short = page.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+// codul QR ca un singur <path>: un pătrat de 1×1 pentru fiecare modul închis
+const qr = encode(page, { ecc: 'M', border: 2 });
+const qrPath = qr.data
+  .flatMap((row, y) => row.map((on, x) => (on ? `M${x} ${y}h1v1h-1z` : '')))
+  .join('');
+---
+
+<section aria-labelledby="bc-titlu" class="py-14 sm:py-20">
+  <div class="mx-auto grid max-w-[90rem] items-center gap-x-14 gap-y-12 px-4 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal text-mint">{t.eyebrow}</p>
+      <h2 id="bc-titlu" class="display reveal mt-4 text-[clamp(2rem,4.4vw,3.6rem)]">
+        {t.title} <span class="text-mint">{t.accent}</span>
+      </h2>
+      <p class="reveal mt-4 max-w-xl text-lg leading-relaxed text-text-2">{t.text}</p>
+      <div class="reveal mt-8 flex flex-wrap gap-3">
+        <a href="/serban-hila.vcf" download="serban-hila.vcf" class="bc-btn">
+          {t.save} <span aria-hidden="true">↓</span>
+        </a>
+        <button type="button" class="bc-btn bc-btn-ghost" data-bc-flip aria-pressed="false">
+          {t.flip} <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bc-stage reveal lg:col-span-7">
+      <div class="bc" data-bc>
+        <div class="bc-inner">
+          <div class="bc-face bc-front" data-bc-face="front">
+            <span class="bc-holo" aria-hidden="true"></span>
+            <div class="bc-top">
+              <NvtMark class="bc-logo" aria-hidden="true" />
+              <span class="bc-chip" aria-hidden="true"></span>
+            </div>
+            <div class="bc-id">
+              <p class="bc-name">Șerban Hila</p>
+              <p class="bc-role">{t.role}</p>
+              <p class="bc-tag">{t.tagline}</p>
+            </div>
+            <div class="bc-bottom">
+              <span>{short}</span>
+              <span>{t.city}</span>
+            </div>
+          </div>
+          <div class="bc-face bc-back" data-bc-face="back" aria-hidden="true">
+            <span class="bc-holo" aria-hidden="true"></span>
+            <figure class="bc-qr">
+              <svg
+                viewBox={`0 0 ${qr.size} ${qr.size}`}
+                role="img"
+                aria-label={`${t.qr} ${short}`}
+                shape-rendering="crispEdges"
+              >
+                <rect width={qr.size} height={qr.size} fill="#fff"></rect>
+                <path d={qrPath} fill="#05070c"></path>
+              </svg>
+              <figcaption>{t.scan}</figcaption>
+            </figure>
+            <ul class="bc-contact">
+              <li>
+                <b>Șerban Hila</b>
+              </li>
+              <li>{SITE.email}</li>
+              <li>{SITE.phoneDisplay}</li>
+              <li>linkedin.com/in/serban-hila</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const card = document.querySelector<HTMLElement>('[data-bc]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-bc-flip]');
+  if (card && btn) {
+    const front = card.querySelector<HTMLElement>('[data-bc-face="front"]')!;
+    const back = card.querySelector<HTMLElement>('[data-bc-face="back"]')!;
+    const flip = () => {
+      const on = !card.hasAttribute('data-flipped');
+      card.toggleAttribute('data-flipped', on);
+      btn.setAttribute('aria-pressed', String(on));
+      // cititoarele de ecran citesc doar fața care se vede
+      front.setAttribute('aria-hidden', String(on));
+      back.setAttribute('aria-hidden', String(!on));
+    };
+    btn.addEventListener('click', flip);
+    card.addEventListener('click', flip);
+
+    // înclinarea și reflexul holografic urmăresc cursorul (prin CSSOM: CSP-ul blochează style="")
+    const fine = matchMedia('(pointer: fine)').matches;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (fine && !calm) {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--rx', `${((0.5 - y) * 14).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${((x - 0.5) * 18).toFixed(2)}deg`);
+        card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    }
+  }
+</script>
+
+<style>
+  .bc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.9rem;
+    padding: 0 1.3rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .bc-btn-ghost {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid color-mix(in srgb, var(--color-text) 28%, transparent);
+  }
+
+  .bc-stage {
+    display: grid;
+    place-items: center;
+    perspective: 1400px;
+  }
+  .bc {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
+    width: min(100%, 36rem);
+    aspect-ratio: 1.6;
+    cursor: pointer;
+  }
+  .bc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bc[data-flipped] .bc-inner {
+    transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + 180deg));
+  }
+  .bc-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.1rem, 3.4vw, 2rem);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+    border-radius: 1.4rem;
+    backface-visibility: hidden;
+    background:
+      radial-gradient(70% 90% at 100% 0%, #2e7bff33, transparent 65%),
+      radial-gradient(60% 80% at 0% 100%, #2ee6c624, transparent 60%),
+      linear-gradient(160deg, #0d1626, #05070c 70%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-text) 14%, transparent),
+      0 50px 100px -40px #000,
+      0 30px 80px -50px #2ee6c680;
+  }
+  .bc-back {
+    transform: rotateY(180deg);
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(1rem, 4vw, 2rem);
+  }
+  /* reflexul holografic: o lumină care urmărește cursorul + un curcubeu foarte slab */
+  .bc-holo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        40% 55% at var(--mx) var(--my),
+        color-mix(in srgb, var(--color-text) 16%, transparent),
+        transparent 70%
+      ),
+      conic-gradient(
+        from 200deg at var(--mx) var(--my),
+        #2ee6c600,
+        #2ee6c61f,
+        #2e7bff24,
+        #b06bff1a,
+        #2ee6c600
+      );
+    mix-blend-mode: screen;
+  }
+  .bc-top {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .bc-logo {
+    width: clamp(2.4rem, 6vw, 3.4rem);
+    height: auto;
+  }
+  /* „cipul” cărții: doar decor, ca pe un card fizic */
+  .bc-chip {
+    width: clamp(2.2rem, 5vw, 2.8rem);
+    aspect-ratio: 1.3;
+    border-radius: 0.45rem;
+    background:
+      linear-gradient(
+        90deg,
+        transparent 32%,
+        #0006 33% 35%,
+        transparent 36% 64%,
+        #0006 65% 67%,
+        transparent 68%
+      ),
+      linear-gradient(0deg, transparent 45%, #0006 46% 54%, transparent 55%),
+      linear-gradient(135deg, #f3d48a, #b98a2e 60%, #f6e2a8);
+    opacity: 0.85;
+  }
+  .bc-id {
+    position: relative;
+    margin-top: auto;
+  }
+  .bc-name {
+    font-size: clamp(1.6rem, 5vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .bc-role {
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: clamp(0.72rem, 1.6vw, 0.9rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mint);
+  }
+  .bc-tag {
+    margin-top: 0.3rem;
+    font-size: clamp(0.75rem, 1.6vw, 0.9rem);
+    color: var(--color-text-2);
+  }
+  .bc-bottom {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(0.8rem, 2.4vw, 1.4rem);
+    padding-top: clamp(0.6rem, 1.8vw, 1rem);
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+    font-family: var(--font-mono);
+    font-size: clamp(0.62rem, 1.4vw, 0.78rem);
+    color: var(--color-text-2);
+  }
+  .bc-qr {
+    position: relative;
+    flex: none;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    width: 42%;
+  }
+  .bc-qr svg {
+    width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
+  }
+  .bc-qr figcaption {
+    font-size: clamp(0.62rem, 1.4vw, 0.78rem);
+    text-align: center;
+    color: var(--color-text-2);
+  }
+  .bc-contact {
+    position: relative;
+    display: grid;
+    gap: 0.45rem;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(0.66rem, 1.5vw, 0.86rem);
+    color: var(--color-text-2);
+    overflow-wrap: anywhere;
+  }
+  .bc-contact b {
+    font-family: var(--font-sans, inherit);
+    font-size: 1.15em;
+    color: var(--color-text);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bc-inner {
+      transition: none;
+    }
+  }
+</style>

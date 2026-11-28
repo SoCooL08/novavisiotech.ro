@@ -1,0 +1,21 @@
+<svg viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exemplu de plată în trei tranșe pentru un site de 550 de euro">
+<g>
+<line x1="110" y1="70" x2="570" y2="70" class="nvg-line1">
+</line>
+<circle class="s-cyan" cx="110" cy="70" r="22" fill="rgba(46,230,198,.1)" stroke-width="1.5">
+</circle>
+<text x="110" y="75" text-anchor="middle" class="nvg-t1">1</text>
+<circle class="s-cyan" cx="340" cy="70" r="22" fill="rgba(46,230,198,.1)" stroke-width="1.5">
+</circle>
+<text x="340" y="75" text-anchor="middle" class="nvg-t1">2</text>
+<circle class="s-blue" cx="570" cy="70" r="22" fill="rgba(46,123,255,.15)" stroke-width="1.5">
+</circle>
+<text x="570" y="75" text-anchor="middle" class="nvg-t1 f-blue">3</text>
+<text x="110" y="122" text-anchor="middle" class="nvg-cardnum">250 €</text>
+<text x="340" y="122" text-anchor="middle" class="nvg-cardnum">150 €</text>
+<text x="570" y="122" text-anchor="middle" class="nvg-cardnum">150 €</text>
+<text x="110" y="150" text-anchor="middle" class="nvg-cardlbl">LA SEMNARE</text>
+<text x="340" y="150" text-anchor="middle" class="nvg-cardlbl">LA LANSARE</text>
+<text x="570" y="150" text-anchor="middle" class="nvg-cardlbl">LA 30 DE ZILE</text>
+</g>
+</svg>

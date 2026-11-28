@@ -1,0 +1,18 @@
+<svg aria-label="Abb. 1 — Google fängt eine bereits gebildete Absicht ab, Meta muss sie erst erzeugen" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-cyan" x="20" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">GOOGLE ADS</text>
+<text x="170" y="82" text-anchor="middle" class="nvg-cardtitle">sucht aktiv</text>
+<text x="45" y="118" class="nvg-cardfeat">jemand tippt genau ein, was</text>
+<text x="45" y="138" class="nvg-cardfeat">er braucht — die Absicht</text>
+<text x="45" y="158" class="nvg-cardfeat">ist schon da, Sie erscheinen nur</text>
+<rect class="s-blue" x="360" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,123,255,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-blue">FACEBOOK / META ADS</text>
+<text x="510" y="82" text-anchor="middle" class="nvg-cardtitle">scrollt, sucht nicht</text>
+<text x="385" y="118" class="nvg-cardfeat">niemand sucht etwas —</text>
+<text x="385" y="138" class="nvg-cardfeat">Sie müssen das Scrollen</text>
+<text x="385" y="158" class="nvg-cardfeat">stoppen und Interesse wecken</text>
+</g>
+</svg>

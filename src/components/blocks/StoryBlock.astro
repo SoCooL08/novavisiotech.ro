@@ -1,0 +1,218 @@
+---
+import type { StoryBlock } from '../../i18n/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  block: StoryBlock;
+  n: number;
+}
+const { block, n } = Astro.props;
+const id = block.id ?? `bloc-${n}`;
+const pad = (i: number) => String(i).padStart(2, '0');
+/* Titlul stă lipit în stânga cu un contor mare; pașii trec prin dreapta, iar cel din mijlocul
+   ecranului se aprinde (blocks.ts). Fără JS: toți pașii sunt la fel de vizibili. */
+---
+
+<section id={id} data-story aria-labelledby={`${id}-titlu`} class="story py-20 sm:py-28">
+  <div class="mx-auto grid max-w-[90rem] gap-12 px-4 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-32">
+        <SectionHead
+          n={n}
+          eyebrow={block.eyebrow}
+          title={block.title}
+          text={block.text}
+          headingId={`${id}-titlu`}
+        />
+        <div class="counter mt-10 max-lg:hidden" aria-hidden="true">
+          <span data-story-count class="count">
+            01
+          </span>
+          <span class="of">/ {pad(block.items.length)}</span>
+          <span class="rail">
+            <span data-story-fill class="fill"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <ol class="deck grid gap-5 lg:col-span-6 lg:col-start-7">
+      {block.items.map((item, i) => (
+        <li data-story-item class="s-card reveal">
+          <span class="s-num" aria-hidden="true">
+            {pad(i + 1)}
+          </span>
+          <p class="eyebrow text-mint">{item.tag}</p>
+          <h3 class="mt-4 text-[clamp(1.35rem,2.2vw,1.75rem)] leading-snug font-extrabold tracking-tight">
+            {item.title}
+          </h3>
+          <p class="mt-3 leading-relaxed text-text-2">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .counter {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .count {
+    font-size: clamp(5rem, 9vw, 8.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-mint);
+    font-variant-numeric: tabular-nums;
+  }
+  .of {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .rail {
+    position: relative;
+    flex: 1;
+    align-self: center;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(126 156 200 / 0.18);
+  }
+  .fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--color-blue), var(--color-mint));
+    transform: scaleX(var(--progress, 0.08));
+    transform-origin: 0 50%;
+    transition: transform 0.8s var(--ease-out-expo);
+  }
+
+  .s-card {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 2rem 2.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(80% 90% at 100% 0%, rgb(46 123 255 / 0.08), transparent 60%),
+      var(--color-surface);
+  }
+  /* rama aprinsă a pasului curent: un strat separat, animat doar prin opacitate */
+  .s-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(46 230 198 / 0.45);
+    border-radius: inherit;
+    box-shadow: inset 0 0 40px -20px rgb(46 230 198 / 0.5);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+  .s-num {
+    position: absolute;
+    top: 0.6rem;
+    right: 1.2rem;
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(126 156 200 / 0.18);
+  }
+
+  /*
+   * Pe telefon: pachet de cărți. Fiecare pas se lipește sus, puțin mai jos decât cel dinainte, și
+   * îl acoperă; cel acoperit se micșorează și se întunecă pe timeline-ul listei (--deck), în
+   * felia lui (pasul k din n: de la k/n la (k+1)/n din trecerea listei prin marginea de sus).
+   * Fără timeline, cărțile se suprapun la fel, doar fără întunecare. Înălțimea nu se schimbă.
+   */
+  @media (max-width: 1023.98px) {
+    /* contorul e pentru coloana lipită de pe desktop (scoped bătea max-lg:hidden) */
+    .counter {
+      display: none;
+    }
+    .deck {
+      --n: 5;
+      view-timeline: --deck block;
+    }
+    .deck:has(> :nth-child(3):last-child) {
+      --n: 3;
+    }
+    .deck:has(> :nth-child(4):last-child) {
+      --n: 4;
+    }
+    .deck:has(> :nth-child(6):last-child) {
+      --n: 6;
+    }
+    .deck:has(> :nth-child(7):last-child) {
+      --n: 7;
+    }
+    .deck > .s-card {
+      --k: 0;
+      position: sticky;
+      top: calc(5.5rem + var(--k) * 0.85rem);
+      box-shadow: 0 -18px 40px -20px rgb(0 0 0 / 0.9);
+    }
+    .deck > .s-card:nth-child(2) {
+      --k: 1;
+    }
+    .deck > .s-card:nth-child(3) {
+      --k: 2;
+    }
+    .deck > .s-card:nth-child(4) {
+      --k: 3;
+    }
+    .deck > .s-card:nth-child(5) {
+      --k: 4;
+    }
+    .deck > .s-card:nth-child(6) {
+      --k: 5;
+    }
+    .deck > .s-card:nth-child(7) {
+      --k: 6;
+    }
+  }
+  @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      .deck > .s-card:not(:last-child) {
+        transform-origin: 50% 0;
+        animation:
+          reveal-up linear both,
+          story-deck linear forwards;
+        animation-timeline: view(), --deck;
+        animation-range:
+          entry 5% cover 28%,
+          exit-crossing calc(var(--k) / var(--n) * 100%) exit-crossing
+            calc((var(--k) + 1) / var(--n) * 100%);
+      }
+    }
+  }
+  @keyframes story-deck {
+    to {
+      filter: brightness(0.4);
+      transform: scale(0.9);
+    }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    [data-story][data-live] .s-card {
+      opacity: 0.45;
+      scale: 0.97;
+      transition:
+        opacity 0.6s ease,
+        scale 0.8s var(--ease-out-expo);
+    }
+    [data-story][data-live] .s-card[data-current] {
+      opacity: 1;
+      scale: 1;
+    }
+    [data-story][data-live] .s-card[data-current]::after {
+      opacity: 1;
+    }
+  }
+</style>

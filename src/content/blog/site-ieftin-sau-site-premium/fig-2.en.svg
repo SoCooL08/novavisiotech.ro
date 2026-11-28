@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Patchstack, 2025: 11,334 new vulnerabilities in WordPress, 91% in plugins, 46% with no fix when disclosed, 5 hours until the first attack">
+<rect x="20" y="16" width="220" height="214" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="40" y="46" class="nvg-cardlbl">NEW VULNERABILITIES · 2025</text>
+<text x="40" y="104" class="f-cyan" font-weight="800" font-size="44">11,334</text>
+<text x="40" y="134" class="nvg-cardfeat">+42% vs 2024</text>
+<text x="40" y="200" class="nvg-cardfeat">WordPress core: only 6</text>
+<rect x="256" y="16" width="220" height="214" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="276" y="46" class="nvg-cardlbl">WHERE THEY WERE</text>
+<circle cx="336" cy="130" r="52" fill="none" stroke="rgba(126,156,200,.18)" stroke-width="18"></circle>
+<circle cx="336" cy="130" r="52" fill="none" class="s-cyan" stroke-width="18" stroke-dasharray="297.3 326.7" transform="rotate(-90 336 130)"></circle>
+<text x="336" y="137" text-anchor="middle" class="nvg-cardnum">91%</text>
+<text x="404" y="118" class="nvg-wt">plugins</text>
+<text x="404" y="150" class="nvg-cardfeat">9% themes</text>
+<rect x="492" y="16" width="208" height="101" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="512" y="46" class="nvg-cardlbl">NO FIX WHEN DISCLOSED</text>
+<text x="512" y="94" class="f-cyan" font-weight="800" font-size="32">46%</text>
+<rect x="492" y="129" width="208" height="101" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="512" y="159" class="nvg-cardlbl">UNTIL THE FIRST ATTACK</text>
+<text x="512" y="204" class="f-cyan" font-weight="800" font-size="32">5 h</text>
+<text x="600" y="203" class="nvg-cardfeat">median</text>
+<text x="20" y="246" class="nvg-cardfeat">Source: Patchstack, State of WordPress Security in 2026 (2025 data)</text>
+</svg>

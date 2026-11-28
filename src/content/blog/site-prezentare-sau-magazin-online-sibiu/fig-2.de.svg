@@ -1,0 +1,20 @@
+<svg aria-label="Abb. 2 — welche Art von Geschäft zu welcher Variante passt" role="img" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-blue" x="20" y="16" width="300" height="228" rx="14" stroke-width="1.4" fill="rgba(46,123,255,.06)">
+</rect>
+<text x="170" y="48" text-anchor="middle" class="nvg-cardlbl f-blue">UNTERNEHMENSWEBSITE</text>
+<text x="170" y="76" text-anchor="middle" class="nvg-t1 f-blue">Leistungen, komplexe Produkte</text>
+<text x="45" y="112" class="nvg-cardfeat">✓ verkauft über direktes Gespräch</text>
+<text x="45" y="134" class="nvg-cardfeat">✓ einfache, seltene Aktualisierung</text>
+<text x="45" y="156" class="nvg-cardfeat">✓ passend für B2B, Auto,</text>
+<text x="45" y="176" class="nvg-cardfeat">Produktion, Dienstleistungen</text>
+<rect class="s-cyan" x="360" y="16" width="300" height="228" rx="14" stroke-width="1.4" fill="rgba(46,230,198,.06)">
+</rect>
+<text x="510" y="48" text-anchor="middle" class="nvg-cardlbl f-cyan">ONLINESHOP</text>
+<text x="510" y="76" text-anchor="middle" class="nvg-t1 f-cyan">standardisierte Produkte</text>
+<text x="385" y="112" class="nvg-cardfeat">✓ Kauf ohne Gespräch</text>
+<text x="385" y="134" class="nvg-cardfeat">✓ Zahlungen, Versand, Retouren</text>
+<text x="385" y="156" class="nvg-cardfeat">✓ Bestand ständig aktuell,</text>
+<text x="385" y="176" class="nvg-cardfeat">nicht einmal im Jahr</text>
+</g>
+</svg>

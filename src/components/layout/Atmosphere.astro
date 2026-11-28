@@ -1,0 +1,143 @@
+---
+// Scriptul componentei: src/scripts/layout/atmosphere.ts (adus de Base.astro); un singur pachet = mai puține cereri.
+/*
+ * Atmosfera întregului site: aurora din fundal (pete mari de lumină care se mișcă lent),
+ * granulație fină de film și o lumină care urmărește cursorul pe desktop.
+ * Totul e decorativ, în spatele conținutului, și se mișcă doar prin transform (pe placa video).
+ */
+---
+
+<div class="atmo" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+  <div data-cursor-light class="cursor-light"></div>
+  <div class="grain"></div>
+</div>
+
+<style>
+  .atmo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .aurora {
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 50%;
+    opacity: 0.55;
+  }
+  .a1 {
+    top: -30vmax;
+    left: -20vmax;
+    background: radial-gradient(closest-side, rgb(46 123 255 / 0.22), transparent);
+  }
+  .a2 {
+    right: -25vmax;
+    top: 20vh;
+    background: radial-gradient(closest-side, rgb(46 230 198 / 0.1), transparent);
+  }
+  .a3 {
+    bottom: -35vmax;
+    left: 20vw;
+    background: radial-gradient(closest-side, rgb(46 123 255 / 0.14), transparent);
+  }
+  .cursor-light {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 44rem;
+    height: 44rem;
+    margin: -22rem 0 0 -22rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(46 123 255 / 0.1),
+      rgb(46 230 198 / 0.03) 55%,
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .cursor-light[data-on] {
+    opacity: 1;
+  }
+  /* granulație de film: zgomot SVG, foarte discret */
+  .grain {
+    position: absolute;
+    inset: -50%;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .grain {
+      display: block;
+    }
+  }
+
+  /*
+   * Aurora plutește doar pe ecrane mari. Pe telefon stă pe loc (20 oct): cât timp se mișca, Chrome și
+   * Safari nu știau unde va fi și scoteau în straturi separate secțiuni întregi de deasupra ei
+   * („overlap”), iar pe iPhone memoria video se umplea la scroll.
+   */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    .a1 {
+      animation: drift-1 28s ease-in-out infinite alternate;
+    }
+    .a2 {
+      animation: drift-2 34s ease-in-out infinite alternate;
+    }
+    .a3 {
+      animation: drift-3 40s ease-in-out infinite alternate;
+    }
+  }
+  /* granulația „fâlfâie” doar pe ecrane mari; pe telefon rămâne statică */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    .grain {
+      animation: grain 0.9s steps(6) infinite;
+    }
+  }
+  @keyframes drift-1 {
+    to {
+      translate: 18vmax 12vmax;
+      scale: 1.15;
+    }
+  }
+  @keyframes drift-2 {
+    to {
+      translate: -16vmax 18vmax;
+      scale: 0.9;
+    }
+  }
+  @keyframes drift-3 {
+    to {
+      translate: 12vmax -16vmax;
+      scale: 1.1;
+    }
+  }
+  @keyframes grain {
+    0% {
+      translate: 0 0;
+    }
+    20% {
+      translate: -4% 3%;
+    }
+    40% {
+      translate: 3% -5%;
+    }
+    60% {
+      translate: -6% -2%;
+    }
+    80% {
+      translate: 5% 4%;
+    }
+    100% {
+      translate: 0 0;
+    }
+  }
+</style>

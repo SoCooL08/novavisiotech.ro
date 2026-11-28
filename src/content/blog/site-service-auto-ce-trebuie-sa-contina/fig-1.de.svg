@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zwei Arten von Kunden">
+<text x="28" y="32" fill="#EAF1F8" font-size="16" font-weight="700">Zwei Arten von Kunden, zwei verschiedene Bedürfnisse</text>
+<rect x="28" y="54" width="322" height="190" rx="12" fill="rgba(138,151,168,.08)" stroke="rgba(138,151,168,.3)">
+</rect>
+<text class="m" x="50" y="84" fill="#8A97A8" font-size="10" letter-spacing="1.4">DRINGEND — LIEGENGEBLIEBEN</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="50" y="114">Sucht vom Handy, jetzt gleich</text>
+<text x="50" y="140">Will: Telefon, Öffnungszeiten, Adresse</text>
+<text x="50" y="166">Entscheidet in unter 30 Sekunden</text>
+<text x="50" y="192">Liest nichts über Sie</text>
+</g>
+<text x="50" y="224" fill="#8A97A8" font-size="12.5" font-weight="700">Sie gewinnen, wenn der Anruf leichtfällt</text>
+<rect x="370" y="54" width="322" height="190" rx="12" fill="rgba(46,230,198,.08)" stroke="rgba(46,230,198,.3)">
+</rect>
+<text class="m" x="392" y="84" fill="#2EE6C6" font-size="10" letter-spacing="1.4">GEPLANT — VERGLEICHT</text>
+<g font-size="12.5" fill="#97A4B6">
+<text x="392" y="114">Sucht abends, von zu Hause</text>
+<text x="392" y="140">Will: Preis, Ausstattung, Bewertungen</text>
+<text x="392" y="166">Prüft 3–4 Werkstätten</text>
+<text x="392" y="192">Liest alles, was er findet</text>
+</g>
+<text x="392" y="224" fill="#2EE6C6" font-size="12.5" font-weight="700">Sie gewinnen, wenn Sie gut erklären</text>
+</svg>

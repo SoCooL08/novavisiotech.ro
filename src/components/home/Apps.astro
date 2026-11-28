@@ -1,0 +1,76 @@
+---
+import { getImage } from 'astro:assets';
+import appsCss from './apps.css?url';
+import { APPS } from '../../data/aplicatii';
+import { asLocale, casePaths } from '../../i18n/config';
+import { appUi, appsHome, appsIn } from '../../i18n/aplicatii.limbi';
+
+/* „Laboratorul”: aplicațiile proprii, imediat sub hero. Fiecare aplicație are scena ei
+   (noapte cu reflectoare / calm), cu două ecrane reale; cardul duce la pagina aplicației.
+   Bugetul primei pagini (AGENTS.md): markup minim, o singură imagine pe ecran (fără srcset), iar
+   stilurile stau în apps.css, cerut de src/scripts/home/apps.ts cu 1,5 ecrane înainte de secțiune. */
+const locale = asLocale(Astro.currentLocale);
+const t = appsHome(locale);
+const texts = appsIn(locale);
+const open = appUi(locale).card.open;
+const cards = await Promise.all(
+  APPS.map(async (a) => ({
+    a,
+    shots: await Promise.all(
+      a.screens.slice(0, 2).map((src) => getImage({ src, width: 440, format: 'webp' })),
+    ),
+  })),
+);
+---
+
+<section id="aplicatii" aria-labelledby="ap-titlu" class="relative py-16 sm:py-28">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <p class="eyebrow reveal text-text-2">{t.eyebrow}</p>
+    <h2 id="ap-titlu" class="display reveal mt-5 text-[clamp(2rem,4.4vw,3.8rem)]">
+      {t.title.main} <span class="text-mint">{t.title.accent}</span>
+    </h2>
+    <p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-text-2">{t.text}</p>
+    <p class="apw reveal mt-5 font-semibold">
+      {t.now}: {APPS.map((a) => a.name).join(' · ')}
+      <a href={t.link.href} class="ml-3 text-mint underline underline-offset-4">
+        {t.link.label} <span aria-hidden="true">→</span>
+      </a>
+    </p>
+    <ul class="mt-12 grid gap-5 lg:grid-cols-2">
+      {cards.map(({ a, shots }) => (
+        <li class="reveal">
+          <a href={casePaths(a.id)[locale]} data-mood={a.mood} class="apc">
+            <span class="aps">
+              {shots.map((img, i) => (
+                <img
+                  src={img.src}
+                  alt={i === 0 ? texts[a.id].screens[0] : ''}
+                  width="200"
+                  height="433"
+                  loading="lazy"
+                  decoding="async"
+                  class="apf"
+                  data-morph={i === 0 ? 'morph' : undefined}
+                />
+              ))}
+            </span>
+            <span class="api">
+              <span>
+                <span class="block text-2xl font-extrabold tracking-tight">{a.name}</span>
+                <span class="mt-1 block text-sm text-text-2">{texts[a.id].status}</span>
+              </span>
+              <span class="apa" aria-hidden="true">
+                →
+              </span>
+            </span>
+            <span class="mt-4 block leading-relaxed">{texts[a.id].pitch}</span>
+            <span class="sr-only">{open}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<noscript>
+  <link rel="stylesheet" href={appsCss} />
+</noscript>

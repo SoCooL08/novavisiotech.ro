@@ -1,0 +1,302 @@
+---
+// Scriptul componentei: src/scripts/home/services.ts (adus de HomePage.astro); un singur pachet = mai puține cereri.
+import { waLink } from '../../config/site';
+import { asLocale } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import Button from '../ui/Button.astro';
+import BrowserBuild from './visuals/BrowserBuild.astro';
+import ReelFeed from './visuals/ReelFeed.astro';
+import SearchAd from './visuals/SearchAd.astro';
+import UptimeMonitor from './visuals/UptimeMonitor.astro';
+
+const VISUALS = { site: BrowserBuild, ads: SearchAd, social: ReelFeed, care: UptimeMonitor };
+const t = home(asLocale(Astro.currentLocale)).services;
+const SERVICES = t.items;
+---
+
+<section id="servicii" aria-labelledby="servicii-titlu" class="relative py-16 sm:py-32">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <div class="grid items-end gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="eyebrow reveal text-text-2">{t.eyebrow}</p>
+        <h2 id="servicii-titlu" class="display mt-5 text-[clamp(2.1rem,4.6vw,4rem)]">
+          {t.title.map(({ t: word, tone }) => (
+            <>
+              <span class:list={['sw', tone === 'mint' && 'text-mint']}>{word}</span>{' '}
+            </>
+          ))}
+        </h2>
+      </div>
+      <p data-firm class="reveal text-lg leading-relaxed text-text-2 lg:col-span-5">
+        {t.text}
+      </p>
+    </div>
+
+    <div class="stack-wrap mt-14 sm:mt-20">
+      <ol class="stack">
+        {SERVICES.map((service, i) => {
+          const Visual = VISUALS[service.id];
+          return (
+            <li id={`card-${service.id}`} data-service-card class="card-wrap">
+              <article data-card-inner class="card" aria-labelledby={`serviciu-${service.id}`}>
+                <span class="beam" aria-hidden="true">
+                  <i></i>
+                </span>
+                <span class="glow-border" aria-hidden="true" />
+                <span class="num-bg" data-num={String(i + 1).padStart(2, '0')} aria-hidden="true" />
+                <div data-card-shade class="shade" aria-hidden="true" />
+                <div class="content grid gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:gap-14">
+                  <div class="flex flex-col">
+                    <div data-anim="meta" class="flex items-center gap-3">
+                      <span class="font-mono text-sm text-text-2">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span class="h-px w-8 bg-line" aria-hidden="true" />
+                      <span class="eyebrow text-mint">{service.tag}</span>
+                    </div>
+                    <h3
+                      id={`serviciu-${service.id}`}
+                      data-anim="title"
+                      class="display mt-5 text-[clamp(1.75rem,3vw,2.75rem)]"
+                    >
+                      {service.title}
+                    </h3>
+                    <p data-anim="desc" class="mt-4 max-w-xl leading-relaxed text-text-2">
+                      {service.description}
+                    </p>
+                    <ul class="mt-6 grid gap-2.5">
+                      {service.points.map((point) => (
+                        <li data-anim="point" class="flex items-start gap-3 text-[0.95rem]">
+                          <span class="check" aria-hidden="true">
+                            ✓
+                          </span>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                    <div
+                      data-anim="cta"
+                      class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4 pt-8"
+                    >
+                      <Button href={waLink(service.message)} magnetic>
+                        {t.cta}
+                        <span aria-hidden="true">→</span>
+                      </Button>
+                      {service.link && (
+                        <a href={service.link.href} class="more text-sm font-semibold">
+                          {service.link.label} <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                      {service.price && (
+                        <p class="cta-price text-sm text-text-2 sm:ml-auto">
+                          <span class="font-bold text-text">{service.price}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div data-anim="visual" class="visual">
+                    <div class="tilt">
+                      <Visual t={t.visuals} />
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ol>
+      <nav data-rail class="rail" aria-label={t.railAria}>
+        {SERVICES.map((service, i) => (
+          <button type="button" data-rail-step class="rail-step">
+            <span>{String(i + 1).padStart(2, '0')}</span>
+            <span class="rail-label">{service.short}</span>
+          </button>
+        ))}
+      </nav>
+    </div>
+  </div>
+</section>
+
+<style>
+  /*
+   * Fără JavaScript (sau până ajunge services-deck.css): cardurile stau unul sub altul, deschise.
+   * Pachetul 3D (cardurile unul peste altul, urechile, bara de progres) e în services-deck.css,
+   * cerut de src/scripts/home/services.ts înainte de secțiune (bugetul primei pagini, AGENTS.md).
+   */
+  .stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .rail {
+    display: none;
+  }
+  .card {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(60% 80% at 100% 0%, rgb(46 123 255 / 0.12), transparent 60%),
+      var(--color-surface);
+    transition: border-color 0.4s ease;
+  }
+  .card:hover {
+    border-color: rgb(46 123 255 / 0.4);
+  }
+  .content {
+    position: relative;
+    z-index: 1;
+  }
+  /* spot de lumină care urmărește cursorul */
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(46 123 255 / 0.14),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+  /* marginea se aprinde în mentă lângă cursor */
+  .glow-border {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      280px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(46 230 198 / 0.75),
+      transparent 45%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+  .card:hover::after,
+  .card:hover .glow-border {
+    opacity: 1;
+  }
+  /* numărul mare din fundal (pseudo-element, ca să nu fie citit ca text) */
+  .num-bg {
+    position: absolute;
+    top: -0.12em;
+    right: 0.06em;
+    z-index: 0;
+    font-size: clamp(8rem, 18vw, 16rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    pointer-events: none;
+  }
+  .num-bg::before {
+    content: attr(data-num);
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(126 156 200 / 0.16);
+  }
+  .tilt {
+    height: 100%;
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+  /* întunecă un card din spatele pachetului (opacitatea vine din services-deck.css) */
+  .shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--color-ink);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .visual {
+    height: 17rem;
+  }
+  .check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.1rem;
+    border-radius: 50%;
+    background: rgb(46 230 198 / 0.14);
+    color: var(--color-mint);
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+  .more {
+    color: var(--color-text-2);
+    transition: color 0.3s ease;
+  }
+  .more:hover {
+    color: var(--color-text);
+  }
+
+  @media (min-width: 640px) {
+    .visual {
+      height: 20rem;
+    }
+  }
+  /*
+   * Pe telefon, cardul fără ilustrație (20 oct): cu ea avea ~1.100 px, mai mult decât ecranul, iar
+   * mini-animațiile ei erau partea cea mai grea la scroll.
+   */
+  @media (max-width: 639.98px) {
+    .visual {
+      display: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    /* ilustrația ocupă dreapta, deci numărul stă jos, la marginea coloanei de text */
+    .num-bg {
+      top: auto;
+      right: auto;
+      bottom: -0.2em;
+      left: calc(50% - 0.5em);
+      translate: -100% 0;
+    }
+    .visual {
+      height: auto;
+      min-height: 25rem;
+    }
+  }
+  @media (max-width: 1023.98px) {
+    /*
+     * Mai vizibile pe fundalul negru (20 oct, Serban): sticlă mai deschisă, ramă albastră clară și,
+     * fără hover, lumina și marginea mentă de sus stau aprinse.
+     */
+    .card {
+      border-color: rgb(46 123 255 / 0.38);
+      background:
+        radial-gradient(70% 55% at 0% 0%, rgb(46 230 198 / 0.1), transparent 60%),
+        radial-gradient(70% 80% at 100% 0%, rgb(46 123 255 / 0.24), transparent 60%),
+        var(--color-surface-2);
+    }
+    .card::after {
+      opacity: 1;
+    }
+    .glow-border {
+      opacity: 0.7;
+    }
+    /* fără mouse nu se înclină nimic: ilustrația plată nu mai e un strat 3D separat */
+    .tilt {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* Mini-animațiile rulează doar pentru cardul din față, cât se vede. */
+  [data-service-card]:is(:not([data-inview]), [data-paused]) :global(.vis),
+  [data-service-card]:is(:not([data-inview]), [data-paused]) :global(.vis *) {
+    animation-play-state: paused;
+  }
+</style>

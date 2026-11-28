@@ -1,0 +1,10 @@
+---
+import PortalPage from '../components/page/PortalPage.astro';
+
+// Turnstile e permis doar pe paginile cu formular (ca în contact-agentie-web-design.astro).
+Astro.csp?.insertScriptResource("'self'");
+Astro.csp?.insertScriptResource('https://challenges.cloudflare.com');
+Astro.csp?.insertDirective('frame-src https://challenges.cloudflare.com');
+---
+
+<PortalPage />

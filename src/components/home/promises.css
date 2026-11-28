@@ -1,0 +1,540 @@
+/*
+ * Stilurile secțiunii „Promisiuni” de pe prima pagină. Nu stau în HTML (ca stilurile scoped din
+ * Astro), ci într-un fișier cerut de scriptul din Promises.astro când secțiunea se apropie de
+ * ecran: prima pagină are buget de octeți (AGENTS.md → „Bugetul primei pagini”), iar secțiunea e
+ * mult sub fold. Fiecare regulă începe cu #promisiuni, ca să nu atingă restul site-ului.
+ */
+#promisiuni .pr-glow {
+  background:
+    radial-gradient(40% 50% at 15% 40%, #2e7bff1f, #0000 70%),
+    radial-gradient(30% 40% at 85% 70%, #2ee6c614, #0000 70%);
+}
+
+#promisiuni .bento {
+  gap: 1rem;
+  display: grid;
+}
+
+#promisiuni .tile {
+  border: 1px solid var(--color-line);
+  background:
+    radial-gradient(
+      360px circle at var(--mx, -999px) var(--my, -999px),
+      #2e7bff1f,
+      transparent 45%
+    ),
+    var(--color-surface);
+  border-radius: 1.5rem;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#promisiuni .tile-border {
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--mx, -999px) var(--my, -999px),
+    #2ee6c6d9,
+    transparent 45%
+  );
+  pointer-events: none;
+  padding: 1px;
+  position: absolute;
+  inset: 0;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor, source-over;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+#promisiuni .vis {
+  height: 5.5rem;
+  color: var(--color-text-2);
+  place-items: center start;
+  font-size: 0.75rem;
+  display: grid;
+  position: relative;
+}
+
+#promisiuni .owner {
+  background: #05091099;
+  border: 1px solid #2ee6c64d;
+  border-radius: 0.9rem;
+  gap: 0.4rem;
+  padding: 0.8rem 1rem;
+  display: grid;
+  position: relative;
+}
+
+#promisiuni .o-domain {
+  font-family: var(--font-mono);
+  color: var(--color-blue-soft);
+}
+
+#promisiuni .o-row {
+  align-items: center;
+  gap: 0.5rem;
+  display: flex;
+}
+
+#promisiuni .o-row b {
+  color: var(--color-text);
+}
+
+#promisiuni .o-check {
+  background: var(--color-mint);
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--color-ink);
+  border-radius: 50%;
+  place-items: center;
+  font-size: 0.65rem;
+  font-style: normal;
+  font-weight: 800;
+  display: grid;
+}
+
+#promisiuni .o-key {
+  background: radial-gradient(circle, var(--color-mint) 30%, transparent 32%);
+  border-radius: 50%;
+  width: 1.6rem;
+  height: 1.6rem;
+  position: absolute;
+  top: -0.6rem;
+  right: -0.6rem;
+  box-shadow: 0 0 18px #2ee6c6b3;
+}
+
+#promisiuni .clock {
+  border: 2px solid #8fc0ff80;
+  border-radius: 50%;
+  width: 4.5rem;
+  height: 4.5rem;
+  position: relative;
+  box-shadow: inset 0 0 24px #2e7bff40;
+}
+
+#promisiuni .hand {
+  transform-origin: 50% 100%;
+  border-radius: 2px;
+  width: 2px;
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 1px);
+}
+
+#promisiuni .h-long {
+  background: var(--color-mint);
+  height: 42%;
+  box-shadow: 0 0 8px var(--color-mint);
+}
+
+#promisiuni .h-short {
+  background: var(--color-blue-soft);
+  height: 28%;
+  rotate: 90deg;
+}
+
+#promisiuni .hub {
+  background: var(--color-text);
+  border-radius: 50%;
+  position: absolute;
+  inset: calc(50% - 4px);
+}
+
+#promisiuni .backup {
+  gap: 0.6rem;
+  width: min(100%, 14rem);
+  display: grid;
+}
+
+#promisiuni .b-label {
+  font-family: var(--font-mono);
+  justify-content: space-between;
+  display: flex;
+}
+
+#promisiuni .b-ok {
+  color: var(--color-mint);
+}
+
+#promisiuni .b-bar {
+  background: #7e9cc82e;
+  border-radius: 999px;
+  height: 0.5rem;
+  overflow: hidden;
+}
+
+#promisiuni .b-bar i {
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-blue), var(--color-mint));
+  transform-origin: 0;
+  height: 100%;
+  display: block;
+  box-shadow: 0 0 12px #2ee6c699;
+}
+
+#promisiuni .cal {
+  grid-template-columns: repeat(7, 1.1rem);
+  gap: 0.35rem;
+  display: grid;
+}
+
+#promisiuni .cal i {
+  background: #2ee6c68c;
+  border-radius: 0.3rem;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+#promisiuni .deadline {
+  align-items: center;
+  gap: 0.6rem;
+  width: min(100%, 14rem);
+  display: flex;
+}
+
+#promisiuni .d-line {
+  background: #7e9cc833;
+  border-radius: 2px;
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+}
+
+#promisiuni .d-line i {
+  background: linear-gradient(90deg, var(--color-blue), var(--color-mint));
+  transform-origin: 0;
+  height: 100%;
+  display: block;
+}
+
+#promisiuni .d-flag {
+  color: var(--color-mint);
+  text-shadow: 0 0 14px #2ee6c6b3;
+  font-size: 1.4rem;
+}
+
+#promisiuni .chat {
+  gap: 0.35rem;
+  width: min(100%, 18rem);
+  display: grid;
+}
+
+#promisiuni .bubble {
+  border-radius: 0.8rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+#promisiuni .in {
+  color: var(--color-text);
+  background: #7e9cc829;
+  justify-self: start;
+}
+
+#promisiuni .out {
+  background: var(--color-mint);
+  color: var(--color-ink);
+  justify-self: end;
+  font-weight: 700;
+}
+
+#promisiuni .typing {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  #promisiuni .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  #promisiuni .bento {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  #promisiuni .wide {
+    grid-column: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #promisiuni
+    .bento
+    :is(.o-key, .o-check, .h-long, .h-short, .b-bar i, .b-ok, .cal i, .d-line i, .d-flag, .bubble) {
+    animation-play-state: paused;
+  }
+
+  #promisiuni
+    .bento[data-inview]
+    :is(.o-key, .o-check, .h-long, .h-short, .b-bar i, .b-ok, .cal i, .d-line i, .d-flag, .bubble) {
+    animation-play-state: running;
+  }
+
+  #promisiuni .o-key {
+    animation: 3s ease-in-out infinite key;
+  }
+
+  #promisiuni .o-check {
+    animation: 3s ease-in-out infinite check;
+  }
+
+  #promisiuni .h-long {
+    animation: 4s linear infinite spin;
+  }
+
+  #promisiuni .h-short {
+    animation: 48s linear infinite spin;
+  }
+
+  #promisiuni .b-bar i {
+    animation: fill 3.2s var(--ease-out-expo) infinite;
+  }
+
+  #promisiuni .b-ok {
+    animation: 3.2s infinite ok;
+  }
+
+  #promisiuni .cal i {
+    animation: 4.2s infinite day;
+  }
+
+  #promisiuni .cal i:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  #promisiuni .cal i:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  #promisiuni .cal i:nth-child(4) {
+    animation-delay: 0.3s;
+  }
+
+  #promisiuni .cal i:nth-child(5) {
+    animation-delay: 0.4s;
+  }
+
+  #promisiuni .cal i:nth-child(6) {
+    animation-delay: 0.5s;
+  }
+
+  #promisiuni .cal i:nth-child(7) {
+    animation-delay: 0.6s;
+  }
+
+  #promisiuni .cal i:nth-child(8) {
+    animation-delay: 0.7s;
+  }
+
+  #promisiuni .cal i:nth-child(9) {
+    animation-delay: 0.8s;
+  }
+
+  #promisiuni .cal i:nth-child(10) {
+    animation-delay: 0.9s;
+  }
+
+  #promisiuni .cal i:nth-child(11) {
+    animation-delay: 1s;
+  }
+
+  #promisiuni .cal i:nth-child(12) {
+    animation-delay: 1.1s;
+  }
+
+  #promisiuni .cal i:nth-child(13) {
+    animation-delay: 1.2s;
+  }
+
+  #promisiuni .cal i:nth-child(14) {
+    animation-delay: 1.3s;
+  }
+
+  #promisiuni .d-line i {
+    animation: 3.6s ease-in-out infinite fill;
+  }
+
+  #promisiuni .d-flag {
+    animation: 3.6s ease-in-out infinite flag;
+  }
+
+  #promisiuni .bubble.in {
+    animation: bubble-in 5s var(--ease-out-expo) infinite;
+  }
+
+  #promisiuni .typing {
+    background: #2ee6c62e;
+    justify-self: end;
+    gap: 0.2rem;
+    padding: 0.45rem 0.6rem;
+    animation: 5s infinite typing-box;
+    display: flex;
+  }
+
+  #promisiuni .typing i {
+    background: var(--color-mint);
+    border-radius: 50%;
+    width: 0.3rem;
+    height: 0.3rem;
+  }
+
+  #promisiuni .bubble.out {
+    animation: bubble-out 5s var(--ease-out-expo) infinite;
+  }
+}
+
+@keyframes key {
+  0%,
+  100% {
+    opacity: 0.6;
+    scale: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+
+@keyframes check {
+  0%,
+  30% {
+    scale: 0;
+  }
+
+  40%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes fill {
+  0% {
+    transform: scaleX(0);
+  }
+
+  70%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ok {
+  0%,
+  65% {
+    opacity: 0;
+  }
+
+  75%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes day {
+  0%,
+  10% {
+    box-shadow: none;
+    background: #7e9cc824;
+  }
+
+  20%,
+  80% {
+    background: #2ee6c6b3;
+    box-shadow: 0 0 8px #2ee6c699;
+  }
+
+  100% {
+    box-shadow: none;
+    background: #7e9cc824;
+  }
+}
+
+@keyframes flag {
+  0%,
+  60% {
+    rotate: 0deg;
+    scale: 1;
+  }
+
+  70% {
+    rotate: -12deg;
+    scale: 1.35;
+  }
+
+  80%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes bubble-in {
+  0%,
+  4% {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+
+  12%,
+  92% {
+    opacity: 1;
+    translate: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes typing-box {
+  0%,
+  18% {
+    opacity: 0;
+  }
+
+  24%,
+  46% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+    height: 0;
+    padding-block: 0;
+  }
+}
+
+@keyframes bubble-out {
+  0%,
+  48% {
+    opacity: 0;
+    translate: 0 0.5rem;
+    scale: 0.9;
+  }
+
+  56%,
+  92% {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

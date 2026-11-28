@@ -1,0 +1,210 @@
+---
+import FinalCta from '../home/FinalCta.astro';
+import Faq from '../home/Faq.astro';
+import PageHero from './PageHero.astro';
+import SpeedForm from '../tools/SpeedForm.astro';
+import SpeedReport from '../tools/SpeedReport.astro';
+import { ORG_ID } from '../../config/seo';
+import { SITE } from '../../config/site';
+import { asLocale } from '../../i18n/config';
+import { viteza } from '../../i18n/viteza';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = viteza(locale);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: t.schema.name,
+    description: t.schema.description,
+    url: new URL(t.crumb.href, SITE.url).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    provider: { '@id': ORG_ID },
+  },
+];
+---
+
+<Base title={t.meta.title} description={t.meta.description} schema={schema}>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[t.crumb]}
+  >
+    <SpeedForm />
+  </PageHero>
+
+  <SpeedReport />
+
+  <section aria-labelledby="ce-masoara" class="cv-auto explain py-24 sm:py-32">
+    <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+      <p class="eyebrow reveal text-text-2">[01] · {t.explain.eyebrow}</p>
+      <h2 id="ce-masoara" class="display reveal mt-5 text-[clamp(2rem,4.4vw,3.8rem)]">
+        {t.explain.title.main} <span class="text-mint">{t.explain.title.accent}</span>
+      </h2>
+      <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-text-2">{t.explain.lead}</p>
+      <ul class="ex-grid">
+        {t.explain.items.map((x) => (
+          <li class="ex-card reveal">
+            <span class="ex-abbr">{x.abbr}</span>
+            <h3 class="ex-name">{x.name}</h3>
+            <p class="ex-text">{x.text}</p>
+            <p class="ex-target">{x.target}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="cum-lucram" class="cv-auto proof py-24 sm:py-32">
+    <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+      <div class="pr-grid">
+        <div>
+          <p class="eyebrow reveal text-text-2">[02] · {t.proof.eyebrow}</p>
+          <h2 id="cum-lucram" class="display reveal mt-5 text-[clamp(2rem,4.4vw,3.8rem)]">
+            {t.proof.title.main} <span class="text-mint">{t.proof.title.accent}</span>
+          </h2>
+          <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-text-2">{t.proof.lead}</p>
+          <ul class="pr-links reveal">
+            {t.proof.links.map((l) => (
+              <li>
+                <a href={l.href}>
+                  {l.label} <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <dl class="pr-stats">
+          {t.proof.points.map((p) => (
+            <div class="pr-stat reveal">
+              <dt>{p.label}</dt>
+              <dd>{p.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={t.faq.items} eyebrow={t.faq.eyebrow} title={t.faq.title} />
+  <FinalCta eyebrow={t.cta.eyebrow} title={t.cta.title} text={t.cta.text} message={t.cta.message} />
+</Base>
+
+<style>
+  .ex-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 3.5rem;
+  }
+  .ex-card {
+    position: relative;
+    overflow: hidden;
+    padding: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  }
+  .ex-abbr {
+    display: block;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--color-blue-soft);
+  }
+  .ex-name {
+    margin-top: 1.25rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .ex-text {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .ex-target {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-mint);
+  }
+
+  .pr-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .pr-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+  .pr-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 1.15rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .pr-links a:hover {
+    border-color: var(--color-blue);
+    background: var(--color-surface);
+  }
+  .pr-stats {
+    display: grid;
+    gap: 1rem;
+  }
+  .pr-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+  }
+  .pr-stat dd {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .pr-stat:first-child dd {
+    color: var(--color-mint);
+  }
+  .pr-stat dt {
+    margin-top: 0.6rem;
+    color: var(--color-text-2);
+  }
+
+  @media (min-width: 768px) {
+    .ex-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .ex-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .pr-grid {
+      grid-template-columns: 7fr 5fr;
+      gap: 5rem;
+    }
+  }
+</style>

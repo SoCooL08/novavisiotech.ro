@@ -1,0 +1,379 @@
+---
+import type { HomeContent } from '../../../i18n/home';
+
+interface Props {
+  t: HomeContent['services']['visuals'];
+}
+const { t } = Astro.props;
+/* Card „Reclame”: cineva caută în Google, reclama ta apare prima, primește click și vine o cerere nouă. */
+---
+
+<div class="vis serp" aria-hidden="true">
+  <div class="search">
+    <span class="g">G</span>
+    <span class="query">
+      <span class="typed" data-typed>
+        {t.query}
+      </span>
+      <i class="caret"></i>
+    </span>
+  </div>
+
+  <div class="results">
+    <div class="ad">
+      <span class="sp">{t.sponsored}</span>
+      <span class="site" data-f="d">
+        {t.domain}
+      </span>
+      <b class="title" data-f="b">
+        {t.business}
+      </b>
+      <i class="line"></i>
+      <span class="actions">
+        <span>{t.call}</span>
+        <span class="go">
+          {t.quote}
+          <span class="cursor"></span>
+        </span>
+      </span>
+    </div>
+    <div class="org">
+      <i></i>
+      <i class="w"></i>
+      <i></i>
+    </div>
+    <div class="org">
+      <i></i>
+      <i class="w"></i>
+      <i></i>
+    </div>
+  </div>
+
+  <div class="toast">
+    <span class="dot"></span>
+    <span>
+      <b>{t.toast}</b>
+      <br />
+      {t.toastFrom}
+    </span>
+  </div>
+
+  <span class="chips">
+    <span>Google</span>
+    <span>Facebook</span>
+    <span>Instagram</span>
+  </span>
+</div>
+
+<script>
+  // numărul de caractere al căutării (diferă pe limbi) pentru animația de tastare
+  document
+    .querySelectorAll<HTMLElement>('[data-typed]')
+    .forEach((el) => el.style.setProperty('--n', String(el.textContent?.trim().length || 16)));
+</script>
+
+<style>
+  .vis {
+    --dur: 8s;
+    position: relative;
+    height: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+    padding: 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, #101827, #0a0f18);
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 2.6rem;
+    padding: 0 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.04);
+  }
+  .g {
+    font-weight: 800;
+    color: var(--color-blue-soft);
+  }
+  .query {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text);
+  }
+  .typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: calc(var(--n, 16) * 1ch);
+  }
+  .caret {
+    width: 1px;
+    height: 1rem;
+    margin-left: 2px;
+    background: var(--color-text);
+  }
+  .results {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .ad {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgb(46 123 255 / 0.45);
+    border-radius: 0.9rem;
+    background: rgb(46 123 255 / 0.08);
+  }
+  .sp {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .site {
+    font-size: 0.68rem;
+    color: var(--color-text-2);
+  }
+  .title {
+    font-size: 0.95rem;
+    color: var(--color-blue-soft);
+  }
+  .line {
+    display: block;
+    width: 85%;
+    height: 0.4rem;
+    border-radius: 0.3rem;
+    background: rgb(126 156 200 / 0.25);
+  }
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+  .actions span {
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+  }
+  .actions .go {
+    position: relative;
+    border-color: transparent;
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  .org {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0 1rem;
+    opacity: 0.6;
+  }
+  .org i {
+    display: block;
+    width: 60%;
+    height: 0.4rem;
+    border-radius: 0.3rem;
+    background: rgb(126 156 200 / 0.2);
+  }
+  .org .w {
+    width: 40%;
+    height: 0.6rem;
+    background: rgb(143 192 255 / 0.3);
+  }
+  /* ancorat în centrul butonului „Cere ofertă”, ca să-l nimerească la orice lățime */
+  .cursor {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -0.5rem 0 0 -0.5rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: rgb(234 241 248 / 0.9);
+    box-shadow: 0 0 0 0 rgb(234 241 248 / 0.4);
+    opacity: 0;
+  }
+  .toast {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgb(46 230 198 / 0.4);
+    border-radius: 0.9rem;
+    background: rgb(5 9 16 / 0.92);
+    box-shadow: 0 12px 30px -10px rgb(46 230 198 / 0.35);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    color: var(--color-text-2);
+  }
+  .toast b {
+    color: var(--color-text);
+  }
+  .toast .dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+  }
+  .chips {
+    position: absolute;
+    left: 1.1rem;
+    bottom: 1rem;
+    display: flex;
+    gap: 0.4rem;
+  }
+  .chips span {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--color-text-2);
+  }
+
+  /* pe telefon e loc doar pentru un rezultat organic, altfel atinge etichetele de jos */
+  @media (max-width: 639px) {
+    .org + .org {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .typed {
+      animation: type var(--dur) steps(var(--n, 16)) infinite;
+    }
+    .caret {
+      animation: blink 0.9s steps(1) infinite;
+    }
+    .ad {
+      animation: ad-in var(--dur) var(--ease-out-expo) infinite;
+    }
+    .org {
+      animation: org-down var(--dur) var(--ease-out-expo) infinite;
+    }
+    .cursor {
+      animation: cursor var(--dur) var(--ease-out-expo) infinite;
+    }
+    .actions .go {
+      animation: press var(--dur) ease infinite;
+    }
+    .toast {
+      animation: toast var(--dur) var(--ease-out-expo) infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      display: none;
+    }
+  }
+
+  @keyframes type {
+    0%,
+    4% {
+      width: 0;
+    }
+    24%,
+    100% {
+      width: calc(var(--n, 16) * 1ch);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes ad-in {
+    0%,
+    26% {
+      opacity: 0;
+      translate: 0 -0.8rem;
+    }
+    34%,
+    94% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes org-down {
+    0%,
+    26% {
+      translate: 0 -5.6rem;
+    }
+    34%,
+    100% {
+      translate: 0 0;
+    }
+  }
+  @keyframes cursor {
+    0%,
+    38% {
+      opacity: 0;
+      translate: 6rem 4rem;
+    }
+    44% {
+      opacity: 1;
+    }
+    54% {
+      translate: 0 0;
+      scale: 1;
+      box-shadow: 0 0 0 0 rgb(234 241 248 / 0.4);
+    }
+    57% {
+      scale: 0.75;
+    }
+    62% {
+      scale: 1;
+      box-shadow: 0 0 0 14px rgb(234 241 248 / 0);
+    }
+    70% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    76%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes press {
+    0%,
+    55% {
+      scale: 1;
+    }
+    57% {
+      scale: 0.92;
+    }
+    61%,
+    100% {
+      scale: 1;
+    }
+  }
+  @keyframes toast {
+    0%,
+    62% {
+      opacity: 0;
+      translate: 0 -0.8rem;
+      scale: 0.95;
+    }
+    68%,
+    92% {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

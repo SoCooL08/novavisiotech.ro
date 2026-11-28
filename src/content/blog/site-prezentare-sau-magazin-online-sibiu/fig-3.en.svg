@@ -1,0 +1,20 @@
+<svg aria-label="Fig. 3 — the work behind the scenes doesn’t end at launch, especially for an online store" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<text x="170" y="26" text-anchor="middle" class="nvg-rh">BUSINESS WEBSITE</text>
+<text x="510" y="26" text-anchor="middle" class="nvg-rh f-cyan">ONLINE STORE</text>
+<line x1="20" y1="40" x2="660" y2="40" class="nvg-gl">
+</line>
+<line x1="340" y1="40" x2="340" y2="210" class="nvg-gl">
+</line>
+<g>
+<text x="20" y="70" class="nvg-rl">You update the content</text>
+<text x="380" y="70" class="nvg-rl">You update the stock daily</text>
+<text x="20" y="110" class="nvg-rl">You don’t handle online payments</text>
+<text x="380" y="110" class="nvg-rl">You handle payments and invoicing</text>
+<text x="20" y="150" class="nvg-rl">No couriers or returns</text>
+<text x="380" y="150" class="nvg-rl">Couriers, returns, VAT</text>
+<text x="20" y="190" class="nvg-rl">Low operational effort</text>
+<text x="380" y="190" class="nvg-rl">Constant operational effort</text>
+</g>
+</g>
+</svg>

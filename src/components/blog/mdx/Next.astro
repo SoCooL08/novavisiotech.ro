@@ -1,0 +1,23 @@
+---
+/* „Mai departe”: legăturile interne de la finalul articolului. <Next>…</Next> în MDX. */
+import { blogIn } from '../../../i18n/blog';
+import { asLocale } from '../../../i18n/config';
+
+const BLOG = blogIn(asLocale(Astro.currentLocale));
+---
+
+<aside class="next reveal" aria-label={BLOG.article.next}>
+  <slot />
+</aside>
+
+<style>
+  .next {
+    margin-block: 3rem 2rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px dashed rgb(126 156 200 / 0.28);
+    border-radius: 1.25rem;
+  }
+  .next > :global(p) {
+    margin: 0;
+  }
+</style>

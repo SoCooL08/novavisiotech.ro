@@ -1,0 +1,61 @@
+---
+/**
+ * Stilurile morph-ului între pagini: imaginea (și, la articole, titlul) din cardul apăsat
+ * „zboară” în hero-ul paginii noi și înapoi. Pseudo-elementele tranziției le stilizează pagina
+ * NOUĂ, deci componenta stă și pe paginile cu carduri (ArticleCard, ProofBlock, RelatedBlock), și
+ * pe cele cu ținte (MorphIn). Pe prima pagină nu ajunge, ca să nu-i mănânce din buget.
+ *
+ * Cum se leagă: `data-morph="<nume>"` = bucata din card (o numește site.ts la plecare,
+ * `pageswap`), `data-morph-target="<nume>"` = perechea ei din hero (o numește MorphIn.astro la
+ * sosire, `pagereveal`). Nume: `morph` (imaginea), `morph-title` (titlul articolului).
+ */
+---
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(morph),
+    ::view-transition-group(morph-title) {
+      z-index: 1;
+      animation-duration: 0.6s;
+      animation-timing-function: var(--ease-out-expo);
+    }
+    /* cardul și hero-ul au alt raport: imaginea se taie (cover), nu se turtește */
+    ::view-transition-image-pair(morph) {
+      overflow: clip;
+      border-radius: 1rem;
+    }
+    ::view-transition-old(morph),
+    ::view-transition-new(morph) {
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      animation-duration: 0.6s;
+    }
+    /* titlul crește proporțional, lipit în stânga sus (literele nu se lățesc) */
+    ::view-transition-old(morph-title),
+    ::view-transition-new(morph-title) {
+      width: auto;
+      height: 100%;
+      animation-duration: 0.6s;
+    }
+    /* fără pereche pe pagina cealaltă: se mișcă la fel ca restul paginii (global.css) */
+    ::view-transition-old(morph):only-child,
+    ::view-transition-old(morph-title):only-child {
+      animation: 0.35s ease both vt-out;
+    }
+    ::view-transition-new(morph):only-child,
+    ::view-transition-new(morph-title):only-child {
+      animation: 0.55s var(--ease-out-expo) both vt-in;
+    }
+    /* headerul rămâne deasupra a ce zboară */
+    ::view-transition-group(site-header) {
+      z-index: 2;
+    }
+    /* sosită prin morph, ținta nu mai intră estompată (bucata care zboară ar fi ștearsă);
+       :root ridică specificitatea peste regulile scoped (.a-in[data-astro-cid-…]) */
+    :root [data-morph-target][data-morphed],
+    :root .ph-aside:has([data-morphed]) {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ce nu merge și ce merge în reclamele Meta pentru afaceri locale">
+<g>
+<rect class="s-bad" x="20" y="20" width="300" height="190" rx="14" stroke-width="1.4" fill="rgba(138,151,168,.06)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-bad">CE NU MERGE</text>
+<text x="45" y="90" class="nvg-cardfeat">— butonul „Promovează”</text>
+<text x="45" y="114" class="nvg-cardfeat">— toată țara, interese largi</text>
+<text x="45" y="138" class="nvg-cardfeat">— poze de stoc</text>
+<text x="45" y="162" class="nvg-cardfeat">— obiectiv „interacțiune”</text>
+<text x="45" y="186" class="nvg-cardfeat">— aceeași reclamă luni la rând</text>
+<rect class="s-cyan" x="360" y="20" width="300" height="190" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">CE MERGE</text>
+<text x="385" y="90" class="nvg-cardfeat">✓ campanie în Ads Manager</text>
+<text x="385" y="114" class="nvg-cardfeat">✓ rază clară în jurul tău</text>
+<text x="385" y="138" class="nvg-cardfeat">✓ video vertical, oameni reali</text>
+<text x="385" y="162" class="nvg-cardfeat">✓ obiectiv mesaje sau lead-uri</text>
+<text x="385" y="186" class="nvg-cardfeat">✓ creative noi la 2–4 săptămâni</text>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="What the fee means as a percentage of the order: at 50 lei Netopia 1.79%, Stripe 3.5%, Shopify Payments 4.4%; at 200 lei 1.34%, 2.0%, 2.5%; at 1,000 lei 1.22%, 1.6%, 2.0%">
+<text x="20" y="26" class="nvg-cardlbl">THE FEE AS A PERCENTAGE OF THE ORDER</text>
+<text x="300" y="58" class="nvg-cardlbl">50 LEI</text>
+<text x="430" y="58" class="nvg-cardlbl">200 LEI</text>
+<text x="570" y="58" class="nvg-cardlbl">1,000 LEI</text>
+<line x1="20" y1="70" x2="700" y2="70" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="104" class="nvg-wt">Netopia, standard</text>
+<text x="300" y="104" class="nvg-cardnum" font-size="20">1.79%</text>
+<text x="430" y="104" class="nvg-cardnum" font-size="20">1.34%</text>
+<text x="570" y="104" class="nvg-cardnum" font-size="20">1.22%</text>
+<line x1="20" y1="122" x2="700" y2="122" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="156" class="nvg-wt">Stripe, standard</text>
+<text x="300" y="156" class="nvg-wt">3.50%</text>
+<text x="430" y="156" class="nvg-wt">2.00%</text>
+<text x="570" y="156" class="nvg-wt">1.60%</text>
+<line x1="20" y1="174" x2="700" y2="174" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="208" class="nvg-wt">Shopify Payments, Basic</text>
+<text x="300" y="208" class="nvg-wt">4.40%</text>
+<text x="430" y="208" class="nvg-wt">2.53%</text>
+<text x="570" y="208" class="nvg-wt">2.03%</text>
+</svg>

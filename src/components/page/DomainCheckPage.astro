@@ -1,0 +1,208 @@
+---
+/**
+ * /verificare-domeniu-ro/ (+ EN/DE): verificarea gratuită de domeniu. Textele: i18n/domeniu.ts;
+ * scriptul: scripts/domeniu.ts; verificarea: /api/domeniu/ (whois .ro/.eu, RDAP .com).
+ */
+import FinalCta from '../home/FinalCta.astro';
+import Faq from '../home/Faq.astro';
+import PageHero from './PageHero.astro';
+import { ORG_ID } from '../../config/seo';
+import { SITE } from '../../config/site';
+import { asLocale } from '../../i18n/config';
+import { domeniu, type DomeniuClient } from '../../i18n/domeniu';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = domeniu(locale);
+const client: DomeniuClient = { ...t.client, wa: SITE.whatsapp };
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: t.schema.name,
+    description: t.schema.description,
+    url: new URL(t.crumb.href, SITE.url).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    provider: { '@id': ORG_ID },
+  },
+];
+---
+
+<Base title={t.meta.title} description={t.meta.description} schema={schema}>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[t.crumb]}
+  >
+    <div class="dom-tool" data-dom>
+      <form data-dom-form class="dom-form" novalidate>
+        <label for="dom-nume" class="dom-label">
+          {t.form.label}
+        </label>
+        <div class="dom-bar">
+          <input
+            id="dom-nume"
+            name="nume"
+            type="text"
+            autocomplete="organization"
+            spellcheck="false"
+            maxlength="120"
+            placeholder={t.form.placeholder}
+            aria-describedby="dom-msg dom-hint"
+            class="dom-input"
+          />
+          <button type="submit" class="dom-go">
+            {t.form.submit} <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p id="dom-msg" class="dom-msg" data-dom-msg aria-live="polite"></p>
+        <p id="dom-hint" class="dom-hint">
+          {t.form.hint}
+        </p>
+      </form>
+      <template data-dom-t set:html={JSON.stringify(client)} />
+    </div>
+  </PageHero>
+
+  <section data-dom-result hidden aria-labelledby="dom-rezultat" class="dom-result py-20 sm:py-28">
+    <div class="mx-auto max-w-3xl px-4 sm:px-8">
+      <p class="eyebrow text-text-2">{t.result.eyebrow}</p>
+      <h2 id="dom-rezultat" class="display mt-5 text-[clamp(1.9rem,3.8vw,3.2rem)]">
+        {t.result.title}
+      </h2>
+      <ul class="dom-list" data-dom-list aria-live="polite"></ul>
+      <p class="dom-note" data-dom-note></p>
+    </div>
+  </section>
+
+  <Faq items={t.faq.items} eyebrow={t.faq.eyebrow} title={t.faq.title} />
+  <FinalCta eyebrow={t.cta.eyebrow} title={t.cta.title} text={t.cta.text} message={t.cta.message} />
+</Base>
+
+<script>
+  import '../../scripts/domeniu';
+</script>
+
+<style>
+  .dom-form {
+    max-width: 44rem;
+    margin-top: 2.5rem;
+  }
+  .dom-label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+  }
+  .dom-bar {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+  }
+  .dom-bar:focus-within {
+    border-color: var(--color-mint);
+  }
+  .dom-input {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 1rem;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    outline: none;
+  }
+  .dom-go {
+    flex: none;
+    min-height: 3rem;
+    padding-inline: 1.4rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .dom-msg {
+    min-height: 1.4rem;
+    margin-top: 0.6rem;
+    color: var(--color-blue-soft);
+  }
+  .dom-hint {
+    font-size: 0.9rem;
+    color: var(--color-text-2);
+  }
+
+  .dom-result {
+    border-top: 1px solid var(--color-line);
+  }
+  .dom-list {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .dom-list :global(.dom-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: var(--color-surface);
+  }
+  .dom-list :global(.dom-name) {
+    flex: 1 1 14rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+  .dom-list :global(.dom-state) {
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+    background: rgb(126 156 200 / 0.1);
+  }
+  .dom-list :global([data-status='liber']) {
+    border-color: rgb(46 230 190 / 0.45);
+  }
+  .dom-list :global([data-status='liber'] .dom-state) {
+    color: var(--color-ink);
+    background: var(--color-mint);
+  }
+  .dom-list :global([data-status='ocupat'] .dom-state) {
+    color: var(--color-text);
+  }
+  .dom-list :global(.dom-since) {
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .dom-list :global(.dom-wa) {
+    flex-basis: 100%;
+    font-weight: 700;
+    color: var(--color-mint);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 40rem) {
+    .dom-list :global(.dom-name) {
+      flex-basis: 100%;
+      font-size: 1.05rem;
+    }
+  }
+  .dom-note {
+    margin-top: 1.5rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+</style>

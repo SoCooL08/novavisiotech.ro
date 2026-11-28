@@ -1,0 +1,20 @@
+<svg aria-label="Abb. 1 — was Ihre Website leistet und was eine Ads-Kampagne, konkret" role="img" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect x="20" y="16" width="300" height="268" rx="14" class="nvg-line1" fill="rgba(126,156,200,.04)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl">DEINE WEBSITE</text>
+<text x="170" y="82" text-anchor="middle" class="nvg-cardtitle">aktiv rund um die Uhr</text>
+<text x="45" y="118" class="nvg-cardfeat">✓ arbeitet nonstop, ohne Budget</text>
+<text x="45" y="140" class="nvg-cardfeat">✓ Wirkung wächst mit der Zeit</text>
+<text x="45" y="162" class="nvg-cardfeat">✓ gehört Ihnen am Ende</text>
+<text x="45" y="192" class="nvg-cardfeat f-warn">— Ergebnis schrittweise, nicht sofort</text>
+<rect class="s-cyan" x="352" y="8" width="308" height="284" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.07)">
+</rect>
+<text x="506" y="44" text-anchor="middle" class="nvg-cardlbl f-cyan">GOOGLE- / META-ADS</text>
+<text x="506" y="74" text-anchor="middle" class="nvg-cardtitle">sofortiger Traffic</text>
+<text x="377" y="110" class="nvg-cardfeat">✓ Besucher ab dem ersten Tag</text>
+<text x="377" y="132" class="nvg-cardfeat">✓ volle Kontrolle über das Budget</text>
+<text x="377" y="154" class="nvg-cardfeat f-warn">— hört auf, wenn Sie nicht mehr zahlen</text>
+<text x="377" y="184" class="nvg-cardfeat f-bad">— schlechte Website, Budget weg</text>
+</g>
+</svg>

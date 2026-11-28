@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schița primului ecran: ce faci, pentru cine și unde; o dovadă concretă; un singur pas următor; restul paginii răspunde la întrebările de dinainte de cerere">
+<rect x="20" y="16" width="420" height="268" rx="16" fill="rgba(46,123,255,.06)" class="nvg-line1"></rect>
+<rect x="44" y="40" width="70" height="10" rx="5" class="f-dim"></rect>
+<rect x="44" y="72" width="330" height="22" rx="6" class="f-blue"></rect>
+<rect x="44" y="102" width="250" height="22" rx="6" class="f-blue"></rect>
+<rect x="44" y="140" width="300" height="10" rx="5" class="f-dim"></rect>
+<rect x="44" y="158" width="260" height="10" rx="5" class="f-dim"></rect>
+<rect x="44" y="190" width="170" height="34" rx="17" class="f-cyan"></rect>
+<rect x="44" y="244" width="110" height="12" rx="6" class="s-cyan" fill="none" stroke-width="1.2"></rect>
+<rect x="166" y="244" width="110" height="12" rx="6" class="s-cyan" fill="none" stroke-width="1.2"></rect>
+<line x1="380" y1="98" x2="470" y2="70" class="s-line" stroke-width="1"></line>
+<text x="478" y="64" class="nvg-wt">1. Ce faci, pentru cine, unde</text>
+<text x="478" y="84" class="nvg-cardfeat">„Service auto în Șelimbăr…”</text>
+<line x1="350" y1="152" x2="470" y2="130" class="s-line" stroke-width="1"></line>
+<text x="478" y="126" class="nvg-wt">2. Ce primește omul</text>
+<text x="478" y="146" class="nvg-cardfeat">termen, preț de pornire, zonă</text>
+<line x1="220" y1="207" x2="470" y2="192" class="s-line" stroke-width="1"></line>
+<text x="478" y="188" class="nvg-wt">3. Un singur pas următor</text>
+<text x="478" y="208" class="nvg-cardfeat">„Sună acum” sau „Cere ofertă”</text>
+<line x1="282" y1="250" x2="470" y2="250" class="s-line" stroke-width="1"></line>
+<text x="478" y="246" class="nvg-wt">4. O dovadă reală</text>
+<text x="478" y="266" class="nvg-cardfeat">recenzii, ani, lucrări cu poze</text>
+</svg>

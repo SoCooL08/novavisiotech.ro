@@ -1,0 +1,17 @@
+<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BrightLocal 2026: oamenii care folosesc un asistent AI ca să găsească o firmă locală au crescut de la 6% la 45% într-un an; ChatGPT are 900 de milioane de utilizatori săptămânali; modul AI de la Google e disponibil în România și în română din 8 octombrie 2025">
+<rect x="20" y="16" width="216" height="160" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="44" class="nvg-cardlbl">AI PENTRU FIRME LOCALE</text>
+<text x="40" y="98" class="f-cyan" font-weight="800" font-size="32">6% → 45%</text>
+<text x="40" y="130" class="nvg-wt">într-un an</text>
+<text x="40" y="152" class="nvg-cardfeat">BrightLocal 2026, SUA</text>
+<rect x="252" y="16" width="216" height="160" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="272" y="44" class="nvg-cardlbl">CHATGPT</text>
+<text x="272" y="98" class="nvg-wt" font-weight="800" font-size="32">900 mil.</text>
+<text x="272" y="130" class="nvg-wt">utilizatori pe săptămână</text>
+<text x="272" y="152" class="nvg-cardfeat">OpenAI, februarie 2026</text>
+<rect x="484" y="16" width="216" height="160" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="44" class="nvg-cardlbl">GOOGLE, MODUL AI</text>
+<text x="504" y="98" class="nvg-wt" font-weight="800" font-size="32">în română</text>
+<text x="504" y="130" class="nvg-wt">disponibil în România</text>
+<text x="504" y="152" class="nvg-cardfeat">din 8 octombrie 2025</text>
+</svg>

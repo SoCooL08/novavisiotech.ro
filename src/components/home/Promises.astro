@@ -1,0 +1,106 @@
+---
+// Scriptul componentei: src/scripts/home/promises.ts (adus de HomePage.astro); un singur pachet = mai puține cereri.
+import { asLocale } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import promisesCss from './promises.css?url';
+
+// Fiecare promisiune are o mini-animație proprie (CSS), care rulează doar când grila e în ecran.
+const t = home(asLocale(Astro.currentLocale)).promises;
+const PROMISES = t.items;
+const vt = t.visuals;
+---
+
+<section
+  id="promisiuni"
+  data-promises
+  aria-labelledby="promisiuni-titlu"
+  class="cv-auto relative py-16 sm:py-32"
+>
+  <div aria-hidden="true" class="pr-glow pointer-events-none absolute inset-0 -z-10"></div>
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <p class="eyebrow reveal text-text-2">{t.eyebrow}</p>
+    <h2 id="promisiuni-titlu" class="display reveal mt-5 max-w-3xl text-[clamp(2.1rem,4.6vw,4rem)]">
+      {t.title.main} <span class="text-mint">{t.title.accent}</span>
+    </h2>
+
+    <ul data-bento class="bento mt-12">
+      {PROMISES.map((p) => {
+        const v = p.icon;
+        return (
+          <li data-tile class:list={['tile wow-depth wow-scan', 'wide' in p && p.wide && 'wide']}>
+            <span class="beam" aria-hidden="true">
+              <i></i>
+            </span>
+            <span class="tile-border" aria-hidden="true" />
+            <div class:list={['vis', `vis-${v}`]} aria-hidden="true">
+              {v === 'owner' && (
+                <div class="owner">
+                  <span class="o-domain" data-f="d">
+                    {vt.domain}
+                  </span>
+                  <span class="o-row">
+                    <span>{vt.owner}</span>
+                    <b data-f="c">{vt.company}</b>
+                    <i class="o-check">✓</i>
+                  </span>
+                  <span class="o-key" />
+                </div>
+              )}
+              {v === 'clock' && (
+                <div class="clock">
+                  <i class="hand h-long" />
+                  <i class="hand h-short" />
+                  <i class="hub" />
+                </div>
+              )}
+              {v === 'backup' && (
+                <div class="backup">
+                  <span class="b-label">
+                    {vt.backup} <b class="b-ok">✓</b>
+                  </span>
+                  <span class="b-bar">
+                    <i />
+                  </span>
+                </div>
+              )}
+              {v === 'calendar' && (
+                <div class="cal">
+                  {Array.from({ length: 14 }, () => (
+                    <i />
+                  ))}
+                </div>
+              )}
+              {v === 'deadline' && (
+                <div class="deadline">
+                  <span class="d-line">
+                    <i />
+                  </span>
+                  <span class="d-flag">⚑</span>
+                </div>
+              )}
+              {v === 'chat' && (
+                <div class="chat">
+                  <span class="bubble in">{vt.chatIn}</span>
+                  <span class="bubble typing">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span class="bubble out">{vt.chatOut}</span>
+                </div>
+              )}
+            </div>
+            <h3 class="relative mt-6 text-xl font-extrabold tracking-tight sm:text-2xl">
+              {p.title}
+            </h3>
+            <p class="relative mt-2 leading-relaxed text-text-2">{p.text}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<noscript>
+  <link rel="stylesheet" href={promisesCss} />
+</noscript>

@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tarife publice pentru plata cu cardul: Netopia 1,19% plus 0,30 lei; Stripe 1,5% plus 1 leu; Shopify Payments pe Basic 1,9% plus 1,25 lei; EuPlătesc de la 1,2%; Revolut Business 1% plus o taxă fixă">
+<text x="20" y="26" class="nvg-cardlbl">PROCENT + TAXĂ FIXĂ, CARD OBIȘNUIT DIN SEE (TARIFE PUBLICE, 19 OCT 2026)</text>
+<line x1="20" y1="44" x2="700" y2="44" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="76" class="nvg-wt">Netopia</text>
+<text x="210" y="76" class="nvg-cardnum">1,19% + 0,30 lei</text>
+<text x="470" y="76" class="nvg-cardfeat">standard din 1 august 2026</text>
+<line x1="20" y1="94" x2="700" y2="94" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="126" class="nvg-wt">Stripe</text>
+<text x="210" y="126" class="nvg-wt">1,5% + 1 leu</text>
+<text x="470" y="126" class="nvg-cardfeat">carduri din SEE, fără abonament</text>
+<line x1="20" y1="144" x2="700" y2="144" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="176" class="nvg-wt">Shopify Payments</text>
+<text x="210" y="176" class="nvg-wt">1,9% + 1,25 lei</text>
+<text x="470" y="176" class="nvg-cardfeat">doar pe Shopify, planul Basic</text>
+<line x1="20" y1="194" x2="700" y2="194" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="226" class="nvg-wt">EuPlătesc</text>
+<text x="210" y="226" class="nvg-wt">de la 1,2%</text>
+<text x="470" y="226" class="nvg-cardfeat">orientativ; prețul final, la ofertă</text>
+<line x1="20" y1="244" x2="700" y2="244" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="276" class="nvg-wt">Revolut Business</text>
+<text x="210" y="276" class="nvg-wt">1% + taxă fixă</text>
+<text x="470" y="276" class="nvg-cardfeat">suma fixă nu s-a putut citi</text>
+</svg>

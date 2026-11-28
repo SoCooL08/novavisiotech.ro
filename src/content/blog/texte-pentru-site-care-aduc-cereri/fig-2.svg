@@ -1,0 +1,18 @@
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studiul Nielsen Norman Group: față de un text promoțional, textul concis a fost cu 58% mai ușor de folosit, cel ușor de scanat cu 47%, cel obiectiv cu 27%, iar toate trei împreună cu 124%">
+<text x="20" y="26" class="nvg-cardlbl">CÂT DE UȘOR DE FOLOSIT, FAȚĂ DE UN TEXT PROMOȚIONAL</text>
+<text x="20" y="72" class="nvg-wt">Concis</text>
+<text x="20" y="90" class="nvg-cardfeat">jumătate din cuvinte</text>
+<rect x="230" y="60" width="187" height="26" rx="7" class="f-blue"></rect>
+<text x="427" y="79" class="nvg-wt">+58%</text>
+<text x="20" y="128" class="nvg-wt">Ușor de scanat</text>
+<text x="20" y="146" class="nvg-cardfeat">titluri, liste, cuvinte-cheie</text>
+<rect x="230" y="116" width="152" height="26" rx="7" class="f-blue"></rect>
+<text x="392" y="135" class="nvg-wt">+47%</text>
+<text x="20" y="184" class="nvg-wt">Obiectiv</text>
+<text x="20" y="202" class="nvg-cardfeat">fără laude, doar fapte</text>
+<rect x="230" y="172" width="87" height="26" rx="7" class="f-blue"></rect>
+<text x="327" y="191" class="nvg-wt">+27%</text>
+<text x="20" y="236" class="nvg-wt">Toate trei</text>
+<rect x="230" y="222" width="400" height="26" rx="7" class="f-cyan"></rect>
+<text x="640" y="241" class="nvg-cardnum">+124%</text>
+</svg>

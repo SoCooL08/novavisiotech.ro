@@ -1,0 +1,277 @@
+---
+/**
+ * /audit-seo-gratuit/ (+ EN/DE): auditul SEO instant. Textele: i18n/audit.ts; scriptul:
+ * scripts/audit.ts; auditul: /api/audit/ (HTMLRewriter în Worker, src/lib/audit-seo.ts).
+ */
+import FinalCta from '../home/FinalCta.astro';
+import Faq from '../home/Faq.astro';
+import PageHero from './PageHero.astro';
+import { ORG_ID } from '../../config/seo';
+import { SITE } from '../../config/site';
+import { asLocale } from '../../i18n/config';
+import { audit } from '../../i18n/audit';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = audit(locale);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: t.schema.name,
+    description: t.schema.description,
+    url: new URL(t.crumb.href, SITE.url).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    provider: { '@id': ORG_ID },
+  },
+];
+---
+
+<Base title={t.meta.title} description={t.meta.description} schema={schema}>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[t.crumb]}
+  >
+    <div class="au-tool" data-au>
+      <form data-au-form class="au-form" novalidate>
+        <label for="au-url" class="au-label">
+          {t.form.label}
+        </label>
+        <div class="au-bar">
+          <input
+            id="au-url"
+            name="url"
+            type="text"
+            inputmode="url"
+            autocomplete="url"
+            spellcheck="false"
+            placeholder={t.form.placeholder}
+            aria-describedby="au-msg au-hint"
+            class="au-input"
+          />
+          <button type="submit" class="au-go">
+            {t.form.submit} <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p id="au-msg" class="au-msg" data-au-msg aria-live="polite"></p>
+        <p id="au-hint" class="au-hint">
+          {t.form.hint}
+        </p>
+      </form>
+      <template data-au-t set:html={JSON.stringify(t.client)} />
+    </div>
+  </PageHero>
+
+  <section data-au-result hidden aria-labelledby="au-rezultat" class="au-result py-20 sm:py-28">
+    <div class="mx-auto max-w-4xl px-4 sm:px-8">
+      <p class="eyebrow text-text-2">{t.result.eyebrow}</p>
+      <h2 id="au-rezultat" class="display mt-5 text-[clamp(1.9rem,3.8vw,3.2rem)]">
+        {t.result.title}
+      </h2>
+      <div class="au-summary">
+        <div class="au-ring" data-au-ring>
+          <span class="au-score" data-au-score></span>
+          <span class="au-of">{t.client.scoreLabel}</span>
+        </div>
+        <div>
+          <p class="au-url" data-au-url></p>
+          <p class="au-counts" data-au-counts></p>
+        </div>
+      </div>
+      <ul class="au-list" data-au-list></ul>
+      <ul class="au-links">
+        {[t.links.service, t.links.speed, t.links.guide].map((l) => (
+          <li>
+            {l.text} <a href={l.href}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={t.faq.items} eyebrow={t.faq.eyebrow} title={t.faq.title} />
+  <FinalCta eyebrow={t.cta.eyebrow} title={t.cta.title} text={t.cta.text} message={t.cta.message} />
+</Base>
+
+<script>
+  import '../../scripts/audit';
+</script>
+
+<style>
+  .au-form {
+    max-width: 44rem;
+    margin-top: 2.5rem;
+  }
+  .au-label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+  }
+  .au-bar {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+  }
+  .au-bar:focus-within {
+    border-color: var(--color-mint);
+  }
+  .au-input {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 1rem;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    outline: none;
+  }
+  .au-go {
+    flex: none;
+    min-height: 3rem;
+    padding-inline: 1.4rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .au-go:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .au-msg {
+    min-height: 1.4rem;
+    margin-top: 0.6rem;
+    color: var(--color-blue-soft);
+  }
+  .au-hint {
+    font-size: 0.9rem;
+    color: var(--color-text-2);
+  }
+
+  .au-result {
+    border-top: 1px solid var(--color-line);
+  }
+  .au-summary {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  /* scorul într-un cerc care se umple (conic-gradient, fără JS de desen) */
+  .au-ring {
+    --au-p: 0;
+    --au-c: var(--color-mint);
+    display: grid;
+    flex: none;
+    place-content: center;
+    width: 8.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--color-ink) 82%, transparent 83%),
+      conic-gradient(var(--au-c) calc(var(--au-p) * 1%), rgb(126 156 200 / 0.15) 0);
+    text-align: center;
+  }
+  .au-ring[data-level='warn'] {
+    --au-c: var(--color-blue-soft);
+  }
+  .au-ring[data-level='fail'] {
+    --au-c: #8a97a8;
+  }
+  .au-score {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .au-of {
+    font-size: 0.8rem;
+    color: var(--color-text-2);
+  }
+  .au-url {
+    font-size: 1.2rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+  .au-counts {
+    margin-top: 0.3rem;
+    color: var(--color-text-2);
+  }
+  .au-list {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .au-list :global(.au-item) {
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--color-line);
+    border-left-width: 3px;
+    border-radius: 1rem;
+    background: var(--color-surface);
+  }
+  .au-list :global([data-status='ok']) {
+    border-left-color: var(--color-mint);
+  }
+  .au-list :global([data-status='warn']) {
+    border-left-color: var(--color-blue-soft);
+  }
+  .au-list :global([data-status='fail']) {
+    border-left-color: #8a97a8;
+  }
+  .au-list :global(.au-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .au-list :global(.au-name) {
+    font-weight: 800;
+  }
+  .au-list :global(.au-badge) {
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: rgb(126 156 200 / 0.12);
+    color: var(--color-text-2);
+  }
+  .au-list :global([data-status='ok'] .au-badge) {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  .au-list :global(.au-text) {
+    margin-top: 0.5rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .au-list :global(.au-value) {
+    margin-top: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text-2);
+    overflow-wrap: anywhere;
+  }
+  .au-links {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+    color: var(--color-text-2);
+  }
+  .au-links a {
+    color: var(--color-mint);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

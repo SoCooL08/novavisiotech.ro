@@ -1,0 +1,96 @@
+---
+import type { PayLabels } from '../../i18n/types';
+
+interface Props {
+  t: PayLabels;
+  class?: string;
+}
+const { t, class: className } = Astro.props;
+---
+
+<div
+  class:list={['pay-toggle', className]}
+  role="radiogroup"
+  aria-label={t.payAria}
+  data-pay-toggle
+>
+  <button type="button" role="radio" aria-checked="true" data-pay="full">
+    {t.full}
+  </button>
+  <button type="button" role="radio" aria-checked="false" data-pay="split">
+    {t.split}
+  </button>
+  <span class="thumb" aria-hidden="true"></span>
+</div>
+
+<script>
+  /**
+   * „Integral / În 3 tranșe”: schimbă prețurile din cel mai apropiat [data-pay-scope]
+   * și ține sincronizate toate comutatoarele din el (pe /preturi/ sunt două).
+   */
+  document.querySelectorAll<HTMLElement>('[data-pay-toggle]').forEach((toggle) => {
+    const scope = toggle.closest<HTMLElement>('[data-pay-scope]') ?? document.body;
+    const buttons = [...toggle.querySelectorAll<HTMLButtonElement>('[data-pay]')];
+    const select = (mode: string) => {
+      scope.setAttribute('data-pay-mode', mode);
+      scope.querySelectorAll<HTMLButtonElement>('[data-pay-toggle] [data-pay]').forEach((b) => {
+        b.setAttribute('aria-checked', String(b.dataset.pay === mode));
+      });
+    };
+    buttons.forEach((btn, i) => {
+      btn.addEventListener('click', () => select(btn.dataset.pay ?? 'full'));
+      // radiogroup: săgețile schimbă opțiunea
+      btn.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next =
+          buttons[(i + (e.key === 'ArrowRight' ? 1 : buttons.length - 1)) % buttons.length];
+        select(next.dataset.pay ?? 'full');
+        next.focus();
+      });
+    });
+  });
+</script>
+
+<style>
+  .pay-toggle {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0.3rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+  }
+  .pay-toggle button {
+    position: relative;
+    z-index: 1;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text-2);
+    transition: color 0.3s ease;
+  }
+  .pay-toggle button[aria-checked='true'] {
+    color: var(--color-ink);
+  }
+  .thumb {
+    position: absolute;
+    top: 0.3rem;
+    bottom: 0.3rem;
+    left: 0.3rem;
+    width: calc(50% - 0.3rem);
+    border-radius: 999px;
+    background: var(--color-mint);
+    transition: translate 0.5s var(--ease-out-expo);
+  }
+  :global([data-pay-mode='split']) .thumb {
+    translate: 100% 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .thumb {
+      transition-duration: 0.01s;
+    }
+  }
+</style>

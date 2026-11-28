@@ -1,0 +1,76 @@
+---
+import type { Title } from '../../i18n/types';
+
+interface Props {
+  /** Numărul secțiunii în pagină (afișat ca „[03] · eticheta”); fără el apare doar eticheta. */
+  n?: number;
+  eyebrow: string;
+  title: Title;
+  text?: string;
+  headingId: string;
+  center?: boolean;
+}
+const { n, eyebrow, title, text, headingId, center = false } = Astro.props;
+---
+
+<div class:list={[center && 'mx-auto text-center']}>
+  <p class="eyebrow reveal text-text-2">
+    {n !== undefined && `[${String(n).padStart(2, '0')}] · `}
+    {eyebrow}
+  </p>
+  <h2
+    id={headingId}
+    class:list={['display reveal mt-5 text-[clamp(2rem,4.4vw,3.8rem)]', center && 'mx-auto']}
+  >
+    {title.main}
+    {title.accent && (
+      <>
+        {' '}
+        <span class="text-mint">{title.accent}</span>
+      </>
+    )}
+  </h2>
+  {text && (
+    <p
+      class:list={['words mt-6 max-w-2xl text-lg leading-relaxed text-text-2', center && 'mx-auto']}
+    >
+      {text.split(' ').map((word, i) => (
+        <>
+          {i > 0 && ' '}
+          <span>{word}</span>
+        </>
+      ))}
+    </p>
+  )}
+</div>
+
+<style>
+  /*
+   * Textul de sub titlu se aprinde cuvânt cu cuvânt pe măsură ce derulezi (stil Apple). Cuvintele
+   * de pe același rând au același timeline, deci se aprind rând cu rând, cu un mic decalaj între
+   * ele. Estomparea e cu brightness, nu cu opacitate (contrastul rămâne cel real pentru Lighthouse).
+   * Fără suport sau cu „reduce motion”: text normal.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      .words span {
+        display: inline-block;
+        animation: sh-word linear both;
+        animation-timeline: view();
+        animation-range: cover 8% cover 34%;
+      }
+      .words span:nth-child(3n + 2) {
+        animation-range: cover 10% cover 37%;
+      }
+      .words span:nth-child(3n) {
+        animation-range: cover 12% cover 40%;
+      }
+    }
+  }
+  @keyframes sh-word {
+    from {
+      filter: brightness(0.3) blur(1.5px);
+      transform: translateY(0.35em);
+    }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import Button from '../components/ui/Button.astro';
+import { SITE } from '../config/site';
+import { LOCALES, LOCALE_META, ROUTES } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import Base from '../layouts/Base.astro';
+
+// O singură pagină 404 pentru tot site-ul (Cloudflare o servește pentru orice adresă care nu
+// există), cu mesajul în toate limbile. Româna se vede implicit; scriptul de mai jos arată
+// mesajul limbii din adresă (/en/…, /de/…) și pune limba paginii, ca lupa să caute în indexul ei.
+const blocks = LOCALES.map((l) => ({
+  l,
+  t: ui(l).notFound,
+  whatsapp: ui(l).whatsapp,
+  others: LOCALES.filter((o) => o !== l),
+}));
+---
+
+<Base title={ui('ro').notFound.title} noindex>
+  {blocks.map(({ l, t, whatsapp, others }) => (
+    <section
+      data-nf={l}
+      data-title={t.title}
+      data-lang={LOCALE_META[l].html}
+      lang={LOCALE_META[l].html}
+      hidden={l !== 'ro'}
+      class="mx-auto flex min-h-[85svh] max-w-[90rem] flex-col justify-center px-4 pt-28 sm:px-8"
+    >
+      <p class="eyebrow text-mint">{t.eyebrow}</p>
+      <h1 class="display mt-6 max-w-3xl text-[clamp(2.5rem,7vw,5rem)]">
+        {t.h1} <span class="text-blue">{t.h1Accent}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-text-2">{t.text}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href={ROUTES.home[l]} size="lg">
+          {t.home}
+        </Button>
+        <Button href={SITE.whatsapp} size="lg" variant="ghost">
+          {whatsapp}
+        </Button>
+      </div>
+      <p class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-2">
+        {others.map((o) => (
+          <a
+            href={ROUTES.home[o]}
+            lang={LOCALE_META[o].html}
+            class="underline decoration-blue underline-offset-4 hover:text-text"
+          >
+            {ui(o).notFound.home} ({LOCALE_META[o].name})
+          </a>
+        ))}
+      </p>
+    </section>
+  ))}
+</Base>
+
+<script>
+  const lang = location.pathname.match(/^\/(en|de)\//)?.[1];
+  const block = lang && document.querySelector<HTMLElement>(`[data-nf="${lang}"]`);
+  if (block) {
+    document.querySelectorAll<HTMLElement>('[data-nf]').forEach((s) => (s.hidden = s !== block));
+    document.documentElement.lang = block.dataset.lang ?? lang;
+    document.title = block.dataset.title ?? document.title;
+  }
+</script>

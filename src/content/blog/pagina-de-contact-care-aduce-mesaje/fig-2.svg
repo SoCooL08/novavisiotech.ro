@@ -1,0 +1,26 @@
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Formularul, după recomandările Nielsen Norman Group: puține câmpuri, o singură coloană, eticheta deasupra câmpului, câmpurile opționale marcate, erori clare lângă câmp și un buton cu verb">
+<rect x="20" y="16" width="330" height="298" rx="16" fill="rgba(46,123,255,.06)" class="nvg-line1"></rect>
+<text x="44" y="50" class="nvg-cardlbl">NUME</text>
+<rect x="44" y="60" width="282" height="30" rx="8" class="nvg-line1" fill="rgba(255,255,255,.04)"></rect>
+<text x="44" y="116" class="nvg-cardlbl">TELEFON SAU EMAIL</text>
+<rect x="44" y="126" width="282" height="30" rx="8" class="s-cyan" fill="rgba(46,230,198,.05)" stroke-width="1.2"></rect>
+<text x="44" y="174" class="nvg-cardfeat">Numărul pare incomplet: are 9 cifre.</text>
+<text x="44" y="204" class="nvg-cardlbl">MESAJ (OPȚIONAL)</text>
+<rect x="44" y="214" width="282" height="44" rx="8" class="nvg-line1" fill="rgba(255,255,255,.04)"></rect>
+<rect x="44" y="272" width="170" height="30" rx="15" class="f-cyan"></rect>
+<line x1="330" y1="52" x2="380" y2="52" class="s-line" stroke-width="1"></line>
+<text x="390" y="48" class="nvg-wt">Eticheta deasupra câmpului</text>
+<text x="390" y="68" class="nvg-cardfeat">nu doar text gri înăuntru</text>
+<line x1="330" y1="140" x2="380" y2="118" class="s-line" stroke-width="1"></line>
+<text x="390" y="114" class="nvg-wt">Puține câmpuri, o coloană</text>
+<text x="390" y="134" class="nvg-cardfeat">ce nu-ți trebuie azi, nu ceri</text>
+<line x1="330" y1="172" x2="380" y2="180" class="s-line" stroke-width="1"></line>
+<text x="390" y="176" class="nvg-wt">Eroarea lângă câmp</text>
+<text x="390" y="196" class="nvg-cardfeat">spune ce e greșit, nu doar roșu</text>
+<line x1="330" y1="208" x2="380" y2="238" class="s-line" stroke-width="1"></line>
+<text x="390" y="234" class="nvg-wt">Opționalul, marcat</text>
+<text x="390" y="254" class="nvg-cardfeat">unul sau două, nu mai multe</text>
+<line x1="218" y1="287" x2="380" y2="292" class="s-line" stroke-width="1"></line>
+<text x="390" y="290" class="nvg-wt">Un buton cu verb</text>
+<text x="390" y="310" class="nvg-cardfeat">„Trimite cererea”, fără „Șterge tot”</text>
+</svg>

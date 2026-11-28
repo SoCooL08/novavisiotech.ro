@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Date de laborator: o simulare, mereu disponibile, bune pentru cauze. Date reale: vizitatori din ultimele 28 de zile, percentila 75, pe ele judecă Google; un site mic poate să nu aibă destule">
+<rect x="20" y="16" width="330" height="214" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="42" y="46" class="nvg-cardlbl">LABORATOR (SIMULARE)</text>
+<text x="42" y="74" class="nvg-cardtitle">O încărcare, un telefon simulat</text>
+<text x="42" y="108" class="nvg-cardfeat">· le primești mereu, la orice test</text>
+<text x="42" y="132" class="nvg-cardfeat">· scorul 0–100 din PageSpeed</text>
+<text x="42" y="156" class="nvg-cardfeat">· bune ca să găsești cauza</text>
+<text x="42" y="180" class="nvg-cardfeat">· fără INP: în locul lui, TBT</text>
+<text x="42" y="212" class="nvg-wt">Folosește-le pentru reparat</text>
+<rect x="370" y="16" width="330" height="214" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="392" y="46" class="nvg-t1">VIZITATORI REALI (CHROME)</text>
+<text x="392" y="74" class="nvg-cardtitle">Ultimele 28 de zile, percentila 75</text>
+<text x="392" y="108" class="nvg-cardfeat">· pe ele judecă Google pagina</text>
+<text x="392" y="132" class="nvg-cardfeat">· includ INP, măsurat la clicuri reale</text>
+<text x="392" y="156" class="nvg-cardfeat">· apar și în Search Console</text>
+<text x="392" y="180" class="nvg-cardfeat">· cer destule vizite</text>
+<text x="392" y="212" class="nvg-wt">Folosește-le pentru verdict</text>
+<rect x="20" y="246" width="680" height="34" rx="10" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="360" y="268" text-anchor="middle" class="nvg-cardfeat">site mic sau nou, fără date reale? → datele pentru tot site-ul sau nimic; te ghidezi după laborator</text>
+</svg>

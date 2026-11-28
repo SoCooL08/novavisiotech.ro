@@ -1,0 +1,258 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { blogIn, readingMinutes } from '../../i18n/blog';
+import { articlePaths, asLocale } from '../../i18n/config';
+import { hubLinkIn, pagesIn, pagesUi } from '../../i18n/domenii/catalog-limbi';
+import type { PageEntry } from '../../i18n/domenii/catalog';
+import { catalogUi, nichesIn, servicesIn } from '../../i18n/servicii/catalog-limbi';
+import type { RelatedBlock } from '../../i18n/types';
+import MorphStyles from '../page/MorphStyles.astro';
+import SectionHead from './SectionHead.astro';
+import ServiceIcon from './ServiceIcon.astro';
+
+interface Props {
+  block: RelatedBlock;
+  n?: number;
+}
+const { block, n } = Astro.props;
+const id = block.id ?? `bloc-${n ?? 'vezi-si'}`;
+const locale = asLocale(Astro.currentLocale);
+const BLOG = blogIn(locale);
+const SERVICES = servicesIn(locale);
+const NICHES = nichesIn(locale);
+const SERVICES_UI = catalogUi(locale);
+const NICHES_UI = { title: SERVICES_UI.nichesTitle, all: hubLinkIn(locale) };
+const PAGES = pagesIn(locale);
+const PAGES_UI = pagesUi(locale);
+const services = block.services
+  .map((sid) => SERVICES.find((s) => s.id === sid))
+  .filter((s) => s !== undefined);
+// Pastilele: paginile pe domenii din meniu (NICHES) și paginile noi (catalog.ts, pe limbă).
+// În română, un id greșit oprește build-ul; în EN/DE, o pagină netradusă încă nu apare.
+type Pill = { href: string; name: string; kind: PageEntry['kind'] };
+const linked = (block.niches ?? []).flatMap((nid): Pill[] => {
+  const niche = NICHES.find((x) => x.id === nid);
+  if (niche) return [{ href: niche.href, name: niche.name, kind: 'industry' }];
+  const page = PAGES.find((x) => x.id === nid);
+  if (!page && locale !== 'ro') return [];
+  if (!page) throw new Error(`„Vezi și”: pagina „${nid}” nu e în NICHES sau în domenii/catalog.ts`);
+  return [page];
+});
+const more = linked.filter((x) => x.kind === 'service');
+const niches = linked.filter((x) => x.kind !== 'service');
+/* „Vezi și”: legături interne spre serviciile apropiate, paginile pe domenii și ghidurile de pe blog. */
+// Ghidurile sunt articole din src/content/blog, date prin adresa românească (`/<id>/`), în orice
+// limbă: un link spre un articol care nu există oprește build-ul. În EN/DE, linkul duce la articolul
+// tradus (BLOG_SLUGS, i18n/config.ts) sau, dacă nu e tradus încă, ghidul nu apare.
+const posts = block.guides?.length ? await getCollection('blog') : [];
+const translated =
+  block.guides?.length && locale !== 'ro'
+    ? await getCollection(locale === 'en' ? 'blog_en' : 'blog_de')
+    : [];
+const guides = (block.guides ?? []).flatMap((g) => {
+  const post = posts.find((p) => `/${p.id}/` === g.href);
+  if (!post) throw new Error(`Ghidul „${g.href}” nu există în src/content/blog`);
+  const href = articlePaths(post.id)[locale];
+  const body = locale === 'ro' ? post.body : translated.find((p) => p.id === post.id)?.body;
+  if (!href || body === undefined) return [];
+  return [{ ...g, href, post, minutes: readingMinutes(body) }];
+});
+---
+
+<section id={id} aria-labelledby={`${id}-titlu`} class="py-20 sm:py-28">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <SectionHead
+      n={n}
+      eyebrow={block.eyebrow}
+      title={block.title}
+      text={block.text}
+      headingId={`${id}-titlu`}
+    />
+    <ul class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => (
+        <li class="reveal wow-depth">
+          <a href={s.href} data-spot class="r-card wow-scan wow-lift">
+            <span class="beam" aria-hidden="true">
+              <i></i>
+            </span>
+            <span class="r-glow" aria-hidden="true"></span>
+            <span class="flex items-center justify-between">
+              <span class="r-icon">
+                <ServiceIcon name={s.icon} class="size-5" />
+              </span>
+              <span class="r-arrow" aria-hidden="true">
+                →
+              </span>
+            </span>
+            <span class="mt-8 block text-xl font-extrabold tracking-tight">{s.name}</span>
+            <span class="mt-2 block leading-relaxed text-text-2">{s.short}</span>
+            <span class="mt-5 block font-mono text-xs tracking-[0.14em] text-mint uppercase">
+              {s.from}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {more.length > 0 && (
+      <div class="mt-12">
+        <h3 class="eyebrow reveal text-text-2">{PAGES_UI.services}</h3>
+        <ul class="reveal mt-5 flex flex-wrap gap-2">
+          {more.map((x) => (
+            <li>
+              <a href={x.href} class="niche">
+                {x.name} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+          {NICHES_UI.all && (
+            <li>
+              <a href={NICHES_UI.all.href} class="niche">
+                {NICHES_UI.all.label} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    )}
+
+    {niches.length > 0 && (
+      <div class="mt-12">
+        <h3 class="eyebrow reveal text-text-2">{NICHES_UI.title}</h3>
+        <ul class="reveal mt-5 flex flex-wrap gap-2">
+          {niches.map((x) => (
+            <li>
+              <a href={x.href} class="niche">
+                {x.name} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {guides.length > 0 && (
+      <div class="mt-16">
+        <h3 class="eyebrow reveal text-text-2">{block.guidesTitle}</h3>
+        <ul class="mt-6 grid gap-3 md:grid-cols-3">
+          {guides.map((g) => (
+            <li class="reveal wow-depth">
+              <a href={g.href} class="guide wow-lift">
+                <Picture
+                  src={g.post.data.cover}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  widths={[112, 224]}
+                  sizes="7rem"
+                  class="guide-img"
+                  data-morph="morph"
+                />
+                <span>
+                  <span class="block font-semibold">{g.label}</span>
+                  <span class="mt-2 block text-sm text-text-2">
+                    {SERVICES_UI.guide} · {BLOG.minutes(g.minutes)}{' '}
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+</section>
+<MorphStyles />
+
+<style>
+  .niche {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-weight: 600;
+    transition:
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+  .niche:hover {
+    border-color: rgb(46 230 198 / 0.5);
+    color: var(--color-mint);
+  }
+  .r-card {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    padding: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    transition: border-color 0.4s ease;
+  }
+  .r-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      20rem circle at var(--mx, 50%) var(--my, 0%),
+      rgb(46 123 255 / 0.2),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .r-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(46 230 198 / 0.35);
+    border-radius: 0.9rem;
+    color: var(--color-mint);
+  }
+  .r-arrow {
+    color: var(--color-text-2);
+    font-size: 1.25rem;
+    transition:
+      translate 0.5s var(--ease-out-expo),
+      color 0.3s ease;
+  }
+  .guide {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    height: 100%;
+    padding: 0.85rem 1.25rem 0.85rem 0.85rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.1rem;
+    transition: border-color 0.3s ease;
+  }
+  .guide :global(.guide-img) {
+    flex: none;
+    width: 7rem;
+    aspect-ratio: 16 / 10;
+    border-radius: 0.75rem;
+    object-fit: cover;
+  }
+  @media (hover: hover) {
+    .r-card:hover {
+      border-color: rgb(46 123 255 / 0.5);
+    }
+    .r-card:hover .r-glow {
+      opacity: 1;
+    }
+    .r-card:hover .r-arrow {
+      translate: 0.35rem 0;
+      color: var(--color-mint);
+    }
+    .guide:hover {
+      border-color: rgb(46 230 198 / 0.45);
+    }
+  }
+</style>

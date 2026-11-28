@@ -1,0 +1,73 @@
+---
+import { waLink } from '../../config/site';
+import { calcHref } from '../../i18n/calculator';
+import { asLocale } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import { pricing } from '../../i18n/pricing';
+import type { Plan, PlansBlock } from '../../i18n/types';
+import PayToggle from '../pricing/PayToggle.astro';
+import PlanCard from '../pricing/PlanCard.astro';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  block: PlansBlock;
+  n: number;
+}
+const { block, n } = Astro.props;
+const id = block.id ?? `bloc-${n}`;
+const locale = asLocale(Astro.currentLocale);
+const p = pricing(locale);
+const wa = home(locale).whatsapp;
+const ask = (plan: Plan) =>
+  waLink(wa.plan(plan.name, plan.per ? `${plan.price} ${plan.per}` : plan.price));
+const COLS: Record<number, string> = {
+  2: 'md:grid-cols-2 lg:max-w-4xl',
+  4: 'md:grid-cols-2 xl:grid-cols-4',
+};
+const cols = COLS[block.plans.length] ?? 'md:grid-cols-2 lg:grid-cols-3';
+/* Aceleași carduri ca pe /preturi/, deci un preț se schimbă într-un singur loc (i18n/pricing.ts). */
+---
+
+<section id={id} data-pay-scope aria-labelledby={`${id}-titlu`} class="relative py-20 sm:py-28">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <div class="grid items-end gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <SectionHead
+          n={n}
+          eyebrow={block.eyebrow}
+          title={block.title}
+          text={block.text}
+          headingId={`${id}-titlu`}
+        />
+      </div>
+      {block.split && (
+        <div class="reveal lg:col-span-5 lg:justify-self-end">
+          <p class="mb-3 text-sm text-text-2">{p.pay.note}</p>
+          <PayToggle t={p.pay} />
+        </div>
+      )}
+    </div>
+    <div class:list={['mt-12 grid gap-5', cols]}>
+      {block.plans.map((plan) => (
+        <PlanCard
+          plan={plan}
+          t={p.labels}
+          href={ask(plan)}
+          split={block.split ?? false}
+          calc={calcHref(plan.key ?? plan.name, locale)}
+        />
+      ))}
+    </div>
+    {block.footnote && (
+      <p class="reveal mt-6 max-w-3xl text-sm leading-relaxed text-text-2">{block.footnote}</p>
+    )}
+    {block.link && (
+      <a
+        href={block.link.href}
+        class="reveal mt-6 inline-flex items-center gap-2 font-semibold underline decoration-mint underline-offset-4"
+      >
+        {block.link.label} <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+</section>

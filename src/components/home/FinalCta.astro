@@ -1,0 +1,124 @@
+---
+import { SITE, waLink } from '../../config/site';
+import { asLocale } from '../../i18n/config';
+import { home } from '../../i18n/home';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  /** Pe paginile de servicii: titlul, textul și mesajul WhatsApp ale paginii (implicit cele de pe homepage). */
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  label?: string;
+  message?: string;
+  secondary?: { label: string; href: string };
+}
+
+const content = home(asLocale(Astro.currentLocale));
+const base = content.cta;
+const {
+  eyebrow = base.eyebrow,
+  title = base.title,
+  text = base.text,
+  label = base.whatsapp,
+  message = content.whatsapp.general,
+  secondary,
+} = Astro.props;
+const t = { ...base, eyebrow, title, text, whatsapp: label };
+---
+
+<section
+  id="contact-rapid"
+  data-dots
+  aria-labelledby="cta-titlu"
+  class="cv-auto cta relative isolate overflow-clip py-20 sm:py-40"
+>
+  <div aria-hidden="true" class="cta-glow pointer-events-none absolute inset-0 -z-10"></div>
+  <div class="mx-auto max-w-[90rem] px-4 text-center sm:px-8">
+    <p class="eyebrow reveal text-mint">{t.eyebrow}</p>
+    <h2 id="cta-titlu" class="cta-title display mx-auto mt-6 text-[clamp(3rem,11vw,10rem)]">
+      {t.title}
+    </h2>
+    <p class="reveal mx-auto mt-6 max-w-xl text-lg leading-relaxed text-text-2">{t.text}</p>
+    <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-3">
+      <Button href={waLink(message)} size="lg" magnetic>
+        {t.whatsapp} <span aria-hidden="true">→</span>
+      </Button>
+      {secondary ? (
+        <Button href={secondary.href} size="lg" variant="ghost">
+          {secondary.label}
+        </Button>
+      ) : (
+        <Button href={`tel:${SITE.phone}`} size="lg" variant="ghost">
+          {t.call} {SITE.phoneDisplay}
+        </Button>
+      )}
+    </div>
+    <p class="reveal mt-6 flex items-center justify-center gap-2 text-sm text-text-2">
+      <span class="live" aria-hidden="true"></span>
+      {t.note}
+    </p>
+  </div>
+</section>
+
+<style>
+  .cta-glow {
+    background:
+      radial-gradient(50% 60% at 50% 55%, rgb(46 123 255 / 0.22), transparent 70%),
+      radial-gradient(30% 35% at 50% 70%, rgb(46 230 198 / 0.1), transparent 70%);
+  }
+  .cta-title {
+    line-height: 1.05;
+    padding-bottom: 0.18em;
+  }
+  /* Titlul se „umple” cu mentă de la stânga la dreapta pe măsură ce derulezi spre el. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
+      .cta-title {
+        color: transparent;
+        background: linear-gradient(90deg, var(--color-mint) 50%, var(--color-text) 50%) no-repeat;
+        background-size: 200% 100%;
+        background-position: 100% 0;
+        background-clip: text;
+        animation: fill-in linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 55%;
+      }
+    }
+  }
+  @keyframes fill-in {
+    to {
+      background-position: 0 0;
+    }
+  }
+  .live {
+    position: relative;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--color-mint);
+  }
+  .live::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--color-mint);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .live::after {
+      animation: live-pulse 2s ease-out infinite;
+    }
+  }
+  @keyframes live-pulse {
+    from {
+      opacity: 0.9;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 3;
+    }
+  }
+</style>

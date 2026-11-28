@@ -1,0 +1,29 @@
+<svg aria-label="Abb. 3 — der Aufbau einer Seite, die für einen B2B-Kunden gedacht ist" role="img" viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="16" width="640" height="64" rx="10" fill="rgba(46,123,255,.1)" class="nvg-wl">
+</rect>
+<text x="40" y="42" class="nvg-wt">HERO — was Sie herstellen, für wen, Kontakt-Button</text>
+<text class="m f-dim" x="40" y="62" font-size="10">klare Überschrift + Telefon ab der ersten Sekunde sichtbar</text>
+<rect x="20" y="92" width="310" height="64" rx="10" fill="rgba(46,230,198,.08)" class="nvg-wl">
+</rect>
+<text x="40" y="118" class="nvg-wt">PRODUKTIONSKAPAZITÄT</text>
+<text class="m f-dim" x="40" y="138" font-size="10">Maschinen, Toleranzen, Materialien, Volumen</text>
+<rect x="350" y="92" width="310" height="64" rx="10" fill="rgba(46,230,198,.08)" class="nvg-wl">
+</rect>
+<text x="370" y="118" class="nvg-wt">ECHTE FOTOGALERIE</text>
+<text class="m f-dim" x="370" y="138" font-size="10">Halle, Maschinen, fertige Produkte</text>
+<rect x="20" y="168" width="310" height="64" rx="10" fill="rgba(46,123,255,.08)" class="nvg-wl">
+</rect>
+<text x="40" y="194" class="nvg-wt">DATENBLÄTTER</text>
+<text class="m f-dim" x="40" y="214" font-size="10">Zeichnungen, Spezifikationen, zum Download</text>
+<rect x="350" y="168" width="310" height="64" rx="10" fill="rgba(46,123,255,.08)" class="nvg-wl">
+</rect>
+<text x="370" y="194" class="nvg-wt">ZERTIFIZIERUNGEN</text>
+<text class="m f-dim" x="370" y="214" font-size="10">ISO und was Sie sonst haben, klar angezeigt</text>
+<rect x="20" y="244" width="640" height="64" rx="10" fill="rgba(46,230,198,.1)" class="nvg-wl">
+</rect>
+<text x="40" y="270" class="nvg-wt">TECHNISCHES FORMULAR</text>
+<text class="m f-dim" x="40" y="290" font-size="10">Spezifikationen, Menge, Termin — nicht nur „Name + Nachricht“</text>
+<rect x="20" y="320" width="640" height="32" rx="8" fill="rgba(46,230,198,.18)" class="nvg-wl">
+</rect>
+<text x="340" y="341" text-anchor="middle" class="nvg-wt f-cyan">TELEFON + ANTWORTZEIT ANGEZEIGT, AUF JEDER SEITE</text>
+</svg>

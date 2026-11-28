@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stages of the move: the inventory, the test, the move on October 19 at 21:30, the live check, monitoring in Search Console and the redirects that stay">
+<line x1="60" y1="70" x2="660" y2="70" class="nvg-line1"></line>
+<line x1="60" y1="70" x2="420" y2="70" class="s-cyan" stroke-width="2"></line>
+<circle cx="60" cy="70" r="8" class="f-cyan"></circle>
+<circle cx="180" cy="70" r="8" class="f-cyan"></circle>
+<circle cx="300" cy="70" r="12" class="f-cyan"></circle>
+<circle cx="420" cy="70" r="8" class="f-cyan"></circle>
+<circle cx="540" cy="70" r="8" class="f-blue"></circle>
+<circle cx="660" cy="70" r="8" class="s-blue" fill="rgba(46,123,255,.15)" stroke-width="2"></circle>
+<text x="60" y="40" text-anchor="middle" class="nvg-t1">OCT 18</text>
+<text x="180" y="40" text-anchor="middle" class="nvg-t1">BEFORE</text>
+<text x="300" y="40" text-anchor="middle" class="nvg-t1">OCT 19 · 21:30</text>
+<text x="420" y="40" text-anchor="middle" class="nvg-t1">SAME EVENING</text>
+<text x="540" y="40" text-anchor="middle" class="nvg-cardlbl">WEEKS 1–8</text>
+<text x="660" y="40" text-anchor="middle" class="nvg-cardlbl">1 YEAR +</text>
+<text x="60" y="108" text-anchor="middle" class="nvg-wt">Inventory</text>
+<text x="60" y="130" text-anchor="middle" class="nvg-cardfeat">37 URLs</text>
+<text x="60" y="148" text-anchor="middle" class="nvg-cardfeat">from the sitemap</text>
+<text x="180" y="108" text-anchor="middle" class="nvg-wt">Test</text>
+<text x="180" y="130" text-anchor="middle" class="nvg-cardfeat">test address,</text>
+<text x="180" y="148" text-anchor="middle" class="nvg-cardfeat">with noindex</text>
+<text x="300" y="108" text-anchor="middle" class="nvg-wt">The move</text>
+<text x="300" y="130" text-anchor="middle" class="nvg-cardfeat">“fail open” route,</text>
+<text x="300" y="148" text-anchor="middle" class="nvg-cardfeat">www → 301, sitemap</text>
+<text x="420" y="108" text-anchor="middle" class="nvg-wt">Check</text>
+<text x="420" y="130" text-anchor="middle" class="nvg-cardfeat">37 × 200,</text>
+<text x="420" y="148" text-anchor="middle" class="nvg-cardfeat">the redirects</text>
+<text x="540" y="108" text-anchor="middle" class="nvg-wt">Monitoring</text>
+<text x="540" y="130" text-anchor="middle" class="nvg-cardfeat">Search Console,</text>
+<text x="540" y="148" text-anchor="middle" class="nvg-cardfeat">weekly</text>
+<text x="660" y="108" text-anchor="middle" class="nvg-wt">Redirects</text>
+<text x="660" y="130" text-anchor="middle" class="nvg-cardfeat">stay,</text>
+<text x="660" y="148" text-anchor="middle" class="nvg-cardfeat">never deleted</text>
+<rect x="60" y="184" width="600" height="44" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="360" y="211" text-anchor="middle" class="nvg-cardfeat">the way back: delete the route → within 2 minutes WordPress answers again</text>
+</svg>

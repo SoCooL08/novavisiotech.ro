@@ -1,0 +1,183 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import NvtMark from '../assets/brand/nvt-mark.svg';
+import Atmosphere from '../components/layout/Atmosphere.astro';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import LangSuggest from '../components/layout/LangSuggest.astro';
+import MobileBar from '../components/layout/MobileBar.astro';
+import ScrollTop from '../components/layout/ScrollTop.astro';
+import { INDEXABLE, SITE } from '../config/site';
+import { asLocale, findPaths, LOCALE_META, localesOf, ROUTES, type RouteKey } from '../i18n/config';
+import { blogIn, rssHref } from '../i18n/blog';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  /** Titlul din Google: sub 60 de caractere, majusculă doar la început. */
+  title: string;
+  /** Meta-descrierea: 120–155 de caractere. */
+  description?: string;
+  /**
+   * Imaginea pentru Facebook/WhatsApp, cale absolută (ex. coperta articolului). Fără ea, pagina
+   * primește imaginea desenată la build: /og/<pagina>.jpg (integrations/og-images.mjs).
+   */
+  image?: string;
+  noindex?: boolean;
+  /** JSON-LD în plus față de cel al firmei (Article, FAQPage, BreadcrumbList...). */
+  schema?: Record<string, unknown>[];
+  /**
+   * Cheia paginii în harta de traduceri (i18n/config.ts). Opțională: fără ea, adresele paginii în
+   * celelalte limbi se caută după adresa curentă (`findPaths`), pentru hreflang și switch-ul de limbă.
+   */
+  routeKey?: RouteKey;
+  /** Pe articole: og:type „article” + datele publicării (Facebook, LinkedIn). */
+  article?: { publishedTime: string; modifiedTime: string; section: string };
+}
+
+const {
+  title,
+  description = SITE.defaultDescription,
+  image,
+  noindex = false,
+  schema = [],
+  routeKey,
+  article,
+} = Astro.props;
+
+const locale = asLocale(Astro.currentLocale);
+const t = ui(locale);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// fără imagine proprie: cea desenată la build (/ → /og/index.jpg, /portofoliu/x/ → /og/portofoliu/x.jpg)
+const ogPath = Astro.url.pathname.replace(/^\/+|\/+$/g, '') || 'index';
+const ogImage = new URL(image ?? `/og/${ogPath}.jpg`, Astro.site);
+const robots =
+  INDEXABLE && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
+// Adresele paginii în fiecare limbă: hreflang (doar cu cel puțin două limbi), switch, banner.
+const paths = routeKey ? ROUTES[routeKey] : findPaths(Astro.url.pathname);
+const langs = localesOf(paths);
+const alternates =
+  paths && langs.length > 1 ? langs.map((l) => [l, paths[l] as string] as const) : [];
+
+// Date de firmă locală (SEO local Sibiu): adresă completă, program, profiluri sociale.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  legalName: SITE.legal.company,
+  url: SITE.url,
+  logo: `${SITE.url}/icon-512.png`,
+  image: `${SITE.url}/icon-512.png`,
+  telephone: SITE.phone,
+  email: SITE.email,
+  priceRange: '€€',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Str. Gutuilor nr. 23',
+    postalCode: '550092',
+    addressLocality: SITE.city,
+    addressRegion: 'Sibiu',
+    addressCountry: SITE.country,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '17:00',
+    },
+  ],
+  areaServed: ['Sibiu', 'Brașov', 'România'],
+  sameAs: [SITE.facebook, SITE.instagram, SITE.tiktok, SITE.linkedin, SITE.google],
+  founder: { '@type': 'Person', name: SITE.founder.name, sameAs: [SITE.founder.linkedin] },
+};
+---
+
+<!doctype html>
+<html lang={LOCALE_META[locale].html}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#000000" />
+
+    {alternates.map(([lang, path]) => (
+      <link rel="alternate" hreflang={lang} href={new URL(path, Astro.site)} />
+    ))}
+    {alternates.length > 0 && (
+      <link rel="alternate" hreflang="x-default" href={new URL(paths?.ro ?? '/', Astro.site)} />
+    )}
+
+    <Font cssVariable="--font-manrope" preload />
+    <Font cssVariable="--font-jetbrains" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={blogIn(locale).rssTitle}
+      href={rssHref(locale)}
+    />
+
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {article && (
+      <>
+        <meta property="article:published_time" content={article.publishedTime} />
+        <meta property="article:modified_time" content={article.modifiedTime} />
+        <meta property="article:section" content={article.section} />
+      </>
+    )}
+    <meta property="og:locale" content={LOCALE_META[locale].og} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    {!image && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {[business, ...schema].map((data) => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />
+    ))}
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#continut" class="skip-link">
+      {t.skip}
+    </a>
+    <Atmosphere />
+    {/* linia neon a trecerii între pagini (global.css); lângă logo-ul din header, ca gzip să-l refolosească */}
+    <div class="vt-sweep" aria-hidden="true">
+      <NvtMark />
+    </div>
+    <Header paths={paths} />
+    <main id="continut">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+    <ScrollTop />
+    <LangSuggest paths={paths} />
+    {/* scripturile comune (și ale Atmosphere, ScrollTop, LangSuggest, Faq), într-o singură cerere */}
+    <script>
+      import '../scripts/site';
+      import '../scripts/layout/atmosphere';
+      import '../scripts/layout/scroll-top';
+      import '../scripts/layout/lang-suggest';
+      import '../scripts/faq';
+    </script>
+  </body>
+</html>

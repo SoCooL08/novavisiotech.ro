@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Public rates for card payments: Netopia 1.19% plus 0.30 lei; Stripe 1.5% plus 1 leu; Shopify Payments on Basic 1.9% plus 1.25 lei; EuPlătesc from 1.2%; Revolut Business 1% plus a fixed fee">
+<text x="20" y="26" class="nvg-cardlbl">PERCENTAGE + FIXED FEE, REGULAR EEA CARD (PUBLIC RATES, OCT 19, 2026)</text>
+<line x1="20" y1="44" x2="700" y2="44" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="76" class="nvg-wt">Netopia</text>
+<text x="210" y="76" class="nvg-cardnum">1.19% + 0.30 lei</text>
+<text x="470" y="76" class="nvg-cardfeat">standard from August 1, 2026</text>
+<line x1="20" y1="94" x2="700" y2="94" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="126" class="nvg-wt">Stripe</text>
+<text x="210" y="126" class="nvg-wt">1.5% + 1 leu</text>
+<text x="470" y="126" class="nvg-cardfeat">EEA cards, no subscription</text>
+<line x1="20" y1="144" x2="700" y2="144" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="176" class="nvg-wt">Shopify Payments</text>
+<text x="210" y="176" class="nvg-wt">1.9% + 1.25 lei</text>
+<text x="470" y="176" class="nvg-cardfeat">Shopify only, Basic plan</text>
+<line x1="20" y1="194" x2="700" y2="194" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="226" class="nvg-wt">EuPlătesc</text>
+<text x="210" y="226" class="nvg-wt">from 1.2%</text>
+<text x="470" y="226" class="nvg-cardfeat">indicative; final price in the quote</text>
+<line x1="20" y1="244" x2="700" y2="244" class="nvg-line1" stroke-width="1"></line>
+<text x="20" y="276" class="nvg-wt">Revolut Business</text>
+<text x="210" y="276" class="nvg-wt">1% + fixed fee</text>
+<text x="470" y="276" class="nvg-cardfeat">fixed amount couldn’t be read</text>
+</svg>

@@ -1,0 +1,326 @@
+/*
+ * Efectele „wow” comune (docs/DESIGN-WOW.md): adâncimea la scroll, raza de pe ramă, lumina care
+ * trece peste card pe telefon și cover flow-ul din „Ce facem”.
+ *
+ * Fișierul NU intră în HTML: `site.ts` îl cere la prima interacțiune sau după idle (bugetul primei
+ * pagini, vezi AGENTS.md). Până ajunge, cardurile arată ca înainte, doar fără efecte. Se animă doar
+ * transform, opacity și filter; nimic nu schimbă înălțimi (CLS 0). Pe telefon scroll-ul rămâne
+ * nativ: animațiile merg pe timeline-ul scroll-ului (compositor), fără JS pe scroll.
+ *
+ * Estomparea se face cu `filter: brightness()`, nu cu opacitate: Lighthouse (axe) calculează
+ * contrastul cu opacitatea inclusă, iar un card pe jumătate transparent ar pica accesibilitatea.
+ */
+
+/* ---------- 1. Adâncimea: cardul urcă din perspectivă, stă drept, se lasă înapoi sus ---------- */
+/*
+ * Doar cu mouse. animation-timeline stă într-o regulă separată, cu alt selector: în aceeași regulă,
+ * minificatorul îl lipea în shorthand („animation: linear both wow-rise view(), …”), pe care Chrome
+ * și Safari îl resping, deci efectul n-a mers deloc între 20 și 21 oct. Pe telefon a rămas oprit
+ * intenționat: fiecare card animat pe scroll e un strat în plus, iar pe iPhone pagina se reîncărca
+ * (20 oct); telefonul a fost testat așa.
+ */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    .wow-depth {
+      animation:
+        wow-rise linear both,
+        wow-sink linear forwards;
+      animation-range:
+        entry 0% entry 90%,
+        exit 20% exit 100%;
+    }
+    html .wow-depth {
+      animation-timeline: view(), view();
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Fără timeline (iOS < 26, Firefox): intrarea simplă, dată de wow-io.ts. */
+  @supports not ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    .wow-io .wow-depth {
+      transition:
+        opacity 0.8s ease,
+        transform 1.1s var(--ease-out-expo),
+        border-color 0.4s ease;
+    }
+    .wow-io .wow-depth:not([data-in]) {
+      opacity: 0;
+      transform: perspective(1000px) translateY(3rem) rotateX(18deg) scale(0.94);
+    }
+  }
+}
+/* Pe telefon (o coloană), cardurile vin pe rând din stânga și din dreapta, ca niște uși. */
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    .wow-depth:nth-child(odd) {
+      animation-name: wow-rise-l, wow-sink;
+    }
+    .wow-depth:nth-child(even) {
+      animation-name: wow-rise-r, wow-sink;
+    }
+  }
+}
+@keyframes wow-rise-l {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateY(4rem) rotateX(20deg) rotateY(16deg) scale(0.9);
+  }
+}
+@keyframes wow-rise-r {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateY(4rem) rotateX(20deg) rotateY(-16deg) scale(0.9);
+  }
+}
+@keyframes wow-rise {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateY(4rem) rotateX(24deg) scale(0.9);
+  }
+}
+@keyframes wow-sink {
+  to {
+    filter: brightness(0.5);
+    transform: perspective(1000px) rotateX(-14deg) scale(0.92);
+  }
+}
+/*
+ * Pe telefon, fără filter: un `filter` legat de scroll ține pentru fiecare card un strat în plus în
+ * memoria video, iar pe iPhone (Safari) pagina se reîncărca singură la scroll (20 oct). Cardul doar
+ * se lasă puțin înapoi; pleacă oricum din ecran.
+ */
+@media (hover: none) {
+  @keyframes wow-sink {
+    to {
+      transform: perspective(1000px) rotateX(-10deg) scale(0.95);
+    }
+  }
+}
+
+/*
+ * Timeline-ul cardului pentru rază și lumina care trece. Nu `view()` pe .beam sau pe pseudo-element:
+ * multe carduri au `overflow: hidden`, deci ar fi ele containerul de scroll al copiilor, iar
+ * timeline-ul ar sta mereu la 50% (rama aprinsă permanent, cometele pe loc).
+ */
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  .wow-scan,
+  :has(> .beam) {
+    view-timeline: --wow-card block;
+  }
+}
+
+/* ---------- 2. Raza de pe ramă ---------- */
+/*
+ * Markup: <span class="beam" aria-hidden="true"><i></i></span>, primul copil al cardului.
+ * <i> e rama (mascată la 2 px), prin care trec două „comete”, mentă și albastră, pe conturul
+ * cardului (offset-path). Fiecare cometă are în .beam și un halou moale, pe același drum și cu
+ * același ritm, care luminează interiorul cardului pe unde trece. Se mișcă doar poziția lor:
+ * nimic nu se repictează. Desktop: se aprinde sub cursor. Telefon: pe cardul din mijlocul
+ * ecranului. Cardul recomandat o are mereu.
+ */
+.beam {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: clip;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.beam > i {
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgb(46 230 198 / 0.6),
+    rgb(46 123 255 / 0.12) 35% 65%,
+    rgb(46 123 255 / 0.6)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.featured > .beam,
+.beam-on > .beam {
+  opacity: 1;
+}
+@media (hover: hover) {
+  :hover > .beam {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: inset(0 round 1rem)) {
+    .beam::before,
+    .beam::after,
+    .beam > i::before,
+    .beam > i::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 13rem;
+      height: 13rem;
+      border-radius: 50%;
+      background: radial-gradient(
+        closest-side,
+        #f2fffc,
+        var(--color-mint) 22%,
+        rgb(46 230 198 / 0.6) 50%,
+        transparent
+      );
+      offset-path: inset(0 round 1.6rem);
+      offset-anchor: 50% 50%;
+      offset-rotate: 0deg;
+      offset-distance: 12%;
+    }
+    .beam::before,
+    .beam::after {
+      width: 20rem;
+      height: 20rem;
+      background: radial-gradient(closest-side, rgb(46 230 198 / 0.13), transparent);
+    }
+    .beam::after,
+    .beam > i::after {
+      background: radial-gradient(
+        closest-side,
+        #e6f0ff,
+        var(--color-blue-soft) 22%,
+        rgb(46 123 255 / 0.65) 50%,
+        transparent
+      );
+      offset-distance: 62%;
+    }
+    .beam::after {
+      background: radial-gradient(closest-side, rgb(46 123 255 / 0.16), transparent);
+    }
+    /*
+     * Cometele merg cu scroll-ul (timeline-ul cardului), nu cu ceasul: offset-distance se calculează
+     * pe firul principal, deci o animație continuă pe zeci de carduri ar lucra la fiecare cadru (TBT
+     * 168 ms pe /servicii-web-design/ în Lighthouse CI). Legate de scroll, nu costă nimic cât pagina
+     * stă. Pe desktop, cardul de sub cursor are orbita lui pe ceas (unul singur o dată).
+     * Doar cu mouse, și cu animation-timeline într-o regulă separată (vezi „Adâncimea”): pe telefon
+     * cometele stau pe loc, cum au stat și la testele pe iPhone din 20 oct.
+     */
+    @media (hover: hover) and (pointer: fine) {
+      @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+        .beam::before,
+        .beam > i::before {
+          animation: wow-orbit linear both;
+        }
+        .beam::after,
+        .beam > i::after {
+          animation: wow-orbit-b linear both;
+        }
+        html .beam::before,
+        html .beam::after,
+        html .beam > i::before,
+        html .beam > i::after {
+          animation-timeline: --wow-card;
+        }
+      }
+    }
+    @media (hover: hover) {
+      :hover > .beam::before,
+      :hover > .beam > i::before {
+        animation: wow-orbit 7s linear infinite;
+      }
+      :hover > .beam::after,
+      :hover > .beam > i::after {
+        animation: wow-orbit-b 7s linear infinite;
+      }
+    }
+  }
+  /*
+   * Pe touch nu există hover: rama se aprinde pe cardul care trece prin mijlocul ecranului.
+   * ATENȚIE: regula de mai jos NU se aplică (minificatorul lipește timeline-ul în shorthand, vezi
+   * „Adâncimea”), deci pe telefon rama se aprinde doar pe cardurile .featured / .beam-on (secțiunea 4). Lăsată așa intenționat (21 oct): telefonul a fost testat fără ea;
+   * dacă o repari, testează întâi pe iPhone (Safari și Brave).
+   */
+  @media (hover: none) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      .beam {
+        animation: wow-lit linear both;
+        animation-timeline: --wow-card;
+        animation-range: cover 28% cover 72%;
+      }
+      .featured > .beam,
+      .beam-on > .beam {
+        animation: none;
+      }
+    }
+  }
+}
+@keyframes wow-orbit {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 150%;
+  }
+}
+@keyframes wow-orbit-b {
+  from {
+    offset-distance: 50%;
+  }
+  to {
+    offset-distance: 200%;
+  }
+}
+@keyframes wow-lit {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+}
+
+/* ---------- 3. Lumina care trece: OPRITĂ (20 oct) ---------- */
+/*
+ * Era doar pe touch, dar stratul ei (cu 80% mai înalt și cu 60% mai lat decât cardul, animat
+ * permanent pe timeline) stătea în memoria video pentru fiecare card: pe un iPhone cu densitate 3x,
+ * zeci de MB pe card, iar Safari reîncărca pagina la scroll. Rama care se aprinde (.beam) rămâne.
+ * Clasa .wow-scan rămâne în markup: îi dă cardului timeline-ul --wow-card, folosit de rază.
+ */
+
+/* ---------- 4. Telefon: „Ce facem” și portofoliul ---------- */
+/*
+ * Din 26 nov amândouă arată la fel pe orice lățime: serviciile sunt un pachet de carduri, cu rama
+ * aprinsă (.beam-on, din services.ts) pe cardul din față, iar portofoliul e o scenă cover-flow cu
+ * rama în culoarea clientului, fără rază (services-deck.css, portfolio-ui.css).
+ */
+
+/*
+ * Pe touch, rama aprinsă rămâne fără comete: `offset-distance` nu merge pe compozitor, deci cele
+ * patru comete ale fiecărui card (zeci pe pagină) se recalculau la fiecare cadru de scroll.
+ */
+@media (hover: none) {
+  .beam::before,
+  .beam::after,
+  .beam > i::before,
+  .beam > i::after {
+    display: none;
+  }
+}
+
+/* ---------- Ridicarea la hover (desktop): `translate`, separat de transform-ul animat ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wow-lift {
+    transition:
+      translate 0.5s var(--ease-out-expo),
+      box-shadow 0.5s var(--ease-out-expo),
+      border-color 0.4s ease;
+  }
+  .wow-lift:hover {
+    translate: 0 -6px;
+    box-shadow:
+      0 30px 60px -30px rgb(46 123 255 / 0.45),
+      0 0 0 1px rgb(46 123 255 / 0.15);
+  }
+}

@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Was Sie selbst in 30 Minuten prüfen und was ein Profi-Audit ergänzt">
+<rect x="20" y="16" width="330" height="258" rx="16" fill="rgba(46,230,198,.06)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="42" y="46" class="nvg-t1">SELBST · 30 MINUTEN</text>
+<text x="42" y="72" class="nvg-cardtitle">Die großen Probleme</text>
+<circle cx="48" cy="104" r="4" class="f-cyan"></circle><text x="62" y="108" class="nvg-cardfeat">wichtige Seiten im Index</text>
+<circle cx="48" cy="132" r="4" class="f-cyan"></circle><text x="62" y="136" class="nvg-cardfeat">Titel und Beschreibungen</text>
+<circle cx="48" cy="160" r="4" class="f-cyan"></circle><text x="62" y="164" class="nvg-cardfeat">Tempo auf 2 Seiten, mobil</text>
+<circle cx="48" cy="188" r="4" class="f-cyan"></circle><text x="62" y="192" class="nvg-cardfeat">eine Seite pro Leistung</text>
+<circle cx="48" cy="216" r="4" class="f-cyan"></circle><text x="62" y="220" class="nvg-cardfeat">404 und Links im Menü</text>
+<circle cx="48" cy="244" r="4" class="f-cyan"></circle><text x="62" y="248" class="nvg-cardfeat">Google-Profil, Bewertungen</text>
+<rect x="370" y="16" width="330" height="258" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="392" y="46" class="nvg-cardlbl">PROFI-AUDIT · ZUSÄTZLICH</text>
+<text x="392" y="72" class="nvg-cardtitle">Details und Kontext</text>
+<circle cx="398" cy="104" r="4" class="f-blue"></circle><text x="412" y="108" class="nvg-cardfeat">alle Seiten, mit Crawler</text>
+<circle cx="398" cy="132" r="4" class="f-blue"></circle><text x="412" y="136" class="nvg-cardfeat">strukturierte Daten (Schema)</text>
+<circle cx="398" cy="160" r="4" class="f-blue"></circle><text x="412" y="164" class="nvg-cardfeat">hreflang bei mehreren Sprachen</text>
+<circle cx="398" cy="188" r="4" class="f-blue"></circle><text x="412" y="192" class="nvg-cardfeat">Links von anderen Websites</text>
+<circle cx="398" cy="216" r="4" class="f-blue"></circle><text x="412" y="220" class="nvg-cardfeat">Vergleich mit 3 Konkurrenten</text>
+<circle cx="398" cy="244" r="4" class="f-blue"></circle><text x="412" y="248" class="nvg-cardfeat">Tempo auf allen Seitentypen</text>
+</svg>

@@ -1,0 +1,142 @@
+---
+title: 'Core Web Vitals pe înțelesul tău: LCP, INP și CLS'
+highlight: 'pe înțelesul tău'
+seoTitle: 'Core Web Vitals explicate: LCP, INP și CLS pe scurt'
+description: 'Ce înseamnă LCP, INP și CLS, ce praguri cere Google, cât contează în clasament, de unde vin cifrele și ce ceri concret celui care îți face site-ul.'
+excerpt: 'Cele trei cifre prin care Google măsoară cât de bine se simte un site: ce înseamnă fiecare, pragurile oficiale, cauzele obișnuite și ce ceri programatorului.'
+lede: 'Ai rulat un test de viteză și ai primit trei prescurtări: LCP, INP, CLS, fiecare cu o culoare. Sunt cifrele prin care Google măsoară cât de bine se simte un site pentru cine îl folosește. Mai jos sunt explicate fără jargon, cu pragurile oficiale și cu ce faci când una iese roșie.'
+kicker: 'Viteză și Google'
+category: seo
+publishedAt: 2026-10-20
+updatedAt: 2026-10-20
+cover: ./cover.jpg
+coverAlt: 'Ecran cu trei indicatori circulari de viteză și un vitezometru 3D mentă, pe un birou întunecat'
+---
+
+import Fig1 from './fig-1.svg';
+import Fig2 from './fig-2.svg';
+import Fig3 from './fig-3.svg';
+
+## Trei cifre, trei întrebări
+
+Core Web Vitals sunt trei măsurători definite de Google. Fiecare răspunde la o întrebare pe care și-o pune, fără să știe, orice vizitator:
+
+- **LCP** (Largest Contentful Paint): _cât aștept până văd pagina?_ Momentul în care apare cel mai mare element de pe ecran, de obicei poza mare sau titlul.
+- **INP** (Interaction to Next Paint): _când apăs, se întâmplă ceva?_ Cât durează de la o atingere sau un clic până când pagina arată că a reacționat.
+- **CLS** (Cumulative Layout Shift): _stă pagina pe loc?_ Cât sar elementele în timp ce pagina se încarcă.
+
+O comparație cu un magazin fizic: LCP e cât stai la ușă până se deschide. INP e cât de repede reacționează vânzătorul când îl întrebi ceva. CLS e raftul care se mută exact când întinzi mâna după un produs, așa că iei altceva decât voiai.
+
+## Pragurile oficiale
+
+<Figure caption="Fig. 1: pragurile Google pentru cele trei cifre, după web.dev">
+  <Fig1 />
+</Figure>
+
+Google publică pe [web.dev](https://web.dev/articles/vitals) pragurile pentru „bine”, iar [limitele pentru „slab”](https://web.dev/articles/defining-core-web-vitals-thresholds) într-un articol separat:
+
+| Cifra   | Bine           | De îmbunătățit | Slab         |
+| ------- | -------------- | -------------- | ------------ |
+| **LCP** | până la 2,5 s  | 2,5–4 s        | peste 4 s    |
+| **INP** | până la 200 ms | 200–500 ms     | peste 500 ms |
+| **CLS** | până la 0,1    | 0,1–0,25       | peste 0,25   |
+
+Un detaliu important: pragul se aplică la **percentila 75**. Adică o pagină trece la „bine” dacă cel puțin 75% din vizite respectă pragul. Nu contează doar telefonul tău nou pe Wi-Fi, contează și telefonul de acum cinci ani pe date mobile.
+
+INP e cea mai nouă dintre cele trei: a înlocuit oficial vechea măsurătoare FID pe [12 martie 2024](https://web.dev/blog/inp-cwv-launch). Dacă un raport mai vechi îți vorbește de FID, e depășit.
+
+## Contează în Google?
+
+Da, dar nu cât spun unii. Google scrie direct că [Core Web Vitals sunt folosite de sistemele de clasare](https://developers.google.com/search/docs/appearance/page-experience). Tot acolo scrie că Google arată mereu conținutul cel mai relevant, chiar dacă experiența paginii e slabă, și că niște scoruri bune nu garantează primul loc.
+
+Pe scurt: un site rapid cu un text slab nu bate un site lent cu răspunsul exact. Între două pagini la fel de bune, însă, viteza poate face diferența.
+
+Mai importantă decât Google e partea de bani. Un studiu Deloitte făcut pentru Google pe 37 de branduri a găsit că o îmbunătățire de [0,1 secunde](https://web.dev/case-studies/milliseconds-make-millions) la viteza pe mobil a venit împreună cu 8,4% mai multe conversii în retail și 10,1% în turism. E o corelație dintr-un singur studiu, dar arată că oamenii chiar simt diferențele mici.
+
+<Pull>
+  Un site rapid cu un text slab nu bate un site lent cu răspunsul exact. Între două pagini la fel de
+  bune, viteza decide.
+</Pull>
+
+## De unde vin cifrele: laborator sau oameni reali
+
+Aici se încurcă cei mai mulți. Testele îți arată două feluri de date, iar ele pot spune lucruri diferite.
+
+<Figure caption="Fig. 2: datele de laborator și cele de la vizitatori reali">
+  <Fig2 />
+</Figure>
+
+- **Datele de laborator** vin dintr-o simulare: un telefon de putere medie, o rețea lentă, o singură încărcare. Sunt bune ca să găsești cauza unei probleme și le primești mereu. [PageSpeed Insights](https://developers.google.com/speed/docs/insights/v5/about) le folosește pentru scorul de la 0 la 100.
+- **Datele de la vizitatori reali** vin din Chrome, de la oameni care chiar ți-au deschis site-ul în ultimele 28 de zile. Pe ele se uită Google când judecă experiența paginii.
+
+Un site mic sau nou adesea **nu are destule vizite** pentru date reale. Atunci PageSpeed arată datele pentru tot site-ul sau nimic. Raportul Core Web Vitals din Search Console poate să nu aibă date deloc. Nu e o eroare: înseamnă doar că, deocamdată, te ghidezi după laborator.
+
+INP are o particularitate: are nevoie de un om care apasă ceva. Simularea nu poate măsura INP, așa că în laborator vezi în locul lui o cifră apropiată, timpul în care pagina e blocată (TBT).
+
+## De ce iese roșu, de obicei
+
+<Figure caption="Fig. 3: cauzele obișnuite și cifra pe care o strică fiecare">
+  <Fig3 />
+</Figure>
+
+### LCP mare: pagina apare greu
+
+- poza principală e uriașă (câțiva megabytes, în loc de câteva sute de kilobytes) sau într-un format vechi;
+- serverul răspunde greu, des la găzduirile foarte ieftine;
+- fonturile și scripturile trebuie descărcate înainte să apară ceva;
+- un slider pe prima pagină, care încarcă cinci poze în loc de una.
+
+### INP mare: pagina reacționează greu
+
+- prea mult JavaScript, de obicei de la teme și constructoare de pagini;
+- scripturi externe: chat, hărți, pixeli de reclame, widgeturi de recenzii, toate pornite deodată;
+- meniuri și filtre care recalculează toată pagina la fiecare atingere.
+
+### CLS mare: pagina sare
+
+- poze fără dimensiuni stabilite, care împing textul în jos când se încarcă;
+- bannere de cookie-uri sau de promoții care apar deasupra conținutului;
+- fonturi care se schimbă după încărcare și mută rândurile.
+
+## Trei greșeli de citire a rezultatelor
+
+**Vânătoarea de 100.** Scorul de la 0 la 100 nu e o cifră Core Web Vitals, e un rezumat al testului de laborator. Peste 90 e deja „bine” după [pragurile PageSpeed](https://developers.google.com/speed/docs/insights/v5/about). Diferența dintre 94 și 100 rareori merită zilele de lucru pe care le cere.
+
+**Un singur test.** Rezultatele de laborator variază de la o rulare la alta, după cât de ocupat e serverul și rețeaua în acel moment. Rulează testul de trei ori și uită-te la valoarea din mijloc, nu la cea mai proastă sau la cea mai bună.
+
+**Doar prima pagină.** Clienții ajung des direct pe o pagină de serviciu sau pe un articol, din Google. Iar Search Console grupează paginile asemănătoare și le judecă împreună. Testează și paginile care aduc cereri, nu doar vitrina.
+
+## Ce ceri celui care îți face site-ul
+
+Nu trebuie să știi cum se repară. Trebuie să știi ce să ceri:
+
+1. **Cifrele pe telefon, nu pe calculator**, pentru prima pagină și pentru o pagină de serviciu.
+2. **LCP sub 2,5 s, INP sub 200 ms, CLS sub 0,1** în laborator, înainte de lansare.
+3. **Pozele mari în format modern** (WebP sau AVIF), la mărimea la care se afișează.
+4. **Scripturile externe încărcate după** ce pagina a apărut, nu înainte.
+5. **Dimensiuni fixe pentru poze și bannere**, ca pagina să nu sară.
+6. **Un test după fiecare modificare mare**, nu doar la lansare.
+
+Ca reper: pe site-ul nostru, testele automate rulează la fiecare modificare și o resping dacă LCP trece de 2 secunde sau CLS de 0,05, praguri mai stricte decât ale Google. În aceste teste, LCP-ul pe telefon e în jur de 1,8 secunde.
+
+## Cum verifici chiar acum
+
+- Rulează [testul nostru de viteză](/test-viteza-site/) pe prima pagină, pe „Telefon”. Îți arată cele trei cifre, cadrul în care apare LCP și primele cinci probleme, ordonate după timpul câștigat.
+- În Search Console, deschide raportul **Core Web Vitals**. Dacă ai date reale, vezi grupurile de pagini cu probleme.
+- Dacă iese slab, cauzele detaliate și ce te costă sunt în [articolul despre site-urile lente](/de-ce-site-ul-tau-este-lent/). Iar dacă vrei să verifici tot site-ul, nu doar viteza, ia [auditul de 30 de minute](/audit-seo-in-30-de-minute/).
+
+<Next>
+
+**Mai departe:** Site-urile noastre sunt codate de la zero, fără pluginuri și fără scripturi grele, optimizate pentru viteză pe telefon. Vezi [web design la Nova Visio Tech](/servicii-web-design/) sau [mentenanța](/mentenanta-site/) pentru un site existent. Citește și: [WordPress sau site codat?](/wordpress-sau-site-codat/).
+
+</Next>
+
+<Cta
+  title="Ți-a ieșit roșu la test?"
+  href="/test-viteza-site/"
+  label="Testează-ți site-ul"
+>
+
+Rulează testul pe telefon. Dacă vrei, ne trimiți rezultatul pe WhatsApp și îți spunem ce ai de reparat întâi.
+
+</Cta>

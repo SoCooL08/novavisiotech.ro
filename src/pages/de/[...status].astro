@@ -1,0 +1,9 @@
+---
+import StatusPage from '../../components/page/StatusPage.astro';
+import { localizedPathsIn } from '../../i18n/pagini';
+
+// O rută pe componentă, ca pagina să primească doar CSS-ul ei (localizedPathsIn, i18n/pagini.ts).
+export const getStaticPaths = () => localizedPathsIn('de', 'status', 'status');
+---
+
+<StatusPage />

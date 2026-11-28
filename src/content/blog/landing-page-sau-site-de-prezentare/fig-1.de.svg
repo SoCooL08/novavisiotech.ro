@@ -1,0 +1,20 @@
+<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vergleich zwischen Landingpage und Unternehmenswebsite">
+<g>
+<rect class="s-cyan" x="20" y="20" width="300" height="190" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">LANDINGPAGE</text>
+<text x="45" y="90" class="nvg-cardfeat">✓ eine Seite, ein einziger Zweck</text>
+<text x="45" y="114" class="nvg-cardfeat">✓ Besucher aus Werbung</text>
+<text x="45" y="134" class="nvg-cardfeat">oder Empfehlungen</text>
+<text x="45" y="158" class="nvg-cardfeat">✓ in wenigen Tagen fertig</text>
+<text x="45" y="182" class="nvg-cardfeat">✓ geringe Startkosten</text>
+<rect class="s-blue" x="360" y="20" width="300" height="190" rx="14" stroke-width="1.6" fill="rgba(46,123,255,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-blue">UNTERNEHMENSWEBSITE</text>
+<text x="385" y="90" class="nvg-cardfeat">✓ 3–8 Seiten, eine pro Leistung</text>
+<text x="385" y="114" class="nvg-cardfeat">✓ Besucher, die Sie selbst</text>
+<text x="385" y="134" class="nvg-cardfeat">bei Google suchen</text>
+<text x="385" y="158" class="nvg-cardfeat">✓ Portfolio, Bewertungen, Blog</text>
+<text x="385" y="182" class="nvg-cardfeat">✓ wächst mit der Zeit</text>
+</g>
+</svg>

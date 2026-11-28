@@ -1,0 +1,15 @@
+<svg aria-label="Fig. 2 — a balanced cookie banner, not one that pushes toward “Accept”" role="img" viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-line" x="140" y="30" width="400" height="120" rx="14" stroke-width="1.4" fill="rgba(14,19,29,.7)">
+</rect>
+<text x="340" y="66" text-anchor="middle" class="nvg-t2">We use cookies for analytics</text>
+<text x="340" y="86" text-anchor="middle" class="nvg-t2">and to improve the experience</text>
+<rect class="s-cyan" x="180" y="104" width="110" height="30" rx="8" stroke-width="1.4" fill="rgba(46,230,198,.12)">
+</rect>
+<text x="235" y="123" text-anchor="middle" class="nvg-t1 f-cyan">Accept</text>
+<rect x="320" y="104" width="110" height="30" rx="8" class="nvg-line1" fill="rgba(126,156,200,.06)">
+</rect>
+<text x="375" y="123" text-anchor="middle" class="nvg-t1">Reject</text>
+<text class="m f-dim" x="340" y="20" text-anchor="middle" font-size="10px" letter-spacing="1px">A CORRECT BANNER HAS BOTH OPTIONS, EQUALLY VISIBLE</text>
+</g>
+</svg>

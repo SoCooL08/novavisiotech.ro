@@ -1,0 +1,13 @@
+<svg aria-label="Abb. 1 — der Unterschied zwischen einem Profil mit frischen Bewertungen und einem vernachlässigten" role="img" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-cyan" x="20" y="20" width="640" height="50" rx="10" stroke-width="1.6" fill="rgba(46,230,198,.1)">
+</rect>
+<text x="340" y="50" text-anchor="middle" class="nvg-t2 f-cyan">★★★★★ 4,9 — 47 Bewertungen</text>
+<rect x="20" y="90" width="640" height="50" rx="10" class="nvg-line1" fill="rgba(126,156,200,.05)">
+</rect>
+<text x="340" y="120" text-anchor="middle" class="nvg-t2">★★★★☆ 4,2 — 12 Bewertungen</text>
+<rect x="20" y="160" width="640" height="30" rx="8" fill="rgba(138,151,168,.08)" class="nvg-line1">
+</rect>
+<text class="m f-bad" x="340" y="180" text-anchor="middle" font-size="10px">3 Bewertungen, nie eine Antwort</text>
+</g>
+</svg>

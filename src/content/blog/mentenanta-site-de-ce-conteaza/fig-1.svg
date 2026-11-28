@@ -1,0 +1,33 @@
+<svg aria-label="Fig. 1 — evoluția unui site fără mentenanță, lună de lună" role="img" viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="mentenanta-site-de-1-arr2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+<path class="f-dim" d="M0,0 L8,4 L0,8 Z">
+</path>
+</marker>
+</defs>
+<g>
+<line class="s-line" x1="70" y1="70" x2="620" y2="70" stroke-width="2" marker-end="url(#mentenanta-site-de-1-arr2)">
+</line>
+<circle class="f-cyan" cx="70" cy="70" r="9">
+</circle>
+<text x="70" y="100" text-anchor="middle" class="nvg-t1">LUNA 1</text>
+<text x="70" y="120" text-anchor="middle" class="nvg-t2">Totul</text>
+<text x="70" y="138" text-anchor="middle" class="nvg-t2">funcționează</text>
+<circle class="f-cyan" cx="240" cy="70" r="9">
+</circle>
+<text x="240" y="100" text-anchor="middle" class="nvg-t1">LUNA 3</text>
+<text x="240" y="120" text-anchor="middle" class="nvg-t2">Plugin-uri</text>
+<text x="240" y="138" text-anchor="middle" class="nvg-t2">neactualizate</text>
+<circle class="f-warn" cx="410" cy="70" r="10">
+</circle>
+<text x="410" y="100" text-anchor="middle" class="nvg-t1 f-warn">LUNA 6</text>
+<text x="410" y="120" text-anchor="middle" class="nvg-t2">Vulnerabilitate</text>
+<text x="410" y="138" text-anchor="middle" class="nvg-t2">cunoscută public</text>
+<circle class="f-bad" cx="600" cy="70" r="12">
+</circle>
+<text x="600" y="100" text-anchor="middle" class="nvg-t1 f-bad">LUNA 9+</text>
+<text x="600" y="120" text-anchor="middle" class="nvg-t2">Site compromis</text>
+<text x="600" y="138" text-anchor="middle" class="nvg-t2">sau căzut</text>
+<text class="m f-dim" x="340" y="24" text-anchor="middle" font-size="11px" letter-spacing="2px">UN SITE LĂSAT NESUPRAVEGHEAT, ÎN TIMP</text>
+</g>
+</svg>

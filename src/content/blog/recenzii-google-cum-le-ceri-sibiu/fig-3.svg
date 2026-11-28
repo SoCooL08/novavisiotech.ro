@@ -1,0 +1,18 @@
+<svg aria-label="Fig. 3 — o recenzie negativă cu răspuns bun cântărește altfel decât una ignorată" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-bad" x="20" y="20" width="300" height="180" rx="14" stroke-width="1.4" fill="rgba(138,151,168,.06)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-bad">RECENZIE NEGATIVĂ IGNORATĂ</text>
+<text x="45" y="90" class="nvg-cardfeat">— pare confirmată</text>
+<text x="45" y="112" class="nvg-cardfeat">— urmatorul client o citește</text>
+<text x="45" y="134" class="nvg-cardfeat">ultima, chiar înainte de decizie</text>
+<text x="45" y="156" class="nvg-cardfeat">— scade notorietatea în ranking</text>
+<rect class="s-cyan" x="360" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">RECENZIE NEGATIVĂ CU RĂSPUNS</text>
+<text x="385" y="90" class="nvg-cardfeat">✓ arată că citești și rezolvi</text>
+<text x="385" y="112" class="nvg-cardfeat">✓ următorul client vede</text>
+<text x="385" y="134" class="nvg-cardfeat">un profesionist, nu o scuză</text>
+<text x="385" y="156" class="nvg-cardfeat">✓ semnal pozitiv pentru Google</text>
+</g>
+</svg>

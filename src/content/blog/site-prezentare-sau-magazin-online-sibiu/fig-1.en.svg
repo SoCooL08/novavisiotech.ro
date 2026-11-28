@@ -1,0 +1,28 @@
+<svg aria-label="Fig. 1 — the deciding question, before any talk about price" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="site-prezentare-sa-1-arrE" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+<path class="f-dim" d="M0,0 L8,4 L0,8 Z">
+</path>
+</marker>
+</defs>
+<g>
+<rect x="170" y="14" width="340" height="60" rx="12" class="nvg-line1" fill="rgba(126,156,200,.06)">
+</rect>
+<text x="340" y="40" text-anchor="middle" class="nvg-t2">Do clients buy without</text>
+<text x="340" y="60" text-anchor="middle" class="nvg-t2">talking to you first?</text>
+<line class="s-dim" x1="280" y1="74" x2="180" y2="120" stroke-width="1.6" marker-end="url(#site-prezentare-sa-1-arrE)">
+</line>
+<text x="205" y="100" class="nvg-t1">YES</text>
+<line class="s-dim" x1="400" y1="74" x2="500" y2="120" stroke-width="1.6" marker-end="url(#site-prezentare-sa-1-arrE)">
+</line>
+<text x="455" y="100" class="nvg-t1">NO</text>
+<rect class="s-cyan" x="40" y="130" width="230" height="60" rx="12" stroke-width="1.6" fill="rgba(46,230,198,.12)">
+</rect>
+<text x="155" y="156" text-anchor="middle" class="nvg-t2 f-cyan">Online store</text>
+<text x="155" y="176" text-anchor="middle" class="nvg-t2 f-cyan">is the right choice</text>
+<rect class="s-blue" x="410" y="130" width="230" height="60" rx="12" stroke-width="1.6" fill="rgba(46,123,255,.12)">
+</rect>
+<text x="525" y="156" text-anchor="middle" class="nvg-t2 f-blue">Business website</text>
+<text x="525" y="176" text-anchor="middle" class="nvg-t2 f-blue">is the right choice</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Die drei Kriterien von Google für lokale Ergebnisse: Relevanz und Bekanntheit können Sie stark beeinflussen, die Entfernung kaum">
+<rect x="20" y="16" width="216" height="236" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="46" class="nvg-t1">RELEVANZ</text>
+<text x="40" y="74" class="nvg-cardtitle">Was Google versteht,</text>
+<text x="40" y="94" class="nvg-cardtitle">dass Sie machen</text>
+<text x="40" y="126" class="nvg-cardfeat">Hauptkategorie</text>
+<text x="40" y="148" class="nvg-cardfeat">Leistungen, Beschreibung</text>
+<text x="40" y="170" class="nvg-cardfeat">verknüpfte Website</text>
+<text x="40" y="214" class="nvg-cardlbl">WIE VIEL DU STEUERST</text>
+<rect x="40" y="226" width="176" height="8" rx="4" fill="rgba(126,156,200,.14)"></rect>
+<rect x="40" y="226" width="160" height="8" rx="4" class="f-cyan"></rect>
+<rect x="252" y="16" width="216" height="236" rx="16" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="272" y="46" class="nvg-cardlbl">ENTFERNUNG</text>
+<text x="272" y="74" class="nvg-cardtitle">Wie nah die Firma</text>
+<text x="272" y="94" class="nvg-cardtitle">dem Menschen ist</text>
+<text x="272" y="126" class="nvg-cardfeat">die echte Adresse</text>
+<text x="272" y="148" class="nvg-cardfeat">oder Ihr Einzugsgebiet</text>
+<text x="272" y="170" class="nvg-cardfeat">keine virtuellen Adressen</text>
+<text x="272" y="214" class="nvg-cardlbl">WIE VIEL DU STEUERST</text>
+<rect x="272" y="226" width="176" height="8" rx="4" fill="rgba(126,156,200,.14)"></rect>
+<rect x="272" y="226" width="22" height="8" rx="4" class="f-dim"></rect>
+<rect x="484" y="16" width="216" height="236" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="46" class="nvg-cardlbl">BEKANNTHEIT</text>
+<text x="504" y="74" class="nvg-cardtitle">Wie bekannt</text>
+<text x="504" y="94" class="nvg-cardtitle">die Firma ist</text>
+<text x="504" y="126" class="nvg-cardfeat">Bewertungen, Antworten</text>
+<text x="504" y="148" class="nvg-cardfeat">lokale Links, Erwähnungen</text>
+<text x="504" y="170" class="nvg-cardfeat">Website in Web-Ergebnissen</text>
+<text x="504" y="214" class="nvg-cardlbl">WIE VIEL DU STEUERST</text>
+<rect x="504" y="226" width="176" height="8" rx="4" fill="rgba(126,156,200,.14)"></rect>
+<rect x="504" y="226" width="110" height="8" rx="4" class="f-blue"></rect>
+<text x="360" y="268" text-anchor="middle" class="nvg-cardlbl">KRITERIEN: GOOGLE · WIE VIEL DU STEUERST: UNSERE SCHÄTZUNG</text>
+</svg>

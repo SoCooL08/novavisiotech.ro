@@ -1,0 +1,287 @@
+/*
+ * „Ce facem”: pachetul de carduri (26 nov, Serban: „mult mai wow, eventual fără scroll”).
+ * Cele patru carduri stau unul peste altul, ca într-un portofel: cel din față e deschis, celelalte
+ * se văd în spate ca urechi cu numărul și numele serviciului. Click pe o ureche (sau pe bara de jos)
+ * și cardul vine în față: cele din fața lui zboară în spatele pachetului. Se schimbă și singure, ca
+ * story-urile, cu bara de progres de dedesubt; se opresc cât ții mouse-ul sau degetul pe ele și
+ * definitiv după prima alegere. Toată secțiunea încape într-un ecran, pe orice lățime, și nu mai e
+ * legată de scroll (înainte: carduri lipicioase care se stivuiau la scroll, ~4 ecrane).
+ *
+ * Nu stă în HTML (bugetul primei pagini, AGENTS.md): îl cere src/scripts/home/services.ts cu 1,5
+ * ecrane înainte de secțiune și abia după ce a ajuns pune `data-deck` pe secțiune. Până atunci, sau
+ * fără JavaScript, cardurile stau unul sub altul, deschise. Poziția în pachet e `--p` (0 = în față),
+ * scrisă de script; urechile (`.peek`) le construiește tot el. Se animă doar transform și opacity.
+ */
+#servicii[data-deck] {
+  --peek: 2.75rem;
+}
+#servicii[data-deck] .stack {
+  gap: 0;
+  padding-top: calc(var(--peek) * var(--back, 3));
+  perspective: 1800px;
+}
+#servicii[data-deck] .card-wrap {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: calc(10 - var(--p, 0));
+  transform: translateY(calc(var(--peek) * var(--p, 0) * -1 - var(--lift, 0rem)))
+    scale(calc(1 - var(--p, 0) * 0.04));
+  transform-origin: 50% 0;
+  transition: transform 0.9s var(--ease-out-expo);
+}
+/* cardurile din spate se întunecă treptat */
+#servicii[data-deck] .shade {
+  opacity: calc(var(--p, 0) * 0.16);
+  transition: opacity 0.7s ease;
+}
+/* conținutul unui card din spate nu se vede prin ureche (și nu poate fi atins: `inert` din script) */
+#servicii[data-deck] .content {
+  transition: opacity 0.3s ease;
+}
+#servicii[data-deck] .card-wrap:not([data-front], [data-leaving]) .content {
+  opacity: 0;
+  /* dispare pe loc: cardul plecat din față e deja invizibil când ajunge în spate */
+  transition: none;
+}
+/* înainte de prima apariție a pachetului (cardurile „se împart” când secțiunea intră în ecran) */
+#servicii[data-predeal] .card-wrap {
+  opacity: 0;
+}
+
+/* Urechea: banda de sus a unui card din spate. */
+#servicii .peek {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  height: var(--peek);
+  padding: 0 1.5rem;
+  color: var(--color-text-2);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    opacity 0.35s ease,
+    color 0.3s ease,
+    visibility 0s;
+  -webkit-tap-highlight-color: transparent;
+}
+#servicii .peek:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: -3px;
+  border-radius: 1.75rem 1.75rem 0 0;
+}
+#servicii .peek-num {
+  color: var(--color-mint);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+#servicii .peek-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#servicii .peek-plus {
+  position: relative;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: auto;
+  border: 1px solid rgb(46 230 198 / 0.45);
+  border-radius: 50%;
+  background: rgb(46 230 198 / 0.08);
+  transition:
+    background-color 0.3s ease,
+    rotate 0.5s var(--ease-out-expo);
+}
+#servicii .peek-plus::before,
+#servicii .peek-plus::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(50% - 0.3rem);
+  width: 0.6rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-mint);
+  transition: background-color 0.3s ease;
+}
+#servicii .peek-plus::after {
+  rotate: 90deg;
+}
+#servicii [data-front] .peek {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s 0.25s;
+}
+@media (hover: hover) {
+  /* cardul de sub cursor se ridică puțin din pachet */
+  #servicii[data-deck] .card-wrap:not([data-front]):hover {
+    --lift: 0.55rem;
+  }
+  #servicii .peek:hover {
+    color: var(--color-text);
+  }
+  #servicii .peek:hover .peek-plus {
+    rotate: 90deg;
+    background: var(--color-mint);
+  }
+  #servicii .peek:hover .peek-plus::before,
+  #servicii .peek:hover .peek-plus::after {
+    background: var(--color-ink);
+  }
+}
+
+/* Bara de jos: câte un segment pe serviciu, ca la story-uri; cel curent se umple cât stă în față. */
+#servicii[data-deck] .rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+#servicii .rail-step {
+  position: relative;
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.95rem 0 0.5rem;
+  color: var(--color-text-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#servicii .rail-step::before,
+#servicii .rail-step::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(126 156 200 / 0.18);
+}
+#servicii .rail-step::after {
+  background: linear-gradient(90deg, var(--color-blue), var(--color-mint));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+#servicii .rail-step[aria-current] {
+  color: var(--color-text);
+}
+#servicii .rail-step[aria-current]::after {
+  transform: scaleX(1);
+}
+#servicii .rail-step:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+#servicii .rail-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* schimbarea automată: când segmentul s-a umplut, scriptul (animationend) aduce cardul următor */
+#servicii[data-auto] .rail-step[aria-current]::after {
+  animation: sv-prog 8s linear both;
+}
+#servicii[data-auto]:is([data-hold], :not([data-inview])) .rail-step::after {
+  animation-play-state: paused;
+}
+@keyframes sv-prog {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (hover: hover) {
+  #servicii .rail-step:hover {
+    color: var(--color-text);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* conținutul cardului adus în față intră în cascadă */
+  #servicii[data-deck] .card-wrap:not([data-front], [data-leaving]) [data-anim] {
+    opacity: 0;
+    translate: 0 1.1rem;
+  }
+  #servicii[data-deck] [data-front] [data-anim] {
+    transition:
+      opacity 0.7s ease var(--d, 0s),
+      translate 1s var(--ease-out-expo) var(--d, 0s);
+  }
+  #servicii [data-anim='meta'] {
+    --d: 0.14s;
+  }
+  #servicii [data-anim='title'] {
+    --d: 0.2s;
+  }
+  #servicii [data-anim='visual'] {
+    --d: 0.24s;
+  }
+  #servicii [data-anim='desc'] {
+    --d: 0.28s;
+  }
+  #servicii [data-anim='point'] {
+    --d: 0.34s;
+  }
+  #servicii [data-anim='point']:nth-child(2) {
+    --d: 0.4s;
+  }
+  #servicii [data-anim='point']:nth-child(3) {
+    --d: 0.46s;
+  }
+  #servicii [data-anim='point']:nth-child(4) {
+    --d: 0.52s;
+  }
+  #servicii [data-anim='cta'] {
+    --d: 0.58s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #servicii[data-deck] .card-wrap {
+    transition: none;
+  }
+}
+
+@media (max-width: 639.98px) {
+  #servicii .peek {
+    padding: 0 1.25rem;
+    font-size: 0.72rem;
+  }
+  #servicii[data-deck] .rail {
+    gap: 0.4rem;
+  }
+  #servicii .rail-label {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  #servicii[data-deck] {
+    --peek: 3.1rem;
+  }
+  #servicii .peek {
+    padding: 0 2.5rem;
+    font-size: 0.85rem;
+  }
+}
+/* numărul uriaș din fundal doar pe cardul din față (în spate s-ar vedea prin ureche, peste „+”) */
+#servicii[data-deck] .num-bg {
+  transition: opacity 0.4s ease;
+}
+#servicii[data-deck] .card-wrap:not([data-front]) .num-bg {
+  opacity: 0;
+}

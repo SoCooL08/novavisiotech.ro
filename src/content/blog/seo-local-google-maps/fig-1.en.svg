@@ -1,0 +1,33 @@
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google’s three criteria for local results: you can influence relevance and prominence a lot, distance hardly at all">
+<rect x="20" y="16" width="216" height="236" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="46" class="nvg-t1">RELEVANCE</text>
+<text x="40" y="74" class="nvg-cardtitle">What Google understands</text>
+<text x="40" y="94" class="nvg-cardtitle">you do</text>
+<text x="40" y="126" class="nvg-cardfeat">primary category</text>
+<text x="40" y="148" class="nvg-cardfeat">services, description</text>
+<text x="40" y="170" class="nvg-cardfeat">website linked to profile</text>
+<text x="40" y="214" class="nvg-cardlbl">HOW MUCH YOU CONTROL</text>
+<rect x="40" y="226" width="176" height="8" rx="4" fill="rgba(126,156,200,.14)"></rect>
+<rect x="40" y="226" width="160" height="8" rx="4" class="f-cyan"></rect>
+<rect x="252" y="16" width="216" height="236" rx="16" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="272" y="46" class="nvg-cardlbl">DISTANCE</text>
+<text x="272" y="74" class="nvg-cardtitle">How close the business</text>
+<text x="272" y="94" class="nvg-cardtitle">is to the person</text>
+<text x="272" y="126" class="nvg-cardfeat">the real address</text>
+<text x="272" y="148" class="nvg-cardfeat">or the area you serve</text>
+<text x="272" y="170" class="nvg-cardfeat">no virtual addresses</text>
+<text x="272" y="214" class="nvg-cardlbl">HOW MUCH YOU CONTROL</text>
+<rect x="272" y="226" width="176" height="8" rx="4" fill="rgba(126,156,200,.14)"></rect>
+<rect x="272" y="226" width="22" height="8" rx="4" class="f-dim"></rect>
+<rect x="484" y="16" width="216" height="236" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="46" class="nvg-cardlbl">PROMINENCE</text>
+<text x="504" y="74" class="nvg-cardtitle">How well known</text>
+<text x="504" y="94" class="nvg-cardtitle">the business is</text>
+<text x="504" y="126" class="nvg-cardfeat">reviews and replies</text>
+<text x="504" y="148" class="nvg-cardfeat">local links and mentions</text>
+<text x="504" y="170" class="nvg-cardfeat">the website in web results</text>
+<text x="504" y="214" class="nvg-cardlbl">HOW MUCH YOU CONTROL</text>
+<rect x="504" y="226" width="176" height="8" rx="4" fill="rgba(126,156,200,.14)"></rect>
+<rect x="504" y="226" width="110" height="8" rx="4" class="f-blue"></rect>
+<text x="360" y="268" text-anchor="middle" class="nvg-cardlbl">CRITERIA: GOOGLE · HOW MUCH YOU CONTROL: OUR ESTIMATE</text>
+</svg>

@@ -1,0 +1,328 @@
+---
+/**
+ * /portal/ (+ EN/DE): portalul clienților. Pagina e statică (noindex, scoasă din sitemap);
+ * src/scripts/portal.ts arată formularul de intrare sau, cu sesiune, proiectele clientului de la
+ * /api/portal/. Linkul din email (?t=…) se schimbă pe sesiune printr-un POST, deci scanerele de
+ * linkuri din email nu-l pot „consuma”. Textele: i18n/portal.ts; clienții: src/data/portal.ts.
+ */
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
+import PageHero from './PageHero.astro';
+import { SITE } from '../../config/site';
+import { asLocale, ROUTES } from '../../i18n/config';
+import { portal } from '../../i18n/portal';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = portal(locale);
+---
+
+<Base title={t.meta.title} description={t.meta.description} routeKey="portal" noindex>
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[t.crumb]}
+  />
+
+  <section
+    class="po"
+    data-po
+    data-lang={locale}
+    data-wa={SITE.whatsapp}
+    data-paths={JSON.stringify(Object.values(ROUTES.portal))}
+  >
+    <div class="mx-auto max-w-5xl px-4 sm:px-8">
+      <form
+        class="po-login"
+        data-po-login
+        data-sitekey={PUBLIC_TURNSTILE_SITE_KEY ?? ''}
+        novalidate
+        hidden
+      >
+        <h2 class="po-title">{t.login.title}</h2>
+        <label class="po-field">
+          <span class="sr-only">{t.login.field}</span>
+          <input
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder={t.login.field}
+            required
+          />
+          <button type="submit">{t.login.submit}</button>
+        </label>
+        <p class="po-hint">{t.login.hint}</p>
+        <div data-turnstile></div>
+      </form>
+      <p class="po-msg" data-po-msg aria-live="polite">
+        {t.client.loading}
+      </p>
+
+      <div data-po-body hidden>
+        <div class="po-head">
+          <div>
+            <h2 class="po-title" data-po-hello></h2>
+            <p class="po-company" data-po-company></p>
+          </div>
+          <button type="button" class="po-ghost" data-po-logout>
+            {t.client.logout}
+          </button>
+        </div>
+        <div data-po-projects></div>
+      </div>
+    </div>
+    <template data-po-t set:html={JSON.stringify(t.client)} />
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/portal';
+</script>
+
+<style>
+  .po {
+    padding: 1rem 0 6rem;
+    --po-good: #0ca30c;
+    --po-warn: #fab219;
+    --po-bad: #d03b3b;
+  }
+  .po-msg:not(:empty) {
+    margin-block: 1.2rem;
+    font-weight: 700;
+    color: var(--color-mint);
+  }
+  .po-title {
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .po-login {
+    max-width: 40rem;
+  }
+  .po-field {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+    padding: 0.35rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+  }
+  .po-field:focus-within {
+    border-color: var(--color-mint);
+  }
+  .po-field input {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 1rem;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    outline: none;
+  }
+  .po-field button {
+    flex: none;
+    min-height: 2.9rem;
+    padding-inline: 1.3rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .po-field button:disabled {
+    opacity: 0.6;
+  }
+  .po-hint {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--color-text-2);
+  }
+  .po-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .po-company {
+    margin-top: 0.3rem;
+    color: var(--color-text-2);
+  }
+  .po-ghost {
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  /* cardurile proiectelor sunt create din script: stilurile lor sunt globale, cu prefixul po- */
+  .po :global(.po-card) {
+    margin-top: 2rem;
+    padding: clamp(1.3rem, 3.5vw, 2.2rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+  }
+  .po :global(.po-card h3) {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .po :global(.po-card h4) {
+    margin-top: 2rem;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .po :global(.po-link) {
+    color: var(--color-mint);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .po :global(.po-steps) {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    margin-top: 1.4rem;
+  }
+  .po :global(.po-steps li) {
+    padding-top: 0.6rem;
+    border-top: 4px solid rgb(126 156 200 / 0.18);
+    font-size: 0.8rem;
+    color: var(--color-text-2);
+  }
+  .po :global(.po-steps li[data-state='done']) {
+    border-color: var(--color-mint);
+  }
+  .po :global(.po-steps li[data-state='now']) {
+    border-color: var(--color-mint);
+    font-weight: 800;
+    color: var(--color-text);
+  }
+  .po :global(.po-steps li[data-state='now']::before) {
+    content: '● ';
+    color: var(--color-mint);
+  }
+  .po :global(.po-steps li[data-state='done']::before) {
+    content: '✓ ';
+    color: var(--color-mint);
+  }
+  .po :global(.po-steplabel) {
+    margin-top: 1rem;
+    font-weight: 700;
+  }
+  .po :global(.po-next) {
+    margin-top: 0.4rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .po :global(.po-table) {
+    width: 100%;
+    margin-top: 0.8rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .po :global(.po-table th) {
+    padding: 0.5rem 0.6rem 0.5rem 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: left;
+    color: var(--color-text-2);
+  }
+  .po :global(.po-table td) {
+    padding: 0.7rem 0.6rem 0.7rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .po :global(.po-badge) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+  .po :global(.po-badge::before) {
+    display: grid;
+    place-content: center;
+    width: 1.1rem;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+  .po :global(.po-badge[data-state='paid']::before) {
+    content: '✓';
+    background: var(--po-good);
+    color: #000;
+  }
+  .po :global(.po-badge[data-state='open']::before) {
+    content: '!';
+    background: var(--po-warn);
+    color: #000;
+  }
+  .po :global(.po-badge[data-state='late']::before) {
+    content: '✕';
+    background: var(--po-bad);
+    color: #fff;
+  }
+  .po :global(.po-totals) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-top: 0.9rem;
+    font-weight: 700;
+  }
+  .po :global(.po-files) {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+  .po :global(.po-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .po :global(.po-btn) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.9rem;
+    padding-inline: 1.3rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .po :global(.po-btn.po-ghost) {
+    border: 1px solid var(--color-line);
+    background: none;
+    color: var(--color-text);
+  }
+  @media (max-width: 640px) {
+    .po :global(.po-steps) {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 0.8rem;
+    }
+    /* tabelul pe telefon: fiecare tranșă pe două rânduri (nume și sumă, apoi scadență și stare) */
+    .po :global(.po-table thead) {
+      display: none;
+    }
+    .po :global(.po-table tr) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .po :global(.po-table td) {
+      padding: 0.15rem 0;
+      border: 0;
+    }
+    .po :global(.po-table td:nth-child(even)) {
+      justify-self: end;
+      text-align: right;
+    }
+  }
+</style>

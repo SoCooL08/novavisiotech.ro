@@ -1,0 +1,309 @@
+/*
+ * Așezarea peretelui de reel-uri (din Reels.astro, mutată aici pe 26 nov pentru bugetul primei pagini;
+ * vine cu 1,5 ecrane înainte de secțiune, ca restul fișierului).
+ */
+#reels .reels-glow {
+  background:
+    radial-gradient(45% 50% at 75% 50%, rgb(46 123 255 / 0.18), transparent 70%),
+    radial-gradient(25% 30% at 60% 80%, rgb(46 230 198 / 0.08), transparent 70%);
+}
+
+/*
+ * Telefon (22 oct, Serban: fără scroll lateral): perete pe 2 coloane, cea din dreapta coborâtă,
+ * ca pe desktop. Decalajul e un `translate` static (2D), deci nu face straturi noi.
+ */
+#reels .wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  padding-bottom: 2.5rem;
+}
+#reels .col {
+  display: contents;
+}
+#reels .phone {
+  position: relative;
+  padding: 0.3rem;
+  border: 1px solid rgb(234 241 248 / 0.16);
+  border-radius: 1.4rem;
+  background: #05080e;
+  box-shadow: 0 30px 60px -25px rgb(46 123 255 / 0.45);
+}
+#reels .phone:nth-child(2) {
+  translate: 0 2.5rem;
+}
+#reels .phone video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 1.1rem;
+  object-fit: cover;
+  background: #0a0f18;
+}
+#reels .cap {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.8rem;
+  background: rgb(0 0 0 / 0.72);
+  color: var(--color-text);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+}
+
+/*
+ * Desktop: 3 coloane, cea din mijloc decalată, toate alunecă la scroll. Încețoșarea doar aici: pe
+ * iPhone, fiecare backdrop-filter peste un video cere memorie video în plus.
+ */
+@media (min-width: 1024px) {
+  #reels .wall {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    width: auto;
+    padding: 0;
+  }
+  #reels .col {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+  #reels .reel-col-1 {
+    margin-top: 4rem;
+  }
+  #reels .phone {
+    padding: 0.35rem;
+    border-radius: 1.6rem;
+  }
+  #reels .phone:nth-child(2) {
+    translate: none;
+  }
+  #reels .phone video {
+    border-radius: 1.3rem;
+  }
+  #reels .cap {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.6);
+    font-size: 0.72rem;
+    backdrop-filter: blur(6px);
+  }
+}
+
+/*
+ * Reel-urile ca pe un telefon adevărat (24 oct, Serban: „ceva altfel vizual”): ramă metalică,
+ * dynamic island și butonul lateral, iar peste video interfața unui reel: coloana cu inimă,
+ * comentariu și trimite, contul cu avatarul, descrierea jos și bara de progres a clipului. Reel-ul
+ * care rulează primește un inel mentă și câteva inimioare care urcă.
+ * Nu stă în HTML (bugetul primei pagini, AGENTS.md): îl cere scriptul (src/scripts/home/reels.ts)
+ * cu 1,5 ecrane înainte de secțiune, tot el construiește interfața (`.rui`). Până ajunge, telefoanele
+ * arată ca înainte. Fără backdrop-filter și fără filtre peste video (memoria video pe iPhone);
+ * se animă doar transform și opacity. Fiecare regulă începe cu #reels.
+ */
+
+/* ---------- Telefonul ---------- */
+#reels .phone {
+  border-color: rgb(126 156 200 / 0.3);
+  background: linear-gradient(150deg, #2a3446, #070b12 38%, #0b1220 70%, #1c2738);
+  box-shadow:
+    0 30px 60px -25px rgb(46 123 255 / 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  transition: box-shadow 0.6s ease;
+}
+/* dynamic island */
+#reels .phone::before {
+  content: '';
+  position: absolute;
+  top: calc(0.3rem + 3.2%);
+  left: 50%;
+  z-index: 3;
+  width: 30%;
+  aspect-ratio: 3.4;
+  border-radius: 99px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  translate: -50% 0;
+}
+/* butonul lateral */
+#reels .phone::after {
+  content: '';
+  position: absolute;
+  top: 24%;
+  right: -3px;
+  width: 3px;
+  height: 11%;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(#3a4659, #1a2230);
+}
+/* reel-ul care rulează: inel mentă */
+#reels .phone[data-on] {
+  box-shadow:
+    0 0 0 1.5px rgb(46 230 198 / 0.75),
+    0 30px 70px -18px rgb(46 230 198 / 0.45);
+}
+
+/* ---------- Interfața reel-ului ---------- */
+#reels .rui {
+  position: absolute;
+  inset: 0.3rem;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  /* umbra de jos, ca descrierea să se citească pe orice cadru */
+  background: linear-gradient(transparent 52%, rgb(0 0 0 / 0.72));
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  #reels .rui {
+    inset: 0.35rem;
+    border-radius: 1.3rem;
+  }
+}
+#reels .rui-side {
+  position: absolute;
+  right: 7%;
+  bottom: 13%;
+  display: grid;
+  gap: 0.8rem;
+}
+#reels .rui-side i {
+  position: relative;
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  background: #fff;
+  mask: var(--ico) center / contain no-repeat;
+}
+#reels .rui-side .h {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.4-4.5-9.4-9.1C1.1 8.5 3.3 5 6.7 5c2 0 3.5 1.1 5.3 3.2C13.8 6.1 15.3 5 17.3 5c3.4 0 5.6 3.5 4.1 6.9C19.4 16.5 12 21 12 21z'/%3E%3C/svg%3E");
+}
+#reels .rui-side .c {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 3.5c4.7 0 8.5 3.3 8.5 7.4s-3.8 7.4-8.5 7.4c-1 0-2-.1-2.9-.4L4 20l1.4-4.1C4.2 14.5 3.5 12.8 3.5 10.9 3.5 6.8 7.3 3.5 12 3.5z'/%3E%3C/svg%3E");
+}
+#reels .rui-side .s {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M21 3 3 10.3l7 2.7 2.7 7L21 3zM10 13l5-5'/%3E%3C/svg%3E");
+}
+/* reel-ul care rulează: inima e mentă, iar din ea urcă două inimioare */
+#reels [data-on] .rui-side .h {
+  background: var(--color-mint);
+}
+#reels .rui-heart {
+  position: absolute;
+  right: 7%;
+  bottom: calc(13% + 0.2rem);
+  width: 1.15rem;
+  height: 1.15rem;
+  pointer-events: none;
+}
+#reels .rui-heart::before,
+#reels .rui-heart::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-mint);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.4-4.5-9.4-9.1C1.1 8.5 3.3 5 6.7 5c2 0 3.5 1.1 5.3 3.2C13.8 6.1 15.3 5 17.3 5c3.4 0 5.6 3.5 4.1 6.9C19.4 16.5 12 21 12 21z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #reels [data-on] .rui-heart::before,
+  #reels [data-on] .rui-heart::after {
+    animation: rui-float 2.6s ease-out infinite;
+  }
+  #reels [data-on] .rui-heart::after {
+    animation-delay: 1.3s;
+    --dx: -0.7rem;
+  }
+}
+@keyframes rui-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0.5rem), -4.5rem) scale(1.1);
+  }
+}
+
+/* contul: avatarul (logo-ul NVT) + numele, deasupra descrierii */
+#reels .cap {
+  z-index: 2;
+  right: 2.6rem;
+  left: 0.75rem;
+  bottom: 0.9rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  text-align: left;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.7);
+}
+#reels .cap::before {
+  /* textul e decorativ: cititoarele de ecran au deja titlul reel-ului */
+  content: 'novavisiotech' / '';
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+  padding-left: 1.75rem;
+  min-height: 1.35rem;
+  /* avatarul: logo-ul NVT pe un cerc închis, cu inel mentă */
+  background:
+    url('../../assets/brand/nvt-mark.svg') 0.25rem center / 0.85rem no-repeat,
+    radial-gradient(
+        circle 0.675rem at 0.675rem 50%,
+        #05080e calc(100% - 2px),
+        var(--color-mint) calc(100% - 1.5px) 100%,
+        transparent 100%
+      )
+      no-repeat;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+/* bara de progres a clipului, jos (o mișcă scriptul, pe compozitor: transform) */
+#reels .rui-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: rgb(255 255 255 / 0.18);
+}
+#reels .rui-bar i {
+  display: block;
+  height: 100%;
+  background: var(--color-mint);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@media (min-width: 1024px) {
+  #reels .cap {
+    left: 1rem;
+    bottom: 1.1rem;
+    font-size: 0.78rem;
+  }
+  #reels .rui-side i,
+  #reels .rui-heart {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+}

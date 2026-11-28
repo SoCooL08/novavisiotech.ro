@@ -1,0 +1,27 @@
+<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Was beim Laden einer Website Sekunde für Sekunde passiert">
+<text x="28" y="32" fill="#EAF1F8" font-size="16" font-weight="700">Was der Besucher tut, während die Website lädt</text>
+<line x1="40" y1="150" x2="680" y2="150" stroke="rgba(126,156,200,.3)">
+</line>
+<g class="m" font-size="10" fill="#5C6B7E">
+<text x="40" y="172">0 s</text>
+<text x="196" y="172">2 s</text>
+<text x="352" y="172">4 s</text>
+<text x="508" y="172">6 s</text>
+<text x="656" y="172">8 s</text>
+</g>
+<rect x="40" y="128" width="156" height="22" fill="rgba(46,230,198,.35)" rx="3">
+</rect>
+<rect x="196" y="128" width="156" height="22" fill="rgba(143,192,255,.3)" rx="3">
+</rect>
+<rect x="352" y="128" width="304" height="22" fill="rgba(138,151,168,.3)" rx="3">
+</rect>
+<g font-size="11.5">
+<text x="48" y="112" fill="#2EE6C6">wartet</text>
+<text x="204" y="112" fill="#8FC0FF">langweilt sich</text>
+<text x="360" y="112" fill="#8A97A8">ist schon weg</text>
+</g>
+<g font-size="12" fill="#97A4B6">
+<text x="40" y="212">Unter 3 Sekunden: Er hat Geduld. Über 3: Er fragt sich, ob es sich lohnt.</text>
+<text x="40" y="234">Bei 8 Sekunden ärgert er sich nicht — er bemerkt es nicht einmal. Er schließt und ruft jemand anderen an.</text>
+</g>
+</svg>

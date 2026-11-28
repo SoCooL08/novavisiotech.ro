@@ -1,0 +1,24 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comisioane pe o comandă de 200 de lei: Shopify Basic cu Shopify Payments 5,05 lei; Shopify Basic cu Netopia 6,68 lei; WooCommerce cu Stripe 4 lei; WooCommerce cu Netopia 2,68 lei">
+<text x="20" y="26" class="nvg-cardlbl">COMISION PE O COMANDĂ DE 200 LEI, CARD DIN UE</text>
+<rect x="470" y="12" width="12" height="12" rx="3" class="f-bad"></rect>
+<text x="488" y="23" class="nvg-cardfeat">platforma</text>
+<rect x="572" y="12" width="12" height="12" rx="3" class="f-blue"></rect>
+<text x="590" y="23" class="nvg-cardfeat">procesatorul</text>
+<text x="20" y="72" class="nvg-wt">Shopify Basic</text>
+<text x="20" y="90" class="nvg-cardfeat">+ Shopify Payments</text>
+<rect x="210" y="62" width="302" height="26" rx="7" class="f-blue"></rect>
+<text x="522" y="81" class="nvg-wt">5,05 lei</text>
+<text x="20" y="134" class="nvg-wt">Shopify Basic</text>
+<text x="20" y="152" class="nvg-cardfeat">+ Netopia</text>
+<rect x="210" y="124" width="240" height="26" rx="7" class="f-bad"></rect>
+<rect x="450" y="124" width="160" height="26" rx="7" class="f-blue"></rect>
+<text x="620" y="143" class="nvg-wt">6,68 lei</text>
+<text x="20" y="196" class="nvg-wt">WooCommerce</text>
+<text x="20" y="214" class="nvg-cardfeat">+ Stripe</text>
+<rect x="210" y="186" width="240" height="26" rx="7" class="f-blue"></rect>
+<text x="460" y="205" class="nvg-wt">4,00 lei</text>
+<text x="20" y="258" class="nvg-wt">WooCommerce</text>
+<text x="20" y="276" class="nvg-cardfeat">+ Netopia</text>
+<rect x="210" y="248" width="160" height="26" rx="7" class="f-cyan"></rect>
+<text x="380" y="267" class="nvg-cardnum">2,68 lei</text>
+</svg>

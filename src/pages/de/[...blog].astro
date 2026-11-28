@@ -1,0 +1,13 @@
+---
+import ArticlePage from '../../components/page/ArticlePage.astro';
+import BlogIndexPage from '../../components/page/BlogIndexPage.astro';
+import { localizedPathsIn, type LocalizedProps } from '../../i18n/pagini';
+
+// O rută pe componentă, ca pagina să primească doar CSS-ul ei (localizedPathsIn, i18n/pagini.ts).
+export const getStaticPaths = () => localizedPathsIn('de', 'blog', 'blog');
+
+type Props = LocalizedProps;
+const { articleId } = Astro.props;
+---
+
+{articleId ? <ArticlePage id={articleId} /> : <BlogIndexPage />}

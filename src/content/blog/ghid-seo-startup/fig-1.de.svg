@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Der 90-Tage-SEO-Plan in drei Etappen: das technische Fundament, Suchen und Seiten, Vertrauen und Messung">
+<line x1="40" y1="40" x2="680" y2="40" class="nvg-line1"></line>
+<line x1="40" y1="40" x2="250" y2="40" class="s-cyan" stroke-width="2"></line>
+<circle cx="40" cy="40" r="7" class="f-cyan"></circle>
+<circle cx="257" cy="40" r="7" class="f-blue"></circle>
+<circle cx="473" cy="40" r="7" class="f-blue"></circle>
+<circle cx="680" cy="40" r="7" class="s-cyan" fill="rgba(46,230,198,.12)" stroke-width="2"></circle>
+<text x="40" y="22" class="nvg-t1">TAG 1</text>
+<text x="257" y="22" text-anchor="middle" class="nvg-t1">TAG 30</text>
+<text x="473" y="22" text-anchor="middle" class="nvg-t1">TAG 60</text>
+<text x="680" y="22" text-anchor="end" class="nvg-t1">TAG 90</text>
+<rect x="20" y="66" width="210" height="214" rx="14" fill="rgba(46,230,198,.06)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="38" y="94" class="nvg-cardlbl">ETAPPE 1 · TAG 1–30</text>
+<text x="38" y="120" class="nvg-cardtitle">Technisches Fundament</text>
+<text x="38" y="152" class="nvg-cardfeat">eine einzige Website-Adresse</text>
+<text x="38" y="176" class="nvg-cardfeat">Search Console + Sitemap</text>
+<text x="38" y="200" class="nvg-cardfeat">kein vergessenes noindex</text>
+<text x="38" y="224" class="nvg-cardfeat">klare Titel, mobiles Tempo</text>
+<text x="38" y="248" class="nvg-cardfeat">Anfragen gemessen</text>
+<rect x="255" y="66" width="210" height="214" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="273" y="94" class="nvg-cardlbl">ETAPPE 2 · TAG 31–60</text>
+<text x="273" y="120" class="nvg-cardtitle">Suchen und Seiten</text>
+<text x="273" y="152" class="nvg-cardfeat">20–30 echte Suchen</text>
+<text x="273" y="176" class="nvg-cardfeat">nach Absicht eingeteilt</text>
+<text x="273" y="200" class="nvg-cardfeat">eine Suche = eine Seite</text>
+<text x="273" y="224" class="nvg-cardfeat">ein Artikel pro Woche</text>
+<text x="273" y="248" class="nvg-cardfeat">Links zwischen Seiten</text>
+<rect x="490" y="66" width="210" height="214" rx="14" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="508" y="94" class="nvg-cardlbl">ETAPPE 3 · TAG 61–90</text>
+<text x="508" y="120" class="nvg-cardtitle">Vertrauen und Messung</text>
+<text x="508" y="152" class="nvg-cardfeat">Links von Partnern</text>
+<text x="508" y="176" class="nvg-cardfeat">Bewertungen, wenn lokal</text>
+<text x="508" y="200" class="nvg-cardfeat">Titel nach CTR neu</text>
+<text x="508" y="224" class="nvg-cardfeat">Seiten von 11–20 hoch</text>
+<text x="508" y="248" class="nvg-cardfeat">Anfragen, nicht nur Besuche</text>
+</svg>

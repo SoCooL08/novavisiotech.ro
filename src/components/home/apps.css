@@ -1,0 +1,172 @@
+/*
+ * Secțiunea „Laboratorul” de pe prima pagină (Apps.astro). Stilurile nu stau în HTML (bugetul primei
+ * pagini, AGENTS.md): le cere src/scripts/home/apps.ts cu 1,5 ecrane înainte de secțiune, plus
+ * <noscript>. Fiecare regulă începe cu #aplicatii, fără nesting, ca la promises.css.
+ * Scena de noapte (Mai e loc?): teren cu iarbă închisă și două reflectoare care se aprind la scroll.
+ * Scena calmă (Azi Pot): puncte fine și o lumină moale. Rama telefonului e padding-ul imaginii.
+ */
+#aplicatii .apw {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+#aplicatii .apw::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-mint);
+  box-shadow: 0 0 12px var(--color-mint);
+}
+#aplicatii .apc {
+  --glow: 46 230 198;
+  display: block;
+  height: 100%;
+  padding: 0.75rem 0.75rem 1.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 2.4rem;
+  background: var(--color-surface);
+  transition:
+    translate 0.6s var(--ease-out-expo),
+    border-color 0.3s ease;
+}
+#aplicatii .apc[data-mood='night'] {
+  --glow: 255 122 26;
+}
+#aplicatii .apc > span:not(.aps) {
+  padding-inline: 0.5rem;
+}
+#aplicatii .aps {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: end center;
+  overflow: clip;
+  aspect-ratio: 5 / 4;
+  padding-top: 8%;
+  border: 1px solid var(--color-line);
+  border-radius: 1.8rem;
+  background:
+    radial-gradient(45% 35% at 72% 18%, rgb(46 123 255 / 0.2), transparent 70%),
+    radial-gradient(70% 55% at 50% 100%, rgb(var(--glow) / 0.22), transparent 70%),
+    radial-gradient(rgb(234 241 248 / 0.07) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #0b1a1c, #08100f);
+}
+#aplicatii .apc[data-mood='night'] .aps {
+  background:
+    radial-gradient(40% 30% at 8% 0%, rgb(255 244 214 / 0.45), transparent 70%),
+    radial-gradient(40% 30% at 92% 0%, rgb(255 244 214 / 0.45), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, rgb(var(--glow) / 0.2), transparent 70%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.025) 0 48px, transparent 48px 96px),
+    linear-gradient(180deg, #08130f 0%, #0b2a1f 55%, #0e3a2a 100%);
+}
+/* conurile de lumină ale reflectoarelor */
+#aplicatii .apc[data-mood='night'] .aps::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    conic-gradient(
+      from 152deg at 6% -4%,
+      transparent 0deg,
+      rgb(255 246 220 / 0.17) 12deg,
+      transparent 34deg
+    ),
+    conic-gradient(
+      from 174deg at 94% -4%,
+      transparent 0deg,
+      rgb(255 246 220 / 0.17) 22deg,
+      transparent 34deg
+    );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+#aplicatii .apf {
+  grid-area: 1 / 1;
+  width: min(40%, 13rem);
+  height: auto;
+  padding: 0.3rem;
+  border-radius: 1.9rem;
+  background: linear-gradient(160deg, #2a3442, #0c1016 45%, #1d242e);
+  box-shadow:
+    0 40px 80px -20px rgb(0 0 0 / 0.7),
+    0 0 60px -12px rgb(var(--glow) / 0.4);
+  translate: 0 6%;
+  transition:
+    translate 0.8s var(--ease-out-expo),
+    rotate 0.8s var(--ease-out-expo);
+}
+#aplicatii .apf + .apf {
+  z-index: -1;
+  width: min(33%, 11rem);
+  filter: brightness(0.72);
+  translate: 62% 2%;
+  rotate: 8deg;
+}
+#aplicatii .apf:first-child {
+  translate: -18% 6%;
+}
+#aplicatii .api {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+#aplicatii .apa {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  transition:
+    rotate 0.5s var(--ease-out-expo),
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  #aplicatii .apc:hover {
+    translate: 0 -6px;
+    border-color: rgb(46 123 255 / 0.5);
+  }
+  #aplicatii .apc:hover .apa {
+    rotate: -45deg;
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  #aplicatii .apc:hover .apf:first-child {
+    translate: -22% 1%;
+  }
+  #aplicatii .apc:hover .apf + .apf {
+    translate: 74% -1%;
+    rotate: 12deg;
+  }
+}
+/* la scroll: telefoanele urcă în scenă, iar noaptea se aprind reflectoarele (vizibile implicit) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
+    #aplicatii .aps {
+      animation: ap-stage linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    #aplicatii .apc[data-mood='night'] .aps::before {
+      animation: ap-beam linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 50%;
+    }
+  }
+}
+@keyframes ap-stage {
+  from {
+    transform: translateY(5%) scale(0.97);
+  }
+}
+@keyframes ap-beam {
+  from {
+    opacity: 0;
+  }
+}

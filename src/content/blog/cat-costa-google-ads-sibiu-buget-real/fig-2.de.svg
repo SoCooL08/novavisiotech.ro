@@ -1,0 +1,25 @@
+<svg aria-label="Abb. 2 — der typische Verlauf einer neuen Kampagne, vom Start bis zu stabilen Ergebnissen" role="img" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="cat-costa-google-a-2-arrT" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+<path class="f-dim" d="M0,0 L8,4 L0,8 Z">
+</path>
+</marker>
+</defs>
+<g>
+<line class="s-line" x1="40" y1="120" x2="640" y2="120" stroke-width="2" marker-end="url(#cat-costa-google-a-2-arrT)">
+</line>
+<circle class="f-dim" cx="90" cy="120" r="8">
+</circle>
+<text x="90" y="150" text-anchor="middle" class="nvg-t1">WOCHE 1–2</text>
+<text x="90" y="168" text-anchor="middle" class="nvg-t2">Google lernt</text>
+<circle class="f-warn" cx="280" cy="120" r="8">
+</circle>
+<text x="280" y="150" text-anchor="middle" class="nvg-t1 f-warn">WOCHE 3–4</text>
+<text x="280" y="168" text-anchor="middle" class="nvg-t2">Aktive Optimierung</text>
+<circle class="f-cyan" cx="480" cy="120" r="8">
+</circle>
+<text x="480" y="150" text-anchor="middle" class="nvg-t1 f-cyan">MONAT 2+</text>
+<text x="480" y="168" text-anchor="middle" class="nvg-t2">Stabile Ergebnisse</text>
+<text class="m f-dim" x="340" y="30" text-anchor="middle" font-size="10px" letter-spacing="1px">WANN DIE ERGEBNISSE SICHTBAR WERDEN</text>
+</g>
+</svg>

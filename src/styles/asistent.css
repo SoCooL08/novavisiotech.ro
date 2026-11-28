@@ -1,0 +1,159 @@
+/* Asistentul AI (src/scripts/asistent.ts): butonul din stânga jos și fereastra de chat. Cerut din
+   JavaScript cu ?url, doar când asistentul e pornit; pe telefon stă deasupra barei de jos. */
+.as-fab {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1.2rem 0 1rem;
+  border: 1px solid rgb(46 230 190 / 0.45);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-weight: 700;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.45);
+  cursor: pointer;
+}
+.as-fab-dot {
+  width: 0.65rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-mint);
+  box-shadow: 0 0 0.75rem var(--color-mint);
+}
+.as-panel {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 5.5rem;
+  z-index: 46;
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100vw - 2rem));
+  height: min(34rem, calc(100dvh - 8rem));
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.55);
+  overflow: hidden;
+}
+.as-panel[hidden] {
+  display: none;
+}
+.as-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.as-title {
+  font-weight: 800;
+}
+.as-close {
+  width: 2.2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-text-2);
+  cursor: pointer;
+}
+.as-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.as-msg {
+  max-width: 88%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.as-assistant,
+.as-error {
+  align-self: flex-start;
+  background: var(--color-surface-2);
+}
+.as-user {
+  align-self: flex-end;
+  background: var(--color-mint);
+  color: var(--color-ink);
+}
+.as-wait {
+  opacity: 0.6;
+}
+.as-msg a {
+  color: var(--color-mint);
+  text-decoration: underline;
+}
+.as-wa {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-weight: 700;
+}
+.as-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--color-line);
+}
+.as-input {
+  flex: 1;
+  resize: none;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.8rem;
+  background: var(--color-ink);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.as-send {
+  align-self: stretch;
+  padding: 0 1rem;
+  border-radius: 0.8rem;
+  background: var(--color-mint);
+  color: var(--color-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.as-send:disabled {
+  opacity: 0.5;
+}
+.as-note {
+  padding: 0 0.9rem 0.8rem;
+  font-size: 0.75rem;
+  color: var(--color-text-2);
+}
+/* telefon: deasupra barei de jos (WhatsApp / Sună), doar punctul, fără text */
+@media (max-width: 1023px) {
+  .as-fab {
+    left: 1rem;
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    padding: 0;
+    width: 3.25rem;
+    justify-content: center;
+  }
+  .as-fab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .as-panel {
+    left: 1rem;
+    bottom: calc(9.75rem + env(safe-area-inset-bottom));
+    height: min(30rem, calc(100dvh - 12rem));
+  }
+}

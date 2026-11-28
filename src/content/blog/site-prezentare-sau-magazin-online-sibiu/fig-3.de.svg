@@ -1,0 +1,20 @@
+<svg aria-label="Abb. 3 — die Arbeit im Hintergrund endet nicht beim Launch, besonders beim Onlineshop" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<text x="170" y="26" text-anchor="middle" class="nvg-rh">UNTERNEHMENSWEBSITE</text>
+<text x="510" y="26" text-anchor="middle" class="nvg-rh f-cyan">ONLINESHOP</text>
+<line x1="20" y1="40" x2="660" y2="40" class="nvg-gl">
+</line>
+<line x1="340" y1="40" x2="340" y2="210" class="nvg-gl">
+</line>
+<g>
+<text x="20" y="70" class="nvg-rl">Sie aktualisieren die Inhalte</text>
+<text x="380" y="70" class="nvg-rl">Sie aktualisieren den Bestand täglich</text>
+<text x="20" y="110" class="nvg-rl">Sie wickeln keine Online-Zahlungen ab</text>
+<text x="380" y="110" class="nvg-rl">Sie übernehmen Zahlung, Rechnung</text>
+<text x="20" y="150" class="nvg-rl">Keine Versanddienste oder Retouren</text>
+<text x="380" y="150" class="nvg-rl">Versanddienste, Retouren, MwSt.</text>
+<text x="20" y="190" class="nvg-rl">Geringer betrieblicher Aufwand</text>
+<text x="380" y="190" class="nvg-rl">Ständiger betrieblicher Aufwand</text>
+</g>
+</g>
+</svg>

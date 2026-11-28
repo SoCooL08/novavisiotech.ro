@@ -1,0 +1,33 @@
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cele trei criterii Google pentru rezultatele locale: relevanța și notorietatea le poți influența mult, distanța aproape deloc">
+<rect x="20" y="16" width="216" height="236" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="46" class="nvg-t1">RELEVANȚĂ</text>
+<text x="40" y="74" class="nvg-cardtitle">Ce înțelege Google</text>
+<text x="40" y="94" class="nvg-cardtitle">că faci</text>
+<text x="40" y="126" class="nvg-cardfeat">categoria principală</text>
+<text x="40" y="148" class="nvg-cardfeat">serviciile, descrierea</text>
+<text x="40" y="170" class="nvg-cardfeat">site-ul legat de profil</text>
+<text x="40" y="214" class="nvg-cardlbl">CÂT CONTROLEZI</text>
+<rect x="40" y="226" width="176" height="8" rx="4" fill="rgba(126,156,200,.14)"></rect>
+<rect x="40" y="226" width="160" height="8" rx="4" class="f-cyan"></rect>
+<rect x="252" y="16" width="216" height="236" rx="16" fill="rgba(126,156,200,.05)" class="nvg-line1"></rect>
+<text x="272" y="46" class="nvg-cardlbl">DISTANȚĂ</text>
+<text x="272" y="74" class="nvg-cardtitle">Cât de aproape e</text>
+<text x="272" y="94" class="nvg-cardtitle">firma de om</text>
+<text x="272" y="126" class="nvg-cardfeat">adresa reală</text>
+<text x="272" y="148" class="nvg-cardfeat">sau zona în care lucrezi</text>
+<text x="272" y="170" class="nvg-cardfeat">fără adrese virtuale</text>
+<text x="272" y="214" class="nvg-cardlbl">CÂT CONTROLEZI</text>
+<rect x="272" y="226" width="176" height="8" rx="4" fill="rgba(126,156,200,.14)"></rect>
+<rect x="272" y="226" width="22" height="8" rx="4" class="f-dim"></rect>
+<rect x="484" y="16" width="216" height="236" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="46" class="nvg-cardlbl">NOTORIETATE</text>
+<text x="504" y="74" class="nvg-cardtitle">Cât de cunoscută</text>
+<text x="504" y="94" class="nvg-cardtitle">e firma</text>
+<text x="504" y="126" class="nvg-cardfeat">recenzii și răspunsuri</text>
+<text x="504" y="148" class="nvg-cardfeat">linkuri și mențiuni locale</text>
+<text x="504" y="170" class="nvg-cardfeat">site-ul în rezultatele web</text>
+<text x="504" y="214" class="nvg-cardlbl">CÂT CONTROLEZI</text>
+<rect x="504" y="226" width="176" height="8" rx="4" fill="rgba(126,156,200,.14)"></rect>
+<rect x="504" y="226" width="110" height="8" rx="4" class="f-blue"></rect>
+<text x="360" y="268" text-anchor="middle" class="nvg-cardlbl">CRITERIILE: GOOGLE · CÂT CONTROLEZI: ESTIMAREA NOASTRĂ</text>
+</svg>

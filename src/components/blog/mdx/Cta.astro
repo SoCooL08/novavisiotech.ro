@@ -1,0 +1,103 @@
+---
+/**
+ * Îndemnul de la finalul articolului: <Cta title="…" href="…" label="…">text</Cta> în MDX.
+ * Al doilea buton deschide WhatsApp cu titlul articolului deja scris în mesaj.
+ */
+import { getEntry } from 'astro:content';
+import { waLink } from '../../../config/site';
+import { blogIn } from '../../../i18n/blog';
+import { asLocale, findPaths } from '../../../i18n/config';
+import Button from '../../ui/Button.astro';
+
+interface Props {
+  title: string;
+  href: string;
+  label: string;
+}
+const { title, href, label } = Astro.props;
+const locale = asLocale(Astro.currentLocale);
+// id-ul articolului = adresa lui românească (și pentru /en/blog/…, /de/blog/…)
+const id = (
+  locale === 'ro' ? Astro.url.pathname : (findPaths(Astro.url.pathname)?.ro ?? '')
+).replace(/^\/|\/$/g, '');
+const entry =
+  locale === 'ro'
+    ? await getEntry('blog', id)
+    : await getEntry(locale === 'en' ? 'blog_en' : 'blog_de', id);
+const t = blogIn(locale).article;
+---
+
+<aside class="a-cta reveal" aria-labelledby="a-cta-titlu">
+  <span class="a-cta-glow" aria-hidden="true"></span>
+  <h2 id="a-cta-titlu" class="a-cta-title">
+    {title}
+  </h2>
+  <div class="a-cta-text">
+    <slot />
+  </div>
+  <div class="mt-7 flex flex-wrap gap-3">
+    <Button href={href} size="lg" magnetic>
+      {label} <span aria-hidden="true">→</span>
+    </Button>
+    <Button href={waLink(t.askMessage(entry?.data.title ?? title))} size="lg" variant="ghost">
+      {t.whatsapp}
+    </Button>
+  </div>
+</aside>
+
+<style>
+  .a-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-block: 3.5rem 1rem;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    border-radius: 2rem;
+    background: var(--color-surface);
+  }
+  /* ramă în degradeu albastru → mentă */
+  .a-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgb(46 230 198 / 0.6),
+      rgb(46 123 255 / 0.25) 45%,
+      transparent 75%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .a-cta-glow {
+    position: absolute;
+    inset: auto -20% -60% auto;
+    z-index: -2;
+    width: 70%;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, rgb(46 230 198 / 0.16), transparent);
+  }
+  .a-cta-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    text-wrap: balance;
+  }
+  .a-cta-text {
+    margin-top: 1rem;
+    max-width: 38rem;
+    font-size: 1.075rem;
+    line-height: 1.7;
+    color: var(--color-text-2);
+  }
+  .a-cta-text :global(p) {
+    margin: 0;
+  }
+</style>

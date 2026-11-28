@@ -1,0 +1,169 @@
+---
+title: 'So erscheinen Sie in ChatGPT und in den KI-Antworten von Google'
+highlight: 'ChatGPT'
+seoTitle: 'So erscheinen Sie in ChatGPT und den KI-Antworten von Google'
+description: 'Was Google und OpenAI offiziell dazu sagen, wie eine Website in KI-Antworten kommt: Indexierung, robots.txt, OAI-SearchBot, keine Spezialdateien. Plus ein Test.'
+excerpt: 'Die offiziellen Regeln statt Gerüchte: was Google für AI Overviews und den KI-Modus verlangt, welche Bots ChatGPT nutzt, was Sie in der robots.txt prüfen und wie Sie selbst testen, ob Sie erscheinen.'
+lede: 'Immer mehr Menschen fragen einen KI-Assistenten, statt bei Google zu suchen. Es werden schon Pakete zur „KI-Optimierung“ mit großen Versprechen verkauft. Vor allem anderen lohnt es sich zu lesen, was Google und OpenAI selbst sagen. Die Antwort ist einfacher und billiger, als es aussieht.'
+kicker: 'KI und Suche'
+coverAlt: 'Ein Handy mit einem KI-Chat und ein Laptop mit Suchergebnissen und einer Zusammenfassung, dazwischen ein Zauberstab mit mintfarbenen Sternchen'
+---
+
+import Fig1 from './fig-1.de.svg';
+import Fig2 from './fig-2.de.svg';
+import Fig3 from './fig-3.de.svg';
+
+_Die Regeln unten sind die von Google und OpenAI veröffentlichten, gelesen am 19. Oktober 2026. Das Feld ändert sich schnell; die Links führen zu den offiziellen Quellen, damit Sie sie nachlesen können._
+
+## Warum es sich lohnt, sich jetzt darum zu kümmern
+
+Drei öffentliche Zahlen zeigen, wie schnell sich die Dinge bewegen:
+
+<Figure caption="Abb. 1: wie schnell die Suche per KI wächst (BrightLocal, OpenAI, Google)">
+  <Fig1 />
+</Figure>
+
+- Die BrightLocal-Umfrage 2026 ergab, dass der Anteil der Menschen, die einen KI-Assistenten nutzen, um ein lokales Unternehmen zu finden, im Vergleich zur vorigen Ausgabe [von 6 % auf 45 %](https://www.brightlocal.com/learn/local-consumer-review-survey/) gestiegen ist. Es ist eine Studie mit 1.002 Erwachsenen in den USA, Rumänien liegt also wahrscheinlich zurück, aber die Richtung ist klar.
+- ChatGPT hatte im Februar 2026 laut OpenAI [900 Millionen Nutzer pro Woche](https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users).
+- Der KI-Modus der Google-Suche ist seit dem 8. Oktober 2025 [in Rumänien und auf Rumänisch verfügbar](https://blog.google/intl/ro-ro/produse/cautarile-google-in-modul-ai-disponibile-in-romania/).
+
+## Zwei Systeme, zwei Regelwerke
+
+„KI“ meint hier zwei verschiedene Dinge:
+
+1. **Die KI-Antworten von Google**: die Zusammenfassungen oben in den Ergebnissen (AI Overviews) und der KI-Modus. Sie stützen sich auf den Google-Index.
+2. **ChatGPT mit Suche**: Wenn ChatGPT im Web sucht, um zu antworten, nutzt es die Bots von OpenAI.
+
+Nehmen Sie sie sich nacheinander vor. Die gute Nachricht: Ist Ihre Website für die normale Suche schon in Ordnung, haben Sie den größten Teil erledigt.
+
+<Figure caption="Abb. 3: was erfüllt sein muss, damit Ihre Seite als Quelle genutzt werden kann">
+  <Fig3 />
+</Figure>
+
+## Google: dieselben Regeln wie bei SEO
+
+Die offizielle Google-Seite zu den KI-Funktionen in der Suche ist sehr direkt. Um als Link in einer KI-Antwort zu erscheinen, muss eine Seite [indexiert und berechtigt sein](https://developers.google.com/search/docs/appearance/ai-features), mit einem Textausschnitt bei Google zu erscheinen. Das ist alles.
+
+Auf derselben Seite sagt Google, dass es keine zusätzlichen Anforderungen und keine „speziellen Optimierungen“ für AI Overviews oder den KI-Modus gibt. Und dass **Sie keine neuen Dateien, keine Textdateien für KI und kein spezielles Markup** brauchen, um zu erscheinen.
+
+Was Google stattdessen empfiehlt, sind die Grundlagen:
+
+- wichtige Inhalte als **Text** geschrieben, nicht nur in Bildern oder Videos;
+- Seiten, die über **interne Links** leicht zu finden sind;
+- eine **gute Nutzererfahrung** (Geschwindigkeit, Handy, keine Fenster, die alles verdecken); den messbaren Teil haben wir in [Core Web Vitals verständlich erklärt](/de/blog/core-web-vitals-einfach-erklaert/) beschrieben;
+- **strukturierte Daten**, die zu dem passen, was sichtbar auf der Seite steht.
+
+### So prüfen Sie, ob Sie berechtigt sind
+
+1. In der Search Console zeigt Ihnen der Indexierungsbericht, welche Seiten indexiert sind und warum andere nicht. Nicht alle Seiten kommen in den Index, und Google [erklärt die Gründe](https://support.google.com/webmasters/answer/7440203) für jeden Fall.
+2. Stellen Sie sicher, dass auf Ihren wichtigen Seiten kein `noindex` oder `nosnippet` steht. Genau mit diesen Steuerungen [sagen Sie Google, dass es Sie nicht nutzen soll](https://developers.google.com/search/docs/appearance/ai-features).
+3. Der Traffic aus KI-Antworten erscheint in der Search Console im Leistungsbericht beim Suchtyp „Web“, zusammen mit allem anderen. Es gibt keinen eigenen Bericht.
+
+Wenn Sie nicht wissen, wo Sie anfangen sollen: Das [SEO-Audit in 30 Minuten](/de/blog/seo-audit-in-30-minuten/) deckt diese Schritte ab.
+
+## ChatGPT: Lassen Sie den Such-Bot rein
+
+OpenAI veröffentlicht die Liste seiner Bots und was jeder tut. Für Sie zählen drei:
+
+<Figure caption="Abb. 2: die Bots von OpenAI, laut offizieller Dokumentation">
+  <Fig2 />
+</Figure>
+
+- **OAI-SearchBot** ist der Bot für die Suche in ChatGPT. OpenAI schreibt, dass Websites, die ihn blockieren, [nicht in den Suchantworten](https://developers.openai.com/api/docs/bots) von ChatGPT erscheinen.
+- **GPTBot** sammelt Daten für das Training der Modelle. Das ist eine eigene Entscheidung: Sie können ihn blockieren und trotzdem in der Suche erscheinen, solange OAI-SearchBot erlaubt ist.
+- **ChatGPT-User** kommt, wenn ein Mensch ChatGPT bittet, eine bestimmte Seite zu öffnen. Das ist kein automatischer Such-Crawler.
+
+Ebenfalls laut OpenAI wird eine Änderung in der `robots.txt` in etwa 24 Stunden berücksichtigt.
+
+### Was Sie in der robots.txt prüfen
+
+Öffnen Sie `ihre-website.de/robots.txt`. Sehen Sie so etwas, kann ChatGPT Ihre Website für die Suche nicht lesen:
+
+```txt
+User-agent: OAI-SearchBot
+Disallow: /
+```
+
+Oder, häufiger, eine allgemeine Regel, die alles blockiert:
+
+```txt
+User-agent: *
+Disallow: /
+```
+
+Die zweite ist die typische Regel für eine Website „im Aufbau“. Auch unsere Website hatte sie, mit Absicht, bis zum Tag des Launchs; das Problem entsteht, wenn sie niemand mehr entfernt. Die richtige Variante, wenn Sie in der ChatGPT-Suche erscheinen, aber nicht fürs Training genutzt werden wollen:
+
+```txt
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Allow: /
+```
+
+Ein Detail, das Sie separat prüfen sollten: Manche Hosting- und Schutzdienste (Firewall, CDN) haben eigene Einstellungen, die KI-Bots blockieren, unabhängig von der `robots.txt`. Haben Sie so etwas aktiviert, schauen Sie nach, welche Kategorien es blockiert.
+
+## Was sie gemeinsam haben: klare, öffentliche Informationen, überall gleich
+
+Weder Google noch OpenAI veröffentlicht die genaue Formel, nach der sie die Quellen einer KI-Antwort auswählen. Sicher wissen wir, was sie lesen: öffentliche, indexierte Seiten mit Text. Daraus ergeben sich drei Dinge, die Sie ganz ohne Budget tun können:
+
+- **Sagen Sie klar, was Sie machen, für wen und wo**, mit den Worten Ihrer Kunden. Ein KI-Assistent errät nicht, dass „integrierte Lösungen“ „Sanitärinstallation in Hermannstadt (Sibiu)“ bedeutet. Wie das geht, steht in [Website-Texte, die Anfragen bringen](/de/blog/website-texte-die-anfragen-bringen/).
+- **Überall dieselben Daten**: Name, Adresse, Telefon und Öffnungszeiten identisch auf der Website, im Google-Profil und auf Facebook.
+- **Bewertungen und ein vollständiges Google-Profil.** Für lokale Suchen sagt Google, dass die Bekanntheit, einschließlich [Bewertungen und Links](https://support.google.com/business/answer/7091), fürs Ranking zählt. Konkrete Schritte in [Lokales SEO in Google Maps](/de/blog/lokales-seo-google-maps/).
+
+### Antworten auf Fragen, auf der Website aufgeschrieben
+
+Ein KI-Assistent beantwortet Fragen. Steht die Antwort auf „Was kostet das?“, „Wie lange dauert das?“ oder „Arbeiten Sie auch in Heltau (Cisnădie)?“ nirgends auf Ihrer Website, kann er sie nicht von Ihnen nehmen. Er nimmt sie von jemand anderem oder gibt sie gar nicht.
+
+Am einfachsten ist ein Abschnitt mit häufigen Fragen auf Ihren Leistungsseiten, mit echten, kurzen Antworten und Zahlen. Das ist kein Trick für KI: Es sind dieselben Informationen, die auch Menschen suchen, und Google verlangt nur, dass strukturierte Daten, wenn Sie sie nutzen, genau das sagen, was sichtbar auf der Seite steht.
+
+<Pull>
+  Es gibt keine Abkürzung für KI. Es gibt eine Website, die Menschen und Bots gleich leicht lesen
+  können.
+</Pull>
+
+## Was Sie nicht kaufen sollten
+
+- **„Platz 1 in ChatGPT garantiert.“** Google schreibt, dass [niemand Platz 1 garantieren kann](https://developers.google.com/search/docs/fundamentals/do-i-need-seo) in der Suche; noch weniger in einer Antwort, die bei jeder Frage anders erzeugt wird.
+- **„Magische“ Dateien für KI.** Google sagt ausdrücklich, dass Sie sie nicht brauchen. Wir haben eine `llms.txt` auf unserer Website, als billiges, automatisch erzeugtes Experiment, aber wir verlassen uns nicht darauf und verkaufen sie Ihnen nicht als Lösung.
+- **Texte nur für Bots**, vollgestopft mit Keywords. Google fragt, ob Ihre Seite [in erster Linie für Menschen](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) geschrieben ist. KI-Antworten werden aus denselben Seiten gebaut.
+
+## Der 15-Minuten-Test
+
+Sie können selbst und kostenlos herausfinden, wo Sie stehen:
+
+1. Schreiben Sie 5 Fragen auf, die ein Kunde stellen würde. Zum Beispiel: „Wer macht [Ihre Leistung] in [Ihrer Stadt]?“, „Was kostet [die Leistung] in [Stadt]?“, „Welche [Branche]-Firma in [Stadt] hat gute Bewertungen?“.
+2. Stellen Sie sie in ChatGPT (mit aktivierter Suche) und bei Google im KI-Modus.
+3. Notieren Sie: Erscheinen Sie? Erscheint Ihre Website als Quelle oder nur Ihr Google-Profil? Welche Konkurrenten erscheinen, und woher kommt die Information?
+4. Wiederholen Sie den Test in einem Monat, nachdem Sie die Änderungen oben umgesetzt haben.
+
+Die Antworten unterscheiden sich von Frage zu Frage und von Tag zu Tag, vergleiche also den Trend, nicht eine einzelne Antwort.
+
+<Box>
+
+**Die kurze Liste**
+
+- Sind Ihre wichtigen Seiten bei Google indexiert (Search Console → Indexierung)?
+- Kein `noindex` oder `nosnippet`, wo es nicht hingehört?
+- Lässt die `robots.txt` OAI-SearchBot rein?
+- Steht als Text auf der Website, was Sie machen, für wen und wo?
+- Sind Name, Adresse, Telefon und Öffnungszeiten überall identisch?
+- Ist Ihr Google-Profil vollständig, mit Bewertungen, auf die Sie antworten?
+
+</Box>
+
+<Next>
+
+**Wie es weitergeht:** Für lokale Unternehmen bringen wir das Google-Profil und die Antworten auf Bewertungen in Ordnung und machen den ChatGPT-Test vorher und nachher, mit unserem Angebot [Lokale Sichtbarkeit](/de/lokale-sichtbarkeit-google-chatgpt/). Lesen Sie auch: [Lokales SEO: So erscheinen Sie in Google Maps](/de/blog/lokales-seo-google-maps/).
+
+</Next>
+
+<Cta
+  title="Möchten Sie wissen, ob Sie erscheinen, wenn Kunden eine KI fragen?"
+  href="/de/lokale-sichtbarkeit-google-chatgpt/"
+  label="Lokale Sichtbarkeit ansehen"
+>
+
+Wir machen den ChatGPT-Test mit den Fragen Ihrer Kunden, bringen Ihr Google-Profil in Ordnung und zeigen Ihnen den Unterschied, vorher und nachher. Festpreis, ohne Abo.
+
+</Cta>

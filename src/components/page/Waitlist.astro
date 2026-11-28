@@ -1,0 +1,206 @@
+---
+/**
+ * Lista de lansare a unei aplicații proprii (pe /portofoliu/<aplicație>/): email + acord + Turnstile,
+ * trimise la /api/lista/. Cine se înscrie primește un singur email, în ziua lansării. Turnstile e
+ * permis în CSP doar pe paginile care au blocul și se încarcă abia la primul contact cu formularul.
+ */
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
+import { asLocale, pageHref } from '../../i18n/config';
+import { lista } from '../../i18n/lista';
+
+interface Props {
+  app: string;
+  name: string;
+}
+const { app, name } = Astro.props;
+const locale = asLocale(Astro.currentLocale);
+const t = lista(locale);
+const privacy = pageHref('legal', locale, '#confidentialitate');
+Astro.csp?.insertScriptResource("'self'");
+Astro.csp?.insertScriptResource('https://challenges.cloudflare.com');
+Astro.csp?.insertDirective('frame-src https://challenges.cloudflare.com');
+---
+
+<section id="lista" class="wl" aria-labelledby="lista-titlu">
+  <div class="wl-card mx-auto max-w-3xl">
+    <p class="eyebrow text-text-2">{t.eyebrow}</p>
+    <h2 id="lista-titlu" class="wl-title">
+      {t.title(name)}
+    </h2>
+    <p class="wl-text">{t.text}</p>
+    <form
+      class="wl-form"
+      data-wl
+      data-app={app}
+      data-lang={locale}
+      data-sitekey={PUBLIC_TURNSTILE_SITE_KEY ?? ''}
+      novalidate
+    >
+      <label class="wl-field">
+        <span class="sr-only">{t.field}</span>
+        <input name="email" type="email" autocomplete="email" placeholder={t.field} required />
+        <button type="submit">{t.submit}</button>
+      </label>
+      <label class="wl-consent">
+        <input name="consent" type="checkbox" required />
+        <span>
+          {t.consent} <a href={privacy}>{t.consentLink}</a>.
+        </span>
+      </label>
+      <div data-turnstile></div>
+      <p class="wl-msg" data-wl-msg aria-live="polite"></p>
+    </form>
+    <template data-wl-t set:html={JSON.stringify(t.client)} />
+  </div>
+</section>
+
+<script>
+  import type { ListaClient } from '../../i18n/lista';
+
+  const form = document.querySelector<HTMLFormElement>('[data-wl]');
+  const tEl = document.querySelector<HTMLTemplateElement>('template[data-wl-t]');
+  if (form && tEl) {
+    const t = JSON.parse(tEl.innerHTML) as ListaClient;
+    const msg = form.querySelector<HTMLElement>('[data-wl-msg]')!;
+
+    type Turnstile = { render: (el: HTMLElement, opts: Record<string, unknown>) => string };
+    let token = '';
+    form.addEventListener(
+      'focusin',
+      () => {
+        const sitekey = form.dataset.sitekey;
+        if (!sitekey) return;
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.async = true;
+        s.onload = () => {
+          const ts = (window as unknown as { turnstile?: Turnstile }).turnstile;
+          const box = form.querySelector<HTMLElement>('[data-turnstile]');
+          if (!ts || !box) return;
+          ts.render(box, {
+            sitekey,
+            action: 'lista',
+            theme: 'dark',
+            language: form.dataset.lang ?? 'ro',
+            appearance: 'interaction-only',
+            callback: (x: string) => (token = x),
+            'expired-callback': () => (token = ''),
+          });
+        };
+        document.head.appendChild(s);
+      },
+      { once: true },
+    );
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      msg.textContent = t.sending;
+      let out: { ok?: boolean; error?: keyof ListaClient['errors'] } = {};
+      try {
+        const res = await fetch('/api/lista/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            email: f.get('email'),
+            app: form.dataset.app,
+            consent: f.get('consent') === 'on',
+            token,
+            locale: form.dataset.lang,
+          }),
+        });
+        out = (await res.json()) as typeof out;
+      } catch {
+        out = { error: 'server' };
+      }
+      button.disabled = false;
+      msg.textContent = out.ok ? t.sent : t.errors[out.error ?? 'server'];
+      if (out.ok) form.reset();
+    });
+  }
+</script>
+
+<style>
+  .wl {
+    padding: 2rem 1rem 4rem;
+  }
+  .wl-card {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  }
+  .wl-title {
+    margin-top: 0.8rem;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.26;
+  }
+  .wl-text {
+    margin-top: 0.8rem;
+    line-height: 1.6;
+    color: var(--color-text-2);
+  }
+  .wl-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+  .wl-field {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.35rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-ink);
+  }
+  .wl-field:focus-within {
+    border-color: var(--color-mint);
+  }
+  .wl-field input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding-inline: 1rem;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    outline: none;
+  }
+  .wl-field button {
+    flex: none;
+    min-height: 2.9rem;
+    padding-inline: 1.3rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .wl-field button:disabled {
+    opacity: 0.6;
+  }
+  .wl-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .wl-consent input {
+    margin-top: 0.2rem;
+    accent-color: var(--color-mint);
+  }
+  .wl-consent a {
+    color: var(--color-mint);
+    text-decoration: underline;
+  }
+  .wl-msg:not(:empty) {
+    font-weight: 700;
+    color: var(--color-mint);
+  }
+</style>

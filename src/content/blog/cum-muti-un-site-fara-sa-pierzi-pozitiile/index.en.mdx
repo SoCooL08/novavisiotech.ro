@@ -1,0 +1,158 @@
+---
+title: 'How to move a website off WordPress without losing your Google rankings'
+highlight: 'without losing your Google rankings'
+seoTitle: 'Moving a website off WordPress without losing rankings'
+description: 'How we moved novavisiotech.ro from WordPress to a coded website: 37 URLs kept, 301 redirects, a new sitemap and a rollback plan, step by step.'
+excerpt: 'A real case study: moving novavisiotech.ro off WordPress on October 19, 2026. The URL inventory, the redirects, the tests beforehand and what to monitor afterwards.'
+lede: 'On October 19, 2026, at 21:30, we moved our website from WordPress to a website written in code. Same addresses, different engine. Below is exactly what we did, in order, plus the checklist you can use when you move your own website.'
+kicker: 'Case study · migration'
+coverAlt: 'Two screens on a desk, a grey one with an old website and a lit one with the new website, connected by a mint arrow'
+---
+
+import Fig1 from './fig-1.en.svg';
+import Fig2 from './fig-2.en.svg';
+import Fig3 from './fig-3.en.svg';
+
+## Why rankings get lost in a move
+
+A new website doesn’t lose rankings because it’s new. It loses them because, along the way, the link between what Google knew and what it finds now breaks. The usual causes:
+
+- **changed URLs with no redirect**: Google and people land on an error page;
+- **everything redirected to the homepage**: Google sees that the old page disappeared, not that it moved;
+- **a leftover `noindex`** from the test version;
+- **copy cut down** or replaced with shorter, “cleaner” copy;
+- **broken internal links** in the menu, footer and articles.
+
+There will still be some fluctuation. Google says openly that [rankings can fluctuate temporarily](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) during a move, and that for a small or medium website it takes a few weeks for most pages to move over. The goal isn’t zero fluctuation, it’s not losing anything for good.
+
+<Pull>The goal isn’t zero fluctuation in Google. The goal is not to lose anything for good.</Pull>
+
+## What we had and what we wanted
+
+The old website was on WordPress, built with Elementor and Yoast. It worked, but on mobile Lighthouse gave it 83 for performance, and every plugin update was a small risk.
+
+The new website is written in code (Astro), hosted on Cloudflare, with no database and no plugins. We wanted three things from the move:
+
+1. no old address that ends in an error;
+2. the same copy on the same addresses, so Google recognizes the pages;
+3. a way back within two minutes, if something doesn’t work.
+
+## Step 1: the URL inventory
+
+Google recommends that you [build the list of old URLs](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) from sitemaps, analytics, server logs and the CMS, including images and files.
+
+Our list started from the Yoast sitemap, on October 18: **37 URLs**, that is 17 pages and 20 articles. We put it in a file in the project, and the working rule was simple: every address on the list must exist identically on the new website or have a redirect.
+
+## Step 2: a decision for every URL
+
+For every old address you have three options:
+
+- **keep it identical**, the safest;
+- **redirect it permanently (301)** to the new page that says the same thing;
+- **let it go**, if it has no equivalent and no traffic.
+
+We kept **all 37 identical**. Same copy, same address, titles and descriptions taken over from Yoast and updated where they were weak. For Google, the page is the same, just faster.
+
+What you don’t do: you don’t redirect dozens of URLs to the homepage. Google says explicitly to avoid [redirects to irrelevant pages](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes).
+
+## Step 3: redirects for what disappears
+
+WordPress creates addresses on its own that a coded website doesn’t have: RSS feeds, category and author archives, Yoast sitemaps. We pointed each one to its closest equivalent:
+
+<Figure caption="Fig. 1: what was kept identical and where the addresses that no longer exist lead">
+  <Fig1 />
+</Figure>
+
+| Old address (WordPress)                 | Where it leads now   | Type |
+| --------------------------------------- | -------------------- | ---- |
+| `/feed/`, `/comments/feed/`             | `/rss.xml`           | 301  |
+| `/<article>/feed/`                      | `/<article>/`        | 301  |
+| `/category/…`                           | `/blog/`             | 301  |
+| `/author/…`                             | the “About us” page  | 301  |
+| `/sitemap_index.xml` and Yoast sitemaps | `/sitemap-index.xml` | 301  |
+
+Why 301: it’s the permanent redirect, and Google confirms that [permanent redirects don’t lose link value](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes). We redirected the Yoast sitemaps because they were still submitted in Search Console.
+
+What we deliberately left without a redirect: the technical WordPress addresses (`/wp-admin/`, `/wp-json/`, `/wp-login.php`) now return 404. They aren’t pages for people. We didn’t redirect the old images in `/wp-content/`. **If your website gets visits from Google Images**, include them in the list too.
+
+## Step 4: the test before launch
+
+Before the move, the new website ran on a test address, with `noindex`, so it wouldn’t show up in Google ahead of the real one. There we checked:
+
+- all 37 URLs respond normally (status 200);
+- every redirect goes where it should, in a single hop, with no chains;
+- the menu, the form and the articles, on phone and desktop screens;
+- mobile speed, with the same tests Google uses.
+
+## Step 5: moving day
+
+<Figure caption="Fig. 2: the move in stages, from the inventory to monitoring in the weeks after">
+  <Fig2 />
+</Figure>
+
+The domain was already on Cloudflare, so we didn’t move the DNS. The steps, in order:
+
+1. **We connected the new website to the domain through a route**, with the “fail open” option: if the new website doesn’t respond, requests go to WordPress. The old server stayed on.
+2. **`www.novavisiotech.ro` redirects with a 301** to the address without `www`, keeping the rest of the URL.
+3. **We turned on indexing**: `robots.txt` with `Allow`, no `noindex`, with the new sitemap in it.
+4. **We submitted the new sitemap** in Search Console.
+
+The way back: if something didn’t work, we deleted the route and within two minutes WordPress was answering again. The old hosting stays paid for a few weeks after the move, exactly for that.
+
+## Step 6: checking the live website
+
+The same evening, on the real domain:
+
+- all **37 URLs responded with 200**;
+- `/feed/` leads to `/rss.xml`, `/category/seo/` to the blog, `/author/admin/` to “About us”, the old sitemaps to the new one;
+- `www` redirects with a 301 to the address without `www`.
+
+<Box>
+
+### What we monitor in the weeks after
+
+- **The “Pages” report in Search Console**: new URLs with “Not found (404)” or “Excluded by ‘noindex’ tag”.
+- **The “Performance” report**: impressions and rankings for the 20 articles, compared with the months before.
+- **The redirects stay**. Google recommends keeping them [for at least a year](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes); we keep them indefinitely, because they cost nothing.
+
+</Box>
+
+## What has already changed
+
+<Figure caption="Fig. 3: Lighthouse on mobile, performance before and after the move">
+  <Fig3 />
+</Figure>
+
+Mobile performance, measured with Lighthouse: **83** on WordPress, **99** on the new website, in the automated tests that run on every change. We wrote separately about [what speed means for clients](/en/blog/why-your-website-is-slow/).
+
+What we don’t know yet: the effect on rankings. This article was written the day after the move, and Google needs a few weeks. We’ll come back with the Search Console numbers after the first 8 weeks, in this same article.
+
+## Checklist for moving your website
+
+1. Export all URLs: sitemap, Search Console (pages with impressions), analytics.
+2. For each URL: keep it, 301-redirect it to its equivalent or let it go.
+3. Keep the copy and titles of the pages that bring traffic. Improve them afterwards, not on moving day.
+4. Put the new website on a test address, with `noindex`, and check every URL on the list.
+5. Prepare the way back before the move, not after.
+6. On moving day: the domain, the `www` redirect, `noindex` removed, new sitemap submitted.
+7. On the real domain, check every URL on the list and a few redirects.
+8. Watch Search Console weekly for at least two months.
+9. Keep the redirects for at least a year, ideally forever.
+
+If you’re wondering whether it’s worth leaving WordPress, we wrote an [honest comparison between WordPress and a coded website](/en/blog/wordpress-or-custom-coded-website/), including the cases where WordPress is the right choice.
+
+<Next>
+
+**What’s next:** We rebuild old websites with their addresses kept and the redirects set up correctly, so you don’t lose what you’ve built in Google. See how we work on [web design](/en/web-design-services/). Also read: [SEO guide for startups: the first 90 days](/en/blog/seo-guide-for-startups/).
+
+</Next>
+
+<Cta
+  title="Want to move your website without losing what you have in Google?"
+  href="/en/contact/"
+  label="Ask for a 20-minute call"
+>
+
+We start by making the list of URLs and tell you what stays, what gets redirected and how long it takes.
+
+</Cta>

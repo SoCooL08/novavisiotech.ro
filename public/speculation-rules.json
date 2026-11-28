@@ -1,0 +1,23 @@
+{
+  "prerender": [
+    {
+      "source": "document",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          {
+            "not": {
+              "href_matches": ["/api/*", "/cdn-cgi/*", "/*.json", "/*.xml", "/*.txt", "/*.pdf"]
+            }
+          },
+          {
+            "not": {
+              "selector_matches": "[download], [target='_blank'], [rel~='nofollow'], [href*='?din='], [data-no-prerender]"
+            }
+          }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}

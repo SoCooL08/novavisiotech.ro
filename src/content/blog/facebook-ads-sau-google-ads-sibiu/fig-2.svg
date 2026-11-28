@@ -1,0 +1,20 @@
+<svg aria-label="Fig. 2 — gestionarea costă diferit, pentru că munca din spate e diferită" role="img" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-cyan" x="20" y="16" width="300" height="228" rx="14" stroke-width="1.4" fill="rgba(46,230,198,.06)">
+</rect>
+<text x="170" y="48" text-anchor="middle" class="nvg-cardlbl f-cyan">GOOGLE ADS</text>
+<text x="170" y="76" text-anchor="middle" class="nvg-t1 f-cyan">290€/lună gestionare</text>
+<text x="45" y="112" class="nvg-cardfeat">✓ prinde cererea existentă</text>
+<text x="45" y="134" class="nvg-cardfeat">✓ intenție clară de cumpărare</text>
+<text x="45" y="156" class="nvg-cardfeat">✓ ciclu de decizie scurt</text>
+<text x="45" y="178" class="nvg-cardfeat f-warn">— nu creează cerere nouă</text>
+<rect class="s-blue" x="360" y="16" width="300" height="228" rx="14" stroke-width="1.4" fill="rgba(46,123,255,.06)">
+</rect>
+<text x="510" y="48" text-anchor="middle" class="nvg-cardlbl f-blue">META ADS</text>
+<text x="510" y="76" text-anchor="middle" class="nvg-t1 f-blue">250€/lună gestionare</text>
+<text x="385" y="112" class="nvg-cardfeat">✓ construiește notorietate</text>
+<text x="385" y="134" class="nvg-cardfeat">✓ targetare vizuală precisă</text>
+<text x="385" y="156" class="nvg-cardfeat">✓ costă mai puțin per afișare</text>
+<text x="385" y="178" class="nvg-cardfeat f-warn">— fără intenție de cumpărare</text>
+</g>
+</svg>

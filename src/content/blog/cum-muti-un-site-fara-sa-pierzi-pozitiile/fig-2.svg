@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Etapele mutării: inventarul, testul, mutarea din 19 octombrie la 21:30, verificarea live, urmărirea în Search Console și redirecturile păstrate">
+<line x1="60" y1="70" x2="660" y2="70" class="nvg-line1"></line>
+<line x1="60" y1="70" x2="420" y2="70" class="s-cyan" stroke-width="2"></line>
+<circle cx="60" cy="70" r="8" class="f-cyan"></circle>
+<circle cx="180" cy="70" r="8" class="f-cyan"></circle>
+<circle cx="300" cy="70" r="12" class="f-cyan"></circle>
+<circle cx="420" cy="70" r="8" class="f-cyan"></circle>
+<circle cx="540" cy="70" r="8" class="f-blue"></circle>
+<circle cx="660" cy="70" r="8" class="s-blue" fill="rgba(46,123,255,.15)" stroke-width="2"></circle>
+<text x="60" y="40" text-anchor="middle" class="nvg-t1">18 OCT</text>
+<text x="180" y="40" text-anchor="middle" class="nvg-t1">ÎNAINTE</text>
+<text x="300" y="40" text-anchor="middle" class="nvg-t1">19 OCT · 21:30</text>
+<text x="420" y="40" text-anchor="middle" class="nvg-t1">ACEEAȘI SEARĂ</text>
+<text x="540" y="40" text-anchor="middle" class="nvg-cardlbl">SĂPT. 1–8</text>
+<text x="660" y="40" text-anchor="middle" class="nvg-cardlbl">1 AN +</text>
+<text x="60" y="108" text-anchor="middle" class="nvg-wt">Inventar</text>
+<text x="60" y="130" text-anchor="middle" class="nvg-cardfeat">37 de adrese</text>
+<text x="60" y="148" text-anchor="middle" class="nvg-cardfeat">din sitemap</text>
+<text x="180" y="108" text-anchor="middle" class="nvg-wt">Test</text>
+<text x="180" y="130" text-anchor="middle" class="nvg-cardfeat">adresă de test,</text>
+<text x="180" y="148" text-anchor="middle" class="nvg-cardfeat">cu noindex</text>
+<text x="300" y="108" text-anchor="middle" class="nvg-wt">Mutarea</text>
+<text x="300" y="130" text-anchor="middle" class="nvg-cardfeat">ruta „fail open”,</text>
+<text x="300" y="148" text-anchor="middle" class="nvg-cardfeat">www → 301, sitemap</text>
+<text x="420" y="108" text-anchor="middle" class="nvg-wt">Verificare</text>
+<text x="420" y="130" text-anchor="middle" class="nvg-cardfeat">37 × 200,</text>
+<text x="420" y="148" text-anchor="middle" class="nvg-cardfeat">redirecturile</text>
+<text x="540" y="108" text-anchor="middle" class="nvg-wt">Urmărire</text>
+<text x="540" y="130" text-anchor="middle" class="nvg-cardfeat">Search Console,</text>
+<text x="540" y="148" text-anchor="middle" class="nvg-cardfeat">săptămânal</text>
+<text x="660" y="108" text-anchor="middle" class="nvg-wt">Redirecturi</text>
+<text x="660" y="130" text-anchor="middle" class="nvg-cardfeat">rămân,</text>
+<text x="660" y="148" text-anchor="middle" class="nvg-cardfeat">nu se șterg</text>
+<rect x="60" y="184" width="600" height="44" rx="12" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="360" y="211" text-anchor="middle" class="nvg-cardfeat">calea de întoarcere: ștergi ruta → în 2 minute răspunde din nou WordPress</text>
+</svg>

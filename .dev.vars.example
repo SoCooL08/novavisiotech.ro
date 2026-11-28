@@ -1,0 +1,23 @@
+# Copiază fișierul în .dev.vars (ignorat de Git) ca să testezi formularul local cu `pnpm dev`.
+# În producție, secretele se pun cu `pnpm wrangler secret put NUME`, iar cheia publică
+# PUBLIC_TURNSTILE_SITE_KEY ca variabilă de build în Cloudflare.
+
+# Cheile de test Turnstile publicate de Cloudflare: verificarea trece mereu (doar pentru local).
+PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# CRM-ul (crm.novavisiotech.ro): primește fiecare cerere ca JSON prin POST, cu
+# Authorization: Bearer <CRM_WEBHOOK_TOKEN>. Câmpuri: source, form, name, email, phone,
+# service, message, page, locale, createdAt.
+CRM_WEBHOOK_URL=
+CRM_WEBHOOK_TOKEN=
+
+# Notificare pe email prin Resend (domeniul expeditorului trebuie verificat în Resend).
+RESEND_API_KEY=
+CONTACT_TO=contact@novavisiotech.ro
+CONTACT_FROM=Site Nova Visio Tech <site@novavisiotech.ro>
+
+# Testul de viteză (/test-viteza-site/): cheia Google PageSpeed Insights API, din
+# console.cloud.google.com → APIs & Services → activezi „PageSpeed Insights API” → Credentials → API key
+# (restricționată doar la PageSpeed Insights API). Fără cheie, Google răspunde des cu 429 (cota comună).
+PAGESPEED_API_KEY=

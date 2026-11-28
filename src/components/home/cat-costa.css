@@ -1,0 +1,245 @@
+/* Dialogul „Cât costă?” (îl construiește src/scripts/cat-costa.ts), cerut la primul click. */
+.cc {
+  width: min(36rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: none;
+  /* preflight-ul Tailwind pune margin: 0; un dialog modal se centrează cu auto */
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  overflow: visible;
+}
+.cc::backdrop {
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(6px);
+}
+.cc-card {
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
+  overscroll-behavior: contain;
+}
+.cc[open] .cc-card {
+  animation: cc-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cc-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-2);
+}
+.cc-title {
+  color: var(--color-mint);
+}
+.cc-x {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-text-2);
+  font-size: 1.4rem;
+  line-height: 1;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.cc-x:hover {
+  color: var(--color-text);
+  border-color: rgb(126 156 200 / 0.4);
+}
+.cc-bar {
+  height: 2px;
+  margin: 1.25rem 0 1.75rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-line);
+}
+.cc-bar i {
+  display: block;
+  height: 100%;
+  background: var(--color-mint);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cc-body > * {
+  animation: cc-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.cc-body > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+.cc-body > :nth-child(n + 3) {
+  animation-delay: 0.1s;
+}
+.cc-q,
+.cc-plan {
+  font-weight: 800;
+  line-height: 1.26;
+  letter-spacing: -0.042em;
+  text-transform: uppercase;
+  padding-bottom: 0.14em;
+  outline: none;
+}
+.cc-q {
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+}
+.cc-plan {
+  margin-top: 0.5rem;
+  font-size: clamp(2rem, 7vw, 2.75rem);
+}
+.cc-opts {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.cc-opt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  text-align: left;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+.cc-opt b {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.cc-opt span {
+  font-size: 0.9rem;
+  color: var(--color-text-2);
+}
+.cc-opt:hover,
+.cc-opt:focus-visible {
+  border-color: var(--color-mint);
+  transform: translateY(-2px);
+}
+.cc-opt:focus-visible,
+.cc-btn:focus-visible,
+.cc-link:focus-visible,
+.cc-x:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 2px;
+}
+.cc-link {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-2);
+  transition: color 0.2s ease;
+}
+.cc-link:hover {
+  color: var(--color-text);
+}
+.cc-actions .cc-link {
+  margin: 0 0.25rem;
+}
+.cc-price {
+  font-size: clamp(2.6rem, 10vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-mint);
+  font-variant-numeric: tabular-nums;
+}
+.cc-line {
+  margin-top: 0.5rem;
+  color: var(--color-text-2);
+}
+.cc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--color-text);
+  transition:
+    border-color 0.25s ease,
+    filter 0.25s ease;
+}
+.cc-btn:hover {
+  border-color: rgb(126 156 200 / 0.4);
+}
+.cc-main {
+  border-color: transparent;
+  background: var(--color-mint);
+  color: var(--color-ink);
+}
+.cc-main:hover {
+  border-color: transparent;
+  filter: brightness(1.08);
+}
+.cc-note {
+  margin-top: 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-2);
+}
+@keyframes cc-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+@keyframes cc-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+@media (min-width: 640px) {
+  .cc-card {
+    padding: 2.25rem;
+  }
+}
+/* pe telefon: foaie care urcă de jos */
+@media (max-width: 639.98px) {
+  .cc {
+    width: 100%;
+    margin: auto 0 0;
+  }
+  .cc-card {
+    max-height: 90dvh;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc[open] .cc-card,
+  .cc-body > * {
+    animation: none;
+  }
+  .cc-bar i {
+    transition: none;
+  }
+}

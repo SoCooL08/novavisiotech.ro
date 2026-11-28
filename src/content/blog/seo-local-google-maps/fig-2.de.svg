@@ -1,0 +1,15 @@
+<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google: Mit einem vollständigen Profil halten Kunden die Firma 2,7-mal eher für vertrauenswürdig, besuchen sie mit 70 % höherer und kaufen mit 50 % höherer Wahrscheinlichkeit bei ihr">
+<rect x="20" y="16" width="216" height="150" rx="16" fill="rgba(46,230,198,.07)" class="s-cyan" stroke-width="1.2"></rect>
+<text x="40" y="78" class="f-cyan" font-weight="800" font-size="40">2,7×</text>
+<text x="40" y="112" class="nvg-wt">eher für</text>
+<text x="40" y="132" class="nvg-wt">vertrauenswürdig gehalten</text>
+<rect x="252" y="16" width="216" height="150" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="272" y="78" class="f-cyan" font-weight="800" font-size="40">+70%</text>
+<text x="272" y="112" class="nvg-wt">höhere Chance,</text>
+<text x="272" y="132" class="nvg-wt">dass sie die Firma besuchen</text>
+<rect x="484" y="16" width="216" height="150" rx="16" fill="rgba(46,123,255,.08)" class="nvg-line1"></rect>
+<text x="504" y="78" class="f-cyan" font-weight="800" font-size="40">+50%</text>
+<text x="504" y="112" class="nvg-wt">höhere Chance,</text>
+<text x="504" y="132" class="nvg-wt">dass sie bei ihr kaufen</text>
+<text x="20" y="192" class="nvg-cardfeat">Quelle: Google-Unternehmensprofil-Hilfe, „vollständiges Profil“ im Vergleich zu einem unvollständigen</text>
+</svg>

@@ -1,0 +1,99 @@
+---
+import type { BreakdownBlock } from '../../i18n/types';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  block: BreakdownBlock;
+  n: number;
+}
+const { block, n } = Astro.props;
+const id = block.id ?? `bloc-${n}`;
+/* Un „bon” care arată cum se împarte o sumă: fiecare rând cu linie punctată până la valoare. */
+---
+
+<section id={id} aria-labelledby={`${id}-titlu`} class="py-20 sm:py-28">
+  <div class="mx-auto grid max-w-[90rem] items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <SectionHead
+        n={n}
+        eyebrow={block.eyebrow}
+        title={block.title}
+        text={block.text}
+        headingId={`${id}-titlu`}
+      />
+    </div>
+    <div class="receipt reveal wow-depth lg:col-span-5 lg:col-start-8">
+      <span class="beam" aria-hidden="true">
+        <i></i>
+      </span>
+      <p class="eyebrow text-text-2">{block.caption}</p>
+      <dl class="mt-6 grid gap-5">
+        {block.rows.map((row) => (
+          <div class:list={['r-row', row.accent && 'is-accent']}>
+            <dt>
+              <span class="font-semibold">{row.label}</span>
+              {row.hint && <span class="mt-1 block text-sm text-text-2">{row.hint}</span>}
+            </dt>
+            <span class="dots" aria-hidden="true"></span>
+            <dd class="r-value">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {block.note && (
+        <p class="mt-8 border-t border-line pt-5 text-sm leading-relaxed text-text-2">
+          {block.note}
+        </p>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .receipt {
+    position: relative;
+    padding: 2rem 2rem 2.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(90% 70% at 50% 0%, rgb(46 123 255 / 0.12), transparent 70%),
+      var(--color-surface);
+    box-shadow: 0 50px 90px -50px rgb(46 123 255 / 0.6);
+  }
+  .r-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 0.75rem;
+  }
+  .dots {
+    height: 1px;
+    margin-bottom: 0.45rem;
+    background-image: linear-gradient(90deg, rgb(126 156 200 / 0.4) 50%, transparent 0);
+    background-size: 6px 1px;
+  }
+  .r-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .is-accent .r-value {
+    color: var(--color-mint);
+  }
+  /* Rândurile bonului se „tipăresc” pe rând, pe măsură ce bonul urcă în ecran. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
+      .r-row {
+        animation: bd-row linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 32%;
+      }
+    }
+  }
+  @keyframes bd-row {
+    from {
+      opacity: 0;
+      transform: translateX(-1.5rem);
+    }
+  }
+</style>

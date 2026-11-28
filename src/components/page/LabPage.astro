@@ -1,0 +1,309 @@
+---
+/**
+ * /laborator/ (+ /en/lab/, /de/labor/): aplicațiile proprii, „construite în public”. Pentru fiecare
+ * aplicație: scena cu ecranele reale, etapa în care e, ce s-a schimbat săptămâna asta (din istoricul
+ * codului) și drumul spre pagina ei și lista de lansare (formularul stă pe pagina aplicației, o
+ * singură listă pe pagină). Textele și cifrele: i18n/laborator.ts.
+ */
+import FinalCta from '../home/FinalCta.astro';
+import AppStage from './AppStage.astro';
+import PageHero from './PageHero.astro';
+import { SITE } from '../../config/site';
+import { APPS } from '../../data/aplicatii';
+import { appsIn } from '../../i18n/aplicatii.limbi';
+import { asLocale, casePaths, ROUTES } from '../../i18n/config';
+import { lab } from '../../i18n/laborator';
+import Base from '../../layouts/Base.astro';
+
+const locale = asLocale(Astro.currentLocale);
+const t = lab(locale);
+const texts = appsIn(locale);
+const href = ROUTES.laborator[locale] ?? ROUTES.laborator.ro;
+---
+
+<Base title={t.meta.title} description={t.meta.description} routeKey="laborator">
+  <PageHero
+    eyebrow={t.hero.eyebrow}
+    title={t.hero.title}
+    accent={t.hero.accent}
+    lead={t.hero.lead}
+    crumbs={[{ label: t.crumb, href }]}
+  >
+    <dl class="lab-facts mt-10">
+      {t.facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-4 text-sm text-text-2">{t.source}</p>
+  </PageHero>
+
+  {APPS.map((app, i) => {
+    const a = t.apps[app.id];
+    const page = casePaths(app.id)[locale];
+    return (
+      <section
+        id={app.id}
+        aria-labelledby={`lab-${app.id}`}
+        class="lab-app py-14 sm:py-20"
+        data-app={app.id}
+      >
+        <div class="mx-auto grid max-w-[90rem] items-center gap-x-14 gap-y-10 px-4 sm:px-8 lg:grid-cols-12">
+          <div class:list={['reveal lg:col-span-5', i % 2 === 1 && 'lg:order-2 lg:col-start-8']}>
+            <AppStage
+              app={app}
+              alts={texts[app.id].screens}
+              sizes="(min-width: 1024px) 13rem, 40vw"
+            />
+          </div>
+          <div class:list={['lg:col-span-6', i % 2 === 1 ? 'lg:order-1' : 'lg:col-start-7']}>
+            <p class="eyebrow reveal text-text-2">{texts[app.id].tagline}</p>
+            <h2 id={`lab-${app.id}`} class="display reveal mt-4 text-[clamp(2.2rem,4.6vw,4rem)]">
+              {app.name}
+            </h2>
+            <p class="reveal mt-4 text-lg leading-relaxed text-text-2">{texts[app.id].pitch}</p>
+
+            <h3 class="lab-h reveal mt-9">{t.stages.title}</h3>
+            <ol class="lab-stages reveal mt-4">
+              {t.stages.items.map((s, j) => (
+                <li
+                  data-state={j < a.stage ? 'done' : j === a.stage ? 'now' : 'next'}
+                  aria-current={j === a.stage ? 'step' : undefined}
+                >
+                  <span class="dot" aria-hidden="true" />
+                  <span class="name">{s}</span>
+                  <span class="state">
+                    {j < a.stage ? t.stages.done : j === a.stage ? t.stages.now : t.stages.next}
+                  </span>
+                </li>
+              ))}
+            </ol>
+
+            <h3 class="lab-h reveal mt-9">
+              {t.week.title} <span class="text-text-2">· {t.week.range}</span>
+            </h3>
+            <p class="lab-commits reveal mt-3">{a.commits}</p>
+            <ul class="lab-log reveal mt-4">
+              {a.changes.map((c) => (
+                <li>{c}</li>
+              ))}
+            </ul>
+
+            <div class="reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={page} class="lab-btn">
+                {t.links.page} <span aria-hidden="true">→</span>
+                <span class="sr-only">{app.name}</span>
+              </a>
+              <a href={`${page}#lista`} class="lab-link">
+                {t.links.list}
+                <span class="sr-only">{app.name}</span>
+              </a>
+              <a href={app.url} target="_blank" rel="noopener" class="lab-link">
+                {t.links.site} <span aria-hidden="true">↗</span>
+                <span class="sr-only">
+                  {app.name} {t.links.newTab}
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section aria-labelledby="lab-jurnal" class="py-14 sm:py-20">
+    <div class="lab-follow reveal mx-auto max-w-4xl px-4 text-center sm:px-8">
+      <h2 id="lab-jurnal" class="display text-[clamp(1.8rem,3.6vw,3rem)]">
+        {t.follow.title}
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-text-2">{t.follow.text}</p>
+      <a href={SITE.instagram} target="_blank" rel="noopener" class="lab-btn mt-7">
+        {t.follow.label} <span aria-hidden="true">↗</span>
+        <span class="sr-only">{t.links.newTab}</span>
+      </a>
+    </div>
+  </section>
+
+  <FinalCta
+    eyebrow={t.cta.eyebrow}
+    title={t.cta.title}
+    text={t.cta.text}
+    label={t.cta.label}
+    message={t.cta.message}
+  />
+</Base>
+
+<style>
+  .lab-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 44rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  /* cifra sus, eticheta dedesubt; cifrele pe aceeași linie chiar dacă o etichetă are două rânduri */
+  .lab-facts div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .lab-facts dd {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-mint);
+  }
+  .lab-facts dt {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--color-text-2);
+  }
+  /* culoarea aplicației (accent din data/aplicatii.ts); nu prin style="", pe care CSP-ul îl blochează */
+  [data-app='mai-e-loc'] {
+    --app: #ff7a1a;
+  }
+  [data-app='azi-pot'] {
+    --app: #2ee6c6;
+  }
+  .lab-app + .lab-app {
+    border-top: 1px solid var(--color-line);
+  }
+  .lab-h {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+  /* etapele: o linie cu puncte; ce e gata e plin, etapa de acum pulsează în culoarea aplicației */
+  .lab-stages {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .lab-stages li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-top: 1.1rem;
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+  .lab-stages li::before {
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    left: 0;
+    right: -0.5rem;
+    height: 2px;
+    background: var(--color-line);
+  }
+  .lab-stages li:last-child::before {
+    right: 0;
+  }
+  .lab-stages [data-state='done']::before {
+    background: var(--app);
+  }
+  .lab-stages .dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--color-line);
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+  .lab-stages [data-state='done'] .dot {
+    border-color: var(--app);
+    background: var(--app);
+  }
+  .lab-stages [data-state='now'] .dot {
+    border-color: var(--app);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--app) 25%, transparent);
+  }
+  .lab-stages .name {
+    font-weight: 700;
+  }
+  .lab-stages [data-state='next'] .name {
+    color: var(--color-text-2);
+  }
+  .lab-stages .state {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+  .lab-stages [data-state='now'] .state {
+    color: var(--app);
+  }
+  .lab-commits {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--app) 45%, var(--color-line));
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+  .lab-log {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .lab-log li {
+    position: relative;
+    padding-left: 1.3rem;
+    line-height: 1.55;
+    color: var(--color-text-2);
+  }
+  .lab-log li::before {
+    content: '';
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--app);
+  }
+  .lab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.9rem;
+    padding: 0 1.3rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .lab-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-mint);
+    text-underline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lab-stages [data-state='now'] .dot {
+      animation: lab-pulse 2s ease-in-out infinite;
+    }
+  }
+  @keyframes lab-pulse {
+    50% {
+      box-shadow: 0 0 0 9px color-mix(in srgb, var(--app) 0%, transparent);
+    }
+  }
+  @media (width < 40rem) {
+    .lab-facts {
+      gap: 0.6rem;
+    }
+    .lab-stages .state {
+      display: none;
+    }
+    .lab-stages li {
+      font-size: 0.72rem;
+    }
+  }
+</style>

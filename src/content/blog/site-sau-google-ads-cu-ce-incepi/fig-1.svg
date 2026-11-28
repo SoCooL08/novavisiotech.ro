@@ -1,0 +1,20 @@
+<svg aria-label="Fig. 1 — ce face site-ul tău și ce face o campanie Ads, concret" role="img" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect x="20" y="16" width="300" height="268" rx="14" class="nvg-line1" fill="rgba(126,156,200,.04)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl">SITE-UL TĂU</text>
+<text x="170" y="82" text-anchor="middle" class="nvg-cardtitle">activ 24/7</text>
+<text x="45" y="118" class="nvg-cardfeat">✓ lucrează non-stop, fără buget zilnic</text>
+<text x="45" y="140" class="nvg-cardfeat">✓ efectul crește în timp (SEO)</text>
+<text x="45" y="162" class="nvg-cardfeat">✓ rămâne al tău la final</text>
+<text x="45" y="192" class="nvg-cardfeat f-warn">— rezultat treptat, nu instant</text>
+<rect class="s-cyan" x="352" y="8" width="308" height="284" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.07)">
+</rect>
+<text x="506" y="44" text-anchor="middle" class="nvg-cardlbl f-cyan">GOOGLE / META ADS</text>
+<text x="506" y="74" text-anchor="middle" class="nvg-cardtitle">trafic imediat</text>
+<text x="377" y="110" class="nvg-cardfeat">✓ vizitatori din prima zi</text>
+<text x="377" y="132" class="nvg-cardfeat">✓ control total pe buget</text>
+<text x="377" y="154" class="nvg-cardfeat f-warn">— se oprește când oprești plata</text>
+<text x="377" y="184" class="nvg-cardfeat f-bad">— fără site bun, bugetul se scurge</text>
+</g>
+</svg>

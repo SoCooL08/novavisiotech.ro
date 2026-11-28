@@ -1,0 +1,19 @@
+<svg aria-label="Fig. 1 — ce e obligatoriu pentru orice site, și ce depinde de ce colectezi" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-cyan" x="20" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">OBLIGATORIU</text>
+<text x="45" y="88" class="nvg-cardfeat">✓ pagină de confidențialitate</text>
+<text x="45" y="110" class="nvg-cardfeat">✓ informare la formularul</text>
+<text x="45" y="130" class="nvg-cardfeat">de contact</text>
+<text x="45" y="152" class="nvg-cardfeat">✓ banner cookie-uri, dacă</text>
+<text x="45" y="172" class="nvg-cardfeat">folosești analytics</text>
+<rect x="360" y="20" width="300" height="180" rx="14" class="nvg-line1" fill="rgba(126,156,200,.05)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl">OPȚIONAL</text>
+<text x="385" y="88" class="nvg-cardfeat">— consimțământ separat</text>
+<text x="385" y="108" class="nvg-cardfeat">pentru marketing</text>
+<text x="385" y="132" class="nvg-cardfeat">— DPO, doar la volum mare</text>
+<text x="385" y="152" class="nvg-cardfeat">de date, nu la o firmă mică</text>
+</g>
+</svg>

@@ -1,0 +1,15 @@
+---
+import AppCasePage from '../../components/page/AppCasePage.astro';
+import CaseStudyPage from '../../components/page/CaseStudyPage.astro';
+import { APP_IDS } from '../../data/aplicatii';
+import { localizedPathsIn, type LocalizedProps } from '../../i18n/pagini';
+
+// Studiile de caz și paginile aplicațiilor (/de/.../<id>/).
+// O rută pe componentă, ca pagina să primească doar CSS-ul ei (localizedPathsIn, i18n/pagini.ts).
+export const getStaticPaths = () => localizedPathsIn('de', 'case', 'caz');
+
+type Props = LocalizedProps;
+const id = Astro.props.caseId as string;
+---
+
+{APP_IDS.includes(id) ? <AppCasePage id={id} /> : <CaseStudyPage id={id} />}

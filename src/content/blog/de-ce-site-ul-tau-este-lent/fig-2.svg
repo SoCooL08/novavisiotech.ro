@@ -1,0 +1,34 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cele cinci cauze ale unui site lent">
+<defs>
+<linearGradient id="de-ce-site-ul-tau--2-w" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8A97A8">
+</stop>
+<stop offset="1" stop-color="#8FC0FF">
+</stop>
+</linearGradient>
+</defs>
+<text x="28" y="32" fill="#EAF1F8" font-size="16" font-weight="700">Unde se duc cele 8 secunde</text>
+<g font-size="12" fill="#97A4B6">
+<text x="28" y="76">Imagini neoptimizate</text>
+<rect x="250" y="64" width="330" height="16" rx="8" fill="url(#de-ce-site-ul-tau--2-w)">
+</rect>
+<text x="592" y="76" fill="#EAF1F8">cea mai frecventă</text>
+<text x="28" y="118">Prea multe plugin-uri</text>
+<rect x="250" y="106" width="255" height="16" rx="8" fill="url(#de-ce-site-ul-tau--2-w)" opacity=".85">
+</rect>
+<text x="517" y="118" fill="#EAF1F8">30 = 30 de taxe</text>
+<text x="28" y="160">Temă universală</text>
+<rect x="250" y="148" width="215" height="16" rx="8" fill="url(#de-ce-site-ul-tau--2-w)" opacity=".72">
+</rect>
+<text x="477" y="160" fill="#EAF1F8">încarcă tot</text>
+<text x="28" y="202">Găzduire ieftină</text>
+<rect x="250" y="190" width="180" height="16" rx="8" fill="url(#de-ce-site-ul-tau--2-w)" opacity=".6">
+</rect>
+<text x="442" y="202" fill="#EAF1F8">400 de site-uri/server</text>
+<text x="28" y="244">Cod scris pe grabă</text>
+<rect x="250" y="232" width="140" height="16" rx="8" fill="url(#de-ce-site-ul-tau--2-w)" opacity=".5">
+</rect>
+<text x="402" y="244" fill="#EAF1F8">se vede din luna 8</text>
+</g>
+<text class="m" x="28" y="282" fill="#5C6B7E" font-size="10">ordonate după cât de des le întâlnesc, nu după cât costă de reparat</text>
+</svg>

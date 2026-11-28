@@ -1,0 +1,18 @@
+<svg aria-label="Fig. 1 — Google prinde o intenție deja formată, Meta trebuie s-o creeze" role="img" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect class="s-cyan" x="20" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,230,198,.08)">
+</rect>
+<text x="170" y="52" text-anchor="middle" class="nvg-cardlbl f-cyan">GOOGLE ADS</text>
+<text x="170" y="82" text-anchor="middle" class="nvg-cardtitle">caută activ</text>
+<text x="45" y="118" class="nvg-cardfeat">cineva scrie exact ce</text>
+<text x="45" y="138" class="nvg-cardfeat">are nevoie — intenția</text>
+<text x="45" y="158" class="nvg-cardfeat">există deja, tu doar apari</text>
+<rect class="s-blue" x="360" y="20" width="300" height="180" rx="14" stroke-width="1.6" fill="rgba(46,123,255,.08)">
+</rect>
+<text x="510" y="52" text-anchor="middle" class="nvg-cardlbl f-blue">FACEBOOK / META ADS</text>
+<text x="510" y="82" text-anchor="middle" class="nvg-cardtitle">scrollează, nu caută</text>
+<text x="385" y="118" class="nvg-cardfeat">nimeni nu caută nimic —</text>
+<text x="385" y="138" class="nvg-cardfeat">tu trebuie să oprești</text>
+<text x="385" y="158" class="nvg-cardfeat">scrollul și să creezi interes</text>
+</g>
+</svg>

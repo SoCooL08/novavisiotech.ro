@@ -1,0 +1,366 @@
+---
+import type { HomeContent } from '../../../i18n/home';
+
+interface Props {
+  t: HomeContent['services']['visuals'];
+}
+const { t } = Astro.props;
+/* Card „Site-uri”: o pagină care se construiește singură într-un browser, apoi primește bifa de viteză. */
+---
+
+<div class="vis browser" aria-hidden="true">
+  <div class="bar">
+    <span class="dots">
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+    <span class="url" data-f="d">
+      {t.domain}
+    </span>
+  </div>
+  <div class="page">
+    <div class="nav b1">
+      <i class="logo"></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i class="cta"></i>
+    </div>
+    <div class="hero">
+      <div class="copy">
+        <i class="h b2"></i>
+        <i class="h short b3"></i>
+        <i class="p b4"></i>
+        <i class="p short b4"></i>
+        <i class="btn b5"></i>
+      </div>
+      <div class="img b3"></div>
+    </div>
+    <div class="cards">
+      <i class="b6"></i>
+      <i class="b7"></i>
+      <i class="b8"></i>
+    </div>
+  </div>
+  <div class="speed b9">
+    <svg viewBox="0 0 44 44">
+      <circle class="track" cx="22" cy="22" r="18"></circle>
+      <circle class="halo" cx="22" cy="22" r="18"></circle>
+    </svg>
+    <span>
+      <b>{t.fast}</b> {t.fastSuffix}
+    </span>
+  </div>
+</div>
+
+<style>
+  .vis {
+    --dur: 9s;
+    position: relative;
+    height: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, #101827, #0a0f18);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 2.25rem;
+    padding: 0 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+    background: rgb(255 255 255 / 0.02);
+  }
+  .dots {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .dots i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: rgb(151 164 182 / 0.35);
+  }
+  .url {
+    flex: 1;
+    max-width: 14rem;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.05);
+    color: var(--color-text-2);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+  .page {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1rem;
+  }
+  .page i,
+  .img {
+    display: block;
+    border-radius: 0.4rem;
+    background: rgb(126 156 200 / 0.18);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .nav i {
+    width: 2.2rem;
+    height: 0.4rem;
+  }
+  .nav .logo {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-right: auto;
+    border-radius: 0.35rem;
+    background: var(--color-blue);
+  }
+  .nav .cta {
+    width: 3.2rem;
+    height: 1rem;
+    border-radius: 999px;
+    background: rgb(46 230 198 / 0.5);
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 0.9rem;
+    align-items: center;
+  }
+  .copy {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .copy .h {
+    height: 0.85rem;
+    background: rgb(234 241 248 / 0.75);
+    transform-origin: left;
+  }
+  .copy .p {
+    height: 0.4rem;
+    transform-origin: left;
+  }
+  .copy .short {
+    width: 65%;
+  }
+  .copy .btn {
+    width: 5rem;
+    height: 1.3rem;
+    margin-top: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+  }
+  .img {
+    aspect-ratio: 4 / 3;
+    border-radius: 0.6rem;
+    background:
+      radial-gradient(60% 70% at 70% 30%, rgb(46 123 255 / 0.85), transparent 70%),
+      radial-gradient(50% 60% at 20% 90%, rgb(46 230 198 / 0.45), transparent 70%), #15213a;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+  .cards i {
+    height: 2.6rem;
+    border: 1px solid var(--color-line);
+    background: rgb(255 255 255 / 0.03);
+  }
+  .speed {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.85rem 0.45rem 0.45rem;
+    border: 1px solid rgb(46 230 198 / 0.35);
+    border-radius: 999px;
+    background: rgb(5 9 16 / 0.85);
+    backdrop-filter: blur(6px);
+    color: var(--color-text-2);
+    font-size: 0.72rem;
+  }
+  .speed b {
+    color: var(--color-mint);
+  }
+  .speed svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    rotate: -90deg;
+  }
+  .speed circle {
+    fill: none;
+    stroke-width: 4;
+  }
+  .track {
+    stroke: rgb(126 156 200 / 0.2);
+  }
+  .halo {
+    stroke: var(--color-mint);
+    stroke-linecap: round;
+    stroke-dasharray: 113;
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .b1 {
+      animation: in-down var(--dur) var(--ease-out-expo) infinite;
+    }
+    .b2 {
+      animation: grow-x var(--dur) var(--ease-out-expo) infinite;
+    }
+    .b3 {
+      animation: grow-x var(--dur) var(--ease-out-expo) infinite;
+    }
+    .img.b3 {
+      animation-name: reveal-img;
+    }
+    .b4 {
+      animation: grow-x-late var(--dur) var(--ease-out-expo) infinite;
+    }
+    .b5 {
+      animation: pop var(--dur) var(--ease-out-expo) infinite;
+    }
+    .b6,
+    .b7,
+    .b8 {
+      animation: rise var(--dur) var(--ease-out-expo) infinite;
+    }
+    .b7 {
+      animation-delay: 0.15s;
+    }
+    .b8 {
+      animation-delay: 0.3s;
+    }
+    .b9 {
+      animation: badge var(--dur) var(--ease-out-expo) infinite;
+    }
+    .b9 .halo {
+      animation: ring var(--dur) ease-out infinite;
+    }
+  }
+
+  @keyframes in-down {
+    0%,
+    3% {
+      opacity: 0;
+      translate: 0 -0.6rem;
+    }
+    10%,
+    92% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes grow-x {
+    0%,
+    9% {
+      scale: 0 1;
+      opacity: 0;
+    }
+    20%,
+    92% {
+      scale: 1 1;
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes grow-x-late {
+    0%,
+    18% {
+      scale: 0 1;
+      opacity: 0;
+    }
+    30%,
+    92% {
+      scale: 1 1;
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes reveal-img {
+    0%,
+    14% {
+      clip-path: inset(0 0 100% 0 round 0.6rem);
+    }
+    32%,
+    92% {
+      clip-path: inset(0 0 0 0 round 0.6rem);
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes pop {
+    0%,
+    30% {
+      scale: 0;
+    }
+    38%,
+    92% {
+      scale: 1;
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    0%,
+    38% {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+    50%,
+    92% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes badge {
+    0%,
+    52% {
+      opacity: 0;
+      translate: 0 0.8rem;
+      scale: 0.9;
+    }
+    60%,
+    92% {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes ring {
+    0%,
+    55% {
+      stroke-dashoffset: 113;
+    }
+    72%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

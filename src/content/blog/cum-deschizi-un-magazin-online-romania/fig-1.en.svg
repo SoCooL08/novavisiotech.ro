@@ -1,0 +1,26 @@
+<svg viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five steps to an online store">
+<g>
+<line x1="70" y1="62" x2="610" y2="62" class="nvg-line1">
+</line>
+<circle class="s-cyan" cx="70" cy="62" r="20" fill="rgba(46,230,198,.1)" stroke-width="1.5">
+</circle>
+<text x="70" y="67" text-anchor="middle" class="nvg-t1">1</text>
+<circle class="s-cyan" cx="205" cy="62" r="20" fill="rgba(46,230,198,.1)" stroke-width="1.5">
+</circle>
+<text x="205" y="67" text-anchor="middle" class="nvg-t1">2</text>
+<circle class="s-cyan" cx="340" cy="62" r="20" fill="rgba(46,230,198,.1)" stroke-width="1.5">
+</circle>
+<text x="340" y="67" text-anchor="middle" class="nvg-t1">3</text>
+<circle class="s-cyan" cx="475" cy="62" r="20" fill="rgba(46,230,198,.1)" stroke-width="1.5">
+</circle>
+<text x="475" y="67" text-anchor="middle" class="nvg-t1">4</text>
+<circle class="s-blue" cx="610" cy="62" r="20" fill="rgba(46,123,255,.15)" stroke-width="1.5">
+</circle>
+<text x="610" y="67" text-anchor="middle" class="nvg-t1 f-blue">5</text>
+<text x="70" y="112" text-anchor="middle" class="nvg-t2">The company</text>
+<text x="205" y="112" text-anchor="middle" class="nvg-t2">The platform</text>
+<text x="340" y="112" text-anchor="middle" class="nvg-t2">Paperwork</text>
+<text x="475" y="112" text-anchor="middle" class="nvg-t2">Payments and courier</text>
+<text x="610" y="112" text-anchor="middle" class="nvg-t2">Launch</text>
+</g>
+</svg>

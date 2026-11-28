@@ -1,0 +1,583 @@
+---
+/**
+ * Panoul live de pe /serban-hila/ (27 nov 2026, pentru recrutori: site-ul nu e o machetă, rulează și
+ * e urmărit). Două surse, ambele citite în browser, abia când panoul se apropie de ecran:
+ *
+ * - /api/status/?s=demo: datele monitorului (src/lib/monitor.ts, Durable Object pornit de cron la
+ *   5 minute), adică exemplul public al paginii de status (src/data/monitorizare.ts, rândul „demo”).
+ * - Navigation Timing + LCP din browserul vizitatorului și /cdn-cgi/trace (centrul Cloudflare care a
+ *   servit pagina; același apel ca în src/scripts/layout/lang-suggest.ts). Din trace folosim doar
+ *   `colo`, `http` și `tls`, nu IP-ul.
+ *
+ * Fără JavaScript sau fără răspuns: rămân liniuțele și linkul spre pagina completă de status. Cele
+ * 30 de bare sunt în HTML de la început, ca panoul să nu-și schimbe înălțimea la încărcare.
+ */
+import { asLocale, pageHref } from '../../i18n/config';
+import { founder } from '../../i18n/fondator';
+
+const locale = asLocale(Astro.currentLocale);
+const t = founder(locale).live;
+const statusHref = `${pageHref('status', locale)}?s=demo`;
+const tag = { ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[locale];
+// doar ce folosește scriptul
+const js = {
+  online: t.online,
+  down: t.down,
+  lastCheck: t.lastCheck,
+  checks: t.checks,
+  incidents: t.incidents,
+  days: t.days,
+  noData: t.noData,
+  served: t.served,
+};
+---
+
+<section aria-labelledby="lv-titlu" class="py-14 sm:py-20">
+  <div class="mx-auto max-w-[90rem] px-4 sm:px-8">
+    <p class="eyebrow reveal text-mint">{t.eyebrow}</p>
+    <h2 id="lv-titlu" class="display reveal mt-4 text-[clamp(2rem,4.4vw,3.6rem)]">
+      {t.title} <span class="text-mint">{t.accent}</span>
+    </h2>
+    <p class="reveal mt-4 max-w-3xl text-lg leading-relaxed text-text-2">{t.text}</p>
+
+    <div class="lv reveal mt-10" data-lv data-tag={tag} data-t={JSON.stringify(js)}>
+      <div class="lv-card lv-main">
+        <div class="lv-head">
+          <p class="lv-pill" data-lv-pill>
+            <span class="lv-dot" aria-hidden="true"></span>
+            <span data-lv-state>—</span>
+          </p>
+          <p class="lv-check" data-lv-check>
+            &nbsp;
+          </p>
+        </div>
+
+        <p class="lv-big">
+          <span class="lv-uptime" data-lv-uptime>
+            —
+          </span>
+          <span class="lv-biglabel">{t.uptime}</span>
+        </p>
+
+        <div class="lv-bars" role="img" aria-label={t.chart} data-lv-bars>
+          {Array.from({ length: 30 }, () => (
+            <i></i>
+          ))}
+        </div>
+        <p class="lv-count" data-lv-count>
+          &nbsp;
+        </p>
+
+        <dl class="lv-stats">
+          <div>
+            <dt>{t.avg}</dt>
+            <dd data-lv-avg>—</dd>
+          </div>
+          <div>
+            <dt>{t.streak}</dt>
+            <dd data-lv-streak>—</dd>
+          </div>
+          <div>
+            <dt>{t.ssl}</dt>
+            <dd data-lv-ssl>—</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lv-card lv-you">
+        <h3 class="lv-youtitle">{t.yours}</h3>
+        <p class="lv-yoursub">{t.yoursText}</p>
+        <dl class="lv-timings">
+          <div>
+            <dt>{t.ttfb}</dt>
+            <dd data-lv-ttfb>—</dd>
+          </div>
+          <div data-lv-lcprow>
+            <dt>{t.lcp}</dt>
+            <dd data-lv-lcp>—</dd>
+          </div>
+          <div>
+            <dt>{t.load}</dt>
+            <dd data-lv-load>—</dd>
+          </div>
+        </dl>
+        <p class="lv-served" data-lv-served hidden>
+          <span data-lv-colo></span>
+          <span class="lv-proto" data-lv-proto></span>
+        </p>
+      </div>
+
+      <div class="lv-foot">
+        <p class="lv-error" role="status" data-lv-error hidden>
+          {t.error}
+        </p>
+        <a class="lv-link" href={statusHref} rel="nofollow">
+          {t.full} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  type Plural = { one: string; few: string; other: string };
+  type Texts = {
+    online: string;
+    down: string;
+    lastCheck: string;
+    checks: Plural;
+    incidents: Plural;
+    days: Plural;
+    noData: string;
+    served: string;
+  };
+  type Status = {
+    days: { day: string; total: number; up: number }[];
+    summary: { uptime: number | null; avgMs: number | null; incidents: number };
+    state: { at: number; ok: number; code: number; ms: number; since: number } | null;
+    cert: { notAfter: string | null } | null;
+    now: number;
+  };
+
+  // orașele centrelor Cloudflare apropiate (codurile IATA din /cdn-cgi/trace); altfel, codul
+  const CITIES: Record<string, [string, string, string]> = {
+    OTP: ['București', 'Bucharest', 'Bukarest'],
+    KIV: ['Chișinău', 'Chișinău', 'Chișinău'],
+    SOF: ['Sofia', 'Sofia', 'Sofia'],
+    BEG: ['Belgrad', 'Belgrade', 'Belgrad'],
+    BUD: ['Budapesta', 'Budapest', 'Budapest'],
+    VIE: ['Viena', 'Vienna', 'Wien'],
+    PRG: ['Praga', 'Prague', 'Prag'],
+    WAW: ['Varșovia', 'Warsaw', 'Warschau'],
+    FRA: ['Frankfurt', 'Frankfurt', 'Frankfurt'],
+    MUC: ['München', 'Munich', 'München'],
+    DUS: ['Düsseldorf', 'Düsseldorf', 'Düsseldorf'],
+    HAM: ['Hamburg', 'Hamburg', 'Hamburg'],
+    BER: ['Berlin', 'Berlin', 'Berlin'],
+    TXL: ['Berlin', 'Berlin', 'Berlin'],
+    ZRH: ['Zürich', 'Zurich', 'Zürich'],
+    MXP: ['Milano', 'Milan', 'Mailand'],
+    AMS: ['Amsterdam', 'Amsterdam', 'Amsterdam'],
+    CDG: ['Paris', 'Paris', 'Paris'],
+    LHR: ['Londra', 'London', 'London'],
+    MAD: ['Madrid', 'Madrid', 'Madrid'],
+    IST: ['Istanbul', 'Istanbul', 'Istanbul'],
+  };
+  const DAY = 86_400_000;
+
+  const root = document.querySelector<HTMLElement>('[data-lv]');
+  if (root) {
+    const t: Texts = JSON.parse(root.dataset.t ?? '{}');
+    const tag = root.dataset.tag ?? 'ro-RO';
+    const li = Math.max(0, ['ro', 'en', 'de'].indexOf(tag.slice(0, 2)));
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-lv-${k}]`)!;
+    const nf = new Intl.NumberFormat(tag, { maximumFractionDigits: 2 });
+    const rtf = new Intl.RelativeTimeFormat(tag, { numeric: 'auto' });
+    const pr = new Intl.PluralRules(tag);
+    const plural = (p: Plural, n: number) =>
+      (p[pr.select(n) as keyof Plural] ?? p.other).replace('{n}', nf.format(n));
+    const ms = (v: number) => `${nf.format(Math.round(v))} ms`;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lastAt = 0;
+    let check = '';
+
+    const ago = (at: number) => {
+      const s = Math.max(0, Math.round((Date.now() - at) / 1000));
+      return s < 60 ? rtf.format(-s, 'second') : rtf.format(-Math.round(s / 60), 'minute');
+    };
+    const tick = () => {
+      if (lastAt) $('check').textContent = `${t.lastCheck.replace('{ago}', ago(lastAt))}${check}`;
+    };
+
+    // cifra mare urcă de la 0 (o dată, la prima încărcare)
+    let counted = false;
+    const countTo = (el: HTMLElement, value: number) => {
+      if (calm || counted) {
+        el.textContent = `${nf.format(value)}%`;
+        return;
+      }
+      counted = true;
+      const begin = performance.now();
+      const step = (now: number) => {
+        const p = Math.min(1, (now - begin) / 900);
+        const v = value * (1 - (1 - p) ** 3);
+        el.textContent = `${nf.format(p < 1 ? Math.floor(v * 10) / 10 : value)}%`;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const render = (j: Status) => {
+      const st = j.state;
+      const pill = $('pill');
+      pill.classList.toggle('on', !!st?.ok);
+      pill.classList.toggle('down', !!st && !st.ok);
+      $('state').textContent = st ? (st.ok ? t.online : t.down) : t.noData;
+      if (st) {
+        lastAt = st.at;
+        check = ` · HTTP ${st.code || '—'}${st.ok ? ` · ${ms(st.ms)}` : ''}`;
+        tick();
+      }
+
+      const u = j.summary.uptime;
+      if (u === null) $('uptime').textContent = t.noData;
+      else countTo($('uptime'), u);
+
+      const bars = [...$('bars').children] as HTMLElement[];
+      j.days.forEach((d, i) => {
+        const bar = bars[i];
+        if (!bar) return;
+        const share = d.total ? d.up / d.total : null;
+        bar.className =
+          share === null ? 'none' : share === 1 ? 'ok' : share >= 0.99 ? 'warn' : 'bad';
+        bar.style.setProperty('--i', String(i));
+        bar.title = `${d.day}: ${share === null ? t.noData : `${nf.format(share * 100)}%`}`;
+      });
+      $('bars').classList.add('ready');
+
+      const total = j.days.reduce((n, d) => n + d.total, 0);
+      $('count').textContent =
+        `${plural(t.checks, total)} · ${plural(t.incidents, j.summary.incidents)}`;
+      $('avg').textContent = j.summary.avgMs === null ? '—' : ms(j.summary.avgMs);
+      $('streak').textContent = st?.ok ? plural(t.days, Math.floor((j.now - st.since) / DAY)) : '—';
+      const end = j.cert?.notAfter ? Date.parse(j.cert.notAfter) : NaN;
+      $('ssl').textContent = Number.isFinite(end)
+        ? plural(t.days, Math.floor((end - j.now) / DAY))
+        : '—';
+      $('error').hidden = true;
+    };
+
+    const load = async () => {
+      try {
+        const res = await fetch('/api/status/?s=demo', { signal: AbortSignal.timeout(6000) });
+        if (!res.ok) throw new Error(String(res.status));
+        render(await res.json());
+      } catch {
+        if (!lastAt) $('error').hidden = false;
+      }
+    };
+
+    // viteza paginii, măsurată de browserul vizitatorului (o pagină preîncărcată pornește de la activare)
+    const timings = () => {
+      const nav = performance.getEntriesByType('navigation')[0] as
+        (PerformanceNavigationTiming & { activationStart?: number }) | undefined;
+      if (!nav) return;
+      const from = nav.activationStart ?? 0;
+      $('ttfb').textContent = ms(Math.max(0, nav.responseStart - from));
+      const done = () => {
+        if (nav.loadEventEnd) $('load').textContent = ms(Math.max(0, nav.loadEventEnd - from));
+      };
+      if (nav.loadEventEnd) done();
+      else addEventListener('load', () => setTimeout(done), { once: true });
+      if (PerformanceObserver.supportedEntryTypes?.includes('largest-contentful-paint')) {
+        new PerformanceObserver((list) => {
+          const last = list.getEntries().at(-1);
+          if (last) $('lcp').textContent = ms(Math.max(0, last.startTime - from));
+        }).observe({ type: 'largest-contentful-paint', buffered: true });
+        // o pagină încărcată într-un tab din fundal nu are LCP: ascundem rândul, nu lăsăm liniuța
+        setTimeout(() => {
+          if ($('lcp').textContent === '—') $('lcprow').hidden = true;
+        }, 1500);
+      } else {
+        $('lcprow').hidden = true;
+      }
+    };
+
+    const trace = async () => {
+      try {
+        const res = await fetch('/cdn-cgi/trace', { signal: AbortSignal.timeout(3000) });
+        if (!res.ok) return;
+        const kv: Record<string, string> = Object.fromEntries(
+          (await res.text())
+            .split('\n')
+            .map((l) => l.split('='))
+            .filter((p) => p.length === 2),
+        );
+        const colo = (kv.colo ?? '').toUpperCase();
+        if (!/^[A-Z]{3}$/.test(colo)) return;
+        const city = CITIES[colo]?.[li] ?? colo;
+        $('colo').textContent = t.served.replace('{city}', `${city} (${colo})`);
+        const proto = [(kv.http ?? '').toUpperCase(), (kv.tls ?? '').replace(/^TLSv/i, 'TLS ')];
+        $('proto').textContent = proto.filter(Boolean).join(' · ');
+        $('served').hidden = false;
+      } catch {
+        // local sau în afara Cloudflare: rândul rămâne ascuns
+      }
+    };
+
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      if (calm) root.classList.add('calm');
+      timings();
+      void load();
+      void trace();
+      setInterval(tick, 15_000);
+      // monitorul scrie la 5 minute; reîmprospătăm la 2,5 minute cât timp pagina e vizibilă
+      setInterval(() => {
+        if (!document.hidden) void load();
+      }, 150_000);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    io.observe(root);
+  }
+</script>
+
+<style>
+  .lv {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (width >= 64rem) {
+    .lv {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      align-items: stretch;
+    }
+  }
+  .lv-card {
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(90% 70% at 50% 0%, rgb(46 230 198 / 0.07), transparent 65%),
+      color-mix(in srgb, var(--color-surface) 70%, transparent);
+  }
+
+  .lv-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .lv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.25rem;
+    padding: 0 0.95rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .lv-dot {
+    position: relative;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-text-2);
+  }
+  .lv-pill.on {
+    border-color: color-mix(in srgb, var(--color-mint) 50%, var(--color-line));
+    color: var(--color-mint);
+  }
+  .lv-pill.on .lv-dot {
+    background: var(--color-mint);
+  }
+  .lv-pill.on .lv-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-mint);
+    animation: lv-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .lv-pill.down {
+    border-color: rgb(255 93 93 / 0.6);
+    color: #ff7a7a;
+  }
+  .lv-pill.down .lv-dot {
+    background: #ff5d5d;
+  }
+  @keyframes lv-ping {
+    75%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+  .lv-check {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text-2);
+  }
+
+  .lv-big {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 1.4rem;
+  }
+  .lv-uptime {
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+    text-shadow: 0 0 32px rgb(46 230 198 / 0.25);
+  }
+  .lv-biglabel {
+    color: var(--color-text-2);
+  }
+
+  .lv-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 3.25rem;
+    margin-top: 1.3rem;
+  }
+  .lv-bars i {
+    flex: 1;
+    height: 100%;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--color-text) 10%, transparent);
+    transform-origin: bottom;
+  }
+  .lv-bars i.ok {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-mint) 55%, transparent),
+      var(--color-mint)
+    );
+  }
+  .lv-bars i.warn {
+    background: #f5b544;
+  }
+  .lv-bars i.bad {
+    background: #ff5d5d;
+  }
+  .lv-bars.ready i {
+    animation: lv-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 22ms);
+  }
+  .calm .lv-bars.ready i {
+    animation: none;
+  }
+  @keyframes lv-grow {
+    from {
+      transform: scaleY(0.15);
+      opacity: 0.3;
+    }
+  }
+  .lv-count {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text-2);
+  }
+
+  .lv-main {
+    display: flex;
+    flex-direction: column;
+  }
+  .lv-stats {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1.4rem;
+  }
+  @media (width >= 40rem) {
+    .lv-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .lv-stats div,
+  .lv-timings div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.2rem;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--color-ink) 92%, var(--color-surface));
+  }
+  .lv-stats dt,
+  .lv-timings dt {
+    font-size: 0.85rem;
+    color: var(--color-text-2);
+  }
+  .lv-stats dd,
+  .lv-timings dd {
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lv-youtitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .lv-yoursub {
+    margin-top: 0.3rem;
+    color: var(--color-text-2);
+  }
+  .lv-timings {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+  }
+  .lv-timings div[hidden] {
+    display: none;
+  }
+  .lv-served {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 1.1rem;
+    font-size: 0.95rem;
+  }
+  .lv-served[hidden] {
+    display: none;
+  }
+  .lv-proto {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-mint);
+  }
+
+  .lv-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+  @media (width >= 64rem) {
+    .lv-foot {
+      grid-column: 1 / -1;
+    }
+  }
+  .lv-error {
+    color: #f5b544;
+  }
+  .lv-error[hidden] {
+    display: none;
+  }
+  .lv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--color-mint);
+  }
+  .lv-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lv-pill.on .lv-dot::after {
+      animation: none;
+    }
+  }
+</style>
