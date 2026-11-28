@@ -36,9 +36,15 @@ const tagOf = (tag: string) => t.tags[tag] ?? tag;
     </div>
     <div class="reveal lg:col-span-5">
       <p class="text-lg leading-relaxed text-text-2">{t.text}</p>
-      <a href={t.all.href} class="more mt-4 inline-block text-sm font-semibold">
-        {t.all.label} <span aria-hidden="true">→</span>
-      </a>
+      <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+        <a href={t.all.href} class="more text-sm font-semibold">
+          {t.all.label} <span aria-hidden="true">→</span>
+        </a>
+        {/* 28 nov: aplicațiile sunt în „Laboratorul”, mai sus pe pagină; caruselul rămâne cu site-urile */}
+        <a href={t.apps.href} class="more text-sm font-semibold">
+          {t.apps.label} <span aria-hidden="true">↑</span>
+        </a>
+      </p>
     </div>
   </div>
 

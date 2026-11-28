@@ -116,8 +116,8 @@ const RO = {
       href: string;
     } | null,
     stats: [
-      { value: '9', label: 'site-uri și magazine livrate' },
       { value: '2', label: 'aplicații proprii, construite în public' },
+      { value: '9', label: 'site-uri și magazine livrate' },
       { value: '< 1 h', label: 'răspuns pe WhatsApp, de obicei' },
     ],
   },
@@ -231,6 +231,7 @@ const RO = {
     title: words('Site-uri care lucrează pentru clienții noștri.', ['lucrează']),
     text: 'Nouă proiecte livrate, de la pensiuni și cabinete la magazine online, în România și în Thailanda.',
     all: { label: 'Toate proiectele', href: '/portofoliu/' },
+    apps: { label: 'Aplicațiile noastre: Mai e loc? și Azi Pot', href: '#aplicatii' },
     trackAria: 'Proiecte: schimbă-le cu săgețile stânga și dreapta',
     prev: 'Proiectul anterior',
     next: 'Proiectul următor',
@@ -523,8 +524,8 @@ const EN: HomeContent = {
     speedGoogle: 'Google considers anything under 2.5 s good.',
     speedTest: { label: 'Test your website', href: '/en/website-speed-test/' },
     stats: [
-      { value: '9', label: 'websites and stores delivered' },
       { value: '2', label: 'apps of our own, built in public' },
+      { value: '9', label: 'websites and stores delivered' },
       { value: '< 1 h', label: 'usual reply time on WhatsApp' },
     ],
   },
@@ -626,6 +627,7 @@ const EN: HomeContent = {
     title: words('Websites that work for our clients.', ['work']),
     text: 'Nine projects delivered, from guesthouses and clinics to online stores, in Romania and Thailand.',
     all: { label: 'All projects', href: '/en/portfolio/' },
+    apps: { label: 'Our own apps: Mai e loc? and Azi Pot', href: '#aplicatii' },
     trackAria: 'Projects: switch with the left and right arrow keys',
     prev: 'Previous project',
     next: 'Next project',
@@ -936,8 +938,8 @@ const DE: HomeContent = {
     speedGoogle: 'Laut Google gilt alles unter 2,5 s als gut.',
     speedTest: { label: 'Testen Sie Ihre Website', href: '/de/website-speedtest/' },
     stats: [
-      { value: '9', label: 'Websites und Shops umgesetzt' },
       { value: '2', label: 'eigene Apps, öffentlich gebaut' },
+      { value: '9', label: 'Websites und Shops umgesetzt' },
       { value: '< 1 Std.', label: 'übliche Antwortzeit auf WhatsApp' },
     ],
   },
@@ -1039,6 +1041,7 @@ const DE: HomeContent = {
     title: words('Websites, die für unsere Kunden arbeiten.', ['arbeiten.']),
     text: 'Neun umgesetzte Projekte, von Pensionen und Praxen bis zu Onlineshops, in Rumänien und Thailand.',
     all: { label: 'Alle Projekte', href: '/de/referenzen/' },
+    apps: { label: 'Unsere eigenen Apps: Mai e loc? und Azi Pot', href: '#aplicatii' },
     trackAria: 'Projekte: Wechsel mit den Pfeiltasten links und rechts',
     prev: 'Vorheriges Projekt',
     next: 'Nächstes Projekt',
