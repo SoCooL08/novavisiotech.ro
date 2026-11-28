@@ -1,6 +1,11 @@
 # Redirecturi 301 de la adresele vechi de pe WordPress care nu mai există pe site-ul nou.
 # Cele 37 de pagini din docs/url-uri-existente.txt au aceeași adresă și nu apar aici.
 
+# Link scurt pentru profilul de Instagram: duce la WhatsApp, cu mesajul precompletat.
+# 302, nu 301, ca destinația să poată fi schimbată fără ca telefoanele să o țină minte pe cea veche.
+/wa https://wa.me/40756160973?text=Salut%21+Am+venit+de+pe+Instagram 302
+/wa/ https://wa.me/40756160973?text=Salut%21+Am+venit+de+pe+Instagram 302
+
 # Fluxul RSS al blogului și fluxurile pe articol
 /feed/ /rss.xml 301
 /feed /rss.xml 301
