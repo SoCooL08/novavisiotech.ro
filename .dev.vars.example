@@ -21,3 +21,9 @@ CONTACT_FROM=Site Nova Visio Tech <site@novavisiotech.ro>
 # console.cloud.google.com → APIs & Services → activezi „PageSpeed Insights API” → Credentials → API key
 # (restricționată doar la PageSpeed Insights API). Fără cheie, Google răspunde des cu 429 (cota comună).
 PAGESPEED_API_KEY=
+
+# „Construit în public” pe prima pagină (/api/jurnal/): token GitHub fine-grained, din
+# github.com/settings/personal-access-tokens → Generate new token → Only select repositories
+# (novavisiotech-site, aplicatie-sport, azi-pot) → Repository permissions → Contents: Read-only.
+# Fără el, secțiunea „Laboratorul” arată cifrele din src/data/activitate.json (de la build).
+GITHUB_TOKEN=

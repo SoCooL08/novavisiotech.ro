@@ -220,4 +220,14 @@ export const APPS_HOME_DE = {
   text: 'Neben den Websites unserer Kunden entwickeln wir zwei eigene Apps von Grund auf und zeigen sie, während sie wachsen.',
   now: 'Gerade in Arbeit',
   link: { label: 'Ins Labor', href: '/de/labor/' },
+  pulse: {
+    label: 'Öffentlich gebaut',
+    live: 'Live von GitHub',
+    commits: { one: '1 Commit', few: '{n} Commits', many: '{n} Commits' },
+    span: '{c} in {d} Tagen, über alle drei Projekte',
+    week: '{c} in den letzten 7 Tagen',
+    app: 'letzter Commit {t} · {n} heute',
+    today: '{c} heute, über alle drei Projekte',
+    site: 'Zuletzt auf der Website, {t}:',
+  },
 };

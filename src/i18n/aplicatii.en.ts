@@ -217,4 +217,14 @@ export const APPS_HOME_EN = {
   text: 'Alongside our clients’ websites, we are building two apps of our own from scratch, and we show them as they grow.',
   now: 'Now building',
   link: { label: 'Step into the Lab', href: '/en/lab/' },
+  pulse: {
+    label: 'Built in public',
+    live: 'Live from GitHub',
+    commits: { one: '1 commit', few: '{n} commits', many: '{n} commits' },
+    span: '{c} in {d} days, across the three projects',
+    week: '{c} in the last 7 days',
+    app: 'last commit {t} · {n} today',
+    today: '{c} today, across the three projects',
+    site: 'Latest on the site, {t}:',
+  },
 };

@@ -65,6 +65,9 @@ export default defineConfig({
       // Asistentul AI (/api/asistent/, docs în src/pages/api/asistent.ts): cheia Anthropic e secret de
       // runtime; butonul de chat apare doar cu PUBLIC_ASSISTANT=true la build (variabilă în Workers Builds).
       ANTHROPIC_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // „Construit în public” (/api/jurnal/, src/lib/jurnal.ts): token GitHub fine-grained, doar
+      // citire (Contents: read) pe site + cele 2 aplicații. Fără el, secțiunea rămâne cu cifrele de la build.
+      GITHUB_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
       PUBLIC_ASSISTANT: envField.boolean({ context: 'client', access: 'public', default: false }),
     },
   },

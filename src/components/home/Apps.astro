@@ -2,8 +2,10 @@
 import { getImage } from 'astro:assets';
 import appsCss from './apps.css?url';
 import { APPS } from '../../data/aplicatii';
-import { asLocale, casePaths } from '../../i18n/config';
+import ACT from '../../data/activitate.json';
+import { asLocale, casePaths, LOCALE_META } from '../../i18n/config';
 import { appUi, appsHome, appsIn } from '../../i18n/aplicatii.limbi';
+import { commits, fill } from '../../lib/jurnal-text';
 
 /* „Laboratorul”: aplicațiile proprii, imediat sub hero. Fiecare aplicație are scena ei
    (noapte cu reflectoare / calm), cu două ecrane reale; cardul duce la pagina aplicației.
@@ -13,6 +15,14 @@ const locale = asLocale(Astro.currentLocale);
 const t = appsHome(locale);
 const texts = appsIn(locale);
 const open = appUi(locale).card.open;
+// „Construit în public”: cifrele de la build (activitate.json), înlocuite în pagină de /api/jurnal/
+// (src/scripts/home/apps.ts) când sunt date live. Locul e același, deci nimic nu sare.
+const pulse = t.pulse;
+const total = ACT.days.reduce((s, d) => s + d.c.reduce((a, b) => a + b, 0), 0);
+const lastWeek = (id: string) => {
+  const i = ACT.repos.indexOf(id);
+  return ACT.days.slice(-7).reduce((s, d) => s + (d.c[i] ?? 0), 0);
+};
 const cards = await Promise.all(
   APPS.map(async (a) => ({
     a,
@@ -36,6 +46,26 @@ const cards = await Promise.all(
         {t.link.label} <span aria-hidden="true">→</span>
       </a>
     </p>
+    <p
+      class="apl reveal mt-3 text-sm text-text-2"
+      data-pulse
+      data-lang={LOCALE_META[locale].html}
+      data-t={JSON.stringify(pulse)}
+    >
+      <span class="apl-dot" aria-hidden="true"></span>
+      <span class="font-semibold text-text" data-pulse-label>
+        {pulse.label}
+      </span>
+      <span data-pulse-total>
+        {fill(pulse.span, { c: commits(pulse, total), d: ACT.days.length })}
+      </span>
+      {locale === 'ro' && (
+        /* rândul e rezervat de la început (gol), ca linkul spre #aplicatii să nu ducă la un salt */
+        <span data-pulse-site class="apl-site">
+          &nbsp;
+        </span>
+      )}
+    </p>
     <ul class="mt-12 grid gap-5 lg:grid-cols-2">
       {cards.map(({ a, shots }) => (
         <li class="reveal">
@@ -58,6 +88,9 @@ const cards = await Promise.all(
               <span>
                 <span class="block text-2xl font-extrabold tracking-tight">{a.name}</span>
                 <span class="mt-1 block text-sm text-text-2">{texts[a.id].status}</span>
+                <span class="apl-app mt-1 block font-mono text-xs text-mint" data-pulse-app={a.id}>
+                  {fill(pulse.week, { c: commits(pulse, lastWeek(a.id)) })}
+                </span>
               </span>
               <span class="apa" aria-hidden="true">
                 →

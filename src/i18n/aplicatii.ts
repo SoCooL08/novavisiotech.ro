@@ -247,4 +247,20 @@ export const APPS_HOME = {
   text: 'Pe lângă site-urile clienților, construim de la zero două aplicații ale noastre și le arătăm pe măsură ce cresc.',
   now: 'Acum construim',
   link: { label: 'Intră în Laborator', href: '/laborator/' },
+  /*
+   * „Construit în public”, live din GitHub (28 nov, /api/jurnal/). Până vin datele live (sau fără
+   * token), se văd cifrele din activitate.json de la build. {c} = numărul cu forma lui de plural
+   * (`commits`), {n} = doar numărul, {t} = ora relativă, {d} = zile. Pentru aplicații: doar ore și
+   * numere, fără mesaje (repo-uri private).
+   */
+  pulse: {
+    label: 'Construit în public',
+    live: 'Live din GitHub',
+    commits: { one: '1 commit', few: '{n} commit-uri', many: '{n} de commit-uri' },
+    span: '{c} în {d} de zile, pe cele trei proiecte',
+    week: '{c} în ultimele 7 zile',
+    app: 'ultimul commit {t} · {n} azi',
+    today: '{c} azi, pe cele trei proiecte',
+    site: 'Ultimul pe site, {t}:',
+  },
 };

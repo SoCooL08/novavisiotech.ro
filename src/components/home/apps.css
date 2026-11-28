@@ -170,3 +170,44 @@
     opacity: 0;
   }
 }
+
+/* „Construit în public” (Apps.astro + scripts/home/apps.ts): punctul pulsează doar cu date live */
+.apl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.6rem;
+  row-gap: 0.25rem;
+}
+.apl-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-text-2);
+}
+.apl[data-live] .apl-dot {
+  background: var(--color-mint);
+  box-shadow: 0 0 0 0 rgb(46 230 198 / 0.55);
+}
+.apl-site {
+  flex-basis: 100%;
+  color: var(--color-text);
+}
+.apl-app {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .apl[data-live] .apl-dot {
+    animation: ap-pulse 2s ease-out infinite;
+  }
+}
+@keyframes ap-pulse {
+  70% {
+    box-shadow: 0 0 0 0.6rem rgb(46 230 198 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(46 230 198 / 0);
+  }
+}
