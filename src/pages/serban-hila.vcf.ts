@@ -20,6 +20,7 @@ const lines = [
   `TEL;TYPE=WORK,VOICE:${SITE.phone}`,
   `URL:${SITE.url}/en/serban-hila/`,
   `X-SOCIALPROFILE;TYPE=linkedin:${SITE.founder.linkedin}`,
+  `X-SOCIALPROFILE;TYPE=github:${SITE.founder.github}`,
   'ADR;TYPE=WORK;CHARSET=UTF-8:;;;Sibiu;;;România',
   'END:VCARD',
 ];

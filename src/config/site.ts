@@ -20,7 +20,13 @@ export const SITE = {
    * nu-l folosi.
    */
   google: 'https://www.google.com/maps?cid=10397200922551443064',
-  founder: { name: 'Serban Hila', linkedin: 'https://www.linkedin.com/in/serban-hila/' },
+  founder: {
+    name: 'Serban Hila',
+    linkedin: 'https://www.linkedin.com/in/serban-hila/',
+    github: 'https://github.com/SoCooL08',
+    /** Copia publică a codului site-ului (fără istoric), generată de un script local. */
+    repo: 'https://github.com/SoCooL08/novavisiotech.ro',
+  },
   legal: {
     company: 'NOVA VISIO TECH S.R.L.',
     cui: '49985265',

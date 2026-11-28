@@ -175,6 +175,13 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(t.hireSubject)}`
       </a>
     </p>
     <p>
+      <span class="tm-key">github</span>
+      <a href={SITE.founder.github} target="_blank" rel="noopener">
+        {SITE.founder.github.replace(/^https?:\/\//, '')} ↗
+        <span class="sr-only">{f.links.newTab}</span>
+      </a>
+    </p>
+    <p>
       <span class="tm-key">email</span> <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </p>
     <p>

@@ -59,7 +59,7 @@ export interface FounderTexts {
   /** Varianta scurtă, pe imaginea de distribuire a paginii (og-images.mjs). */
   openShort: string;
   facts: { value: string; label: string }[];
-  links: { linkedin: string; email: string; newTab: string };
+  links: { linkedin: string; github: string; email: string; newTab: string };
   /** Cartea de vizită 3D (BusinessCard.astro): fața, spatele cu QR și contactul .vcf. */
   card: {
     eyebrow: string;
@@ -183,6 +183,8 @@ export interface FounderTexts {
     stack: string;
     page: string;
     note: string;
+    /** Textul linkului spre codul public al site-ului (SITE.founder.repo), pus după `note`. */
+    code: string;
     /** Vizualul cardului „site”: pragurile Lighthouse din lighthouserc.cjs. */
     gauges: { title: string; note: string; min: string; items: { label: string; value: string }[] };
   };
@@ -215,6 +217,7 @@ const RO: FounderTexts = {
   ],
   links: {
     linkedin: 'LinkedIn',
+    github: 'GitHub',
     email: 'Scrie-mi pe email',
     newTab: '(se deschide într-un tab nou)',
   },
@@ -309,8 +312,8 @@ const RO: FounderTexts = {
   },
   code: {
     eyebrow: 'Cod din producție',
-    title: 'Repo-ul e privat.',
-    accent: 'Codul ăsta, nu.',
+    title: 'Patru fragmente',
+    accent: 'din codul care rulează acum.',
     text: 'Patru fragmente copiate la build direct din fișierele care rulează site-ul, deci nu pot rămâne în urmă: dacă fișierul se schimbă, se schimbă și aici, iar dacă fragmentul dispare, build-ul se oprește.',
     pick: 'Alege un fragment',
     lines: 'liniile {a}–{b}',
@@ -518,7 +521,8 @@ const RO: FounderTexts = {
     ],
     stack: 'Tehnologii',
     page: 'Vezi aplicația',
-    note: 'Codul acestor proiecte e privat, pentru că are date reale de clienți. Îl arăt cu plăcere la un interviu, cap-coadă.',
+    note: 'Codul site-ului e public. Al aplicațiilor rămâne privat până la lansare; îl arăt cu plăcere la un interviu, cap-coadă.',
+    code: 'Codul site-ului pe GitHub',
     gauges: {
       title: 'Pragurile Lighthouse din CI',
       note: 'Sub ele, PR-ul se face roșu și nu intră pe site.',
@@ -639,7 +643,12 @@ const EN: FounderTexts = {
     { value: '700+', label: 'commits since 18 October' },
     { value: '14', label: 'custom APIs behind this site' },
   ],
-  links: { linkedin: 'LinkedIn', email: 'Email me', newTab: '(opens in a new tab)' },
+  links: {
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+    email: 'Email me',
+    newTab: '(opens in a new tab)',
+  },
   card: {
     eyebrow: 'Business card',
     title: 'Keep me',
@@ -731,8 +740,8 @@ const EN: FounderTexts = {
   },
   code: {
     eyebrow: 'Production code',
-    title: 'The repo is private.',
-    accent: 'This code isn’t.',
+    title: 'Four excerpts',
+    accent: 'from the code running right now.',
     text: 'Four excerpts copied at build time straight from the files that run this site, so they can’t go stale: if a file changes, this page changes too, and if an excerpt disappears, the build stops.',
     pick: 'Pick an excerpt',
     lines: 'lines {a}–{b}',
@@ -940,7 +949,8 @@ const EN: FounderTexts = {
     ],
     stack: 'Tech',
     page: 'See the app',
-    note: 'The code of these projects is private because it holds real client data. I am happy to walk you through it in an interview, end to end.',
+    note: 'The code of this site is public. The apps stay private until launch; I am happy to walk you through them in an interview, end to end.',
+    code: 'The site’s code on GitHub',
     gauges: {
       title: 'The Lighthouse thresholds in CI',
       note: 'Below them, the PR turns red and never ships.',
@@ -1061,7 +1071,12 @@ const DE: FounderTexts = {
     { value: '700+', label: 'Commits seit dem 18. Oktober' },
     { value: '14', label: 'eigene APIs hinter dieser Website' },
   ],
-  links: { linkedin: 'LinkedIn', email: 'E-Mail schreiben', newTab: '(öffnet in einem neuen Tab)' },
+  links: {
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+    email: 'E-Mail schreiben',
+    newTab: '(öffnet in einem neuen Tab)',
+  },
   card: {
     eyebrow: 'Visitenkarte',
     title: 'Speichern Sie mich',
@@ -1153,8 +1168,8 @@ const DE: FounderTexts = {
   },
   code: {
     eyebrow: 'Produktionscode',
-    title: 'Das Repo ist privat.',
-    accent: 'Dieser Code nicht.',
+    title: 'Vier Ausschnitte',
+    accent: 'aus dem Code, der gerade läuft.',
     text: 'Vier Ausschnitte, beim Build direkt aus den Dateien kopiert, die diese Website betreiben. Sie können also nicht veralten: Ändert sich eine Datei, ändert sich auch diese Seite, und verschwindet ein Ausschnitt, stoppt der Build.',
     pick: 'Ausschnitt wählen',
     lines: 'Zeilen {a}–{b}',
@@ -1362,7 +1377,8 @@ const DE: FounderTexts = {
     ],
     stack: 'Technik',
     page: 'Zur App',
-    note: 'Der Code dieser Projekte ist privat, weil er echte Kundendaten enthält. Im Gespräch zeige ich ihn gern, von Anfang bis Ende.',
+    note: 'Der Code dieser Website ist öffentlich. Die Apps bleiben bis zum Start privat; im Gespräch zeige ich sie gern, von Anfang bis Ende.',
+    code: 'Der Code der Website auf GitHub',
     gauges: {
       title: 'Die Lighthouse-Schwellen in der CI',
       note: 'Darunter wird der PR rot und geht nicht live.',

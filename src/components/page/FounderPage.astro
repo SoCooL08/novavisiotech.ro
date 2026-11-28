@@ -41,7 +41,7 @@ const schema = [
       name: SITE.founder.name,
       jobTitle: 'Full-stack developer',
       url,
-      sameAs: [SITE.founder.linkedin],
+      sameAs: [SITE.founder.linkedin, SITE.founder.github],
       worksFor: { '@id': ORG_ID },
       address: { '@type': 'PostalAddress', addressLocality: 'Sibiu', addressCountry: 'RO' },
       knowsAbout: [...new Set(t.projects.items.flatMap((p) => p.stack))],
@@ -86,6 +86,10 @@ const code: [string, string][] = [
     <div class="mt-7 flex flex-wrap items-center gap-3">
       <a href={SITE.founder.linkedin} target="_blank" rel="noopener" class="fp-btn">
         {t.links.linkedin} <span aria-hidden="true">↗</span>
+        <span class="sr-only">{t.links.newTab}</span>
+      </a>
+      <a href={SITE.founder.github} target="_blank" rel="noopener" class="fp-btn fp-btn-ghost">
+        {t.links.github} <span aria-hidden="true">↗</span>
         <span class="sr-only">{t.links.newTab}</span>
       </a>
       <a href={`mailto:${SITE.email}`} class="fp-btn fp-btn-ghost">
@@ -213,7 +217,13 @@ const code: [string, string][] = [
           );
         })}
       </div>
-      <p class="reveal mt-8 max-w-3xl text-text-2">{t.projects.note}</p>
+      <p class="reveal mt-8 max-w-3xl text-text-2">
+        {t.projects.note}{' '}
+        <a href={SITE.founder.repo} target="_blank" rel="noopener" class="fp-link text-text">
+          {t.projects.code} <span aria-hidden="true">↗</span>
+          <span class="sr-only">{t.links.newTab}</span>
+        </a>
+      </p>
     </div>
   </section>
 
@@ -311,6 +321,10 @@ const code: [string, string][] = [
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href={SITE.founder.linkedin} target="_blank" rel="noopener" class="fp-btn">
           {t.links.linkedin} <span aria-hidden="true">↗</span>
+          <span class="sr-only">{t.links.newTab}</span>
+        </a>
+        <a href={SITE.founder.github} target="_blank" rel="noopener" class="fp-btn fp-btn-ghost">
+          {t.links.github} <span aria-hidden="true">↗</span>
           <span class="sr-only">{t.links.newTab}</span>
         </a>
         <a href={`mailto:${SITE.email}`} class="fp-btn fp-btn-ghost">
