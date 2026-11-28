@@ -15,6 +15,11 @@ const words = (s: string, mint: string[] = [], blue: string[] = []): Word[] =>
 export type ServiceId = 'app' | 'site' | 'ads' | 'social';
 
 const FAQ_RO: { q: string; a: string }[] = [
+  // 28 nov: aplicațiile primele și aici; răspunsul e cel de pe /dezvoltare-aplicatii/ (fără preț afișat).
+  {
+    q: 'Cât costă și cât durează o aplicație?',
+    a: 'Depinde de ce trebuie să facă: o aplicație cu programări nu costă cât una cu plăți împărțite între utilizatori. După un apel de 20 de minute îți arătăm un prototip pe care îl poți apăsa, apoi primești în scris un preț fix și termenul pentru prima versiune. Pornim mereu cu cea mai mică versiune care rezolvă problema, ca s-o vezi folosită cât mai repede.',
+  },
   {
     q: 'Cât costă un site web în Sibiu?',
     a: 'Un landing page (o singură pagină) pornește de la 260 €, un site de prezentare de 1–3 pagini de la 550 €, iar un magazin online de la 790 €. Oferta finală o stabilim după o scurtă discuție, fără costuri ascunse. Toate pachetele sunt pe pagina de prețuri.',
@@ -832,6 +837,10 @@ const EN: HomeContent = {
     otherLink: 'Message us directly',
     items: [
       {
+        q: 'How much does an app cost, and how long does it take?',
+        a: 'It depends on what it has to do: a booking app doesn’t cost as much as one with payments split between users. After a 20-minute call we show you a prototype you can tap, then you get a fixed price and the deadline for the first version, in writing. We always start with the smallest version that solves the problem, so you see it in use as soon as possible.',
+      },
+      {
         q: 'How much does a website cost?',
         a: 'A landing page (a single page) starts at €260, a 1–3 page business website at €550 and an online store at €790. We settle the final price after a short conversation, with no hidden costs.',
       },
@@ -1248,6 +1257,10 @@ const DE: HomeContent = {
     other: 'Noch eine Frage?',
     otherLink: 'Schreiben Sie uns direkt',
     items: [
+      {
+        q: 'Was kostet eine App, und wie lange dauert es?',
+        a: 'Das hängt davon ab, was sie können muss: Eine Termin-App kostet nicht so viel wie eine mit Zahlungen, die sich auf mehrere Nutzer verteilen. Nach einem 20-Minuten-Gespräch zeigen wir Ihnen einen klickbaren Prototyp, danach bekommen Sie Festpreis und Termin für die erste Version schriftlich. Wir starten immer mit der kleinsten Version, die das Problem löst, damit Sie sie so schnell wie möglich im Einsatz sehen.',
+      },
       {
         q: 'Was kostet eine Website?',
         a: 'Eine Landingpage (eine einzelne Seite) gibt es ab 260 €, eine Firmen-Website mit 1–3 Seiten ab 550 € und einen Onlineshop ab 790 €. Den genauen Preis legen wir nach einem kurzen Gespräch fest, ohne versteckte Kosten.',
