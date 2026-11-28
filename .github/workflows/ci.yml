@@ -22,7 +22,7 @@ jobs:
   verify:
     name: Build, verificări și Lighthouse
     runs-on: ubuntu-latest
-    # build ~4 min la rece (~1–2 min cu cache-ul de imagini) + Lighthouse (6 pagini × 3 rulări) ~5 min
+    # build ~4 min la rece (~1–2 min cu cache-ul de imagini) + Lighthouse (7 pagini × 3 rulări) ~6 min
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7

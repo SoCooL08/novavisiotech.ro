@@ -25,7 +25,7 @@ Site-ul agenției Nova Visio Tech (Sibiu), rescris din WordPress/Elementor în c
 - Branch-uri: `feat/…` (secțiuni, pagini), `content/…` (texte, articole), `fix/…`, `chore/…` (config, dependențe).
 - Commit-uri scurte, în stil Conventional Commits: `feat: hero cu titlu animat`, `fix: diacritice în titlu`.
 - Înainte de push: `pnpm verify`. CI-ul rulează și Lighthouse cu praguri (performanță ≥ 95, accesibilitate 100, best practices ≥ 95, SEO 100, LCP < 2 s, CLS < 0,05). Dacă un prag pică, se repară, nu se coboară pragul.
-- **Minutele GitHub Actions sunt limitate** (planul gratuit: 2.000 pe lună; în octombrie s-au terminat pe 24). CI-ul rulează doar pe PR-uri (nu și după merge, nu pentru documentație), cu Lighthouse pe 6 pagini. Grupează modificările mici într-un singur PR și nu împinge commit-uri doar ca să pornească CI-ul. Când minutele sunt la zero, merge-ul se face pe verificarea locală: `pnpm verify` + `pnpm lighthouse` (aceleași pagini și praguri), cu rezultatul trecut în descrierea PR-ului.
+- **Minutele GitHub Actions sunt limitate** (planul gratuit: 2.000 pe lună; în octombrie s-au terminat pe 24). CI-ul rulează doar pe PR-uri (nu și după merge, nu pentru documentație), cu Lighthouse pe 7 pagini. Grupează modificările mici într-un singur PR și nu împinge commit-uri doar ca să pornească CI-ul. Când minutele sunt la zero, merge-ul se face pe verificarea locală: `pnpm verify` + `pnpm lighthouse` (aceleași pagini și praguri), cu rezultatul trecut în descrierea PR-ului.
 - Fiecare PR primește un link de preview de la Cloudflare. Serban îl verifică pe telefon înainte de merge.
 
 ## URL-uri (SEO)

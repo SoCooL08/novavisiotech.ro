@@ -6,7 +6,7 @@ module.exports = {
       staticDistDir: './dist/client',
       // Câte o pagină din tipurile care diferă cu adevărat (LHCI ar alege singur doar primele 5
       // fișiere HTML găsite). Până pe 24 oct erau 16 pagini (12 min din cele ~17 ale CI-ului); cu
-      // minutele GitHub Actions limitate, rămân 6: celelalte pagini de același tip folosesc aceleași
+      // minutele GitHub Actions limitate, rămân 7 (a 7-a, /serban-hila/, din 28 nov): celelalte pagini de același tip folosesc aceleași
       // componente (paginile de servicii și domenii = BlockPage, articolele = ArticlePage).
       // Local, înainte de un merge fără CI, se pot verifica oricâte (cu un script Lighthouse local).
       url: [
@@ -21,6 +21,9 @@ module.exports = {
         '/cat-costa-un-site-in-romania/',
         // paginile traduse (germana are cele mai lungi texte)
         '/de/preise/',
+        // pagina fondatorului: cartea 3D, graficul, terminalul, diagrama și codul cu Shiki
+        // (componente care nu apar pe nicio altă pagină); e și pagina pe care o văd recrutorii
+        '/serban-hila/',
       ],
       numberOfRuns: 3,
       settings: {
